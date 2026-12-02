@@ -63,3 +63,21 @@ Henrik ba Claude sjekke alle åpne PR-er og skrive svar på dem.
 
 ### Åpne punkter
 - Issue #69
+
+## 2026-12-02 kl. 20:05 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude godkjenne #64 i hans navn, løse konflikten i #66 og føre Haakons manuelle sjekker for story 0.3 inn i testplanen i #68.
+
+### Plan
+- Legge ut godkjenningen av #64 nå som Henrik har sagt ja. Første forsøk ble stoppet av tillatelsessystemet.
+- Flette `origin/main` inn i `docs/tidsplan-etter-sjekkpunkt` og løse konflikten i tabellen.
+- Fylle ut Dato, Hvem og Resultat i `docs/testplan.md` med Haakons rader fra gjennomgangen av #62.
+
+### Resultat
+- **#64 er godkjent** i Henriks navn (merket «Skrevet med Claude Code»).
+- **#66:** `main` er flettet inn (`96deba5`). I tabellen i `docs/ki-logg/README.md` står begge radene fra 2. desember: story 0.1 først, så tidsplanen. #66 kan nå flettes uten konflikt.
+- **#68:** `cc1e2cb` fører Haakons resultater for alle åtte sjekkene inn i `docs/testplan.md` (Chrome 158, Windows 11, alle ok), med en merknad om at Firefox og Safari ikke er sjekket. Beskrivelsen av #68 er oppdatert, og Haakon er bedt om å bekrefte radene.
+
+### Åpne punkter
+- Issue #69
