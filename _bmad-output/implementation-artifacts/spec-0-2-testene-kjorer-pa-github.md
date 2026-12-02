@@ -2,7 +2,7 @@
 title: 'Story 0.2: Testene kjører automatisk på GitHub'
 type: 'chore'
 created: '2026-12-02'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '4cb0c754a1639c533e9d8809b40b700720dabc60'
@@ -54,9 +54,9 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `.github/workflows/tester.yml` -- jobben «Tester» med `actions/checkout` og `actions/setup-python` (Python 3.12, pip-hurtigbuffer fra `app/requirements.txt`), og deretter `pip install -r requirements.txt`, `python lag_env.py` og `pytest` med `working-directory: app`. Utløsere og operativsystemer som i beslutningene, med jobbnavnet «Tester (ubuntu-latest)» og «Tester (windows-latest)». `permissions: contents: read`, og `concurrency` som avbryter eldre kjøringer på samme branch -- NFR-2, AD-18
-- [ ] `README.md` -- se Code Map. Forklar kort at sjekken kjører testene i testmodus uten nøkkel, og hva en rød sjekk betyr -- NFR-1
-- [ ] Sjekk YAML-en lokalt (gyldig YAML, riktige nøkler). Kjør `pytest` fra `app/` som før -- NFR-2
+- [x] `.github/workflows/tester.yml` -- jobben «Tester» med `actions/checkout` og `actions/setup-python` (Python 3.12, pip-hurtigbuffer fra `app/requirements.txt`), og deretter `pip install -r requirements.txt`, `python lag_env.py` og `pytest` med `working-directory: app`. Utløsere og operativsystemer som i beslutningene, med jobbnavnet «Tester (ubuntu-latest)» og «Tester (windows-latest)». `permissions: contents: read`, og `concurrency` som avbryter eldre kjøringer på samme branch -- NFR-2, AD-18
+- [x] `README.md` -- se Code Map. Forklar kort at sjekken kjører testene i testmodus uten nøkkel, og hva en rød sjekk betyr -- NFR-1
+- [x] Sjekk YAML-en lokalt (gyldig YAML, riktige nøkler). Kjør `pytest` fra `app/` som før -- NFR-2
 
 **Acceptance Criteria:**
 - Given at branchen er pushet og PR-en er laget, when jobben er ferdig, then har PR-en to grønne sjekker, «Tester (ubuntu-latest)» og «Tester (windows-latest)»
@@ -64,9 +64,37 @@ context:
 
 ## Implementation Notes
 
+- Handlingene er `actions/checkout@v5` og `actions/setup-python@v6`, som kjører på Node 24. De eldre hovedversjonene (v4/v5) kjører på Node 20, som GitHub fases ut.
+- `pip install` kjøres uten virtuelt miljø i jobben, fordi hver kjøring får en ny, tom maskin. Ellers er stegene de samme som i README.
+- `concurrency`-gruppen er `workflow + ref`, så en ny push til samme PR (eller til `main`) avbryter den eldre kjøringen.
+- Etter gjennomgangen kjører jobben også `python manage.py migrate` og `python manage.py check` etter `lag_env.py`, så den sjekker at appen starter slik README beskriver, ikke bare testene.
+- En kommentar ved «Lag .env» sier at steget må kjøre før pytest, fordi Windows-jobben bare fanger feilen fra #57 (`test_appen_starter_ikke_uten_nokkel`) når `app/.env` finnes, og fordi migrate og check trenger fila.
+- Lokalt: YAML-en lest med Ruby uten feil, ingen treff på `secrets`, og `pytest` fra `app/` ga 43 grønne. `actionlint` er ikke installert, så nøklene er bare sjekket for hånd. Den første ekte kjøringen skjer når PR-en lages.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-02), tre lag: Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V).
+
+| Funn | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|
+| B5: CI sjekker ikke at appen starter (`migrate`, `check`) | medium | README-stegene har `migrate`, men jobben stopper etter `pytest`. Uten dem har `lag_env.py`-steget ingen hensikt utover Windows-testen | patch |
+| V1: Windows-testen fra #57 betyr bare noe fordi `.env` lages før `pytest`, og det står ikke noe sted | medium | Funnet var sjekket på forhånd. Uten `.env` består testen også uten rettingen. Rettes med en kommentar i workflow-fila | patch |
+| B1, V-annet: README sier at rød må rettes før fletting, men ingenting håndhever det | low | Ingen regel for branchen `main` (rulesets `[]`). Skrives som gruppas regel | patch |
+| B2: Rød betyr ikke bare at en test feiler | low | `pip install`, `lag_env.py` eller kjøremaskinen kan også feile | patch |
+| B3: Grønn betyr ikke at alle testene besto på Windows | low | Testen for rettighetene 0600 hoppes over på Windows | patch |
+| B6, E3: Mangler `timeout-minutes` | low | Standarden er 360 minutter. Én linje å rette | patch |
+| B7, E2: `cancel-in-progress` avbryter også kjøringer på `main` | low | To flettinger tett etter hverandre gir en commit uten resultat. Én linje å rette | patch |
+| B8, E6: Linjene for `.github/` i mappestrukturen er ufullstendige | low | Nevner ikke workflows og ikke push til `main` | patch |
+| B9, E8: «de samme stegene som over» viser til steg som ikke står over, og jobben bruker ikke `venv` | low | Stegene står under «Installere og starte» | patch |
+| B4, E4: Bare Python 3.12 testes, mens README lover 3.12 eller nyere | low | Intensjonen sier Python 3.12 (storyen og beslutningene). Haakon har kjørt på 3.14 for hånd | avvist |
+| E1: Jobben kjører aldri `pytest` uten `.env` | low | README-rekkefølgen lager `.env` før `pytest`, og Windows-testen trenger den (V1). En ekstra kjøring dobler tiden | avvist |
+| E5: Linjeskift (CRLF) på Windows | false | Haakons Windows-klone hadde CRLF, og alle testene besto etter rettingen i #57 | avvist |
+| E7: En PR med konflikter får ingen kjøring | low | Det er slik GitHub virker. Konflikten må løses før fletting uansett | avvist |
+| B10: Sjekklisten i PR-malen nevner ikke den automatiske sjekken | low | PR-malen er gruppas, og CLAUDE.md sier at sjekklisten skal stå uendret. Foreslås i PR-en | avvist |
+| B11: KI-logg mangler | false | Den lages sammen med PR-en | avvist |
+| B12: Actions er ikke låst til en commit, og det finnes ingen Dependabot | low | Hovedversjoner er vanlig for de offisielle `actions/*`. Dependabot ville gitt egne PR-er å se over | avvist |
 
 ## Verification
 
