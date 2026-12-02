@@ -50,7 +50,7 @@ python manage.py runserver
 
 Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. I ledeteksten (cmd) aktiveres miljøet med `.venv\Scripts\activate.bat`.
 
-Åpne så <http://localhost:8000>. Inntil sidene er laget (story 0.3 og Epic 2), viser adressen Djangos egen velkomstside. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
+Åpne så <http://localhost:8000>. Inntil innloggingen og veiviseren er laget (Epic 1 og 2), viser adressen en enkel startside med testmodus-banneret. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
 
 Hva stegene gjør:
 
@@ -100,9 +100,11 @@ Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testin
 │   ├── .env.example               Alle innstillingene, uten ekte verdier (AD-14)
 │   ├── pytest.ini                 Oppsett for testene (AD-17)
 │   ├── config/                    Innstillinger, testinnstillinger og URL-er
-│   ├── kjerne/                    Felles kode: testmodus og databaseoppsett (AD-14, AD-19)
+│   ├── kjerne/                    Felles kode: testmodus, databaseoppsett, fremdriftslinjen og startsiden (AD-14, AD-19, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11)
-│   ├── tests/                     Tester for oppsett, innstillinger og arkitekturregler
+│   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app (AD-15)
+│   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
+│   ├── tests/                     Tester for oppsett, innstillinger, designtokens og arkitekturregler
 │   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
 │   ├── ki/prompter/               Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
 │   ├── nokkelord/ordliste.json    Ordlisten nøkkelordanalysen bruker: ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
@@ -111,6 +113,7 @@ Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testin
 │   ├── arbeidsfordeling.md        Ansvarsområder og ukeplan fram til fristen
 │   ├── endringer/                 Forklaring av endringer i planleggingsdokumentene
 │   ├── ki-logg/                   Logg over KI-økter: prompts, vurderinger og korrigeringer
+│   ├── testplan.md                Manuelle sjekker som pytest ikke kan måle, med dato, hvem og resultat (AD-17)
 │   └── tilbakemeldinger/          Tilbakemeldinger fra faglærer
 ├── .claude/                       Claude Code-skills
 ├── .logs/                         Sesjonslogger fra Claude Code, én mappe per gruppemedlem
@@ -156,6 +159,7 @@ CV-PDF-ene lages fra `cv_kilde.txt` med `python testdata/lag_cv_pdf.py <par>`, k
 
 - [Arbeidsfordeling og fremdriftsplan](docs/arbeidsfordeling.md) — hvem som har ansvar for hva, og ukeplan fram til fristen
 - [KI-logg](docs/ki-logg/README.md) — hvordan vi har brukt og styrt KI, økt for økt
+- [Testplan](docs/testplan.md) — manuelle sjekker i nettleseren (bredde, zoom, fokus, mørk modus), med dato, hvem og resultat
 - [Tilbakemelding på product brief](docs/tilbakemeldinger/tilbakemelding-product-brief.md) — faglærers vurdering av versjon 1
 - [Endringer i product brief](docs/endringer/endringer-product-brief.md) — hva som er endret etter tilbakemeldingen, og hvorfor
 - [Tilbakemelding på PRD](_bmad-output/planning-artifacts/prd/tilbakemelding-prd.md) — faglærers formative vurdering 2026-11-12

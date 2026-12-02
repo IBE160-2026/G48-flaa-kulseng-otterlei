@@ -1,0 +1,31 @@
+# Testplan: manuelle sjekker
+
+Det `pytest` ikke kan måle, sjekkes for hånd i nettleseren og føres her, med dato, hvem som sjekket og resultat (AD-17, PRD §9). De automatiske testene kjøres med `pytest` fra `app/` (se README).
+
+Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som «ikke kjørt» til noen i gruppa har sjekket den.
+
+## Story 0.3: Felles sideramme og designtokens
+
+**Hva:** startsiden på `/` (NFR-7, UX-DR5, UX-DR6, UX-DR36).
+
+**Oppsett:** start appen etter README (`python manage.py runserver` fra `app/`, uten API-nøkkel, så testmodus er på), og åpne <http://localhost:8000> i Chrome, Firefox eller Safari. Bredden settes med utviklerverktøyene (enhetsmodus), og zoom med Ctrl/Cmd og +.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| 320 px bredde | Sett bredden til 320 px i enhetsmodus | Ingen vannrett rulling. Banneret, topplinjen og teksten brytes pent | | | ikke kjørt |
+| 200 % zoom | Vanlig vindu på 1280 px, zoom til 200 % | Ingen vannrett rulling, ingen tekst kuttes eller overlapper | | | ikke kjørt |
+| Trykkflater 44 × 44 px | Trykk Tab én gang og mål «Hopp til innhold» med inspektøren | Minst 44 × 44 px. Knappene og lenkene på stegsidene sjekkes i storyene som lager dem | | | ikke kjørt |
+| Fokusring og «Hopp til innhold» | Last siden og trykk Tab. Startsiden beholder vanlig fokus (`skjema.js` flytter fokus til overskriften bare på stegsider) | Første Tab viser «Hopp til innhold» øverst til venstre med en blågrønn ring (2 px, 2 px avstand). Enter flytter til innholdet | | | ikke kjørt |
+| Mørk modus | Slå på mørk modus i operativsystemet, eller i utviklerverktøyene (Rendering, `prefers-color-scheme: dark`) | Mørk bakgrunn og lys tekst. Banneret har mørk infoflate og lesbar tekst | | | ikke kjørt |
+| Tvungne farger | Windows: slå på kontrasttema. Chrome: Rendering, `forced-colors: active` | All tekst er lesbar, og fokus vises med en ring | | | ikke kjørt |
+| Uten JavaScript | Slå av JavaScript i utviklerverktøyene (Chrome: Ctrl/Cmd+Shift+P, «Disable JavaScript») og last siden på nytt | Siden ser lik ut, banneret og teksten vises, og «Hopp til innhold» virker (UX-DR36) | | | ikke kjørt |
+| Ingen forespørsler til andre domener | Fanen Nettverk i utviklerverktøyene, last siden på nytt | Bare `localhost` (siden, `tokens.css`, `komponenter.css`, `skjema.js`). Ingen feil i konsollen | | | ikke kjørt |
+
+**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden har verken skjema eller KI-knapp, så disse sjekkene kan ikke kjøres ennå. Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Venteknappen | Trykk en knapp med `data-ki` (for eksempel «Analyser») | Knappen viser «Jobber …» med en indikator, beholder fargene og har `aria-disabled="true"` | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+| Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+| `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+| Fokus til feiloppsummeringen | Send et skjema med feil | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
