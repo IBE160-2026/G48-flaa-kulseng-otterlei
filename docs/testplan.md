@@ -12,14 +12,16 @@ Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| 320 px bredde | Sett bredden til 320 px i enhetsmodus | Ingen vannrett rulling. Banneret, topplinjen og teksten brytes pent | | | ikke kjørt |
-| 200 % zoom | Vanlig vindu på 1280 px, zoom til 200 % | Ingen vannrett rulling, ingen tekst kuttes eller overlapper | | | ikke kjørt |
-| Trykkflater 44 × 44 px | Trykk Tab én gang og mål «Hopp til innhold» med inspektøren | Minst 44 × 44 px. Knappene og lenkene på stegsidene sjekkes i storyene som lager dem | | | ikke kjørt |
-| Fokusring og «Hopp til innhold» | Last siden og trykk Tab. Startsiden beholder vanlig fokus (`skjema.js` flytter fokus til overskriften bare på stegsider) | Første Tab viser «Hopp til innhold» øverst til venstre med en blågrønn ring (2 px, 2 px avstand). Enter flytter til innholdet | | | ikke kjørt |
-| Mørk modus | Slå på mørk modus i operativsystemet, eller i utviklerverktøyene (Rendering, `prefers-color-scheme: dark`) | Mørk bakgrunn og lys tekst. Banneret har mørk infoflate og lesbar tekst | | | ikke kjørt |
-| Tvungne farger | Windows: slå på kontrasttema. Chrome: Rendering, `forced-colors: active` | All tekst er lesbar, og fokus vises med en ring | | | ikke kjørt |
-| Uten JavaScript | Slå av JavaScript i utviklerverktøyene (Chrome: Ctrl/Cmd+Shift+P, «Disable JavaScript») og last siden på nytt | Siden ser lik ut, banneret og teksten vises, og «Hopp til innhold» virker (UX-DR36) | | | ikke kjørt |
-| Ingen forespørsler til andre domener | Fanen Nettverk i utviklerverktøyene, last siden på nytt | Bare `localhost` (siden, `tokens.css`, `komponenter.css`, `skjema.js`). Ingen feil i konsollen | | | ikke kjørt |
+| 320 px bredde | Sett bredden til 320 px i enhetsmodus | Ingen vannrett rulling. Banneret, topplinjen og teksten brytes pent | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok |
+| 200 % zoom | Vanlig vindu på 1280 px, zoom til 200 % | Ingen vannrett rulling, ingen tekst kuttes eller overlapper | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok |
+| Trykkflater 44 × 44 px | Trykk Tab én gang og mål «Hopp til innhold» med inspektøren | Minst 44 × 44 px. Knappene og lenkene på stegsidene sjekkes i storyene som lager dem | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok, 148 × 49 px (målt med `getBoundingClientRect()`) |
+| Fokusring og «Hopp til innhold» | Last siden og trykk Tab. Startsiden beholder vanlig fokus (`skjema.js` flytter fokus til overskriften bare på stegsider) | Første Tab viser «Hopp til innhold» øverst til venstre med en blågrønn ring (2 px, 2 px avstand). Enter flytter til innholdet | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok |
+| Mørk modus | Slå på mørk modus i operativsystemet, eller i utviklerverktøyene (Rendering, `prefers-color-scheme: dark`) | Mørk bakgrunn og lys tekst. Banneret har mørk infoflate og lesbar tekst | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok |
+| Tvungne farger | Windows: slå på kontrasttema. Chrome: Rendering, `forced-colors: active` | All tekst er lesbar, og fokus vises med en ring | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok, ekte kontrasttema «Night sky» i Windows |
+| Uten JavaScript | Slå av JavaScript i utviklerverktøyene (Chrome: Ctrl/Cmd+Shift+P, «Disable JavaScript») og last siden på nytt | Siden ser lik ut, banneret og teksten vises, og «Hopp til innhold» virker (UX-DR36) | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok, siden ser lik ut (Tab og Enter ikke prøvd uten JavaScript) |
+| Ingen forespørsler til andre domener | Fanen Nettverk i utviklerverktøyene, last siden på nytt | Bare `localhost` (siden, `tokens.css`, `komponenter.css`, `skjema.js`). Ingen feil i konsollen | 2026-12-02 | Haakon (Chrome 158, Windows 11) | ok, fire forespørsler med 200 og ingen feil i konsollen |
+
+Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke sjekket.
 
 **Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden har verken skjema eller KI-knapp, så disse sjekkene kan ikke kjøres ennå. Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
 
