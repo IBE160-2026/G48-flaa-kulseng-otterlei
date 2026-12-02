@@ -22,3 +22,23 @@ Henrik hadde mange brancher og ville vite hvilke som kunne slettes, og hvilke PR
 
 ### Åpne punkter
 - Issue #69
+
+## 2026-12-02 kl. 19:55 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude finne ut hvorfor GitHub Actions ikke kjører (Issue #69).
+
+### Plan
+- Sjekke tilgangen til `gh`, kjøringer, workflows og check-suites for den siste commiten i #65.
+- Sjekke at `tester.yml` er gyldig YAML.
+- Sammenligne med andre repoer i organisasjonen, og finne hvem som har admin-tilgang.
+
+### Resultat
+- `tester.yml` er gyldig, og `gh`-tokenet har `workflow`-tilgang.
+- Repoet har 0 kjøringer og 0 registrerte workflows. Den siste commiten i #65 har bare en sjekk fra Vercel og ingen fra GitHub Actions.
+- Andre repoer i organisasjonen har kjøringer. **Konklusjon:** Actions er slått av for dette repoet, enten i repoets egne innstillinger eller i organisasjonens regler. Hvilken av dem kan ikke sjekkes uten admin-tilgang.
+- Gruppa har bare `write`. Det er bare faglærerne som har admin-tilgang og kan slå på Actions.
+- Funnene og fremgangsmåten etter at Actions er slått på, står som kommentar på Issue #69.
+
+### Åpne punkter
+- Issue #69 (be faglærer slå på Actions)
