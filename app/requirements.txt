@@ -1,0 +1,13 @@
+# Låste versjoner fra arkitekturen §4 (AD-18, issue #29).
+# Installeres i et virtuelt miljø med: pip install -r requirements.txt
+Django==6.1.3
+anthropic==2.8.0
+cryptography==50.0.2
+pdfplumber==0.11.10
+fpdf2==2.9.0
+fonttools==4.68.0
+pydantic==2.14.3
+python-dotenv==1.2.4
+pytest==9.2.0
+pytest-django==4.14.0
+pytest-socket==0.8.1

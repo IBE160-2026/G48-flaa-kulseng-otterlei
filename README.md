@@ -8,7 +8,78 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 **AI CV & Job Application Assistant** hjelper norske studenter med å skreddersy jobbsøknader. Studenten laster opp CV-en sin og limer inn en stillingsannonse, og får en gap-analyse av hva som matcher og mangler, et utkast til søknadsbrev eller konkrete forslag, CV-forbedringer og en ATS-nøkkelordanalyse. Se [product brief](_bmad-output/planning-artifacts/product-brief.md) for full beskrivelse.
 
-> Appen er under planlegging. Arkitekturen er bestemt: en Django-app i mappa `app/` som kjøres lokalt med SQLite, og som bruker Claude API (eller lagrede svar i testmodus uten API-nøkkel). Installasjon, oppstart, konfigurasjon og testing beskrives her når koden er på plass.
+Appen er en Django-app i mappa `app/` som kjøres lokalt med SQLite. Den bruker Claude API, eller lagrede svar i testmodus når det ikke finnes noen API-nøkkel.
+
+## Kom i gang
+
+### Forutsetninger
+
+- Python 3.12 eller nyere ([python.org](https://www.python.org/downloads/)). Sjekk med `python3 --version` (macOS/Linux) eller `py --version` (Windows).
+- Git, for å klone repoet.
+- Ingen API-nøkkel, database eller andre tjenester trengs. Uten nøkkel starter appen i testmodus.
+
+### Installere og starte
+
+Alle kommandoene kjøres fra mappa `app/`.
+
+**macOS og Linux:**
+
+```bash
+git clone https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei.git
+cd G48-flaa-kulseng-otterlei/app
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python lag_env.py
+python manage.py migrate
+python manage.py runserver
+```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei.git
+cd G48-flaa-kulseng-otterlei\app
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python lag_env.py
+python manage.py migrate
+python manage.py runserver
+```
+
+Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. I ledeteksten (cmd) aktiveres miljøet med `.venv\Scripts\activate.bat`.
+
+Åpne så <http://localhost:8000>. Inntil sidene er laget (story 0.3 og Epic 2), viser adressen Djangos egen velkomstside. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
+
+Hva stegene gjør:
+
+- `python -m venv .venv` lager et virtuelt miljø, en egen mappe med Python-pakkene til appen, så de ikke blandes med resten av maskinen.
+- `pip install -r requirements.txt` installerer pakkene med de låste versjonene.
+- `python lag_env.py` lager `app/.env` fra `app/.env.example`, med en ny hemmelig nøkkel for Django og en ny krypteringsnøkkel for dokumentene. Fila sjekkes aldri inn i git.
+- `python manage.py migrate` lager databasen `app/db.sqlite3`.
+
+### Testmodus og KI-modus
+
+- **Testmodus** (standard): `ANTHROPIC_API_KEY` i `app/.env` er tom. Appen sender ingenting til Claude og bruker lagrede svar til eksempelparene A, B og C.
+- **KI-modus:** Lim inn en egen nøkkel fra [Claude Console](https://console.anthropic.com/) etter `ANTHROPIC_API_KEY=` i `app/.env`, og start serveren på nytt. Kallene koster penger på kontoen nøkkelen hører til.
+- `TESTMODUS=true` i `app/.env` tvinger testmodus selv om en nøkkel er lagt inn.
+
+Kjør ikke `lag_env.py` på nytt for å «fikse» `.env`. Skriptet overskriver aldri en `.env` som finnes, fordi en ny krypteringsnøkkel gjør dokumentene i databasen uleselige. Vil du starte helt på nytt, sletter du både `app/.env` og `app/db.sqlite3` og kjører `lag_env.py` og `migrate` igjen. Mangler en av nøklene, stopper appen med en melding om å kjøre `python lag_env.py`.
+
+### Kjøre testene
+
+Med miljøet aktivert, fra `app/`:
+
+```bash
+pytest
+```
+
+Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testinnstillinger (`config/settings_test.py`), og `pytest-socket` får en test til å feile hvis den prøver å bruke nettverket.
+
+### Om `cv.pdf` i eksempeldataene
+
+`python testdata/lag_cv_pdf.py <par>` lager CV-PDF-en på nytt fra `cv_kilde.txt`. Etterpå kan `git status` vise `cv.pdf` som endret selv om teksten er den samme, fordi komprimeringen avhenger av zlib-versjonen Python er bygget med. Ikke commit `cv.pdf` på nytt av den grunn. Sett den tilbake med `git checkout -- testdata/eksempler/<par>/cv.pdf`, med mindre du har endret `cv_kilde.txt`.
 
 ## Mappestruktur
 
@@ -22,7 +93,16 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 │   │   ├── ux-designs/            UX: DESIGN.md, EXPERIENCE.md, mockups og KI-gjennomganger
 │   │   └── epics/                 Epics og stories med gjennomgangen av hver story
 │   └── implementation-artifacts/  Sprintstatus og story-filer under byggingen
-├── app/                           Django-appen (kommer i Epic 0)
+├── app/                           Django-appen; alle kommandoer kjøres herfra
+│   ├── manage.py                  Djangos kommandolinje (migrate, runserver)
+│   ├── lag_env.py                 Lager .env med nye nøkler fra .env.example (AD-14)
+│   ├── requirements.txt           Pakkene med låste versjoner (AD-18)
+│   ├── .env.example               Alle innstillingene, uten ekte verdier (AD-14)
+│   ├── pytest.ini                 Oppsett for testene (AD-17)
+│   ├── config/                    Innstillinger, testinnstillinger og URL-er
+│   ├── kjerne/                    Felles kode: testmodus og databaseoppsett (AD-14, AD-19)
+│   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11)
+│   ├── tests/                     Tester for oppsett, innstillinger og arkitekturregler
 │   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
 │   ├── ki/prompter/               Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
 │   ├── nokkelord/ordliste.json    Ordlisten nøkkelordanalysen bruker: ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
@@ -70,7 +150,7 @@ Fire oppdiktede eksempelpar (CV og stillingsannonse) ligger i [`app/testdata/eks
 | C | Jonas, logistikkstudent (PDF i to kolonner) | Graduate trainee (engelsk) | Vanskelig PDF-layout og engelsk brev fra norsk CV |
 | D | Samme som A | Annonse A med en gjemt instruksjon til KI-en | At annonsen behandles som data (bare i evalueringen) |
 
-CV-PDF-ene lages fra `cv_kilde.txt` med `python testdata/lag_cv_pdf.py <par>`, kjørt fra `app/` (krever `fpdf2`).
+CV-PDF-ene lages fra `cv_kilde.txt` med `python testdata/lag_cv_pdf.py <par>`, kjørt fra `app/` med pakkene i `requirements.txt` (se [Om `cv.pdf`](#om-cvpdf-i-eksempeldataene)).
 
 ## Prosessdokumentasjon
 

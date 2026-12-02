@@ -25,6 +25,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-11-20 | [Kreditt og forbruksgrense for API-kontoen](2026-11-20-api-konto.md) | Ole |
 | 2026-11-20 | [Forslag til evalueringsregel for issue #28 (avvist)](2026-11-20-evaluering-pastander.md) | Ole |
 | 2026-11-20 | [Sprint-planlegging og sjekk av at planen er klar](2026-11-20-sprint-planlegging.md) | Ole |
+| 2026-12-02 | [Story 0.1: Appen starter i testmodus etter README](2026-12-02-story-0-1.md) | Henrik |
 | 2026-12-02 | [Ny tidsplan og kutt av brevoppsettet etter sjekkpunktet](2026-12-02-tidsplan-og-kutt.md) | Henrik |
 
 ## Slik skriver du et innlegg
