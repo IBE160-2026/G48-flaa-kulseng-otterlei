@@ -42,3 +42,24 @@ Henrik ba Claude finne ut hvorfor GitHub Actions ikke kjører (Issue #69).
 
 ### Åpne punkter
 - Issue #69 (be faglærer slå på Actions)
+
+## 2026-12-02 kl. 20:03 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude sjekke alle åpne PR-er og skrive svar på dem.
+
+### Plan
+- Hente kommentarer, gjennomganger og linjekommentarer på de 12 åpne PR-ene med `gh api`.
+- Sjekke om Ole har rettet det Henrik ba om i #47 og #53, og om #64 gjengir #57 og #62 riktig.
+- Prøveflette Oles PR-er mot `main` og mot hverandre med `git merge-tree`.
+
+### Resultat
+- Ingen PR hadde spørsmål eller kommentarer som ikke var besvart. Henriks egne PR-er (#55, #65, #66, #68 og #70) har ingen kommentarer ennå.
+- Etter at #57 ble flettet, har alle Oles PR-er (#47, #48, #50–#53) og Henriks #66 konflikt med `main` i `docs/ki-logg/README.md`. Oles PR-er får også konflikt i den samme fila med hverandre.
+- Ole har ennå ikke rettet linjen under «Gjenstår» i #47 eller «seks prøvekall» (skal være 11) i #53.
+- Kommentarer lagt ut på #47 og #53 (punktet som gjenstår og konflikten) og på #48, #50, #51 og #52 (konflikten). Alle er merket «Skrevet med Claude Code».
+- #64 stemmer med det som står på #57 og #62. Godkjenningen i Henriks navn ble stoppet av tillatelsessystemet i Claude Code og er ikke lagt ut.
+- Haakon har allerede gjort de åtte manuelle sjekkene for story 0.3 i Chrome på Windows (gjennomgangen av #62). Henrik trenger ikke gjøre dem på nytt, bare lime radene inn i `docs/testplan.md` i #68.
+
+### Åpne punkter
+- Issue #69
