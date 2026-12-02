@@ -7,10 +7,12 @@ Kjøres fra mappen app/:
 Skriptet leser testdata/eksempler/<par>/cv_kilde.txt og skriver
 testdata/eksempler/<par>/cv.pdf. Teksten finnes bare i cv_kilde.txt, så
 PDF-en lages på nytt når CV-en endres. Samme kilde gir samme tekst i PDF-en,
-men filen blir bare lik byte for byte med de samme versjonene av fpdf2 og
-fonttools (fpdf2 bruker fonttools til fonten).
-
-Krever fpdf2 (pip install fpdf2) til app/requirements.txt finnes.
+men ikke en fil som er lik byte for byte på en annen maskin, selv med de samme
+versjonene av fpdf2 og fonttools. Komprimeringen avhenger av zlib-versjonen
+Python er bygget med, og den kan ikke låses (AD-13, issue #29). Viser
+`git status` cv.pdf som endret etter at skriptet er kjørt, skal den derfor
+ikke committes på nytt med mindre cv_kilde.txt er endret. Ingen test
+sammenligner cv.pdf byte for byte.
 
 Formatet på cv_kilde.txt:
 - Linje 1 er navnet, linje 2 er tittelen og linje 3 er kontaktinformasjonen.
@@ -35,9 +37,9 @@ APP_DIR = Path(__file__).resolve().parent.parent
 EKSEMPLER = APP_DIR / "testdata" / "eksempler"
 FONTER = APP_DIR / "eksport" / "fonter"
 
-# Fast dato gjør at samme kilde gir samme PDF på samme maskin, så git ikke ser
-# endringer. Med andre versjoner av fpdf2 eller fonttools kan filen bli litt
-# annerledes, men teksten er den samme (se issue #29).
+# Fast dato gjør at samme kilde gir samme PDF på samme maskin. På en annen
+# maskin kan filen likevel bli annerledes, fordi komprimeringen avhenger av
+# zlib-versjonen Python er bygget med. Teksten er den samme (issue #29, AD-13).
 FAST_DATO = datetime(2026, 11, 12, tzinfo=timezone.utc)
 
 MARG = 20
