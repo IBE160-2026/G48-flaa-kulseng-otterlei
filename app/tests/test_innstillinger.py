@@ -1,4 +1,4 @@
-"""FR-9, NFR-1, NFR-2, NFR-3, AD-11, AD-14, AD-17, AD-18, AD-19: oppsett og innstillinger."""
+"""FR-9, NFR-1, NFR-2, NFR-3, AD-11, AD-14, AD-15, AD-17, AD-18, AD-19: oppsett og innstillinger."""
 
 import json
 from importlib.metadata import version
@@ -138,8 +138,19 @@ def test_appen_starter_uten_api_nokkel(monkeypatch):
 
 
 @override_settings(DEBUG=True)
-def test_forsiden_svarer_med_djangos_velkomstside(client):
-    # Til story 0.3 og 2.2 er urls.py tom, så / viser Djangos velkomstside.
+def test_forsiden_viser_startsiden(client):
+    # Fra story 0.3 viser / den enkle startsiden i stedet for Djangos
+    # velkomstside. Story 2.2 erstatter den (AD-22).
     svar = client.get("/")
     assert svar.status_code == 200
-    assert "Installasjonen var vellykket" in svar.content.decode("utf-8")
+    html = svar.content.decode("utf-8")
+    assert "<h1>Søknadshjelpen</h1>" in html
+    assert "Installasjonen var vellykket" not in html
+
+
+def test_maler_og_statiske_filer_fra_ad15():
+    assert APP_DIR / "templates" in settings.TEMPLATES[0]["DIRS"]
+    assert "kjerne.context_processors.testmodus" in (
+        settings.TEMPLATES[0]["OPTIONS"]["context_processors"]
+    )
+    assert settings.STATICFILES_DIRS == [APP_DIR / "static"]
