@@ -1,0 +1,16 @@
+{% comment %}
+  Knapperaden nederst i et steg (UX-DR6, UX-DR30, AD-12). Tas inn i <form>.
+
+  Variabler:
+  - hovedknapp: teksten på hovedknappen, med et verb («Neste», «Analyser»)
+  - tilbake_url: gir «Tilbake» som sekundærknapp til venstre (valgfri)
+  - ki: sann når knappen starter et KI-kall. Da får den data-ki, som
+    static/js/skjema.js bruker for «Jobber …», og ventetiden står under.
+  - ventetid_id: id på ventetiden (valgfri, standard «ki-ventetid»). Må være
+    ulik når to knapperader med KI står på samme side (steg 3).
+{% endcomment %}
+<div class="knapperad">
+  {% if tilbake_url %}<a class="knapp knapp--sekundaer" href="{{ tilbake_url }}">Tilbake</a>{% endif %}
+  <button type="submit" class="knapp knapp--hoved"{% if ki %} data-ki aria-describedby="{{ ventetid_id|default:'ki-ventetid' }}"{% endif %}>{{ hovedknapp }}</button>
+</div>
+{% if ki %}<p class="ventetid" id="{{ ventetid_id|default:'ki-ventetid' }}">Dette tar vanligvis 10–30 sekunder.</p>{% endif %}

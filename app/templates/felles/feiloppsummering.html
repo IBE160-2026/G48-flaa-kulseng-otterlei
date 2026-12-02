@@ -1,0 +1,20 @@
+{% comment %}
+  Feiloppsummeringen «Noe må rettes» (UX-DR29, AD-20). base.html tar den inn
+  øverst i <main>, så sidene skal ikke ta den inn selv.
+
+  Leser feilene fra context-variabelen skjema. Feil uten felt (som KI-feil)
+  står som tekst, og feil på et felt lenker til feltet (#id_<felt>).
+  static/js/skjema.js gir boksen fokus når siden lastes.
+{% endcomment %}{% if skjema.errors %}
+<div class="feiloppsummering" role="region" tabindex="-1" aria-labelledby="feiloppsummering-tittel">
+  <h2 id="feiloppsummering-tittel">Noe må rettes</h2>
+  <ul>
+    {% for feil in skjema.non_field_errors %}
+    <li>{{ feil }}</li>
+    {% endfor %}
+    {% for felt in skjema %}{% for feil in felt.errors %}
+    <li><a href="#{{ felt.auto_id }}">{{ feil }}</a></li>
+    {% endfor %}{% endfor %}
+  </ul>
+</div>
+{% endif %}
