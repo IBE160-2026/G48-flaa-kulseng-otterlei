@@ -77,6 +77,8 @@ pytest
 
 Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testinnstillinger (`config/settings_test.py`), og `pytest-socket` får en test til å feile hvis den prøver å bruke nettverket.
 
+Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull request og ved hver push til `main`. Sjekken «Tester» følger stegene i [Installere og starte](#installere-og-starte) med Python 3.12, både på Ubuntu og Windows: `pip install -r requirements.txt`, `python lag_env.py`, `python manage.py migrate`, `python manage.py check` og `pytest`, alt fra `app/`. Pakkene installeres rett i Python-en på GitHubs maskin, uten virtuelt miljø, fordi hver kjøring får en ny, tom maskin. Sjekken bruker ingen hemmeligheter eller API-nøkkel, så appen kjører i testmodus. En rød sjekk betyr at noe i jobben feilet: en test, installasjonen eller oppsettet. Klikk på «Details» ved sjekken i pull requesten for å se hvilket steg det gjelder. Oppsettet ligger i [`.github/workflows/tester.yml`](.github/workflows/tester.yml).
+
 ### Om `cv.pdf` i eksempeldataene
 
 `python testdata/lag_cv_pdf.py <par>` lager CV-PDF-en på nytt fra `cv_kilde.txt`. Etterpå kan `git status` vise `cv.pdf` som endret selv om teksten er den samme, fordi komprimeringen avhenger av zlib-versjonen Python er bygget med. Ikke commit `cv.pdf` på nytt av den grunn. Sett den tilbake med `git checkout -- testdata/eksempler/<par>/cv.pdf`, med mindre du har endret `cv_kilde.txt`.
@@ -114,7 +116,8 @@ Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testin
 │   └── tilbakemeldinger/          Tilbakemeldinger fra faglærer
 ├── .claude/                       Claude Code-skills
 ├── .logs/                         Sesjonslogger fra Claude Code, én mappe per gruppemedlem
-├── .github/                       Mal for pull requests med sjekkliste
+├── .github/                       Mal for pull requests og GitHub Actions
+│   └── workflows/tester.yml       GitHub Actions-jobben som kjører testene for hver pull request og ved push til main (AD-18)
 ├── CLAUDE.md                      Felles instruksjoner til Claude Code for hele gruppa
 └── README.md
 ```
@@ -163,7 +166,7 @@ CV-PDF-ene lages fra `cv_kilde.txt` med `python testdata/lag_cv_pdf.py <par>`, k
 
 ## Arbeidsflyt
 
-Endringer gjøres på egne branches og flettes inn i `main` via pull requests. Hver pull request har en sjekkliste (KI-logg, README, tester) som den som ser over, krysser av. Hver KI-økt som fører til endringer i repoet, dokumenteres i [KI-loggen](docs/ki-logg/README.md).
+Endringer gjøres på egne branches og flettes inn i `main` via pull requests. Hver pull request har en sjekkliste (KI-logg, README, tester) som den som ser over, krysser av. Hver pull request får også en automatisk sjekk som kjører testene (se [Kjøre testene](#kjøre-testene)): grønn betyr at ingen tester feilet på verken Ubuntu eller Windows. Gruppa har som regel at en pull request med rød sjekk ikke flettes før feilen er rettet. GitHub stopper ikke flettingen selv. Hver KI-økt som fører til endringer i repoet, dokumenteres i [KI-loggen](docs/ki-logg/README.md).
 
 Åpne punkter og ting som gjenstår føres som [GitHub Issues med etiketten `agent`](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/issues?q=is%3Aissue+label%3Aagent), så alle i gruppa ser dem på ett sted.
 
