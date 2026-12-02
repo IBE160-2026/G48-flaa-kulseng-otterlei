@@ -1,0 +1,59 @@
+# Kjører testene for hver pull request og ved push til main (story 0.2, NFR-2, AD-18).
+# Stegene er de samme som i README, kjørt fra app/ med Python 3.12, den laveste
+# versjonen README lover. Jobben bruker ingen hemmeligheter: uten API-nøkkel
+# lager lag_env.py en .env der appen er i testmodus.
+name: Tester
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# En ny push til en pull request avbryter en eldre kjøring på samme branch.
+# Kjøringer på main avbrytes aldri, så hver flettecommit blir testet.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tester:
+    name: Tester (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      # Begge operativsystemene kjører ferdig, så begge resultatene vises.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+
+      - name: Installer pakkene
+        run: pip install -r requirements.txt
+
+      # Må kjøre før pytest: Windows-jobben fanger bare feilen fra PR #57
+      # (test_appen_starter_ikke_uten_nokkel) når app/.env finnes. Den gjør også
+      # at migrate og check kan kjøre som i README.
+      - name: Lag .env
+        run: python lag_env.py
+
+      - name: Lag databasen
+        run: python manage.py migrate
+
+      - name: Sjekk at appen starter
+        run: python manage.py check
+
+      - name: Kjør testene
+        run: pytest
