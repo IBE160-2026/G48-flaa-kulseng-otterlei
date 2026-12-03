@@ -118,3 +118,19 @@ Henrik ba Claude flette #71 og #64, Haakons logg-PR-er.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-03 kl. 18:22 — Henrik Kulseng
+
+### Oppgave
+Henrik spurte om de andre burde se over #70 og #55 før han fletter dem. Etterpå ba han Claude be dem om det.
+
+### Plan
+- Sjekke regelen om gjennomgang i `docs/arbeidsfordeling.md` og hva PR-ene inneholder.
+- Legge til en ønsket gjennomgang og en kommentar på hver PR.
+
+### Resultat
+- Etter regelen i `docs/arbeidsfordeling.md` skal hver PR godkjennes av en annen i gruppa. Ingen av de to hadde en gjennomgang. Begge har bare sesjonslogger.
+- Haakon er bedt om å se over #70, og Ole er bedt om å se over #55, siden den gjelder hans PR-er #47–#53. Haakon kan ta #55 hvis Ole ikke rekker det. Begge kommentarene er merket «Skrevet med Claude Code».
+
+### Åpne punkter
+Ingen nye.
