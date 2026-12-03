@@ -1,0 +1,29 @@
+{% comment %}
+  Fremdriftslinjen (UX-DR7, AD-22). Tas inn av base.html inne i
+  <nav aria-label="Fremdrift"> når aktivt_steg finnes.
+
+  Variabler: aktivt_steg (1–4) og siste_steg (1–4, det siste steget brukeren
+  kan nå). Statusen kommer fra kjerne.fremdrift.lag_fremdrift.
+
+  Fullførte steg er lenker med «(fullført)», det aktive steget har
+  aria-current="step", og låste steg er tekst med skjult
+  «(ikke tilgjengelig ennå)». Kortnavnet vises under 600 piksler, det fulle
+  navnet ellers, og skjermlesere leser alltid det fulle navnet.
+{% endcomment %}{% load sideramme %}{% lag_fremdrift aktivt_steg siste_steg as stegliste %}
+<ol class="fremdrift">
+  {% for steg in stegliste %}
+  <li class="fremdrift-steg fremdrift-steg--{{ steg.status }}"{% if steg.status == "aktivt" %} aria-current="step"{% endif %}>
+    {% if steg.status == "fullfort" %}
+    <a class="fremdrift-celle" href="{{ steg.sti }}">
+      <span class="fremdrift-strek" aria-hidden="true"></span>
+      <span><span class="skjult">Steg {{ steg.nr }}:</span> <span class="fremdrift-kortnavn" aria-hidden="true">{{ steg.kortnavn }}</span> <span class="fremdrift-navn">{{ steg.navn }}</span> <span class="skjult">(fullført)</span></span>
+    </a>
+    {% else %}
+    <span class="fremdrift-celle">
+      <span class="fremdrift-strek" aria-hidden="true"></span>
+      <span><span class="skjult">Steg {{ steg.nr }}:</span> <span class="fremdrift-kortnavn" aria-hidden="true">{{ steg.kortnavn }}</span> <span class="fremdrift-navn">{{ steg.navn }}</span>{% if steg.status == "last" %} <span class="skjult">(ikke tilgjengelig ennå)</span>{% endif %}</span>
+    </span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>
