@@ -1,0 +1,8 @@
+{% comment %}
+  Testmodus-banneret (FR-9, UX-DR4). Står øverst i <header> på alle sider,
+  også før innlogging. testmodus kommer fra kjerne.context_processors (AD-14).
+{% endcomment %}{% if testmodus %}
+<div class="testmodus-banner">
+  <p class="midtkolonne"><strong>Testmodus:</strong> appen bruker lagrede KI-svar. Prøv eksempel A, B eller C i steg 1.</p>
+</div>
+{% endif %}

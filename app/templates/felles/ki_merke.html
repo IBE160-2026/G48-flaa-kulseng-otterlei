@@ -1,0 +1,8 @@
+{% comment %}
+  KI-merket øverst til høyre i et kort (SM-C2). Legg det i <div class="kort-topp">
+  ved siden av korttittelen.
+
+  Variabel: telt_automatisk. Sann gir «Telt automatisk» (nøkkelordkortet),
+  ellers står «Laget av KI».
+{% endcomment %}
+<span class="ki-merke">{% if telt_automatisk %}Telt automatisk{% else %}Laget av KI{% endif %}</span>
