@@ -66,7 +66,7 @@ context:
 
 - Handlingene er `actions/checkout@v5` og `actions/setup-python@v6`, som kjører på Node 24. De eldre hovedversjonene (v4/v5) kjører på Node 20, som GitHub fases ut.
 - `pip install` kjøres uten virtuelt miljø i jobben, fordi hver kjøring får en ny, tom maskin. Ellers er stegene de samme som i README.
-- `concurrency`-gruppen er `workflow + ref`, så en ny push til samme PR (eller til `main`) avbryter den eldre kjøringen.
+- `concurrency`-gruppen er `workflow + ref`, så en ny push til samme PR avbryter den eldre kjøringen. Kjøringer på `main` blir aldri avbrutt, så hver flettecommit blir testet.
 - Etter gjennomgangen kjører jobben også `python manage.py migrate` og `python manage.py check` etter `lag_env.py`, så den sjekker at appen starter slik README beskriver, ikke bare testene.
 - En kommentar ved «Lag .env» sier at steget må kjøre før pytest, fordi Windows-jobben bare fanger feilen fra #57 (`test_appen_starter_ikke_uten_nokkel`) når `app/.env` finnes, og fordi migrate og check trenger fila.
 - Lokalt: YAML-en lest med Ruby uten feil, ingen treff på `secrets`, og `pytest` fra `app/` ga 43 grønne. `actionlint` er ikke installert, så nøklene er bare sjekket for hånd. Den første ekte kjøringen skjer når PR-en lages.

@@ -1,6 +1,6 @@
 # Kjører testene for hver pull request og ved push til main (story 0.2, NFR-2, AD-18).
-# Stegene er de samme som i README, kjørt fra app/ med Python 3.12, den laveste
-# versjonen README lover. Jobben bruker ingen hemmeligheter: uten API-nøkkel
+# Stegene er de samme som i README, pluss manage.py check, kjørt fra app/ med
+# Python 3.12, den laveste versjonen README lover. Jobben bruker ingen hemmeligheter: uten API-nøkkel
 # lager lag_env.py en .env der appen er i testmodus.
 name: Tester
 
