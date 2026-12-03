@@ -1,0 +1,18 @@
+{% comment %}
+  Bekreftelse før en handling som ikke kan angres (FR-16, FR-17, AD-22).
+  Et vanlig skjema med POST til samme adresse, så den virker uten JavaScript.
+
+  Variabler:
+  - tekst: hva som skjer, for eksempel «Analysen og utkastet slettes. CV-en beholdes.»
+  - knapp: teksten på knappen som utfører handlingen
+  - fare: sann gir rød fareknapp (bare ved sletting), ellers hovedknapp
+  - avbryt_url: hvor «Avbryt» går
+{% endcomment %}
+<form method="post" class="bekreftelse">
+  {% csrf_token %}
+  <p>{{ tekst }}</p>
+  <div class="knapperad">
+    <a class="knapp knapp--sekundaer" href="{{ avbryt_url }}">Avbryt</a>
+    <button type="submit" class="knapp {% if fare %}knapp--fare{% else %}knapp--hoved{% endif %}">{{ knapp }}</button>
+  </div>
+</form>
