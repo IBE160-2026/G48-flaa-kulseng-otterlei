@@ -100,3 +100,21 @@ Henrik spurte hva han kan gjøre på prosjektet nå, selv om GitHub Actions ikke
 
 ### Åpne punkter
 Ingen nye. Issue #69 og #67 er lukket.
+
+## 2026-12-03 kl. 18:18 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude flette #71 og #64, Haakons logg-PR-er.
+
+### Plan
+- Sjekke at begge kan flettes, og hvilke filer de endrer.
+- Flette dem med vanlige merge-commits og slette branchene.
+
+### Resultat
+- **#71 er flettet** (`96f0a02`). Den legger til Haakons sesjonslogg fra gjennomgangen av #65. Ingen hadde sett over den, så Henriks beskjed om å flette er godkjenningen.
+- **#64 er flettet** (`a1d4dc9`). Henrik godkjente den 2. desember.
+- Begge endrer bare filer i `.logs/haakon-ro/`. De hadde ingen automatiske sjekker, fordi branchene ble laget før `tester.yml` kom inn i `main`.
+- Branchene `docs/logg-gjennomgang-pr65` og `docs/logg-gjennomgang-pr57` er slettet.
+
+### Åpne punkter
+Ingen nye.
