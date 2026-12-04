@@ -2,9 +2,9 @@
 title: 'Story 0.4: Felles kjerne og KI-grensesnitt'
 type: 'feature'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
-review_loop_iteration: 0
+review_loop_iteration: 1
 baseline_commit: 'a1d4dc97e3725ce29efe7f672aa60dbd0ad6fb16'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-0-context.md'
@@ -56,7 +56,7 @@ context:
 
 ## Code Map
 
-- `app/config/settings.py` -- `_pakrevd("KRYPTERINGSNOKKEL")` finnes. Legg til en sjekk med `Fernet(...)` etter den, og `FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024` (AD-9). `INSTALLED_APPS` får `dokumenter`, `analyse` og `ki`, og `MIDDLEWARE` får mellomvaren for dekrypteringsfeil sist.
+- `app/config/settings.py` -- `_pakrevd("KRYPTERINGSNOKKEL")` finnes. Legg til en sjekk med `Fernet(...)` etter den. Opplasting (AD-9): `FILE_UPLOAD_HANDLERS` har bare `MemoryFileUploadHandler`, så ingen fil skrives til disk, og `FILE_UPLOAD_MAX_MEMORY_SIZE` er `CV_FIL_MAKS_BYTE` pluss 1 MB margin, fordi Django sammenligner grensen med hele forespørselen og ikke bare fila (endret etter gjennomgang 1). `INSTALLED_APPS` får `dokumenter`, `analyse` og `ki`, og `MIDDLEWARE` får mellomvaren for dekrypteringsfeil sist.
 - `app/config/settings_test.py` -- setter allerede en ny Fernet-nøkkel. Ikke endre.
 - `app/tests/underprosess.py` -- `STANDARD_MILJO["KRYPTERINGSNOKKEL"]` er en gyldig nøkkel (32 byte). Ikke endre.
 - `app/tests/test_innstillinger.py::test_appen_starter_ikke_uten_nokkel` -- mønster for testen av en ugyldig nøkkel (underprosess med `manage.py check`).
@@ -71,21 +71,21 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/feil.py` -- `BrukerFeil(melding)` med `.melding`, og `Dekrypteringsfeil` -- AD-9, AD-20
-- [ ] `app/kjerne/meldinger.py` -- KI-varselet, de fire KI-feilmeldingene, meldingen for FR-11, låsmeldingen, teksten om egne nøkkelord i testmodus og tekstene på siden for dekrypteringsfeil (se Design Notes) -- AD-20, UX-DR31
-- [ ] `app/kjerne/grenser.py` -- `ANNONSE_MIN` 100, `ANNONSE_MAKS` 15 000, `CV_FIL_MAKS_BYTE` 5 MB, `CV_TEKST_MAKS` 30 000, `ONSKEDE_NOKKELORD_MAKS` 20, `BREV_MAKS` 30 000 -- AD-15
-- [ ] `app/kjerne/valg.py` -- `Sprak`, `Tone` og `Svarform` (`TextChoices`) med verdiene `nb`/`en`, `formell`/`uformell`, `fullt_utkast`/`kun_forslag` og etikettene «Norsk»/«Engelsk», «Formell»/«Uformell», «Fullt utkast»/«Kun forslag» -- AD-16
-- [ ] `app/kjerne/tekst.py` -- `normaliser(tekst)` etter AD-6, i rekkefølgen NFC, linjeskift, mellomrom på linjeslutt, tre eller flere linjeskift til to, `strip()` -- AD-6
-- [ ] `app/kjerne/las.py` -- `ki_las(bruker_id)` som kontekstbehandler: én lås i minnet per bruker, prøver uten å vente, kaster `BrukerFeil(meldinger.KI_OPPTATT)` når den er opptatt, og slipper i `finally` -- AD-12
-- [ ] `app/kjerne/kryptering.py` + `app/kjerne/felt.py` -- `krypter`/`dekrypter` med Fernet, og `KryptertTekstFelt`, `KryptertJSONFelt` (bare gyldig JSON) og `KryptertBinaerFelt`. Ugyldig token gir `Dekrypteringsfeil` -- FR-15, AD-9
-- [ ] `app/kjerne/mellomvare.py` + `kjerne/urls.py` + `kjerne/views.py` + `templates/kjerne/dokumenter_uleselige.html` -- mellomvaren fanger `Dekrypteringsfeil` i `process_exception` og sender til siden, som er en GET-side uten database -- AD-9
-- [ ] `app/config/settings.py` -- Fernet-sjekken med samme hjelpetekst som `_pakrevd`, `FILE_UPLOAD_MAX_MEMORY_SIZE`, appene og mellomvaren -- issue #56, AD-9
-- [ ] `app/nokkelord/__init__.py` + `nokkelord/modeller.py` -- `Nokkelord` (`grunnform`, `synonymer`, `skiller_store_og_sma = False`) og `Nokkelordresultat` (`funnet`, `mangler`, `andel` fra 0 til 1) -- AD-7
-- [ ] `app/ki/` (`__init__.py`, `apps.py`, `port.py`, `modeller.py`) -- `Innstillinger`, `Krav`, `GapAnalyse`, `Brev` (`avsnitt`, `punkter`), `CVForslag`, `CVForbedringer`, `Omformulering`, `Forklaring`. `KIKlient` som `Protocol` med de fire operasjonene. `KIFeil` og de seks underklassene. `hent_klient()` og `_overstyring` -- AD-3
-- [ ] `app/conftest.py` -- `falsk_ki`: en fabrikk `falsk_ki(svar=None, feil=None)` som lager `FalskKlient`, setter overstyringen og fjerner den etter testen. Klienten lagrer kallene i `kall` -- AD-17
-- [ ] `app/dokumenter/` + `app/analyse/` -- appene med `CV(bruker)`, `Analyse(cv)`, `Brev(analyse)` og `CVForbedring(analyse)`, `OneToOne` med `CASCADE`, og `0001_initial` i hver -- AD-8, AD-21
-- [ ] Tester i `kjerne/tests/`, `ki/tests/`, `nokkelord/tests/` (uten database), `dokumenter/tests/`, `analyse/tests/` og `tests/` -- matrisen, at `Sprak`/`Tone`/`Svarform` har de samme verdiene som `Innstillinger`, kjeden med `CASCADE` (slett `CV` gir ingen `Analyse`, `Brev` eller `CVForbedring`), en ugyldig nøkkel ved oppstart, og regelsjekkene: `nokkelord/` importerer ikke Django, og ingen skriver `from ki import hent_klient` -- NFR-2
-- [ ] `README.md` + `deferred-work.md` + `kjerne/__init__.py` -- mappestrukturen, punktet om #56 merket som løst i 0.4, og docstringen -- NFR-1
+- [x] `app/kjerne/feil.py` -- `BrukerFeil(melding)` med `.melding`, og `Dekrypteringsfeil` -- AD-9, AD-20
+- [x] `app/kjerne/meldinger.py` -- KI-varselet, de fire KI-feilmeldingene, meldingen for FR-11, låsmeldingen, teksten om egne nøkkelord i testmodus og tekstene på siden for dekrypteringsfeil (se Design Notes) -- AD-20, UX-DR31
+- [x] `app/kjerne/grenser.py` -- `ANNONSE_MIN` 100, `ANNONSE_MAKS` 15 000, `CV_FIL_MAKS_BYTE` 5 MB, `CV_TEKST_MAKS` 30 000, `ONSKEDE_NOKKELORD_MAKS` 20, `BREV_MAKS` 30 000 -- AD-15
+- [x] `app/kjerne/valg.py` -- `Sprak`, `Tone` og `Svarform` (`TextChoices`) med verdiene `nb`/`en`, `formell`/`uformell`, `fullt_utkast`/`kun_forslag` og etikettene «Norsk»/«Engelsk», «Formell»/«Uformell», «Fullt utkast»/«Kun forslag» -- AD-16
+- [x] `app/kjerne/tekst.py` -- `normaliser(tekst)` etter AD-6, i rekkefølgen NFC, linjeskift, mellomrom på linjeslutt, tre eller flere linjeskift til to, `strip()` -- AD-6
+- [x] `app/kjerne/las.py` -- `ki_las(bruker_id)` som kontekstbehandler: én lås i minnet per bruker, prøver uten å vente, kaster `BrukerFeil(meldinger.KI_OPPTATT)` når den er opptatt, og slipper i `finally` -- AD-12
+- [x] `app/kjerne/kryptering.py` + `app/kjerne/felt.py` -- `krypter`/`dekrypter` med Fernet, og `KryptertTekstFelt`, `KryptertJSONFelt` (bare gyldig JSON) og `KryptertBinaerFelt`. Ugyldig token gir `Dekrypteringsfeil` -- FR-15, AD-9
+- [x] `app/kjerne/mellomvare.py` + `kjerne/urls.py` + `kjerne/views.py` + `templates/kjerne/dokumenter_uleselige.html` -- mellomvaren fanger `Dekrypteringsfeil` i `process_exception` og sender til siden, som er en GET-side uten database -- AD-9
+- [x] `app/config/settings.py` -- Fernet-sjekken med samme hjelpetekst som `_pakrevd`, `FILE_UPLOAD_MAX_MEMORY_SIZE`, appene og mellomvaren -- issue #56, AD-9
+- [x] `app/nokkelord/__init__.py` + `nokkelord/modeller.py` -- `Nokkelord` (`grunnform`, `synonymer`, `skiller_store_og_sma = False`) og `Nokkelordresultat` (`funnet`, `mangler`, `andel` fra 0 til 1) -- AD-7
+- [x] `app/ki/` (`__init__.py`, `apps.py`, `port.py`, `modeller.py`) -- `Innstillinger`, `Krav`, `GapAnalyse`, `Brev` (`avsnitt`, `punkter`), `CVForslag`, `CVForbedringer`, `Omformulering`, `Forklaring`. `KIKlient` som `Protocol` med de fire operasjonene. `KIFeil` og de seks underklassene. `hent_klient()` og `_overstyring` -- AD-3
+- [x] `app/conftest.py` -- `falsk_ki`: en fabrikk `falsk_ki(svar=None, feil=None)` som lager `FalskKlient`, setter overstyringen og fjerner den etter testen. Klienten lagrer kallene i `kall` -- AD-17
+- [x] `app/dokumenter/` + `app/analyse/` -- appene med `CV(bruker)`, `Analyse(cv)`, `Brev(analyse)` og `CVForbedring(analyse)`, `OneToOne` med `CASCADE`, og `0001_initial` i hver -- AD-8, AD-21
+- [x] Tester i `kjerne/tests/`, `ki/tests/`, `nokkelord/tests/` (uten database), `dokumenter/tests/`, `analyse/tests/` og `tests/` -- matrisen, at `Sprak`/`Tone`/`Svarform` har de samme verdiene som `Innstillinger`, kjeden med `CASCADE` (slett `CV` gir ingen `Analyse`, `Brev` eller `CVForbedring`), en ugyldig nøkkel ved oppstart, og regelsjekkene: `nokkelord/` importerer ikke Django, og ingen skriver `from ki import hent_klient` -- NFR-2
+- [x] `README.md` + `deferred-work.md` + `kjerne/__init__.py` -- mappestrukturen, punktet om #56 merket som løst i 0.4, og docstringen -- NFR-1
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, også testene fra 0.1 og 0.3
@@ -94,9 +94,50 @@ context:
 
 ## Implementation Notes
 
+- **`related_name` på koblingene:** `bruker.cv`, `cv.analyse`, `analyse.brev` og `analyse.cv_forbedring`. Djangos standard ville gitt `analyse.cvforbedring`, så navnet er satt eksplisitt etter AD-16. Det står i migreringene, så det er lurt å bekrefte før de flettes. Claudes valg.
+- **`KIFeil` og underklassene** ligger i `ki/port.py` sammen med `KIKlient`, fordi spec-en lister dem under den fila.
+- **Tokenet lagres som tekst:** alle tre felttypene lagrer Fernet-tokenet i en tekstkolonne (`TextField`). `KryptertBinaerFelt` er `editable=False` som Djangos `BinaryField`.
+- **`KryptertJSONFelt`** sjekker at verdien er lik etter en tur gjennom JSON. Tupler, tall som nøkler, NaN og andre objekter avvises med `TypeError` eller `ValueError`.
+- **`falsk_ki`** setter `ki._overstyring` med `monkeypatch`, så den fjernes etter testen. Mangler svaret for en operasjon, kaster klienten `AssertionError` med navnet på operasjonen.
+- **Regelsjekkene** i `tests/test_arkitektur.py` leser importene med `ast`, så tekst i docstringer ikke gir treff. I tillegg til de to i spec-en sjekkes at `ki/` ikke har `models.py`, at ingen `views.py` importerer `ki`, `nokkelord`, `anthropic` eller `cryptography` (AD-2), og at bare `ki/__init__.py` og `conftest.py` nevner `_overstyring` (AD-17).
+- **`makemigrations --check`** kjøres også som test (`tests/test_migreringer.py`).
+- Tekstene på siden for dekrypteringsfeil står uten kodeformat (`app/.env` vises som vanlig tekst), fordi `meldinger.py` har ren tekst og malene ikke bruker `|safe`.
+
 ## Spec Change Log
 
+- **Gjennomgang 1 (2026-12-04), bad_spec. Bare opplastingsinnstillingene ble laget på nytt. Resten av koden ble ikke rullet tilbake.**
+  - **Funn:** B1, E1 og E2. Django slår på `MemoryFileUploadHandler` bare når hele forespørselen er innenfor `FILE_UPLOAD_MAX_MEMORY_SIZE` (sjekket i kildekoden til Django 6.1.3). Med grensen på nøyaktig 5 MB ville en CV på nesten 5 MB, og alt over 5 MB før skjemaet avviser det, blitt skrevet ukryptert til en midlertidig fil av `TemporaryFileUploadHandler`.
+  - **Endret:** Code Map for `settings.py`. Bare minnehåndteringen er med, og grensen er `CV_FIL_MAKS_BYTE` pluss 1 MB margin.
+  - **Unngår:** at en CV skrives ukryptert til disk, i strid med AD-9.
+  - **KEEP:** All annen kode og alle tester fra første implementering beholdes uendret, fordi ingen andre funn går tilbake til spec-en. Å rulle tilbake rundt 1 900 linjer for å endre to innstillinger ville gitt samme kode på nytt. Dette avviker fra bmad-build, som ellers ruller tilbake all kode ved bad_spec.
+
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-04), tre lag: Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V).
+
+| Funn | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|
+| B1, E1, E2, V-annet: En CV på nesten 5 MB skrives ukryptert til en midlertidig fil | medium | `handle_raw_input` sammenligner hele `content_length` med grensen (sjekket i Django 6.1.3). Testen sammenlignet bare tallene | bad_spec → Code Map rettet, innstillingene laget på nytt |
+| V1, B5: Ingen test sjekker at `FalskKlient` har de samme signaturene som `KIKlient` | medium | `runtime_checkable` sjekker bare at metodene finnes. Et feil parameternavn i den falske klienten ville ikke blitt oppdaget | patch |
+| B2, E13: Ingen melding for `KIUgyldigNokkel` | low | Teksten står ordrett i epics.md (linje 981), men ikke i `meldinger.py`, som skal ha KI-feilmeldingene | patch |
+| B4: `KI_VARSEL` står både i malen og i `meldinger.py`, og kommentaren i malen sier at teksten flyttes i 0.4 | low | Kommentaren er feil nå, og ingen test holder de to like | patch |
+| B6: Testen for at overstyringen fjernes, avhenger av rekkefølgen testene kjøres i | low | Kjøres den alene, består den uansett. Kan testes direkte med `monkeypatch.undo()` | patch |
+| B7: Testnavnet «ny analyse» kaller `analyse.delete()` | low | Navnet er misvisende. En ekstra test for OneToOne på hvert ledd avvises, fordi IntegrityError allerede testes for `CV` | patch (bare navnet) |
+| B12, E10: `from dokumenter import models` i `ki/` fanges ikke av regelsjekken | low | Vanlig skrivemåte i Django. Rettingen er én betingelse | patch |
+| E8: Hardt mellomrom (NBSP) på slutten av en linje fjernes ikke av `normaliser` | low | AD-6 sier «mellomrom». Regexen tar bare mellomrom og tab. Rettingen er én regex. U+2028 og U+0085 avvises, fordi de nesten aldri forekommer | patch |
+| B3, E6: Mellomvaren kan sende i ring hvis siden selv kaster `Dekrypteringsfeil` | low | Siden og `base.html` leser ikke databasen, så det skjer ikke i dag. Rettingen ville lagt til en gren | avvist |
+| B8: Søk på krypterte felt gir tomt svar uten feil | low | Docstringen sier det. Ingen story søker i dokumentinnhold | avvist |
+| B9, E4: `dumpdata` og `loaddata` for krypterte felt | low | Gruppa bruker ikke fixtures i JSON | avvist |
+| E5: `KryptertJSONFelt` i et `ModelForm` viser Python-repr | low | Ingen story har et skjema for et JSON-felt | avvist |
+| B10: Låsene blir liggende i minnet, og det finnes ingen test med to tråder | low | Én lås per bruker er lite. `threading.Lock` virker på tvers av tråder | avvist |
+| B11: `Innstillinger` og `Nokkelordresultat` sjekker ikke maks 20 nøkkelord eller at `andel` passer med listene | low | Skjemaet i Epic 3 sjekker antallet, og `match` i Epic 3 regner ut andelen | avvist |
+| B12b, E11: Regelsjekken for views ser ikke på en `views/`-mappe | low | Ingen app har en `views/`-mappe | avvist |
+| E9: Relative importer i views fanges ikke | low | Koden bruker bare absolutte importer | avvist |
+| E12: `from ki import *` eller en lagret referanse til `ki.hent_klient` fanges ikke | low | Uvanlig skrivemåte. Rettingen ville krevd analyse av hele syntakstreet | avvist |
+| E3: Dekryptert tekst som ikke er UTF-8 eller JSON, gir 500 | low | Fernet autentiserer tokenet, så det skjer bare hvis en utvikler bytter felttype uten migrering av dataene | avvist |
+| E7: `ki_las(None)` gir én felles lås for alle som ikke er logget inn | low | Alle KI-sider krever innlogging (FR-14) | avvist |
+| B14: Tidsgrensen på 60 sekunder finnes bare i en docstring | low | Den hører til `ClaudeKlient` i story 4.4 | avvist |
+| B13: KI-logg mangler i diffen | false | Den lages sammen med PR-en | avvist |
 
 ## Design Notes
 

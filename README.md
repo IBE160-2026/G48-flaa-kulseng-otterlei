@@ -101,15 +101,19 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── requirements.txt           Pakkene med låste versjoner (AD-18)
 │   ├── .env.example               Alle innstillingene, uten ekte verdier (AD-14)
 │   ├── pytest.ini                 Oppsett for testene (AD-17)
+│   ├── conftest.py                Testfiksturen falsk_ki, eneste måte å bytte KI-klient på i testene (AD-17)
 │   ├── config/                    Innstillinger, testinnstillinger og URL-er
-│   ├── kjerne/                    Felles kode: testmodus, databaseoppsett, fremdriftslinjen og startsiden (AD-14, AD-19, AD-22)
+│   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil, fremdriftslinjen og startsiden (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11)
+│   ├── dokumenter/                CV-modellen, foreløpig bare koblingen til brukeren (AD-8)
+│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8)
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
-│   ├── tests/                     Tester for oppsett, innstillinger, designtokens og arkitekturregler
+│   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler
 │   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
-│   ├── ki/prompter/               Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
-│   ├── nokkelord/ordliste.json    Ordlisten nøkkelordanalysen bruker: ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
+│   ├── ki/                        KI-grensesnittet: KIKlient og KI-feilene (port.py), svartypene (modeller.py) og hent_klient() (AD-3)
+│   │   └── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
+│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
 │   └── testdata/                  Eksempelpar A–D med fasit (PRD §10) og skriptet som lager CV-PDF-ene
 ├── docs/
 │   ├── arbeidsfordeling.md        Ansvarsområder og ukeplan fram til fristen
