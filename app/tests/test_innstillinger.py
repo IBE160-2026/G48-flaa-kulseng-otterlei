@@ -1,4 +1,4 @@
-"""FR-9, NFR-1, NFR-2, NFR-3, AD-11, AD-14, AD-15, AD-17, AD-18, AD-19: oppsett og innstillinger."""
+"""FR-9, NFR-1, NFR-2, NFR-3, AD-9, AD-11, AD-14, AD-15, AD-17, AD-18, AD-19: oppsett og innstillinger."""
 
 import json
 from importlib.metadata import version
@@ -6,9 +6,13 @@ from importlib.metadata import version
 import django
 import pytest
 from django.conf import settings
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.http import HttpResponse
 from django.test import override_settings
+from django.urls import path
 
-from tests.underprosess import APP_DIR, kjor_python
+from kjerne.grenser import CV_FIL_MAKS_BYTE
+from tests.underprosess import APP_DIR, STANDARD_MILJO, kjor_python
 
 # Arkitekturen §4 (issue #17 og #29)
 VERSJONER = {
@@ -124,6 +128,57 @@ def test_appen_starter_ikke_uten_nokkel(monkeypatch, navn):
     assert navn in resultat.stderr
     assert "python lag_env.py" in resultat.stderr
     assert "Finnes app/.env allerede" in resultat.stderr
+
+
+@pytest.mark.parametrize(
+    "nokkel",
+    [
+        STANDARD_MILJO["KRYPTERINGSNOKKEL"][:-4],  # Avkortet
+        "tull",
+        "MDEyMzQ1Njc4OWFiY2RlZg==",  # Gyldig base64, men bare 16 byte
+        "æøå" * 15,
+    ],
+)
+def test_appen_starter_ikke_med_ugyldig_krypteringsnokkel(monkeypatch, nokkel):
+    # Issue #56: en ugyldig nøkkel stopper appen med samme hjelp som når den mangler.
+    resultat = kjor_python(monkeypatch, "manage.py", "check", KRYPTERINGSNOKKEL=nokkel)
+    assert resultat.returncode != 0
+    assert "ImproperlyConfigured" in resultat.stderr
+    assert "KRYPTERINGSNOKKEL i app/.env er ikke en gyldig Fernet-nøkkel" in resultat.stderr
+    assert "python lag_env.py" in resultat.stderr
+    assert "Finnes app/.env allerede" in resultat.stderr
+
+
+def view_som_tar_imot_fil(request):
+    fil = request.FILES["cv"]
+    return HttpResponse(f"{type(fil).__name__} {fil.size}")
+
+
+urlpatterns = [path("last-opp/", view_som_tar_imot_fil)]
+
+
+@pytest.mark.urls(__name__)
+def test_cv_pa_maksstorrelsen_holdes_i_minnet(client):
+    # AD-9: en CV på CV_FIL_MAKS_BYTE skrives aldri ukryptert til en midlertidig fil.
+    fil = SimpleUploadedFile("cv.pdf", b"%PDF-" + b"x" * (CV_FIL_MAKS_BYTE - 5))
+    svar = client.post("/last-opp/", {"cv": fil})
+    assert svar.status_code == 200
+    assert svar.content.decode("utf-8") == f"InMemoryUploadedFile {CV_FIL_MAKS_BYTE}"
+
+
+def test_ingen_opplasting_til_midlertidig_fil():
+    assert settings.FILE_UPLOAD_HANDLERS == [
+        "django.core.files.uploadhandler.MemoryFileUploadHandler"
+    ]
+    assert "django.core.files.uploadhandler.TemporaryFileUploadHandler" not in (
+        settings.FILE_UPLOAD_HANDLERS
+    )
+
+
+def test_appene_fra_story_0_4_er_installert():
+    for app in ("dokumenter", "analyse", "ki"):
+        assert app in settings.INSTALLED_APPS
+    assert "nokkelord" not in settings.INSTALLED_APPS  # Ren Python-pakke (AD-2)
 
 
 def test_tom_debug_og_ki_modell_gir_standardverdiene(monkeypatch):

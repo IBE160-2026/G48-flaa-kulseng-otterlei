@@ -1,4 +1,4 @@
-"""Innstillingene til appen (FR-9, NFR-1, NFR-3, AD-11, AD-14, AD-19).
+"""Innstillingene til appen (FR-9, NFR-1, NFR-3, AD-9, AD-11, AD-14, AD-19).
 
 Dette er det eneste stedet som leser miljøvariabler (AD-14). De leses fra
 app/.env med python-dotenv. Variabler som allerede finnes i miljøet,
@@ -9,8 +9,11 @@ verdier først.
 import os
 from pathlib import Path
 
+from cryptography.fernet import Fernet
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
+
+from kjerne.grenser import CV_FIL_MAKS_BYTE
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,24 +32,43 @@ def _sann(navn: str, standard: str) -> bool:
     return _tekst(navn, standard).lower() in SANNE_VERDIER
 
 
+def _stopp(navn: str, problem: str) -> ImproperlyConfigured:
+    """Feilen som stopper appen, med hjelpen om `python lag_env.py` (AD-14)."""
+    return ImproperlyConfigured(
+        f"{navn} {problem}. Kjør `python lag_env.py` fra mappen "
+        "app/ for å lage .env med nye nøkler. Finnes app/.env allerede, "
+        f"legger du inn {navn} der, eller sletter app/.env og "
+        "app/db.sqlite3 og kjører `python lag_env.py` igjen. "
+        "Se «Kom i gang» i README."
+    )
+
+
 def _pakrevd(navn: str) -> str:
     """Henter en nøkkel appen ikke kan starte uten (AD-14)."""
     verdi = _tekst(navn)
     if not verdi:
-        raise ImproperlyConfigured(
-            f"{navn} mangler i app/.env. Kjør `python lag_env.py` fra mappen "
-            "app/ for å lage .env med nye nøkler. Finnes app/.env allerede, "
-            f"legger du inn {navn} der, eller sletter app/.env og "
-            "app/db.sqlite3 og kjører `python lag_env.py` igjen. "
-            "Se «Kom i gang» i README."
-        )
+        raise _stopp(navn, "mangler i app/.env")
+    return verdi
+
+
+def _fernet_nokkel(navn: str) -> str:
+    """Henter krypteringsnøkkelen og sjekker at Fernet godtar den (AD-9, issue #56).
+
+    En avkortet eller ugyldig nøkkel ville ellers latt appen starte og gitt en
+    uforståelig feil første gang noe krypteres.
+    """
+    verdi = _pakrevd(navn)
+    try:
+        Fernet(verdi)
+    except (ValueError, TypeError):
+        raise _stopp(navn, "i app/.env er ikke en gyldig Fernet-nøkkel") from None
     return verdi
 
 
 # Hemmeligheter og modus (AD-14)
 
 SECRET_KEY = _pakrevd("DJANGO_SECRET_KEY")
-KRYPTERINGSNOKKEL = _pakrevd("KRYPTERINGSNOKKEL")
+KRYPTERINGSNOKKEL = _fernet_nokkel("KRYPTERINGSNOKKEL")
 ANTHROPIC_API_KEY = _tekst("ANTHROPIC_API_KEY")
 KI_MODELL = _tekst("KI_MODELL", "claude-opus-5-5")
 
@@ -71,6 +93,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "kjerne",
     "kontoer",
+    "dokumenter",
+    "analyse",
+    "ki",
 ]
 
 MIDDLEWARE = [
@@ -81,6 +106,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Sist, så den får Dekrypteringsfeil først (AD-9)
+    "kjerne.mellomvare.DekrypteringsfeilMellomvare",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -142,3 +169,13 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+
+# Opplasting (AD-9): opplastede filer holdes bare i minnet, så en CV aldri
+# skrives ukryptert til en midlertidig fil. TemporaryFileUploadHandler er
+# derfor ikke med. Django sammenligner grensen med hele forespørselen, ikke
+# bare fila, så den er CV_FIL_MAKS_BYTE pluss 1 MB til resten av skjemaet.
+# En større forespørsel gir ingen fil i request.FILES.
+
+FILE_UPLOAD_HANDLERS = ["django.core.files.uploadhandler.MemoryFileUploadHandler"]
+FILE_UPLOAD_MAX_MEMORY_SIZE = CV_FIL_MAKS_BYTE + 1024 * 1024
