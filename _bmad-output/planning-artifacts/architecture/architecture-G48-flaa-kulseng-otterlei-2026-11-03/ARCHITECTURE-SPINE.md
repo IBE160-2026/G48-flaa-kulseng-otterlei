@@ -335,7 +335,7 @@ erDiagram
     - Filtypen avgjøres av filendelsen og kontrolleres mot innholdet: en PDF må starte med `%PDF-`.
     - TXT leses som UTF-8, med eller uten BOM, og hvis det feiler, som cp1252.
     - Feil kastes som underklasser av `InnlesingFeil`: `FeilFiltype`, `ForStorFil` og `TomPDF`.
-  - **Eksport til PDF:** `eksport/pdf.py` bruker `fpdf2` med fonten DejaVu Sans, som ligger i `eksport/fonter/`. Fonten håndterer æ, ø, å, tankestrek, typografiske anførselstegn og kulepunkter, som Claude bruker ofte. Brevoppsettet har avsender og eksportdato på valgt språk, og månedsnavnene er skrevet inn i koden.
+  - **Eksport til PDF:** `eksport/pdf.py` bruker `fpdf2` med fonten DejaVu Sans, som ligger i `eksport/fonter/`. Fonten håndterer æ, ø, å, tankestrek, typografiske anførselstegn og kulepunkter, som Claude bruker ofte. ~~Brevoppsettet har avsender og eksportdato på valgt språk, og månedsnavnene er skrevet inn i koden.~~ Brevoppsettet er kuttet 2026-12-02 (PRD §8.1, kutt 1), så PDF-en har bare brevteksten. Se `docs/endringer/endringer-tidsplan-2026-12-02.md`.
   - **Eksport til Markdown:** `eksport/markdown.py`.
   - Eksporten bruker den redigerte brevteksten fra skjemaet i steg 4, ikke teksten i `Brev` (AD-22). Formatet bestemmes av `Brev.svarform` (AD-8).
   - Avsenderopplysningene og den redigerte teksten sendes med `POST` og lagres aldri (FR-23, AD-10).

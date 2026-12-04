@@ -246,7 +246,7 @@ Sensor kloner repoet, følger README og starter appen i testmodus uten nøkkel, 
 
 **Epic 1: Konto og innlogging**
 Brukeren kan registrere seg med avkrysning for personvern, logge inn og ut, lese i Min konto hva som lagres og sendes, og slette kontoen.
-**Krav:** FR-12, FR-13, FR-14 (innlogging kreves), FR-17, NFR-4 (Min konto), UX-DR26 – UX-DR28, UX-DR34. **Eier:** Haakon.
+**Krav:** FR-12, FR-13, FR-14 (innlogging kreves), FR-17, NFR-4 (Min konto), UX-DR26 – UX-DR28, UX-DR34. **Eier:** Henrik (byttet fra Haakon 2026-12-02, issue #59).
 
 **Epic 2: CV-en (steg 1)**
 Brukeren kan laste opp CV-en som PDF eller TXT, se og rette teksten, prøve eksempel A, B eller C i testmodus, og slette dokumentene sine.
@@ -269,7 +269,7 @@ Brukeren får forslag til CV-en som viser til CV-teksten, og krav som mangler, s
 **Krav:** FR-18, NFR-11 (CV-delen), UX-DR18. **Eier:** Ole.
 
 **Epic 7: Ta med søknaden ut (P8)**
-Brukeren kan kopiere brevet og laste det ned som Markdown eller PDF med brevoppsett.
+Brukeren kan kopiere brevet og laste det ned som Markdown eller PDF. Brevoppsettet med dato og avsender (story 7.4) er kuttet 2026-12-02 (nødplanen, kutt 1).
 **Krav:** FR-22, FR-23, UX-DR22, UX-DR23. **Eier:** Henrik.
 
 ## Slik bygges storyene
@@ -1574,6 +1574,8 @@ slik at jeg har en ferdig fil jeg kan lese gjennom eller skrive ut.
 **Så** er ingenting lagret, og ingenting er sendt til KI-tjenesten (AD-10, NFR-4)
 
 ### Story 7.4: Brevoppsett med dato og avsender i PDF-en
+
+> **Kuttet 2026-12-02** (nødplanen i PRD §8.1, kutt 1, issue #59). Storyen bygges ikke. Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md).
 
 Som student
 vil jeg at PDF-en av søknadsbrevet har dato og avsender øverst,
