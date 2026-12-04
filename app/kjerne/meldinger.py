@@ -1,0 +1,45 @@
+"""Alle norske feiltekster og varsler som tjenestene bruker (AD-5, AD-20, UX-DR31).
+
+Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
+feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
+"""
+
+# KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
+KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
+
+# KI-feil (AD-3, AD-4, NFR-5). KI_FEILET brukes for tidsavbrudd, utilgjengelig
+# tjeneste og ugyldig svar.
+KI_FEILET = (
+    "Vi fikk ikke svar fra KI-tjenesten. CV-en og valgene dine er tatt vare på, "
+    "så du kan prøve igjen."
+)
+KI_FORBRUKSGRENSE = (
+    "KI-tjenesten tar ikke imot flere forespørsler akkurat nå. Prøv igjen senere, "
+    "eller bruk testmodus."
+)
+KI_UGYLDIG_NOKKEL = (
+    "KI-tjenesten godtok ikke API-nøkkelen. Sjekk `ANTHROPIC_API_KEY` i `.env`, "
+    "eller fjern den for å bruke testmodus."
+)
+FORKLARING_FEILET = "Forklaringen kunne ikke lages"
+
+# Låsen rundt KI-kallene (AD-12, UX-DR31)
+KI_OPPTATT = "Du har allerede en forespørsel som jobber. Vent til den er ferdig."
+
+# Testmodus (FR-11, AD-7)
+IKKE_I_TESTMODUS = (
+    "Testmodus: KI-svar finnes bare for eksempelparene. Legg inn en API-nøkkel "
+    "for å analysere din egen CV."
+)
+TESTMODUS_EGNE_NOKKELORD = "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
+
+# Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
+DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
+DOKUMENTER_ULESELIGE_ARSAK = (
+    "Dokumentene dine er lagret kryptert, og nøkkelen i app/.env passer ikke til "
+    "dem lenger. Det skjer hvis .env er byttet ut eller laget på nytt."
+)
+DOKUMENTER_ULESELIGE_RAD = (
+    "Har du den gamle .env, kan du legge den tilbake. Ellers må dokumentene "
+    "slettes og CV-en lastes opp på nytt."
+)
