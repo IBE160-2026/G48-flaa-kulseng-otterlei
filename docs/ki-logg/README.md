@@ -38,6 +38,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-07 | [Story 4.4: Claude-klient og prompt for gap-analysen](2026-12-07-story-4-4.md) | Ole |
 | 2026-12-07 | [Story 4.5: Lagrede svar og evalueringsrapport for gap-analysen](2026-12-07-story-4-5.md) | Ole |
 | 2026-12-07 | [Story 5.1: Brev og brevforslag i KI-laget](2026-12-07-story-5-1.md) | Ole |
+| 2026-12-07 | [Story 5.2: Lagrede brev og evaluering av brevene](2026-12-07-story-5-2.md) | Ole |
 
 ## Slik skriver du et innlegg
 
