@@ -79,6 +79,9 @@ TESTMODUS = _sann("TESTMODUS", "false") or not ANTHROPIC_API_KEY
 # Eksempelparene med fasit og lagrede KI-svar. Testene kan bytte mappen (AD-6).
 EKSEMPLER_DIR = BASE_DIR / "testdata" / "eksempler"
 
+# Evalueringsrapportene fra `lag_lagrede_svar` (AD-6, NFR-11). Testene kan bytte mappen.
+EVALUERING_DIR = BASE_DIR.parent / "docs" / "evaluering"
+
 # Appen kjøres bare lokalt, og runserver viser ikke CSS og JavaScript uten
 # DEBUG (AD-14, AD-18).
 DEBUG = _sann("DJANGO_DEBUG", "true")
