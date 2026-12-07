@@ -7,6 +7,8 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
   krav i `krav_matcher` står som «mangler» (FR-5).
 - Hashen av promptfila stemmer med `meta` (AD-6). Feiler den, er en prompt
   endret uten at svarene er laget på nytt.
+- Alle 24 brevene finnes, validerer mot `Brev` med svarformen fra filnavnet og
+  har `mangler` i `meta` (story 5.2).
 - `TestmodusKlient` gir det lagrede svaret for par A, med «SQL» og
   «Førerkort klasse B» som manglende (FR-10). Eksempelknappen og steg 3 finnes
   ikke ennå (story 2.4 og 4.2), så testen går rett på klienten. Referanse-
@@ -21,7 +23,7 @@ from django.conf import settings
 
 from ki import eksempelpar
 from ki.evaluering import finn_krav, sammenlign_gap
-from ki.modeller import GapAnalyse
+from ki.modeller import Brev, GapAnalyse, Innstillinger
 from ki.prompt import prompt_hash
 from ki.testmodus_klient import TestmodusKlient
 
@@ -86,3 +88,44 @@ def test_testmodus_gir_den_lagrede_gap_analysen_for_par_a(monkeypatch):
     for krav in ("SQL", "Førerkort klasse B"):
         treff = finn_krav(eksempelpar.FasitKrav(krav=krav), gap)
         assert treff is not None and treff.status == "mangler", status
+
+
+BREVFILER = [
+    (par, sprak, tone, svarform)
+    for par in eksempelpar.PAR_I_TESTMODUS
+    for sprak in ("nb", "en")
+    for tone in ("formell", "uformell")
+    for svarform in ("fullt_utkast", "kun_forslag")
+]
+
+
+def test_det_finnes_24_brevfiler():
+    filer = sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/brev__*.json"))
+    assert len(filer) == len(BREVFILER) == 24
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
+def test_brevet_finnes_og_validerer_med_svarformen_fra_filnavnet(par, sprak, tone, svarform):
+    fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar --operasjon brev."
+    innhold = les(fil)
+    brev = Brev.model_validate(innhold["svar"])
+    assert brev.svarform == svarform
+    assert innhold["meta"]["mangler"], "meta.mangler er tom."
+
+
+def test_testmodus_gir_det_lagrede_brevet_for_par_a(monkeypatch):
+    def referansetekst(par):
+        return eksempelpar.kildetekst(par)[0], eksempelpar.hent_eksempelpar(par).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst("A")
+    innstillinger = Innstillinger(
+        sprak="nb", tone="uformell", svarform="kun_forslag", onskede_nokkelord=[]
+    )
+
+    brev = TestmodusKlient().brev(cv_tekst, annonse, innstillinger, ["SQL"])
+
+    fil = eksempelpar.svarfil("A", "brev", sprak="nb", tone="uformell", svarform="kun_forslag")
+    assert brev == Brev.model_validate(les(fil)["svar"])
+    assert brev.punkter and not brev.avsnitt
