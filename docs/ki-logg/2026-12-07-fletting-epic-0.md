@@ -15,6 +15,7 @@ Se om Ole og Henrik hadde svart på #73 (story 0.4) og andre issues og PR-er. Fl
 - «er #72 noe som de trenger å svare på?»
 - «ja de er enig at den kan flettes så du kan berre gjøre det»
 - «dersom de har godkjent #73 kan du flette den og slette branchen»
+- «skriv et utkast til svar til ole i #59. enig i et nytt sjekkpunkt. eg kan begynne på 2-3 nå i dag»
 
 ## Hva KI gjorde
 - Hentet kommentarer, reviews og nye issues fra GitHub og oppsummerte dem. Ole hadde godkjent #73 og laget issue #75 og #76. Henrik hadde ikke skrevet noe etter 3. desember.
@@ -30,4 +31,5 @@ Se om Ole og Henrik hadde svart på #73 (story 0.4) og andre issues og PR-er. Fl
 ## Resultat
 - #72 og #73 er flettet inn i `main`. Epic 0 er ferdig.
 - `sprint-status.yaml`: `epic-0`, 0.3 og 0.4 er satt til `done`. Retrospektiven står fortsatt som `optional`.
-- Gjenstår: Haakon svarer Ole i #59 om Epic 2–3 og et nytt sjekkpunkt. #75 og #76 gjelder Haakons story 2.1 og 3.3.
+- Svar til Ole i #59: Haakon er enig i et nytt sjekkpunkt på en dato Ole foreslår, og begynner på story 2.1 i dag. Claude skrev utkastet, og Haakon endret det slik at Ole velger datoen i stedet for at gruppa avtaler den.
+- Gjenstår: #75 og #76 gjelder Haakons story 2.1 og 3.3.
