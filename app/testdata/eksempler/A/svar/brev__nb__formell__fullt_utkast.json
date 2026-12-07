@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker herved på sommerjobben som junior utvikler hos Kystdata AS i Ålesund sommeren 2027. Jeg er tredjeårsstudent på bachelorprogrammet i informatikk ved Høgskolen i Fjordvik, og stillingen er en god mulighet til å arbeide med ekte oppgaver i et utviklerteam.",
+      "Annonsen etterspør erfaring med Python. Python er programmeringsspråket jeg har brukt mest, både i emner som programmering i Python og objektorientert programmering og i egne prosjekter. I 2024 laget jeg et budsjettverktøy i Python som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib. I bachelorprosjektet utvikler jeg og to medstudenter en værvarsel-app i Python som henter værdata fra et åpent API og viser varselet i terminalen. Begge prosjektene har handlet om å hente inn data og sammenstille dem, og det er relevant for arbeidsoppgavene hos dere.",
+      "Dere stiller også krav om erfaring med Git. I bachelorprosjektet bruker vi Git og GitHub med egne brancher og pull requests, slik at vi kan arbeide parallelt og gå gjennom hverandres endringer. Dette har gitt meg praktisk erfaring med å samarbeide om én felles kodebase. Jeg har ikke arbeidet med SQL ennå, men jeg er motivert for å lære det, siden uthenting av data fra kundenes databaser er en sentral del av stillingen.",
+      "Stillingen innebærer også kundebesøk. Siden 2024 har jeg arbeidet deltid som kundeservicemedarbeider hos Fjordlys Telekom AS. Der besvarer jeg rundt 40 henvendelser per vakt på telefon og chat, hjelper kunder med å feilsøke ruter og nettverk og lærer opp nye kolleger i kundesystemet. Erfaringen har lært meg å forklare tekniske problemer for personer uten teknisk bakgrunn.",
+      "Jeg vil gjerne utdype søknaden min i et intervju. Takk for at dere tok dere tid til å lese den.\nMed vennlig hilsen\nEmma Haugen"
+    ],
+    "punkter": []
+  }
+}

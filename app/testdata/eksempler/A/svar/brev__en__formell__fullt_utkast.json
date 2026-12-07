@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI am writing to apply for the summer position as a junior developer at Kystdata AS in Ålesund in the summer of 2027. I am a third-year student in the Bachelor's programme in Informatics at Høgskolen i Fjordvik, where I have taken courses in Python programming, object-oriented programming, web development and systems development.",
+      "The advertisement asks for experience with Python, which is the language I have used most. In 2024 I built a budgeting tool in Python on my own initiative. It reads bank statements from CSV files and produces charts with matplotlib. In my ongoing bachelor's project, I am part of a team of three developing a weather forecast application in Python that retrieves weather data from an open API and displays the forecast in the terminal. Both projects have given me practice in working with data from external sources, which seems relevant to the task of extracting and compiling data from your customers' databases.",
+      "The position also requires experience with Git. In the bachelor's project, our team uses Git and GitHub with separate branches and pull requests, so I am used to reviewing and merging changes as part of a shared codebase. My other tools include GitHub and Visual Studio Code, and I also work with HTML and CSS. I have not yet worked with SQL, and I am motivated to learn it during the summer with guidance from your team.",
+      "Since 2024 I have worked part-time as a customer service representative at Fjordlys Telekom AS, handling around 40 telephone and chat enquiries from private customers per shift. Much of this work involves helping customers troubleshoot routers and networks, and I also train new colleagues in the customer system. This experience would be useful when taking part in customer visits at sites along the coast, where explaining technical matters clearly to customers is important.",
+      "Thank you for considering my application. I would welcome the opportunity to discuss how my experience with Python, Git and customer support could contribute to the work of your development team.\nKind regards\nEmma Haugen"
+    ],
+    "punkter": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Open by naming the Graduate Trainee – Supply Chain and Logistics programme at Nordhavn Shipping Group, and mention that you're a third-year logistics student at Høgskolen i Fjordvik, finishing your bachelor in 2027, which lines up with the August 2027 start.",
+      "Link your degree to their requirement for a bachelor's in logistics or a related field, and name a few courses that fit the three rotations: logistikkstyring, innkjøp, operasjonsanalyse and bedriftsøkonomi.",
+      "Write about your bachelor thesis on product placement in the warehouse of a local wholesaler, and connect it to the task of analysing stock levels and suggesting improvements to warehouse flows.",
+      "Describe your part-time job as a warehouse worker at Nordlys Distribusjon AS since 2023, with picking and packing. Add a concrete example of what you do there, since your CV only says \"Diverse andre oppgaver\".",
+      "Mention your practical warehouse skills from the CV, like stock control, stock counting and your forklift licence (T1 and T4), as a link to the warehousing rotation.",
+      "Point out that you speak fluent English, which is one of their requirements, and add that you also have basic German, which could be relevant for a company working across Northern Europe.",
+      "Bring up your Excel skills with pivot tables and charts as a tool you can use when you look at stock levels and data.",
+      "If you want to address SAP, keep it honest: say you haven't used it yet but are keen to learn it during the programme."
+    ]
+  }
+}

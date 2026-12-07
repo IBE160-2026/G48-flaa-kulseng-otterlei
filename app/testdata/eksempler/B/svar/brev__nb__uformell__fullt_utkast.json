@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg heter Sofie Lunde og søker på deltidsstillingen som regnskapsassistent hos Bjørk Regnskap AS. Jeg går andre år på bachelor i økonomi og administrasjon ved Høgskolen i Fjordvik og bor i Kristiansund. En 20 % stilling ved siden av studiene passer meg godt.",
+      "Dere ber om regnskapsforståelse, gjerne fra studier. Jeg har tatt emnene regnskap og skatt, finansregnskap og bedriftsøkonomi. Før det gikk jeg studiespesialisering med økonomifag på Nordmøre videregående skole. Jeg liker å få tall til å stemme, og det er mye av grunnen til at jeg søker hos dere.",
+      "Excel bruker jeg mye. Jeg har tatt emnet Excel for økonomer og jobber med pivottabeller, HVIS, FINN.RAD og diagrammer. Siden 2025 har jeg vært kasserer i Økonomistudentenes forening. Der fører jeg regnskapet i Excel, betaler regninger og holder oversikt over medlemskontingenten. Regnskapet legger jeg fram på årsmøtet. Det ligner på oppgavene dere beskriver, som å føre fakturaer og lage enkle oversikter.",
+      "Jeg har også jobbet deltid i Nærbutikken Solsiden siden 2023. Jeg gjør kasseoppgjør og teller kontanter når vi stenger, så jeg er vant til å sjekke at tallene går opp. Jeg bestiller varer, har ansvar for meieridisken og lærer opp nye deltidsansatte. Tripletex har jeg ikke brukt ennå, men jeg er motivert for å lære det.",
+      "Det hadde vært fint å få fortelle mer om meg selv i et intervju.\nMed vennlig hilsen\nSofie Lunde"
+    ],
+    "punkter": []
+  }
+}

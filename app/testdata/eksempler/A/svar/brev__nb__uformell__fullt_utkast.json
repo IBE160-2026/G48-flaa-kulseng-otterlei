@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg heter Emma og søker sommerjobben som junior utvikler hos Kystdata AS i Ålesund. Jeg studerer informatikk på tredje året ved Høgskolen i Fjordvik, og jeg vil gjerne bruke sommeren på ekte oppgaver sammen med utviklerteamet deres.",
+      "Python er det språket jeg har jobbet mest med. Jeg har hatt emner i programmering i Python, objektorientert programmering og systemutvikling. På egen hånd laget jeg i 2024 et budsjettverktøy i Python. Det leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib. Akkurat nå lager jeg en værvarsel-app i Python sammen med to andre i bachelorprosjektet. Appen henter værdata fra et åpent API og viser varselet i terminalen. Derfor synes jeg det virker spennende å videreutvikle interne verktøy hos dere.",
+      "I bachelorprosjektet bruker vi Git og GitHub hver dag. Vi jobber i egne brancher og samler koden med pull requests. Da har jeg lært hvordan man holder orden på kode når flere jobber i samme prosjekt. SQL har jeg ikke jobbet med ennå, men jeg er motivert for å lære det, siden dere henter ut data fra kundenes databaser.",
+      "Ved siden av studiene jobber jeg deltid i kundeservice hos Fjordlys Telekom AS. Der tar jeg telefon og chat fra privatkunder, rundt 40 henvendelser per vakt, og hjelper folk med å feilsøke ruter og nettverk. Jeg lærer også opp nye kolleger i kundesystemet. Fordi jeg er vant til å forklare tekniske ting til folk som ikke jobber med teknologi, gleder jeg meg til å være med på kundebesøk på anleggene langs kysten.",
+      "Jeg tar gjerne en prat om stillingen og om hva jeg kan bidra med i sommer. Takk for at du leste søknaden min.\nMed vennlig hilsen\nEmma Haugen"
+    ],
+    "punkter": []
+  }
+}

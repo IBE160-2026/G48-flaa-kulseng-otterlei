@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Open by saying you're applying for the summer job as a junior developer at Kystdata AS in Ålesund, and that you're a third-year computer science student at Høgskolen i Fjordvik.",
+      "Show your Python experience with real examples: your ongoing bachelor project, a weather app in Python that pulls data from an open API, and your own budget tool that reads CSV files and makes charts with matplotlib.",
+      "Tell them how you use Git and GitHub in the bachelor project, with your own branches and pull requests in a team of three. That matches their Git requirement directly.",
+      "Link the CSV work in your budget tool to the task of pulling and combining data, but be honest: you haven't used SQL yet. You can say you're keen to learn it during the summer.",
+      "Mention your customer service job at Fjordlys Telekom AS, where you handle around 40 calls and chats per shift and help customers troubleshoot routers and networks. That can show you're ready to meet customers on site visits.",
+      "Write that you train new colleagues in the customer system, as a concrete example of explaining technical things to others.",
+      "Say what draws you to working with real tasks alongside a development team and with a dedicated mentor, as described in the job ad."
+    ]
+  }
+}

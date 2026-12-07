@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "You could open by stating that you are applying for the summer position as a junior developer at Kystdata AS in Ålesund for summer 2027, and that you are a third-year student in the Bachelor's programme in Informatics at Høgskolen i Fjordvik (2024–2027).",
+      "You could address the requirement for Python experience by referring to your coursework in Python programming and object-oriented programming, as well as your own budgeting tool from 2024, which reads bank statements from CSV files and creates charts with matplotlib.",
+      "You could describe your ongoing bachelor project, a weather forecast app in Python developed by a team of three, which retrieves weather data from an open API, as relevant to the task of further developing internal tools written in Python.",
+      "You could address the requirement for Git experience by explaining that your bachelor project team uses Git and GitHub with separate branches and pull requests.",
+      "You could mention that working with data from CSV files and an open API in your projects has given you practice in retrieving and processing data, and that you are motivated to learn SQL in order to extract and compile data from the clients' databases.",
+      "You could connect the customer visits mentioned in the advertisement to your part-time position at Fjordlys Telekom AS since 2024, where you handle around 40 enquiries per shift by phone and chat and help customers troubleshoot routers and networks.",
+      "You could point out that you train new colleagues in the customer system at Fjordlys Telekom AS, which shows that you can explain technical systems to others and work closely with a team.",
+      "You could close by expressing interest in working with the development team and a dedicated supervisor for eight weeks, and in learning more about software for the fisheries and aquaculture industry."
+    ]
+  }
+}

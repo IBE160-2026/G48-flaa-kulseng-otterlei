@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker herved på stillingen som regnskapsassistent i 20 % deltid hos Bjørk Regnskap AS i Kristiansund. Jeg studerer økonomi og administrasjon ved Høgskolen i Fjordvik og går nå andre år av bachelorgraden. Jeg bor i Kristiansund, og en deltidsstilling ved siden av studiene passer godt med studieløpet mitt.",
+      "Dere ønsker søkere med regnskapsforståelse, gjerne fra studier. Gjennom bacheloren har jeg tatt emnene regnskap og skatt, finansregnskap og bedriftsøkonomi. Siden 2025 har jeg vært kasserer i Økonomistudentenes forening, der jeg fører foreningens regnskap, betaler regninger og holder oversikt over medlemskontingenten. Regnskapet legger jeg fram på årsmøtet. Dette har gitt meg praktisk erfaring med å føre bilag og holde orden på inn- og utbetalinger, noe som er relevant for arbeidsoppgavene hos dere.",
+      "Stillingen krever også god kjennskap til Excel. Jeg har tatt emnet Excel for økonomer og bruker pivottabeller, HVIS, FINN.RAD og diagrammer. Foreningsregnskapet fører jeg i Excel, og jeg vil kunne bruke denne kunnskapen når dere skal lage enkle oversikter og rapporter til kundene. Jeg har ikke brukt Tripletex, men jeg er motivert for å lære programmet.",
+      "Siden 2023 har jeg arbeidet som butikkmedarbeider i 40 % stilling hos Nærbutikken Solsiden. Der har jeg ansvar for kasseoppgjør og telling av kontanter ved stenging, noe som krever at tallene stemmer hver dag. Jeg bestiller varer, har ansvar for meieridisken og lærer opp nye deltidsansatte. Arbeidet har gitt meg erfaring med å kombinere jobb og studier over flere år.",
+      "Jeg vil gjerne fortelle mer om bakgrunnen min i et intervju, og jeg kan starte i februar 2027 slik dere ønsker.\nMed vennlig hilsen\nSofie Lunde"
+    ],
+    "punkter": []
+  }
+}

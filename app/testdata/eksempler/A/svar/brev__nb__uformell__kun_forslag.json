@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Fortell at du søker sommerjobben som junior utvikler hos Kystdata AS, og at du er tredjeårsstudent i informatikk ved Høgskolen i Fjordvik.",
+      "Vis at du har erfaring med Python. Nevn budsjettverktøyet ditt som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib.",
+      "Skriv om bachelorprosjektet, der dere er tre som lager en værvarsel-app i Python. Den henter værdata fra et åpent API, og det passer godt med oppgaven om å hente ut og sammenstille data.",
+      "Svar på kravet om Git med noe konkret. I bachelorprosjektet bruker du Git og GitHub med egne brancher og pull requests.",
+      "Annonsen nevner kundebesøk på anlegg langs kysten. Her kan du vise til jobben i Fjordlys Telekom AS, der du svarer på rundt 40 henvendelser per vakt og hjelper kunder med å feilsøke ruter og nettverk.",
+      "Fortell at du lærer opp nye kolleger i kundesystemet. Det viser at du kan forklare ting til andre og samarbeide med et team.",
+      "Vil du nevne SQL, kan du skrive at du er motivert for å lære det i jobben med kundenes databaser.",
+      "Avslutt kort med hvorfor åtte uker med ekte oppgaver og en fast veileder frister deg."
+    ]
+  }
+}

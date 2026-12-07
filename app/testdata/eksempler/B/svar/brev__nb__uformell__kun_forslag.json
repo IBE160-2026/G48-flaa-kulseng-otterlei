@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Fortell kort hvem du er: andreårsstudent i økonomi og administrasjon ved Høgskolen i Fjordvik, bosatt i Kristiansund, og at en 20 % stilling hos Bjørk Regnskap passer fint ved siden av studiene.",
+      "Vis regnskapsforståelsen din med emnene du har tatt, som regnskap og skatt, finansregnskap og bedriftsøkonomi. Det treffer kravet om regnskapsforståelse fra studier.",
+      "Skriv om vervet som kasserer i Økonomistudentenes forening, der du fører regnskapet i Excel og legger det fram på årsmøtet. Det er et konkret eksempel på regnskapsarbeid for et lag, som er noe av det Bjørk Regnskap jobber med.",
+      "Bruk Excel-ferdighetene dine som eksempel på kravet om god Excel-kjennskap. Nevn gjerne pivottabeller, HVIS, FINN.RAD og diagrammer, og knytt dem til oppgaven med å lage enkle oversikter og rapporter til kundene.",
+      "Fortell om kasseoppgjør og telling av kontanter ved stenging i Nærbutikken Solsiden. Det viser at du er vant til å få tall til å stemme, noe som ligner på å avstemme bankkontoer.",
+      "Nevn at du har jobbet i butikk siden 2023 og lærer opp nye deltidsansatte. Det viser at du kan kombinere jobb og studier over tid.",
+      "Du har ikke brukt Tripletex, så ikke skriv at du kan det. Du kan heller skrive at du er motivert for å lære Tripletex, gjerne i samme setning som du nevner at du har ført regnskap i Excel.",
+      "Avslutt kort og personlig, i tråd med den uformelle tonen i annonsen. Nevn at oppstart i februar 2027 passer for deg, hvis det stemmer."
+    ]
+  }
+}

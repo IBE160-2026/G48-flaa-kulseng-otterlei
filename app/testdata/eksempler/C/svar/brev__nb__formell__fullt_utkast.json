@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker herved på stillingen som Graduate Trainee innen Supply Chain and Logistics hos Nordhavn Shipping Group i Bergen. Jeg er tredjeårsstudent i logistikk ved Høgskolen i Fjordvik og fullfører bachelorgraden i 2027, samme år som programmet starter. Etter bacheloren ønsker jeg å arbeide med forsyningskjeder, og et program med rotasjoner innen lager, transportplanlegging og innkjøp passer godt med det jeg har studert og arbeidet med.",
+      "Annonsen etterspør en bachelorgrad i logistikk, økonomi eller et beslektet fagfelt. Gjennom studiet har jeg hatt emner i logistikkstyring, innkjøp, operasjonsanalyse og bedriftsøkonomi. Bacheloroppgaven min handler om plassering av varer på lageret hos en lokal grossist. Arbeidet med oppgaven har gitt meg innsikt i hvordan lagerflyt kan organiseres, noe som er relevant for oppgaven med å analysere lagerbeholdning og foreslå forbedringer i vareflyten.",
+      "Siden 2023 har jeg arbeidet deltid som lagermedarbeider hos Nordlys Distribusjon AS ved siden av studiene, med plukk og pakk. Jeg har også erfaring med lagerstyring og varetelling, og jeg har truckførerbevis for klassene T1 og T4. Til analysearbeid bruker jeg Excel, blant annet pivottabeller og diagrammer. Jeg har foreløpig ikke arbeidet med SAP, men jeg er motivert for å lære systemet i løpet av programmet.",
+      "Annonsen stiller krav om flytende engelsk skriftlig og muntlig. Jeg behersker engelsk flytende, i tillegg til norsk som morsmål og grunnleggende tysk. Ved siden av studier og arbeid er jeg trener for et guttelag i fotball, der jeg har ansvar for å planlegge og gjennomføre treninger.",
+      "Jeg vil gjerne utdype erfaringen min fra lager og studier i et intervju, og jeg takker for at dere vurderer søknaden min.\nMed vennlig hilsen\nJonas Eide"
+    ],
+    "punkter": []
+  }
+}

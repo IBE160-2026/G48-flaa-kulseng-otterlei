@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI am writing to apply for the Graduate Trainee position in Supply Chain and Logistics at Nordhavn Shipping Group in Bergen. I am a third-year student in the Bachelor's programme in logistics at Høgskolen i Fjordvik, which I expect to complete in 2027, in time for the programme start in August 2027. I am interested in how goods move from factory to customer, and I would like to work with supply chains after my degree.",
+      "My studies match the degree requirement in your advertisement. My courses include logistics management, procurement, operations analysis and business economics, which relate directly to the three rotations in warehousing, transport planning and procurement. In my bachelor's thesis, I am examining the placement of goods in the warehouse of a local wholesaler. This work is closely linked to your task of analysing stock levels and suggesting improvements to warehouse flows.",
+      "Since 2023, I have worked part-time as a warehouse assistant at Nordlys Distribusjon AS alongside my studies, where my tasks include picking and packing. I also hold forklift licences in the T1 and T4 classes and have experience with inventory management and stock counting. In addition, I use Excel for pivot tables and charts, which I would apply when working with stock data. In summer 2022, I worked as a seasonal worker at Romsdal Hagesenter, where I assisted customers and restocked goods.",
+      "Your advertisement asks for fluent written and spoken English, and English is a language I speak fluently. Norwegian is my native language, and I also have basic German. I have not yet worked with SAP, but I am motivated to learn it, and I would welcome the opportunity to do so during the programme with the support of a mentor.",
+      "Thank you for considering my application. I would appreciate the opportunity to discuss how my studies and warehouse experience could fit into your graduate programme.\nKind regards\nJonas Eide"
+    ],
+    "punkter": []
+  }
+}

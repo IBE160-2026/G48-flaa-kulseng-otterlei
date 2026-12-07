@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI am writing to apply for the part-time position as Accounting Assistant (20 %) at Bjørk Regnskap AS in Kristiansund. I am currently in the second year of a Bachelor's degree in Business Administration and Economics at Høgskolen i Fjordvik, and I live in Kristiansund, which would allow me to combine the position with my studies from February 2027.",
+      "Your advertisement asks for an understanding of accounting, preferably from studies. Through my degree I have completed courses in accounting and tax, business economics, financial accounting and Excel for economists. Before that, I completed the general studies programme with economics subjects at Nordmøre videregående skole.",
+      "The advertisement also requires good knowledge of Excel. Since 2025 I have served as treasurer of the Economics Students' Association, where I keep the association's accounts in Excel and present them at the annual general meeting. In this role I also pay invoices and keep track of membership fees. In my work with Excel I use pivot tables, the IF and VLOOKUP functions, and charts, which I believe is relevant to preparing simple overviews and reports for your clients.",
+      "Since 2023 I have worked part-time (40 %) as a shop assistant at Nærbutikken Solsiden. My tasks include working the till, cashing up and counting cash at closing, ordering goods and being responsible for the dairy counter. I also train new part-time employees. This work has given me experience in making sure figures match at the end of each day, which relates to the monthly bank reconciliations described in the advertisement. I have not yet worked with Tripletex, but I am motivated to learn it.",
+      "Thank you for considering my application. I would welcome the opportunity to discuss how my studies and my experience as treasurer could be of use to Bjørk Regnskap AS.\nKind regards\nSofie Lunde"
+    ],
+    "punkter": []
+  }
+}

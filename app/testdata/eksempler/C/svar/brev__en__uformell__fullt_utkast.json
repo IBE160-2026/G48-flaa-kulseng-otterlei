@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI'd like to apply for the Graduate Trainee position in Supply Chain and Logistics at Nordhavn Shipping Group. I'm a third-year logistics student at Høgskolen i Fjordvik, and I'll finish my bachelor's degree in 2027. I'm interested in how goods get from the factory to the customer, and your programme, with rotations in warehousing, transport planning and procurement, covers exactly that path.",
+      "My degree gives me a base for all three rotations. I've taken courses in logistics management, procurement, operations analysis and business economics. For my bachelor's thesis, I'm looking at how goods are placed in the warehouse of a local wholesaler. That ties in directly with the task of analysing stock levels and suggesting improvements to warehouse flows.",
+      "I also know warehouse work from the floor. Since 2023 I've worked part-time as a warehouse worker at Nordlys Distribusjon AS, alongside my studies. There I do picking and packing, and I've worked with inventory management and stock counts. I hold forklift licences (T1 and T4). In Excel, I use pivot tables and charts, which I'd expect to be useful when working with stock data.",
+      "You ask for fluent English, written and spoken. English is fluent for me, Norwegian is my native language, and I have basic German. I haven't worked with SAP yet, but I'm motivated to learn it, and the mentor and rotations in your programme seem like a good place to do that. Outside work and studies, I coach a boys' football team.",
+      "I'd be glad to tell you more about my thesis and my warehouse experience in an interview. Thanks for taking the time to read my application.\nKind regards\nJonas Eide"
+    ],
+    "punkter": []
+  }
+}
