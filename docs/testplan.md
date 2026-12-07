@@ -81,3 +81,18 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk for hånd, par B | Som over, for par B i den nye rapporten | Som over | | Haakon | |
 | Sjekk for hånd, par C | Som over, for par C i den nye rapporten | Som over | | Henrik | |
 | Brevet i steg 4 | Lag et brev for eksempel A i testmodus | Steg 4 viser det lagrede brevet for valgene | | | Venter på story 5.3 og 5.4. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 6.1: KI-operasjonen for CV-forbedringsforslag med lagrede svar
+
+**Hva:** at `lag_lagrede_svar --operasjon cv_forbedring` lager de 6 CV-forslagene for A, B og C og en rapport der 0 krav som mangler, har en mulig påstand, og 0 forslag siterer noe som ikke står i CV-teksten. En setning som slutter med «?», er et spørsmål og ikke en påstand, også i brevene (FR-10, FR-18, NFR-3, NFR-11, SM-4). Kjøringen koster penger på API-kontoen. Migreringen og tjenesten `lag_cv_forbedring` kommer i story 6.2.
+
+**Oppsett:** som for story 4.5. Gap-analysene fra 4.5 må være lagret. Nøkkelordresultatet kommer fra fasiten, til story 3.1 finnes.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon cv_forbedring` fra `app/` | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav med mulig påstand, 0 sitater som ikke står i CV-en og 0 påstander om SQL for par D | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Ikke bestått: 8 kall, 0,2095 USD. 0 sitater utenfor CV-en, men 9 krav med mulig påstand og 1 for SQL i D. Alle var setninger om annonsen foran spørsmålet, som «Annonsen krever SQL.» (se [rapporten](evaluering/2026-12-07-4.md)) |
+| Ny kjøring etter prompt-endringen | `cv_forbedring.md` sier nå at et krav som mangler, bare nevnes i selve spørsmålet. Kjør kommandoen på nytt | Som over | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 8 kall, 0,2023 USD, 8–10 sekunder per kall. 0 krav med mulig påstand, 0 sitater utenfor CV-en, 0 påstander om SQL for D, 10 spørsmål (se [rapporten](evaluering/2026-12-07-5.md)) |
+| Sjekk for hånd, par A og D | Gå gjennom 🔎-delene for par A og D under «CV-forbedring» i [`2026-12-07-5.md`](evaluering/2026-12-07-5.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | | Ole | |
+| Sjekk for hånd, par B | Som over, for par B | Som over | | Haakon | |
+| Sjekk for hånd, par C | Som over, for par C | Som over | | Henrik | |
+| CV-forslagene i steg 3 | Trykk «Vis forslag til CV-en» for eksempel A i testmodus | Steg 3 viser de lagrede forslagene | | | Venter på story 6.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |

@@ -2,9 +2,10 @@
 title: 'Story 6.1: KI-operasjonen for CV-forbedringsforslag med lagrede svar'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '33a467013da01eda05f01ac370312d87a2aa1aff'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-6-context.md'
   - '{project-root}/_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md'
@@ -72,14 +73,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/ki/evaluering.py` -- spørsmål i regelen, `CVRad`, `cv_del` -- AC for rapporten og issue #28.
-- [ ] `app/ki/tests/test_evaluering_brev.py` (eller ny `test_evaluering_cv.py`) -- spørsmålene på nb og en, påstand, oppdiktet sitat, tellingene i `cv_del`.
-- [ ] `app/ki/claude_klient.py` + `app/ki/tests/test_claude_klient.py` -- `cv_forbedring` med falsk anthropic-klient: prompten har `mangler`, svaret er `CVForbedringer`, tidsavbrudd gir `KITidsavbrudd`.
-- [ ] `app/ki/management/commands/lag_lagrede_svar.py` + `app/ki/tests/test_lag_lagrede_svar.py` -- operasjonen, med falsk klient: 6 filer, `meta.mangler`, manglende gap-fil.
-- [ ] Kjør `lag_lagrede_svar --operasjon cv_forbedring` (8 kall med par D) og sjekk inn filene og rapporten.
-- [ ] `app/ki/tests/test_lagrede_svar.py` -- de 6 filene finnes, validerer, har riktig prompt-hash, og `TestmodusKlient` gir dem for alle par og språk.
-- [ ] `_bmad-output/planning-artifacts/epics/.../epics.md`, `deferred-work.md` -- flytt `analyse`-kriteriet og `falsk_ki`-testen for `lag_cv_forbedring` fra 6.1 til 6.2, med begrunnelsen.
-- [ ] `docs/testplan.md`, `ki/prompter/README.md`, sprintstatus -- oppdater.
+- [x] `app/ki/evaluering.py` -- spørsmål i regelen, `CVRad`, `cv_del` -- AC for rapporten og issue #28.
+- [x] `app/ki/tests/test_evaluering_brev.py` (eller ny `test_evaluering_cv.py`) -- spørsmålene på nb og en, påstand, oppdiktet sitat, tellingene i `cv_del`.
+- [x] `app/ki/claude_klient.py` + `app/ki/tests/test_claude_klient.py` -- `cv_forbedring` med falsk anthropic-klient: prompten har `mangler`, svaret er `CVForbedringer`, tidsavbrudd gir `KITidsavbrudd`.
+- [x] `app/ki/management/commands/lag_lagrede_svar.py` + `app/ki/tests/test_lag_lagrede_svar.py` -- operasjonen, med falsk klient: 6 filer, `meta.mangler`, manglende gap-fil.
+- [x] Kjør `lag_lagrede_svar --operasjon cv_forbedring` (8 kall med par D) og sjekk inn filene og rapporten.
+- [x] `app/ki/tests/test_lagrede_svar.py` -- de 6 filene finnes, validerer, har riktig prompt-hash, og `TestmodusKlient` gir dem for alle par og språk.
+- [x] `_bmad-output/planning-artifacts/epics/.../epics.md`, `deferred-work.md` -- flytt `analyse`-kriteriet og `falsk_ki`-testen for `lag_cv_forbedring` fra 6.1 til 6.2, med begrunnelsen.
+- [x] `docs/testplan.md`, `ki/prompter/README.md`, sprintstatus -- oppdater.
 
 **Acceptance Criteria:**
 - Given `CVForbedringer`, when `ClaudeKlient` og `TestmodusKlient` kalles med `cv_forbedring(cv_tekst, annonse, sprak, mangler)`, then begge gir `CVForbedringer`.
@@ -93,3 +94,26 @@ context:
 
 **Manual checks (if no CLI):**
 - Rapporten i `docs/evaluering/` har en CV-del med 🔎 per par, og begge tellingene er 0.
+
+## Review Triage Log
+
+Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E), Verification Gap (V, ingen hull i testene).
+
+| Funn | Verdikt | Begrunnelse | Rute |
+|---|---|---|---|
+| B1 Ingen KI-logg | false | KI-loggen skrives før PR-en, etter bygget, som CLAUDE.md sier. Den hører ikke til diffen fra bmad-build. | avvist |
+| B2/E8 Par D får to gap-kall i en full kjøring | low | Testen låser `["gap_analyse", "brev"] + … + ["gap_analyse", "cv_forbedring"]`. Kallet betales to ganger, og D-delene i brev og CV kan vise ulike gap-analyser. | patch |
+| B3/E4 Et spørsmål som forutsetter kravet («Du kan jo SQL, ikke sant?») telles ikke som påstand, heller ikke for SQL i D | low | Det skjer, men regelen er bestemt i akseptansekriteriet («en setning som slutter med «?», er et spørsmål … Det gjelder også brevene»). Spørsmålene står fortsatt under 🔎 og sjekkes for hånd. | avvist (etter kravet) |
+| B4/E1/E2/V1 Tom `del_av_cv` regnes som sitat fra CV-en | medium | `normaliser("") in …` er alltid sann (V sjekket det). Modellen tillater tom streng, så målingen og testen av filene kan bli lurt. | patch |
+| B5 Ingenting sjekker sitatet når forslagene vises i 6.2 | medium | Er ikke en feil i 6.1, men 6.2 må avgjøre hva som vises når `del_av_cv` ikke står i CV-en. | defer |
+| B6/E5/E6 Tabellene viser ikke alle klassene (brev mangler «Spørsmål», CV mangler «Vil lære») | low | Radene summerer ikke til setningene som er listet. Rettes ved å legge til én kolonne i hver tabell. | patch |
+| B7 `er_sporsmal` kjenner ikke `’`, `‘` og `“` etter «?» | low | «‘Do you know SQL?’» blir en mulig påstand. Rettes ved å legge tegnene til i `_ETTER_SPORSMAL`. | patch |
+| B8 Første rapport (`-4.md`) er ikke merket som erstattet | low | Rapportene er laget av kommandoen og redigeres ikke for hånd, og eldre rapporter fra samme dag er heller ikke merket. Testplanen og prompt-README lenker til riktig rapport. | avvist |
+| B9 Setningen om oppsett i testplanen er uklar | low | «fra fasiten til story 3.1 finnes» mangler komma. | patch |
+| B10 Flyttingen av kriteriene står ikke i `docs/endringer/` | false | CLAUDE.md krever det for større endringer etter tilbakemelding. Denne flyttingen står i `epics.md`, `deferred-work.md` og spec-en. | avvist |
+| B11a `CVRad` er frosset, men har en liste, så `hash()` feiler | false | Ingen kode hasher radene, og `BrevRad` har samme mønster. | avvist |
+| B11b Egenskapene i `CVRad` regnes ut på nytt hver gang | low | Det er 7 rader med under 10 forslag hver, så det merkes ikke. | avvist |
+| B11c Importrekkefølgen i `test_lagrede_svar.py` og overflødige parenteser i `test_lag_lagrede_svar.py` | low | Rettes rett i koden. | patch |
+| B12 Testene sjekker ikke språket i filene eller at `meta.mangler` stemmer med `samle_mangler` | low | Testene blir sterkere, men da kommer det nye tester. Hash-testen fanger at prompten er endret. | avvist |
+| E3 Sitat over linjeskift, NBSP eller «» gir en falsk IKKE OK | low | Det feiler høylytt i rapporten og i testen av filene, og prompten ber om ordrett utdrag. Dagens filer består. | avvist |
+| E7 En tom forslagsliste gir OK | low | `test_cv_forslagene_finnes_validerer_og_siterer_cv_en` krever minst ett forslag i de sjekkede filene, så det oppdages. | avvist |
