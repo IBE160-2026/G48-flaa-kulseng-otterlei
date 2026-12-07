@@ -1,4 +1,4 @@
-"""Innstillingene til appen (FR-9, NFR-1, NFR-3, AD-9, AD-11, AD-14, AD-19).
+"""Innstillingene til appen (FR-9, FR-13, NFR-1, NFR-3, AD-9, AD-10, AD-11, AD-14, AD-19).
 
 Dette er det eneste stedet som leser miljøvariabler (AD-14). De leses fra
 app/.env med python-dotenv. Variabler som allerede finnes i miljøet,
@@ -108,6 +108,8 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    # Rett etter meldingene: melding om utløpt økt (FR-13, UX-DR34)
+    "kjerne.mellomvare.UtloptOktMellomvare",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Sist, så den får Dekrypteringsfeil først (AD-9)
     "kjerne.mellomvare.DekrypteringsfeilMellomvare",
@@ -158,6 +160,17 @@ AUTH_PASSWORD_VALIDATORS = [
         "OPTIONS": {"min_length": PASSORD_MIN},
     },
 ]
+
+# Innlogging (FR-13, FR-14, AD-10). Sider med brukerdata sender til Logg inn.
+# Etter innlogging går brukeren til Min konto. Story 2.2 endrer det til `/`.
+LOGIN_URL = "kontoer:logg_inn"
+LOGIN_REDIRECT_URL = "kontoer:min_konto"
+LOGOUT_REDIRECT_URL = "kontoer:logg_inn"
+
+# Standardverdiene, satt med vilje: kjerne.mellomvare.UtloptOktMellomvare
+# regner med at økter ligger i databasen og meldinger i en kake først.
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+MESSAGE_STORAGE = "django.contrib.messages.storage.fallback.FallbackStorage"
 
 
 # Språk og tid (AD-14, NFR-8)
