@@ -31,3 +31,26 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | Fokus til feiloppsummeringen | Send et skjema med feil | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+
+## Story 4.4: Claude-klient og prompt for gap-analysen
+
+**Hva:** at `ClaudeKlient` gir riktig gap-analyse for eksempelpar A i KI-modus (FR-5, AD-17). Prøven koster penger på API-kontoen, omtrent 0,3–0,8 kr per kall (anslaget i AD-4).
+
+**Oppsett:** `app/.env` har en ekte `ANTHROPIC_API_KEY` og `TESTMODUS=false`. Steg 3 finnes ikke før story 4.2, så prøven kjøres fra kommandolinjen i `app/` med kommandoen under. CV-teksten leses fra `cv_kilde.txt`, fordi `les_cv` kommer i story 2.1. Par A har én kolonne, så teksten er den samme.
+
+```sh
+python manage.py shell -c "
+from pathlib import Path
+from ki.claude_klient import ClaudeKlient
+mappe = Path('testdata/eksempler/A')
+cv = (mappe / 'cv_kilde.txt').read_text(encoding='utf-8')
+annonse = (mappe / 'annonse.txt').read_text(encoding='utf-8')
+for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
+    print(krav.status, '|', krav.krav, '|', krav.begrunnelse)
+"
+```
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Gap-analyse for par A | Kjør kommandoen over | «SQL» og «Førerkort klasse B» har status `mangler`, og «Python» og «Git» har `matcher` med et sitat fra CV-en. Ingen feilmelding | | | ikke kjørt |
+| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 4.2 |
