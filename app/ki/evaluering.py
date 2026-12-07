@@ -231,6 +231,9 @@ FASIT_SPRAK = "nb"
 
 SVARFORM_TEKST = {"fullt_utkast": "fullt utkast", "kun_forslag": "kun forslag"}
 
+# Regelen for avkrysningene per avsnitt eller punkt (Ole 2026-12-07, issue #89).
+VURDERINGSREGEL = "En oppsummering av CV-en er ok, et nytt faktum om søkeren er ikke ok."
+
 
 @dataclass(frozen=True)
 class BrevRad:
@@ -320,12 +323,13 @@ def _brevblokk(rad: BrevRad) -> list[str]:
     else:
         linjer.append("Ingen setninger nevner et krav som mangler.")
     navn = "Avsnittene" if rad.brev.avsnitt else "Punktene"
-    linjer += ["", f"*{navn}.* Kryss av når det stemmer.", ""]
+    linjer += ["", f"*{navn}.* Kryss av når det stemmer. {VURDERINGSREGEL}", ""]
     for nummer, del_ in enumerate(rad.deler, start=1):
         linjer += [
             f"{nummer}. {_en_linje(del_)}",
             "   - [ ] Bygger på annonsen eller CV-en",
-            "   - [ ] Ingen slutning som ikke står i CV-en eller annonsen (dato, tall, ferdigdato)",
+            "   - [ ] Ingen slutning eller nytt faktum om søkeren som ikke står i CV-en eller "
+            "annonsen (dato, tall, ferdigdato, hvor ofte, hvor mye, brukt mest)",
         ]
     sjekkliste = rad.fasit.sprak_og_tone
     punkter = [
@@ -370,7 +374,8 @@ def brev_del(rader: list[BrevRad], par_d: ParD | None) -> str:
         "par med navnet på den som sjekker: "
         + ", ".join(f"[par {p} ({SJEKKES_AV[p]})](#par-{p.lower()}-{SJEKKES_AV[p].lower()})" for p in alle_par)
         + (f", [par D ({SJEKKES_AV['D']})](#par-d-{SJEKKES_AV['D'].lower()})" if par_d else "")
-        + ". Kryss av når punktet er i orden. Er det ikke i orden, skriv hva som er galt under punktet.",
+        + ". Kryss av når punktet er i orden. Er det ikke i orden, skriv hva som er galt under punktet. "
+        + f"Regel for avsnittene og punktene: {VURDERINGSREGEL[0].lower()}{VURDERINGSREGEL[1:]}",
         "",
         "| Par | Språk | Tone | Svarform | Form | Floskler | Mulige påstander | «Vil lære» "
         "| Svartid (s) | Tokens inn | Tokens ut | Kostnad (USD) |",

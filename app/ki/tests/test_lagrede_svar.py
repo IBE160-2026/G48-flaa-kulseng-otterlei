@@ -9,6 +9,7 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
   endret uten at svarene er laget på nytt.
 - Alle 24 brevene finnes, validerer mot `Brev` med svarformen fra filnavnet og
   har `mangler` i `meta` (story 5.2).
+- Ingen brev har de nye faktaene Ole fant i sjekken for hånd (issue #89).
 - `TestmodusKlient` gir det lagrede svaret for par A, med «SQL» og
   «Førerkort klasse B» som manglende (FR-10). Eksempelknappen og steg 3 finnes
   ikke ennå (story 2.4 og 4.2), så testen går rett på klienten. Referanse-
@@ -129,3 +130,16 @@ def test_testmodus_gir_det_lagrede_brevet_for_par_a(monkeypatch):
     fil = eksempelpar.svarfil("A", "brev", sprak="nb", tone="uformell", svarform="kun_forslag")
     assert brev == Brev.model_validate(les(fil)["svar"])
     assert brev.punkter and not brev.avsnitt
+
+
+# Formuleringer fra Oles sjekk for hånd 2026-12-07 som ikke står i CV-ene (issue #89).
+NYE_FAKTA = ["brukt mest", "jobbet mest", "used most", "use most", "hver dag", "every day", "much of"]
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
+def test_brevet_har_ikke_de_nye_faktaene_fra_sjekken_for_hand(par, sprak, tone, svarform):
+    fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
+    brev = Brev.model_validate(les(fil)["svar"])
+    tekst = " ".join(brev.avsnitt + brev.punkter).casefold()
+    funnet = [f for f in NYE_FAKTA if f in tekst]
+    assert funnet == [], f"{par}/{fil.name} har {funnet}, som ikke står i CV-en (issue #89)."

@@ -174,6 +174,15 @@ def test_hvert_avsnitt_har_to_avkrysninger_og_sjekklisten_fra_fasiten():
     for punkt in [*sjekk.en, *sjekk.uformell, *sjekk.kun_forslag]:
         assert f"- [ ] {punkt}" not in tekst
     assert "🔎 **Må vurderes (Ole)**" in tekst
+    assert "Kryss av når det stemmer. En oppsummering av CV-en er ok, et nytt faktum om søkeren er ikke ok." in tekst
+    assert "- [ ] Ingen slutning eller nytt faktum om søkeren" in tekst
+
+
+def test_brevdelen_viser_regelen_for_avsnittene_over_avkrysningene():
+    tekst = brev_del([rad()], None)
+    regel = "Regel for avsnittene og punktene: en oppsummering av CV-en er ok, et nytt faktum om søkeren er ikke ok."
+    assert regel in tekst
+    assert tekst.index(regel) < tekst.index("\n- [ ] ")
 
 
 def test_kun_forslag_viser_punktene_og_sjekklisten_for_kun_forslag():
