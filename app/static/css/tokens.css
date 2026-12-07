@@ -1,0 +1,120 @@
+/*
+ * Designtokens fra DESIGN.md (UX-DR1, AD-15).
+ *
+ * Alle farger, typografiroller, hjørner og avstander i front matter i
+ * DESIGN.md, som CSS-variabler på :root. Navnene er på norsk med prefiksene
+ * --farge-, --skrift-, --hjorne- og --avstand-. Størrelser står i rem
+ * (16 piksler = 1rem), slik at brukerens egen skriftstørrelse følges.
+ *
+ * Mørk modus følger enheten. Hver farge har en -dark-variant på :root, som
+ * byttes inn under prefers-color-scheme: dark. Det finnes ingen bryter.
+ *
+ * tests/test_designtokens.py sjekker at verdiene er de samme som i DESIGN.md.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Farger, lys modus */
+  --farge-bakgrunn: #FFFFFF;
+  --farge-flate: #F6F8F8;
+  --farge-tekst: #1F2A2E;
+  --farge-tekst-dempet: #5E6B70;
+  --farge-kant: #DCE3E4;
+  --farge-feltkant: #7F8C8F;
+  --farge-aksent: #1F7A75;
+  --farge-pa-aksent: #FFFFFF;
+  --farge-matcher: #23784A;
+  --farge-matcher-bg: #E2F3EA;
+  --farge-mangler: #9A5800;
+  --farge-mangler-bg: #FCEFD9;
+  --farge-fare: #B3261E;
+  --farge-pa-fare: #FFFFFF;
+  --farge-info-bg: #E3F1F0;
+
+  /* Farger, mørk modus */
+  --farge-bakgrunn-dark: #121718;
+  --farge-flate-dark: #1B2224;
+  --farge-tekst-dark: #E4EBEC;
+  --farge-tekst-dempet-dark: #98A6AA;
+  --farge-kant-dark: #2C3639;
+  --farge-feltkant-dark: #66757A;
+  --farge-aksent-dark: #5CC2BB;
+  --farge-pa-aksent-dark: #0E1415;
+  --farge-matcher-dark: #6CC495;
+  --farge-matcher-bg-dark: #18322A;
+  --farge-mangler-dark: #E3A857;
+  --farge-mangler-bg-dark: #3A2B13;
+  --farge-fare-dark: #F2B8B5;
+  --farge-pa-fare-dark: #2A0E0C;
+  --farge-info-bg-dark: #16302E;
+
+  /* Typografi: systemskrift, ingen fontfiler */
+  --skrift-familie: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --skrift-overskrift-storrelse: 1.5rem;
+  --skrift-overskrift-vekt: 650;
+  --skrift-overskrift-linjehoyde: 1.25;
+  --skrift-overskrift-sperring: -0.01em;
+
+  --skrift-overskrift-liten-storrelse: 1.125rem;
+  --skrift-overskrift-liten-vekt: 650;
+  --skrift-overskrift-liten-linjehoyde: 1.3;
+
+  --skrift-brodtekst-storrelse: 1rem;
+  --skrift-brodtekst-vekt: 400;
+  --skrift-brodtekst-linjehoyde: 1.5;
+
+  --skrift-liten-storrelse: 0.875rem;
+  --skrift-liten-vekt: 400;
+  --skrift-liten-linjehoyde: 1.45;
+
+  --skrift-etikett-storrelse: 0.875rem;
+  --skrift-etikett-vekt: 600;
+  --skrift-etikett-linjehoyde: 1.4;
+
+  --skrift-merke-storrelse: 0.75rem;
+  --skrift-merke-vekt: 600;
+  --skrift-merke-linjehoyde: 1.3;
+
+  --skrift-brev-storrelse: 1rem;
+  --skrift-brev-vekt: 400;
+  --skrift-brev-linjehoyde: 1.65;
+
+  /* Hjørner */
+  --hjorne-liten: 0.375rem;
+  --hjorne: 0.625rem;
+  --hjorne-full: 624.9375rem;
+
+  /* Avstander: 4-basert skala */
+  --avstand-1: 0.25rem;
+  --avstand-2: 0.5rem;
+  --avstand-3: 0.75rem;
+  --avstand-4: 1rem;
+  --avstand-5: 1.5rem;
+  --avstand-6: 2rem;
+  --avstand-7: 3rem;
+  --avstand-innhold-maks: 45rem;
+  --avstand-marg-mobil: 1rem;
+  --avstand-marg-pc: 1.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --farge-bakgrunn: var(--farge-bakgrunn-dark);
+    --farge-flate: var(--farge-flate-dark);
+    --farge-tekst: var(--farge-tekst-dark);
+    --farge-tekst-dempet: var(--farge-tekst-dempet-dark);
+    --farge-kant: var(--farge-kant-dark);
+    --farge-feltkant: var(--farge-feltkant-dark);
+    --farge-aksent: var(--farge-aksent-dark);
+    --farge-pa-aksent: var(--farge-pa-aksent-dark);
+    --farge-matcher: var(--farge-matcher-dark);
+    --farge-matcher-bg: var(--farge-matcher-bg-dark);
+    --farge-mangler: var(--farge-mangler-dark);
+    --farge-mangler-bg: var(--farge-mangler-bg-dark);
+    --farge-fare: var(--farge-fare-dark);
+    --farge-pa-fare: var(--farge-pa-fare-dark);
+    --farge-info-bg: var(--farge-info-bg-dark);
+  }
+}
