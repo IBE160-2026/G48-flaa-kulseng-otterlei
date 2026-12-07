@@ -2,9 +2,10 @@
 title: 'Story 3.1: Finne og matche nøkkelord i kode'
 type: 'feature'
 created: '2026-12-07'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '6aa602ff51da536e4e71d89253a8b7b6b39ebc09'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
 ---
@@ -70,11 +71,11 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/nokkelord/treff.py` -- ny modul med `finn_nokkelord`, `match` og innlesingen av ordlisten -- AD-7.
-- [ ] `app/nokkelord/__init__.py` -- re-eksporter de to funksjonene og oppdater docstringen.
-- [ ] `app/nokkelord/tests/test_treff.py` -- én test per rad i matrisen, pluss: samme inndata gir like utdata og sortert rekkefølge, ingen skrivemåte står under to nøkkelord, NFC (sammensatt og dekomponert «ø»), typografisk apostrof («driver’s licence»), duplikater i `match`.
-- [ ] `_bmad-output/implementation-artifacts/deferred-work.md` og issue #98 -- testen mot fasiten venter på #84.
-- [ ] `README.md` -- nevn `treff.py` i linjen om `nokkelord/`.
+- [x] `app/nokkelord/treff.py` -- ny modul med `finn_nokkelord`, `match` og innlesingen av ordlisten -- AD-7.
+- [x] `app/nokkelord/__init__.py` -- re-eksporter de to funksjonene og oppdater docstringen.
+- [x] `app/nokkelord/tests/test_treff.py` -- én test per rad i matrisen, pluss: samme inndata gir like utdata og sortert rekkefølge, ingen skrivemåte står under to nøkkelord, NFC (sammensatt og dekomponert «ø»), typografisk apostrof («driver’s licence»), duplikater i `match`.
+- [x] `_bmad-output/implementation-artifacts/deferred-work.md` og issue #98 -- testen mot fasiten venter på #84.
+- [x] `README.md` -- nevn `treff.py` i linjen om `nokkelord/`.
 
 **Acceptance Criteria:**
 - Given `nokkelord/`, when `test_arkitektur.py` kjører, then importerer ingen fil Django.
@@ -86,7 +87,7 @@ Valg Claude tok, som Ole kan endre ved godkjenningen:
 - **Ønskede nøkkelord er alltid med,** også når de ikke står i annonsen («tar med de ønskede nøkkelordene»). De konkurrerer ikke i regelen om lengste treff, så et ønsket «SQL Server» fjerner ikke SQL fra ordlisten.
 - Ønskede nøkkelord får mellomrom først og sist fjernet, og tomme og duplikater fjernes uansett store og små bokstaver, selv om skjemaet i 3.2 også gjør det.
 - `match` hopper over et nøkkelord med samme grunnform som et tidligere (casefold), så `andel` ikke telles dobbelt.
-- Tekst og skrivemåter NFC-normaliseres, og `’` og `‘` leses som `'`. Tegnene byttes ett for ett, så posisjonene i teksten endres ikke.
+- Tekst og skrivemåter NFKC-normaliseres (ligaturer som «ﬁ» fra PDF blir vanlige bokstaver), og `’`, `‘`, `ʼ`, `´` og `` ` `` leses som `'`. Endret fra NFC etter gjennomgang 1 (E1, E2).
 - `andel` avrundes ikke. Testene bruker `pytest.approx(..., abs=0.001)`.
 
 ## Verification
@@ -97,6 +98,40 @@ Valg Claude tok, som Ole kan endre ved godkjenningen:
 
 ## Implementation Notes
 
+- Bygget direkte i økten fra spec-en (ingen underagent), fordi all konteksten allerede var lastet.
+- `nokkelord/treff.py`: `ordliste()` med `functools.cache`, `_monster` med `lru_cache(maxsize=1024)`, siden ønskede nøkkelord kommer fra brukeren. `finn_nokkelord` gir kopier (`model_copy(deep=True)`), så den bufrede ordlisten ikke kan endres av den som kaller.
+- `match` hopper også over et nøkkelord med tom grunnform.
+- `test_treff.py` hadde 31 testfunksjoner (33 tester med parametriseringen) før gjennomgangen. Tre mutasjoner (`\b` i stedet for oppslagene, ingen regel om lengste treff, ingen `skiller_store_og_sma`) ga hver 2–3 feilende tester.
+- `pytest` fra `app/`: 321 består. `manage.py check` og `makemigrations --check` gir ingen funn.
+- Issue #98 har fått en kommentar om fasit-testen som venter på #84.
+- Etter gjennomgang 1: NFKC i stedet for NFC i `_rens`, og apostrofene byttes før NFKC, fordi NFKC gjør `´` om til mellomrom og aksent. Grunnformen til et ønsket nøkkelord får ett mellomrom mellom ordene. Nye og rettede tester (NFD med «å», ligaturer, fem apostrofer, tom grunnform og tomme synonymer, casefold i `funnet`, to synonymer for samme ønskede ord). `test_treff.py` har nå 42 tester med parametriseringen.
+- Den ferdige koden er kjørt mot A, B, C og D med `les_cv()` (et skript i økten, ikke sjekket inn): alle fire stemmer med `nokkelord` i fasiten.
+- `pytest` fra `app/` etter gjennomgangen: 330 består.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E), Verification Gap (V).
+
+| Funn | Verdikt | Begrunnelse | Rute |
+|---|---|---|---|
+| B1 Sprintstatusen sier `in-progress` mens spec-en sier `in-review` | false | Steg 5 i bmad-build setter storyen til `review` før commit. | avvist |
+| B2 KI-logginnlegget er ikke fylt ut | false | KI-loggen fylles ut etter bygget og før PR-en, som CLAUDE.md sier. Vurderingene skal komme fra Ole. | avvist |
+| B3 Ønsket «C» gir treff på «C#» og «C++» i CV-en | low | Stemmer, fordi `(?!\w)` slipper `#` og `+` gjennom. Men grensen er bestemt i AD-7 og i den låste delen av spec-en, og «C» står ikke i ordlisten. | avvist (etter kravet) |
+| B4/E6 Grunnformen til et ønsket nøkkelord beholder mellomrom og linjeskift inni | low | `["Machine   learning"]` ga tre mellomrom i grunnformen som vises. Rettet direkte. | patch |
+| B5/E9/E10 Ordlistetesten bruker en annen nøkkel enn `oppslag` | low | En dublett som bare skilte seg på NFC eller apostrof, ville bestått testen. Testen bruker nå `_nokkel`. | patch |
+| B6/V3 Tom grunnform, tomme synonymer og to synonymer for samme ønskede ord er ikke testet | low | V viste at begge vaktene kan fjernes uten at en test feiler. Tester lagt til. | patch |
+| B7 Påstanden om prototypen kan ikke spores | low | Den ferdige koden er nå kjørt mot A–D med `les_cv()`, og resultatet står i Implementation Notes. | patch |
+| B8 «EXCEL» og «WORD» med bare store bokstaver gir ikke treff i annonsen | low | Følger av `skiller_store_og_sma` i AD-7 og den låste delen. Å rette det betyr å endre kravet. | avvist (etter kravet) |
+| B9/E7 `oppslag` bygges hver gang, og regelen om lengste treff er O(n²) | low | E målte 0,8 s for en annonse på 15 000 tegn med bare «SQL». Vanlige annonser har noen titalls treff, og en raskere sveip gir mer kode. | avvist |
+| B10 Testen av samme inndata beviser lite | false | Rekkefølgen kommer fra ordlisten, lister og `sorted`. Ingen mengde avgjør rekkefølgen, så hash-verdier påvirker ikke utdata. | avvist |
+| V1 NFC-testen bruker «ø», som ikke har noen dekomponert form | medium | Stemmer (`NFD("ø") == "ø"`). V fjernet NFC uten at en test feilet. Byttet til «legemiddelhåndtering» og «Sjåfør», med en sjekk av at teksten faktisk er dekomponert. | patch |
+| V2 Casefold-sorteringen av `funnet` er ikke testet | low | `sorted(funnet)` ga samme resultat i testene. `engelsk` er lagt til i `test_andel_og_sortering`. | patch |
+| V-annet Vakten `annen != indeks` endrer ingenting | low | Stemmer, men vakten gjør regelen lettere å lese, og testen beskriver fortsatt riktig oppførsel. | avvist |
+| E1 Ligaturer fra PDF («ﬁrst aid») gir ikke treff | medium | Bekreftet. PDF-er laget med LaTeX bruker ofte ligaturer. `_rens` bruker nå NFKC, med test. | patch |
+| E2 `ʼ` og `´` leses ikke som apostrof | low | «Bachelor´s» er lett å skrive på norsk tastatur. Lagt til i tabellen, med test. | patch |
+| E3 «VB.NET» gir ikke .NET | low | `(?<!\w)` stopper treffet, slik AD-7 sier. | avvist (etter kravet) |
+| E4 «Straße» og «STRASSE» slås sammen, men matches ikke | low | Ingen ord i ordlisten har «ß», og det er lite sannsynlig i et ønsket nøkkelord. | avvist |
+| E5 Ønsket «-» gir treff i «2019 - 2021» | low | Ingen vil skrive en strek som nøkkelord, og en vakt gir mer kode. Skjemaet i 3.2 kan avvise det. | avvist |
+| E8 `ordliste()` gir bufrede objekter som kan endres | low | Ingen kode endrer dem, `ordliste()` er ikke eksportert fra pakken, og `finn_nokkelord` gir kopier. | avvist |
