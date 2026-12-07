@@ -50,7 +50,7 @@ python manage.py runserver
 
 Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. I ledeteksten (cmd) aktiveres miljøet med `.venv\Scripts\activate.bat`.
 
-Åpne så <http://localhost:8000>. Inntil innloggingen og veiviseren er laget (Epic 1 og 2), viser adressen en enkel startside med testmodus-banneret og lenken «Registrer deg», der du kan lage en konto med en oppdiktet e-post. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
+Åpne så <http://localhost:8000>. Inntil veiviseren er laget (Epic 2), viser adressen en enkel startside med testmodus-banneret og lenkene «Registrer deg», der du kan lage en konto med en oppdiktet e-post, og «Logg inn». Når du er logget inn, står «Min konto» og «Logg ut» øverst til høyre. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
 
 Hva stegene gjør:
 
@@ -103,8 +103,8 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── pytest.ini                 Oppsett for testene (AD-17)
 │   ├── conftest.py                Testfiksturen falsk_ki, eneste måte å bytte KI-klient på i testene (AD-17)
 │   ├── config/                    Innstillinger, testinnstillinger og URL-er
-│   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil, fremdriftslinjen og startsiden (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
-│   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11), registreringen (skjemaer.py), personvernsiden og Min konto
+│   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil og utløpt økt, fremdriftslinjen og startsiden (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
+│   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11), registreringen og innloggingen (skjemaer.py), Logg inn og Logg ut, personvernsiden og Min konto
 │   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), og les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13)
 │   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8)
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app, for eksempel kontoer/personvern.html med personvernteksten (AD-15)

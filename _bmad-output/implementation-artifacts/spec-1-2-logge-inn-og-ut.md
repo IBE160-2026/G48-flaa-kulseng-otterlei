@@ -2,9 +2,10 @@
 title: 'Story 1.2: Logge inn og ut'
 type: 'feature'
 created: '2026-12-07'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: 'fa6e52f192f295e83c6e477062cd11e8679cb0ea'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
 ---
@@ -70,13 +71,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/meldinger.py` -- `INNLOGGING_FEILET`, `OKT_UTLOPT` -- AD-20, UX-DR34
-- [ ] `app/templates/felles/felt.html` + `kontoer/registrer.html` -- felles feltmarkering, som også brukes i registreringen -- deferred-work (1.1, B3)
-- [ ] `app/kontoer/skjemaer.py`, `views.py`, `urls.py`, `templates/kontoer/logg_inn.html` -- Logg inn og Logg ut, og lenkene mellom Logg inn og Registrer -- FR-13, #60
-- [ ] `app/kjerne/mellomvare.py`, `config/settings.py` -- `UtloptOktMellomvare` og innstillingene -- FR-13, UX-DR34
-- [ ] `app/templates/felles/meldinger.html`, `base.html`, `felles/topplinje.html`, `static/css/komponenter.css`, `kjerne/start.html` -- meldinger, topplinjen og startsiden -- UX-DR3
-- [ ] Tester: `app/kontoer/tests/test_innlogging.py` (hele matrisen), `kjerne/tests/` (mellomvaren og topplinjen for besøkende og innloggede), og oppdatert `test_registrering.py` -- FR-13, FR-14
-- [ ] `docs/testplan.md`, `deferred-work.md`, `README.md` -- manuelle sjekker av Logg inn og Logg ut, også med tastatur og tilbakeknappen
+- [x] `app/kjerne/meldinger.py` -- `INNLOGGING_FEILET`, `OKT_UTLOPT` -- AD-20, UX-DR34
+- [x] `app/templates/felles/felt.html` + `kontoer/registrer.html` -- felles feltmarkering, som også brukes i registreringen -- deferred-work (1.1, B3)
+- [x] `app/kontoer/skjemaer.py`, `views.py`, `urls.py`, `templates/kontoer/logg_inn.html` -- Logg inn og Logg ut, og lenkene mellom Logg inn og Registrer -- FR-13, #60
+- [x] `app/kjerne/mellomvare.py`, `config/settings.py` -- `UtloptOktMellomvare` og innstillingene -- FR-13, UX-DR34
+- [x] `app/templates/felles/meldinger.html`, `base.html`, `felles/topplinje.html`, `static/css/komponenter.css`, `kjerne/start.html` -- meldinger, topplinjen og startsiden -- UX-DR3
+- [x] Tester: `app/kontoer/tests/test_innlogging.py` (hele matrisen), `kjerne/tests/` (mellomvaren og topplinjen for besøkende og innloggede), og oppdatert `test_registrering.py` -- FR-13, FR-14
+- [x] `docs/testplan.md`, `deferred-work.md`, `README.md` -- manuelle sjekker av Logg inn og Logg ut, også med tastatur og tilbakeknappen
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` med `config.settings_test` gir ingen endringer.
@@ -105,6 +106,33 @@ Meldingen lagres i kaka for meldinger (`FallbackStorage`), ikke i økten, så de
 
 ## Implementation Notes
 
+- **Utløpt økt:** `UtloptOktMellomvare` bruker ikke `request.session.exists(kake)` som i Design Notes. `exists()` ser bare om nøkkelen finnes i tabellen, så en økt som er utløpt, men ikke ryddet bort, ville ikke gitt melding. Mellomvaren leser i stedet økten, så Django laster den, og ser om `session_key` da er `None`. Det dekker både slettet, utløpt og ugyldig øktkake (`kjerne/tests/test_utlopt_okt.py`).
+- **Lenkene mellom Logg inn og Registrer:** hele teksten er lenke («Har du ikke en konto? Registrer deg» og «Har du allerede en konto? Logg inn»), slik beslutningen sier. Startsiden har «Registrer deg eller Logg inn».
+- **`test_registrering.py`:** to tester er endret. `test_skjemaet_har_feltene_og_knappen` sjekket at «Logg inn» ikke sto på siden, og sjekker nå lenken. `test_min_konto_krever_innlogging` bruker `resolve_url(settings.LOGIN_URL)`. Resten går gjennom uendret etter at feltmarkeringen ble flyttet til `felles/felt.html`.
+- **`test_sideramme.py`:** `felt` og `meldinger` er lagt til i `MALDELER`, fordi testen krever at alle filene i `templates/felles/` er med.
+- **`deferred-work.md`:** det fantes ikke noe punkt om `LOGIN_URL`. Det er lagt til med status «Løst i story 1.2».
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). 19 funn, der noen gjelder det samme: 8 rettinger, resten avvist.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| E1/B2 | Innlogget bruker på `/logg-inn/?next=/logg-inn/` gir 500 | medium | Stemmer: `LoginView.dispatch` kaster `ValueError` ved omdirigeringsløkke (`django/contrib/auth/views.py:88-93`). En `next` lik Logg inn ignoreres nå | patch |
+| V1 | Sjekken av `Location` i `UtloptOktMellomvare` er ikke testet | low | Forhåndsverifisert med mutasjon: `if True:` gir like mange grønne tester. Ny test med død øktkake og vellykket innlogging | patch |
+| V2 | At `LoggInnView` bare godtar GET, HEAD og POST, er ikke testet | low | Forhåndsverifisert med mutasjon. Ny test: PUT gir 405 | patch |
+| B3 | Mellomvaren bygger på standardverdiene for `SESSION_ENGINE` og `MESSAGE_STORAGE` | low | Stemmer: med en annen motor for økter virker ikke sjekken. Settes eksplisitt og testes | patch |
+| B4 | At første svar bruker opp signalet, og `Vary: Cookie`, står ikke noe sted | low | Stemmer. To setninger i docstringen | patch |
+| B7 | Logg ut i topplinjen er ikke testet med CSRF-sjekken på | low | Stemmer: testklienten slår den av. Ny test med `enforce_csrf_checks=True` | patch |
+| B10 | Testen etter utlogging sjekker bare 302 | low | Stemmer. `Location` sjekkes nå. Ekstern `next` ved utlogging avvises, fordi `LogoutView` allerede sjekker at adressen er trygg | patch |
+| B8 | Tab-rekkefølgen i testplanen mangler «Hopp til innhold» | low | Stemmer. Teksten rettes | patch |
+| E2/B1 | Logg ut i en fane der økten er utløpt, gir meldingen om utløpt økt | low | Stemmer, men økten var faktisk utløpt, så meldingen er sann. Sjeldent, og rettingen ville lagt til en gren | reject |
+| E3 | Gyldig økt for slettet eller deaktivert bruker gir ingen melding | low | Appen kan ikke endre passord eller deaktivere brukere, og sletting av konto (1.4) sletter øktene | reject |
+| E4/B5 | Tomme felt og ugyldig e-post gir Djangos tekster, og nettleseren stopper skjemaet | low | Samme valg som i 1.1 (raden «Ugyldig e-post» i spec-en for 1.1). Teksten avslører ikke om kontoen finnes | reject |
+| E5 | `next=/logg-ut/` gir 405 etter innlogging | low | Krever en laget adresse, og brukeren er logget inn uansett | reject |
+| E6 | CSRF-nøkkel som er byttet i en annen fane, gir Djangos 403-side | low | Stemmer, men rettingen er et eget view for CSRF-feil. Sjeldent | reject |
+| E7/B6 | `meldinger.html` viser ikke nivå, og `role="status"` leses kanskje ikke opp ved lasting | low | Story 1.4 har bare én bekreftelse. Vurderes når en side får flere nivåer | reject |
+| B9 | KI-logg mangler, og endringen i spec-en er ikke i diffen | false | KI-loggen kommer i steg 5. Spec-en holdes bevisst utenfor diffen som gjennomgås | reject |
+| V-a | `"inactive"` i `error_messages` kan ikke nås med `ModelBackend` | low | Stemmer, men den gir samme melding hvis motoren byttes. Ufarlig | reject |
