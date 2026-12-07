@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-07-2026 21:30
+last_updated: 12-07-2026 22:00
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -44,7 +44,7 @@ development_status:
 
   epic-1: in-progress
   1-1-registrere-konto: review
-  1-2-logge-inn-og-ut: backlog
+  1-2-logge-inn-og-ut: in-progress
   1-3-min-konto-med-personverninformasjon: backlog
   1-4-slette-konto: backlog
   epic-1-retrospective: optional
