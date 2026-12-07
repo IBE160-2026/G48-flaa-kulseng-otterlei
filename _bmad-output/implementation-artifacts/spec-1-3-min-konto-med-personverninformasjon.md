@@ -41,3 +41,8 @@ Gjennomgang 1 (2026-12-07, kort rute: bare Blind Hunter). 10 funn: 5 rettet, 5 a
 | B8 | Testplanen for 1.3 har ingen rader for tastatur, 320 px og mørk modus | low | Siden har ingen nye kontroller utover topplinjen, som er sjekket i 1.2 | reject |
 | B9 | NFR-8 vises til, men testes ikke | false | NFR-8 står i kravene til story 1.3 i `epics.md`, så referansen er riktig | reject |
 | B10 | KI-logg og sesjonslogg mangler | false | Lages før pull requesten | reject |
+
+Etter gjennomgangen fra Ole i PR #102 (2026-12-08):
+- Funn 1: testen av at teksten ikke skrives på nytt, fanget ikke at den står to ganger. Den sjekker nå `side.count(maldel) == 1`.
+- Funn 3: testen med to brukere sjekker nå at utloggingen virket, og logger inn Jonas med skjemaet på Logg inn.
+- Funn 2 løses av story 1.4 (#104). Funn 4 (åpne punkter som issues) er rettet i sesjonsloggen på branchen til 1.4.

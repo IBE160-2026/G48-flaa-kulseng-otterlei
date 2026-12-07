@@ -156,7 +156,7 @@ AUTH_USER_MODEL = "kontoer.Bruker"
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "NAME": "kontoer.validering.MinimumLengdeUtenMellomrom",
         "OPTIONS": {"min_length": PASSORD_MIN},
     },
 ]
