@@ -33,6 +33,15 @@ IKKE_I_TESTMODUS = (
 )
 TESTMODUS_EGNE_NOKKELORD = "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
 
+# CV-fila (FR-1, AD-13, UX-DR33). Feiltypene i dokumenter/pdf_innlesing.py
+# bruker disse.
+FIL_FEIL_TYPE = "Bare PDF og TXT kan lastes opp."
+FIL_FOR_STOR = "Filen er større enn 5 MB."
+PDF_UTEN_TEKST = (
+    "Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et "
+    "tekstprogram, eller en TXT-fil."
+)
+
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
 DOKUMENTER_ULESELIGE_ARSAK = (

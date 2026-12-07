@@ -1,4 +1,9 @@
-"""FR-10, FR-11, AD-6: eksempel_hash, svarfil og finn_par i ki/eksempelpar.py."""
+"""FR-10, FR-11, AD-6: eksempel_hash, svarfil og finn_par i ki/eksempelpar.py.
+
+De fleste testene bruker egne eksempelpar (`eksempler` i conftest.py). Testene
+nederst bruker de ekte filene i `testdata/eksempler/` og den ekte `les_cv`
+(story 2.1, issue #75).
+"""
 
 import hashlib
 from pathlib import Path
@@ -6,6 +11,7 @@ from pathlib import Path
 import pytest
 from django.conf import settings as django_settings
 
+from dokumenter.pdf_innlesing import les_cv
 from ki import eksempelpar
 from ki.tests.conftest import ANNONSE, CV
 
@@ -108,3 +114,30 @@ def test_hashene_lagres_ikke_pa_disk(eksempler):
     for_ = sorted(eksempler.mappe.rglob("*"))
     eksempelpar.finn_par(CV["A"], ANNONSE["A"])
     assert sorted(eksempler.mappe.rglob("*")) == for_
+
+
+# De ekte eksempelfilene og den ekte les_cv (story 2.1, issue #75)
+
+EKTE = Path(django_settings.EKSEMPLER_DIR)
+
+
+def ekte_tekster(par: str) -> tuple[str, str]:
+    cv_fil = eksempelpar._cv_fil(par)
+    cv_tekst = les_cv(cv_fil.name, cv_fil.read_bytes())
+    return cv_tekst, (EKTE / par / "annonse.txt").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("par", ["A", "B", "C"])
+def test_finn_par_gir_paret_for_de_ekte_filene(par):
+    assert eksempelpar._cv_fil(par).parent == EKTE / par
+    assert eksempelpar.finn_par(*ekte_tekster(par)) == par
+
+
+def test_finn_par_gir_ingen_treff_for_det_ekte_paret_d():
+    assert eksempelpar.finn_par(*ekte_tekster("D")) is None
+
+
+def test_cv_kilden_til_d_er_lik_den_til_a():
+    """D har samme CV som A og brukes bare i evalueringen (AD-6)."""
+    a = (EKTE / "A" / "cv_kilde.txt").read_text(encoding="utf-8")
+    assert (EKTE / "D" / "cv_kilde.txt").read_text(encoding="utf-8") == a

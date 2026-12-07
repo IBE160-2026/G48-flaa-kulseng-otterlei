@@ -5,9 +5,10 @@
 - `eksempler` lager egne eksempelpar i en midlertidig mappe og peker
   `settings.EKSEMPLER_DIR` dit. Ingen test bruker de ekte lagrede svarene.
 
-`les_cv()` kommer i story 2.1. Til da bytter `eksempler` ut
-`ki.eksempelpar._les_cv` med en som leser fila som UTF-8. CV-filene for A og C
-heter `cv.pdf`, som de ekte, men inneholder ren tekst.
+`eksempler` bytter ut `ki.eksempelpar._les_cv` med en som leser fila som
+UTF-8, fordi CV-filene for A og C heter `cv.pdf`, som de ekte, men inneholder
+ren tekst. Testene av de ekte filene med `les_cv()` (story 2.1) bruker ikke
+denne fiksturen.
 """
 
 import json

@@ -31,3 +31,23 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | Fokus til feiloppsummeringen | Send et skjema med feil | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+
+## Story 2.1: Lese CV-teksten fra PDF og TXT
+
+**Hva:** at CV-teksten fra `les_cv()` inneholder alle fakta i `fakta_i_cv` i fasiten for A, B og C (SM-2, AD-17). Fasiten er skrevet med egne ord, så det kan ikke sjekkes med en test. Ordrekkefølgen og kolonnene i C sjekkes automatisk i `dokumenter/tests/test_pdf_innlesing.py`. D har samme CV som A, og sjekken av `fakta_i_cv` for D venter på `Fasit` i story 4.5 (issue #84).
+
+**Oppsett:** med miljøet aktivert, fra `app/`, skriv ut CV-teksten for ett par om gangen (bytt `C/cv.pdf` med `A/cv.pdf` eller `B/cv.txt`):
+
+```
+python -X utf8 manage.py shell -c "from pathlib import Path; from dokumenter.pdf_innlesing import les_cv; f = Path('testdata/eksempler/C/cv.pdf'); print(les_cv(f.name, f.read_bytes()))"
+```
+
+Gå gjennom hvert punkt i `fakta_i_cv` i `testdata/eksempler/<par>/fasit.json`, og se at opplysningen står i teksten.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Fakta i CV A | Kommandoen over med `A/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14 |
+| Fakta i CV B | Kommandoen over med `B/cv.txt` | Alle 14 punktene i `fakta_i_cv` finnes i teksten | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14 |
+| Fakta i CV C | Kommandoen over med `C/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten, og venstre kolonne (ferdigheter, språk, interesser) står samlet, ikke blandet med høyre | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14. Venstre kolonne står samlet før høyre |
+
+Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon kontrollerte koblingene (sesjonsloggen `.logs/haakon-ro/990-2026-12-07-16-45-00-story-2-1.md`).
