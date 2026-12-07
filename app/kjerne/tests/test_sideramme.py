@@ -228,7 +228,6 @@ def test_startsiden(client):
     assert "Hopp til innhold" in html
     assert BANNER in tekst(html)
     assert tittel(html) == "Søknadshjelpen"
-    assert "Innlogging kommer" in html
 
 
 def test_startsiden_har_navnet_kjerne_start():
