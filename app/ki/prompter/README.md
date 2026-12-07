@@ -9,7 +9,7 @@ Promptene som KI-laget sender til Claude (AD-5). Det er én fil per operasjon i 
 | [`cv_forbedring.md`](cv_forbedring.md) | `cv_forbedring(cv_tekst, annonse, sprak, mangler)` | FR-18 |
 | [`nokkelord_forklaring.md`](nokkelord_forklaring.md) | `nokkelord_forklaring(cv_tekst, annonse, sprak, resultat)` | FR-21 |
 
-**Status: utkast.** De justeres etter evalueringsrapporten (AD-6, NFR-11). Bare `gap_analyse.md` er prøvd mot API-et, med ett kall hver for par A og D på norsk og par C på engelsk 2026-11-24. Status for alle kravene stemte med fasiten. Se [KI-loggen](../../../docs/ki-logg/2026-11-24-provekjoring-gap-analyse.md).
+**Status:** `gap_analyse.md`, `brev.md` og `cv_forbedring.md` er prøvd mot API-et og har lagrede svar laget med `lag_lagrede_svar` (story 4.5, 5.2 og 6.1). De justeres etter evalueringsrapportene i `docs/evaluering/` (AD-6, NFR-11). `cv_forbedring.md` ble endret etter første kjøring 2026-12-07: et krav som mangler, nevnes nå bare i selve spørsmålet, fordi setninger som «Annonsen krever SQL.» ga 9 krav med mulig påstand ([første rapport](../../../docs/evaluering/2026-12-07-4.md), [ny rapport](../../../docs/evaluering/2026-12-07-5.md)). `nokkelord_forklaring.md` er fortsatt et utkast (story 4.6). Den første prøven av `gap_analyse.md` 2026-11-24 står i [KI-loggen](../../../docs/ki-logg/2026-11-24-provekjoring-gap-analyse.md).
 
 ## Format
 
