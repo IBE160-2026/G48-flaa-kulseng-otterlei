@@ -2,7 +2,7 @@
 title: 'Story 4.1: Testmodus-klient med lagrede svar'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'review'
 route: 'dispatch'
 baseline_commit: 'f56e7d9'
 context:
@@ -44,7 +44,7 @@ context:
 
 **Beslutninger (Ole, 2026-12-07):**
 - `les_cv()` fra story 2.1 finnes ikke ennå. `ki/eksempelpar.py` leser CV-fila gjennom `_les_cv(filnavn, innhold)`, som importerer `dokumenter.pdf_innlesing.les_cv` når den kalles. Testene bytter ut `_les_cv` med en som leser fila som UTF-8, og bruker egne filer, så de virker nå. I appen virker testmodus først når story 2.1 er flettet. Ole valgte dette framfor å vente på 2.1 eller å bruke `cv_kilde.txt` som referansetekst, og avklarer med Haakon at fila lages i 4.1. Story 2.1 legger `hent_eksempelpar` og `Fasit` til i den samme fila.
-- En svarfil som ikke validerer, gir `KIUgyldigSvar`. Det står ikke i storyen. Det er Claudes forslag, valgt av Ole.
+- En svarfil som ikke validerer, gir `KIUgyldigSvar`. Det står ikke i storyen. Det er Claudes forslag i planen, som Ole godkjente.
 - Pull requesten lages når PR #73 (story 0.4) er flettet i `main`.
 
 </frozen-after-approval>
@@ -59,8 +59,8 @@ context:
 
 ## Tasks & Acceptance
 
-- [ ] `eksempel_hash` og `svarfil` slik AD-6 beskriver dem, med filnavn `<operasjon>__<sprak>[__<tone>__<svarform>].json`.
-- [ ] Hashene for A, B og C regnes ut ved første bruk og huskes med `functools.cache`.
-- [ ] `TestmodusKlient` gir validerte svar ved treff og `IkkeITestmodus` uten treff eller fil.
-- [ ] `ki.hent_klient()`: overstyring, så `TestmodusKlient` i testmodus, ellers `KIUgyldigNokkel`.
-- [ ] Tester: treff for A, B og C, treff med `\r\n`, endret CV gir `IkkeITestmodus`, egne filer i `tmp_path` og tom cache mellom testene.
+- [x] `eksempel_hash` og `svarfil` slik AD-6 beskriver dem, med filnavn `<operasjon>__<sprak>[__<tone>__<svarform>].json`.
+- [x] Hashene for A, B og C regnes ut ved første bruk og huskes med `functools.cache`.
+- [x] `TestmodusKlient` gir validerte svar ved treff og `IkkeITestmodus` uten treff eller fil.
+- [x] `ki.hent_klient()`: overstyring, så `TestmodusKlient` i testmodus, ellers `KIUgyldigNokkel`.
+- [x] Tester: treff for A, B og C, treff med `\r\n`, endret CV gir `IkkeITestmodus`, egne filer i `tmp_path` og tom cache mellom testene.

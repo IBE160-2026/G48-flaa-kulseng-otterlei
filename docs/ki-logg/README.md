@@ -29,6 +29,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-02 | [Story 0.2: Testene kjører automatisk på GitHub](2026-12-02-story-0-2.md) | Henrik |
 | 2026-12-02 | [Story 0.3: Felles sideramme og designtokens](2026-12-02-story-0-3.md) | Henrik |
 | 2026-12-04 | [Story 0.4: Felles kjerne og KI-grensesnitt](2026-12-04-story-0-4.md) | Haakon |
+| 2026-12-07 | [Story 4.1: Testmodus-klient med lagrede svar](2026-12-07-story-4-1.md) | Ole |
 
 ## Slik skriver du et innlegg
 
