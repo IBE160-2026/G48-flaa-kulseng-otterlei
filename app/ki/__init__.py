@@ -7,21 +7,23 @@ den alltid gjennom modulen (`ki.hent_klient()`), aldri med
 `_overstyring` settes bare av fiksturen `falsk_ki` i `app/conftest.py` (AD-17).
 """
 
-from ki.port import KIKlient
+from ki.port import KIKlient, KIUgyldigNokkel
+from ki.testmodus_klient import TestmodusKlient
+from kjerne import testmodus
 
 _overstyring: KIKlient | None = None
 
 
 def hent_klient() -> KIKlient:
-    """Gir KI-klienten appen skal bruke (AD-3).
+    """Gir KI-klienten appen skal bruke (FR-9, AD-3, AD-14).
 
-    Har testene satt en overstyring, returneres den. `TestmodusKlient` og
-    `ClaudeKlient` kommer i story 4.1 og 4.4. Til da kaster funksjonen
-    `NotImplementedError`, fordi ingen tjeneste kaller KI før Epic 4.
+    1. Har testene satt en overstyring, returneres den.
+    2. I testmodus returneres `TestmodusKlient`.
+    3. Ellers skal `ClaudeKlient` returneres. Den kommer i story 4.4, og til
+       da kastes `KIUgyldigNokkel`.
     """
     if _overstyring is not None:
         return _overstyring
-    raise NotImplementedError(
-        "KI-klientene finnes ikke ennå. TestmodusKlient og ClaudeKlient kommer i "
-        "story 4.1 og 4.4. Bruk fiksturen falsk_ki i testene."
-    )
+    if testmodus.er_testmodus():
+        return TestmodusKlient()
+    raise KIUgyldigNokkel("ClaudeKlient finnes ikke ennå (story 4.4). Bruk testmodus.")

@@ -1,0 +1,110 @@
+"""FR-10, FR-11, AD-6: eksempel_hash, svarfil og finn_par i ki/eksempelpar.py."""
+
+import hashlib
+from pathlib import Path
+
+import pytest
+from django.conf import settings as django_settings
+
+from ki import eksempelpar
+from ki.tests.conftest import ANNONSE, CV
+
+
+def med_crlf(tekst: str) -> str:
+    return tekst.replace("\n", "\r\n")
+
+
+def test_eksempel_hash_er_sha256_av_de_normaliserte_tekstene():
+    forventet = hashlib.sha256("CV\n\x1e\nAnnonse".encode("utf-8")).hexdigest()
+    assert eksempelpar.eksempel_hash("  CV \r\n", "Annonse\n\n\n") == forventet
+
+
+def test_eksempel_hash_er_lik_med_crlf_og_ulik_med_endret_tekst():
+    hash_a = eksempelpar.eksempel_hash(CV["A"], ANNONSE["A"])
+    assert eksempelpar.eksempel_hash(med_crlf(CV["A"]), med_crlf(ANNONSE["A"])) == hash_a
+    assert eksempelpar.eksempel_hash(CV["A"] + "\nSertifikat klasse B", ANNONSE["A"]) != hash_a
+
+
+def test_cv_og_annonse_kan_ikke_flyte_over_i_hverandre():
+    assert eksempelpar.eksempel_hash("a\nb", "c") != eksempelpar.eksempel_hash("a", "b\nc")
+
+
+def test_eksemplene_ligger_i_testdata_eksempler_som_standard():
+    assert Path(django_settings.EKSEMPLER_DIR) == Path(django_settings.BASE_DIR) / "testdata" / "eksempler"
+
+
+@pytest.mark.parametrize(
+    ("operasjon", "innstillinger", "filnavn"),
+    [
+        ("gap_analyse", {"sprak": "en"}, "gap_analyse__en.json"),
+        ("cv_forbedring", {"sprak": "nb"}, "cv_forbedring__nb.json"),
+        ("nokkelord_forklaring", {"sprak": "nb"}, "nokkelord_forklaring__nb.json"),
+        (
+            "brev",
+            {"sprak": "nb", "tone": "formell", "svarform": "fullt_utkast"},
+            "brev__nb__formell__fullt_utkast.json",
+        ),
+        (
+            "brev",
+            {"svarform": "kun_forslag", "tone": "uformell", "sprak": "en"},
+            "brev__en__uformell__kun_forslag.json",
+        ),
+    ],
+)
+def test_svarfil_gir_filnavnet_i_svar_mappen_til_paret(settings, tmp_path, operasjon, innstillinger, filnavn):
+    settings.EKSEMPLER_DIR = tmp_path
+    assert eksempelpar.svarfil("A", operasjon, **innstillinger) == tmp_path / "A" / "svar" / filnavn
+
+
+@pytest.mark.parametrize(
+    ("operasjon", "innstillinger"),
+    [
+        ("ukjent", {"sprak": "nb"}),
+        ("gap_analyse", {}),
+        ("gap_analyse", {"sprak": "de"}),
+        ("gap_analyse", {"sprak": "nb", "tone": "formell"}),
+        ("brev", {"sprak": "nb"}),
+        ("brev", {"sprak": "nb", "tone": "sint", "svarform": "fullt_utkast"}),
+    ],
+)
+def test_svarfil_avviser_ukjente_operasjoner_og_innstillinger(operasjon, innstillinger):
+    with pytest.raises(ValueError):
+        eksempelpar.svarfil("A", operasjon, **innstillinger)
+
+
+@pytest.mark.parametrize("par", ["A", "B", "C"])
+def test_finn_par_gir_treff_for_a_b_og_c(eksempler, par):
+    assert eksempelpar.finn_par(CV[par], ANNONSE[par]) == par
+
+
+@pytest.mark.parametrize("par", ["A", "B", "C"])
+def test_finn_par_gir_treff_ogsa_med_crlf(eksempler, par):
+    assert eksempelpar.finn_par(med_crlf(CV[par]), med_crlf(ANNONSE[par])) == par
+
+
+def test_finn_par_gir_ingen_treff_for_endret_cv(eksempler):
+    assert eksempelpar.finn_par(CV["A"] + "\nSertifikat klasse B", ANNONSE["A"]) is None
+
+
+def test_par_d_er_ikke_med_i_testmodus(eksempler):
+    assert eksempelpar.finn_par(CV["D"], ANNONSE["D"]) is None
+
+
+def test_finn_par_leser_cv_fila_til_paret(eksempler):
+    eksempelpar.finn_par(CV["A"], ANNONSE["A"])
+    assert sorted(eksempler.les_cv_kall) == ["cv.pdf", "cv.pdf", "cv.txt"]
+
+
+def test_hashene_regnes_ut_forste_gang_og_huskes(eksempler):
+    assert eksempler.les_cv_kall == []
+
+    for par in ["A", "B", "C", "A"]:
+        eksempelpar.finn_par(CV[par], ANNONSE[par])
+
+    assert len(eksempler.les_cv_kall) == 3
+
+
+def test_hashene_lagres_ikke_pa_disk(eksempler):
+    for_ = sorted(eksempler.mappe.rglob("*"))
+    eksempelpar.finn_par(CV["A"], ANNONSE["A"])
+    assert sorted(eksempler.mappe.rglob("*")) == for_
