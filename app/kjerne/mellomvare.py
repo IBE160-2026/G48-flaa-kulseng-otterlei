@@ -31,7 +31,7 @@ from kjerne.feil import Dekrypteringsfeil
 
 
 # Sider der en død økt er ventet, så meldingen om utløpt økt ville vært feil.
-SIDER_UTEN_MELDING = ("kontoer:logg_ut",)
+SIDER_UTEN_MELDING = ("kontoer:logg_ut", "kontoer:slett_konto")
 
 
 class UtloptOktMellomvare:

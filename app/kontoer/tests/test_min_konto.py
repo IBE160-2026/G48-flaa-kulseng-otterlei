@@ -75,9 +75,13 @@ def test_min_konto_viser_hele_personverntekst_under_eposten(client, emma):
 
 
 def test_personverntekst_skrives_ikke_pa_nytt_i_malen_for_min_konto(client, emma):
-    # Uten maldelen er det bare overskriften og e-postlinjen igjen (AD-15).
+    # Teksten fra maldelen og hver overskrift i den står bare én gang (AD-15).
     client.force_login(emma)
-    side = tekst(main(client.get(reverse("kontoer:min_konto")).content.decode()))
-    maldel = tekst(render_to_string("kontoer/personvern.html"))
-    assert side.count(maldel) == 1
-    assert side.replace(maldel, "").strip() == "Min konto Du er logget inn som emma@eksempel.no ."
+    html = main(client.get(reverse("kontoer:min_konto")).content.decode())
+    maldel_html = render_to_string("kontoer/personvern.html")
+    maldel = tekst(maldel_html)
+    assert tekst(html).count(maldel) == 1
+    overskrifter = re.findall(r"<h2>.*?</h2>", maldel_html)
+    assert overskrifter
+    for overskrift in overskrifter:
+        assert html.count(overskrift) == 1

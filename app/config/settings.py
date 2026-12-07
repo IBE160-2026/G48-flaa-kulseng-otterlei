@@ -145,6 +145,10 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
+        # IMMEDIATE tar skrivelåsen ved starten av transaksjonen, så to
+        # samtidige skrivinger venter på hverandre i stedet for å gi
+        # «database is locked» (Ole i #104).
+        "OPTIONS": {"transaction_mode": "IMMEDIATE"},
     }
 }
 
