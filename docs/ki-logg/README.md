@@ -39,6 +39,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-07 | [Story 2.1: Lese CV-teksten fra PDF og TXT](2026-12-07-story-2-1.md) | Haakon |
 | 2026-12-07 | [Story 1.1: Registrere konto](2026-12-07-story-1-1.md) | Haakon |
 | 2026-12-07 | [Story 1.2: Logge inn og ut](2026-12-07-story-1-2.md) | Haakon |
+| 2026-12-07 | [Story 1.3: Min konto med personverninformasjon](2026-12-07-story-1-3.md) | Haakon |
 
 ## Slik skriver du et innlegg
 

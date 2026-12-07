@@ -6,8 +6,8 @@
   til Min konto.
 - `personvern`: personvernsiden, åpen uten innlogging. Teksten står bare i
   maldelen `templates/kontoer/personvern.html` (AD-5, AD-15).
-- `min_konto`: en enkel side som viser e-posten til den som er logget inn
-  (beslutning i spec-en for story 1.1). Story 1.3 legger til personverntekst.
+- `min_konto`: viser e-posten til den som er logget inn (story 1.1) og
+  personverntekst fra maldelen `kontoer/personvern.html` (story 1.3).
   Uten innlogging sender `login_required` til Logg inn (`LOGIN_URL`) med
   `next` (FR-14).
 - `logg_inn`: Djangos `LoginView` med `InnloggingSkjema`. Feil gir status
