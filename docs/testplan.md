@@ -46,6 +46,8 @@ Gå gjennom hvert punkt i `fakta_i_cv` i `testdata/eksempler/<par>/fasit.json`, 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Fakta i CV A | Kommandoen over med `A/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten | | | ikke kjørt |
-| Fakta i CV B | Kommandoen over med `B/cv.txt` | Alle 14 punktene i `fakta_i_cv` finnes i teksten | | | ikke kjørt |
-| Fakta i CV C | Kommandoen over med `C/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten, og venstre kolonne (ferdigheter, språk, interesser) står samlet, ikke blandet med høyre | | | ikke kjørt |
+| Fakta i CV A | Kommandoen over med `A/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14 |
+| Fakta i CV B | Kommandoen over med `B/cv.txt` | Alle 14 punktene i `fakta_i_cv` finnes i teksten | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14 |
+| Fakta i CV C | Kommandoen over med `C/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten, og venstre kolonne (ferdigheter, språk, interesser) står samlet, ikke blandet med høyre | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14. Venstre kolonne står samlet før høyre |
+
+Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon kontrollerte koblingene (sesjonsloggen `.logs/haakon-ro/990-2026-12-07-16-45-00-story-2-1.md`).
