@@ -7,6 +7,7 @@
 - settings.TESTMODUS leses bare i kjerne/testmodus.py (AD-14).
 - nokkelord/ er ren Python og importerer ikke Django (AD-2).
 - ki/ har ingen modeller og importerer ikke modeller fra andre apper (AD-2).
+- dokumenter/ importerer aldri ki eller analyse (AD-2).
 - Views importerer aldri ki, nokkelord, anthropic eller cryptography (AD-2).
 - Ingen skriver `from ki import hent_klient`, så testene kan bytte klienten
   ett sted (AD-3). Bare ki/__init__.py og fiksturen falsk_ki i conftest.py
@@ -123,6 +124,17 @@ def test_ki_har_ingen_modeller():
                 m for m, navnene in importer(kilde) if m.endswith(".models") or "models" in navnene
             ]
         )
+    }
+    assert brudd == {}
+
+
+def test_dokumenter_importerer_ikke_ki_eller_analyse():
+    filer = {navn: kilde for navn, kilde in python_filer().items() if navn.startswith("dokumenter/")}
+    assert "dokumenter/pdf_innlesing.py" in filer
+    brudd = {
+        navn: moduler
+        for navn, kilde in filer.items()
+        if (moduler := [m for m, _ in importer(kilde) if toppmodul(m) in {"ki", "analyse"}])
     }
     assert brudd == {}
 
