@@ -32,6 +32,22 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | Fokus til feiloppsummeringen | Send et skjema med feil | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 
+## Story 1.1: Registrere konto
+
+**Hva:** registreringen på `/registrer/` og personvernsiden `/personvern/` i nettleseren, også bare med tastatur (FR-12, NFR-4, UX-DR26, UX-DR29, UX-DR36). De automatiske testene står i `kontoer/tests/test_registrering.py`.
+
+**Oppsett:** start appen etter README og åpne <http://localhost:8000>. Bruk bare oppdiktede e-poster, for eksempel `emma@eksempel.no`. Vil du prøve på nytt med samme e-post, bruker du en ny adresse, fordi sletting av konto kommer i story 1.4.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Vellykket registrering | Trykk «Registrer deg» på startsiden, fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til Min konto, som viser e-posten med små bokstaver | | | ikke kjørt |
+| Bare tastatur | Last `/registrer/` og bruk bare Tab, Shift+Tab, mellomrom og Enter | Rekkefølgen er E-post, Passord, avkrysningen, lenken til personvern og «Registrer». Fokusringen synes på alt. Mellomrom krysser av, og Enter på «Registrer» sender skjemaet | | | ikke kjørt |
+| Feil vises og får fokus | Registrer med et passord på 7 tegn og uten avkrysning (fyll inn e-posten, så nettleseren ikke stopper skjemaet) | Tittelen starter med «Feil: ». «Noe må rettes» får fokus og viser begge feilene. Lenkene i boksen flytter fokus til feltet. Feilen står også under feltet, og passordfeltet er tomt | | | ikke kjørt |
+| Dobbel e-post | Registrer samme e-post på nytt med store bokstaver i et privat vindu (så du ikke er logget inn) | «Denne e-posten er allerede registrert.» ved feltet og i boksen | | | ikke kjørt |
+| Avkrysningen | Mål avkrysningen og etiketten med inspektøren, og trykk på etiketten | Boksen og etiketten er til sammen minst 44 px høye, og et trykk på etiketten krysser av | | | ikke kjørt |
+| Personvernsiden | Trykk «Les hvordan appen behandler CV-en din» uten å være logget inn | Siden åpnes og forklarer hva som lagres, hvor lenge, hva som sendes til KI, navn og kontaktinformasjon i CV-teksten, at KI-tjenesten er Claude fra Anthropic, og at alt kan slettes | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Feltene, avkrysningen og feilene er lesbare | | | ikke kjørt |
+
 ## Story 2.1: Lese CV-teksten fra PDF og TXT
 
 **Hva:** at CV-teksten fra `les_cv()` inneholder alle fakta i `fakta_i_cv` i fasiten for A, B og C (SM-2, AD-17). Fasiten er skrevet med egne ord, så det kan ikke sjekkes med en test. Ordrekkefølgen og kolonnene i C sjekkes automatisk i `dokumenter/tests/test_pdf_innlesing.py`. D har samme CV som A, og sjekken av `fakta_i_cv` for D venter på `Fasit` i story 4.5 (issue #84).

@@ -2,9 +2,10 @@
 title: 'Story 1.1: Registrere konto'
 type: 'feature'
 created: '2026-12-07'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: 'ffa84e10303ae51cfec813003bd0acde8ac2943b'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
 ---
@@ -69,14 +70,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/grenser.py`, `kjerne/meldinger.py`, `config/settings.py` -- `PASSORD_MIN`, `BRUKER_FINNES`, `PASSORD_FOR_KORT`, `PERSONVERN_MANGLER` -- AD-15, AD-20
-- [ ] `app/kontoer/skjemaer.py` -- `RegistreringSkjema(forms.ModelForm)` for `Bruker` med `email`, `passord` (`PasswordInput(render_value=False)`) og `personvern` (`BooleanField`, `required` med `PERSONVERN_MANGLER`). `clean_email` normaliserer med `BrukerManager.normalize_email` og sjekker duplikat. `save()` bruker `set_password` -- FR-12, AD-11, #60
-- [ ] `app/kontoer/views.py` + `urls.py` -- `registrer` (GET/POST, `never_cache`, `login(request, bruker)` etter lagring, `IntegrityError` → `BRUKER_FINNES`) og `personvern` (`require_safe`, åpen) -- FR-12, AD-5
-- [ ] `app/kontoer/views.py` -- `min_konto` (`login_required`, `never_cache`, `require_safe`) som viser e-posten. Uten innlogging sender `login_required` til Djangos standard `LOGIN_URL` til 1.2 setter den -- beslutning over
-- [ ] `app/templates/kontoer/registrer.html`, `personvern.html` (maldelen), `personvern_side.html` (siden som tar inn maldelen), `min_konto.html` (h1 «Min konto» og e-posten) -- UX-DR26, UX-DR27
-- [ ] `app/config/urls.py`, `templates/kjerne/start.html` -- URL-ene og lenken «Registrer deg»
-- [ ] `app/kontoer/tests/test_registrering.py` -- hele matrisen, og at e-posten aldri står i unntak eller i svaret ved dobbel e-post utover feltet brukeren skrev -- FR-12, NFR-3
-- [ ] `docs/testplan.md`, `README.md` (mappestrukturen) -- manuell prøve av registreringen i nettleseren, også med tastatur
+- [x] `app/kjerne/grenser.py`, `kjerne/meldinger.py`, `config/settings.py` -- `PASSORD_MIN`, `BRUKER_FINNES`, `PASSORD_FOR_KORT`, `PERSONVERN_MANGLER` -- AD-15, AD-20
+- [x] `app/kontoer/skjemaer.py` -- `RegistreringSkjema(forms.ModelForm)` for `Bruker` med `email`, `passord` (`PasswordInput(render_value=False)`) og `personvern` (`BooleanField`, `required` med `PERSONVERN_MANGLER`). `clean_email` normaliserer med `BrukerManager.normalize_email` og sjekker duplikat. `save()` bruker `set_password` -- FR-12, AD-11, #60
+- [x] `app/kontoer/views.py` + `urls.py` -- `registrer` (GET/POST, `never_cache`, `login(request, bruker)` etter lagring, `IntegrityError` → `BRUKER_FINNES`) og `personvern` (`require_safe`, åpen) -- FR-12, AD-5
+- [x] `app/kontoer/views.py` -- `min_konto` (`login_required`, `never_cache`, `require_safe`) som viser e-posten. Uten innlogging sender `login_required` til Djangos standard `LOGIN_URL` til 1.2 setter den -- beslutning over
+- [x] `app/templates/kontoer/registrer.html`, `personvern.html` (maldelen), `personvern_side.html` (siden som tar inn maldelen), `min_konto.html` (h1 «Min konto» og e-posten) -- UX-DR26, UX-DR27
+- [x] `app/config/urls.py`, `templates/kjerne/start.html` -- URL-ene og lenken «Registrer deg»
+- [x] `app/kontoer/tests/test_registrering.py` -- hele matrisen, og at e-posten aldri står i unntak eller i svaret ved dobbel e-post utover feltet brukeren skrev -- FR-12, NFR-3
+- [x] `docs/testplan.md`, `README.md` (mappestrukturen) -- manuell prøve av registreringen i nettleseren, også med tastatur
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` med `config.settings_test` gir ingen endringer.
@@ -95,6 +96,36 @@ context:
 
 ## Implementation Notes
 
+- `PASSORD_FOR_KORT` bygges med `PASSORD_MIN` (f-streng), så tallet står ett sted. Teksten sjekkes ordrett i `kjerne/tests/test_felles_konstanter.py`, sammen med de to andre meldingene og `PASSORD_MIN`.
+- `clean_passord` sjekker bare lengden mot `PASSORD_MIN`, talt uten mellomrom først og sist (som i `kjerne/grenser.py`). Passordfeltet har `strip=False`, så passordet lagres slik det ble skrevet. `validate_password` kalles ikke, så ingen annen regel eller tekst utenfor `meldinger.py` kan komme inn (AD-20).
+- E-postfeltet har `max_length=254` som modellen, og `error_messages={"unique": BRUKER_FINNES}`, så også modellens sjekk av unike felt gir samme melding hvis en annen forespørsel kommer imellom.
+- Feltene rendres med Djangos widget, som selv gir `aria-invalid="true"` og `aria-describedby="id_<felt>_helptext id_<felt>_error"`. Malen bruker de samme id-ene. Passordet og avkrysningen har hjelpetekst («Minst 8 tegn.» og lenken til `/personvern/`), i tråd med M-12 i tilgjengelighetsgjennomgangen av UX. Lenken står under avkrysningen, ikke inne i `<label>`.
+- Ny CSS: `.feltgruppe` (avstand mellom feltene) og `.avkrysning` (boks og etikett på linje, minst 44 px høy trykkflate).
+- `kjerne/tests/test_sideramme.py::test_startsiden` sjekket «Innlogging kommer». Den linjen er fjernet, og lenken «Registrer deg» testes bare i `kontoer`.
+- Ny arkitekturtest `test_kontoer_importerer_ingen_andre_apper` i `tests/test_arkitektur.py` (AD-2).
+- Personvernteksten er Claudes utkast. Den nevner sletting i Min konto, som kommer i story 1.4 og 2.5, og testmodus.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). 18 funn: 7 rettet, 11 avvist.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| E1 | Passord på 8 mellomrom godtas | low | Stemmer: `clean_passord` teller rå tegn, mens `kjerne/grenser.py` sier at lengder telles uten mellomrom først og sist. Rettingen er én linje | patch |
+| B4 | `validate_password` i `clean_passord` er død kode | low | Stemmer: validatoren har samme grense. En ny validator ville gitt en regel FR-12 forbyr, med tekst utenfor `meldinger.py` (AD-20). Kallet slettes | patch |
+| V1 | `error_messages={"unique": …}` på e-posten nås ikke av noen test | low | Forhåndsverifisert: testen for samtidig registrering lager kontoen etter `validate_unique` og treffer bare `IntegrityError`-grenen | patch |
+| B6 | Mangler tester for `strip=False`, PUT, e-post over 254 tegn og `aria-describedby` på avkrysningen | low | Testene for mellomrom i passordet og `aria-describedby` på avkrysningen legges til (henger sammen med E1 og L-5). PUT og 254 tegn er Djangos egen oppførsel og avvises | patch (delvis) |
+| B7 | Startsidelenken testes to steder, og kjerne-testen hardkoder `/registrer/` | low | Stemmer. Linjen i `test_sideramme.py` slettes, og testen i `kontoer` beholdes | patch |
+| B1 | Personverntekst lover sletting i Min konto og at ny CV erstatter den gamle, som ikke finnes ennå | low | Stemmer, men teksten beskriver appen slik den blir i 1.4, 2.2 og 2.5. En merknad i malen sier at teksten må sjekkes igjen da | patch |
+| B12 | «Enter sender skjemaet» i testplanen er tvetydig | low | Stemmer: Enter på lenken følger lenken. Teksten presiseres | patch |
+| B2 | KI-logg mangler, og sprintstatus og spec er ulike | false | KI-loggen og sprintstatusen oppdateres i steg 5, før PR-en | reject |
+| B3 | Feltmarkeringen er kopiert tre ganger i `registrer.html` | low | Stemmer, men det er én mal. Innloggingsskjemaet i 1.2 er det andre skjemaet, og der trekkes `templates/felles/felt.html` ut (ført i `deferred-work.md`) | reject |
+| E2/B11 | `/min-konto/` uten innlogging gir 404 på `/accounts/login/` | low | Stemmer, men det er beslutningen i spec-en til 1.2 setter `LOGIN_URL` | reject |
+| E3 | POST uten innlogging til `/min-konto/` gir 302, ikke 405 | false | Å sende til innlogging før metoden sjekkes er vanlig og avslører ingenting | reject |
+| E4/B5 | Alle `IntegrityError` vises som «allerede registrert» | low | `email` er eneste unike felt, og alle andre felt har standardverdier, så ingen annen `IntegrityError` kan oppstå i dag. Rettingen ville lagt til en gren | reject |
+| E5 | Samtidige registreringer på SQLite kan gi `OperationalError` | low | Lokal app med én bruker om gangen. Rettingen ville lagt til feilhåndtering for et tilfelle som ikke er vist | reject |
+| B8 | Personvernsiden har ingen vei tilbake, og skjemaet mister det som er skrevet | low | Stemmer delvis: tilbakeknappen virker, men passordet og avkrysningen må fylles inn igjen. Rettingen er et UX-valg for gruppa | reject |
+| B9 | `max_length=254` gjentar modellen | low | Kosmetisk. Verdien er den samme som `EmailField` i modellen | reject |
+| B10 | «allerede registrert» avslører kontoer, og det finnes ingen begrensning på antall registreringer | false | Meldingen står ordrett i akseptansekriteriene. Begrensning på antall forsøk er utenfor FR-12 for en lokal app | reject |
