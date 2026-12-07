@@ -2,7 +2,8 @@
 title: 'Story 1.4: Slette konto'
 type: 'feature'
 created: '2026-12-07'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '56456a771a2408f5ee90f6ea3b81685597616535'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -74,20 +75,25 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/meldinger.py` -- legg til `KONTO_SLETTET`, og tekstene for siden og lenken hvis malene ikke har dem -- AD-20
-- [ ] `app/kontoer/tjenester.py` -- `slett_konto(request)`: i `transaction.atomic`, lagre brukeren, `logout(request)`, slett øktene med samme `_auth_user_id` og slett `Bruker` -- AD-11, AD-2
-- [ ] `app/kontoer/views.py` og `urls.py` -- `slett_konto`, `min-konto/slett-konto/`: `GET` viser siden, `POST` kaller tjenesten, legger inn meldingen og sender til `kontoer:logg_inn` -- FR-17
-- [ ] `app/templates/kontoer/slett_konto.html` -- tittel og h1, og `{% include "felles/bekreftelse.html" %}` med `fare=True` og `avbryt_url` til Min konto -- UX-DR28
-- [ ] `app/templates/kontoer/min_konto.html` -- seksjonen «Slett konto» etter beslutning 1B -- UX-DR28
-- [ ] `app/kontoer/tests/test_slett_konto.py` -- radene i matrisen som bare trenger `Bruker` og økter: vis siden, slett med melding (`follow=True`), ikke innlogget, avbryt, økt i en annen nettleser, annen bruker, registrere på nytt, PUT gir 405, `no-store`
-- [ ] `app/tests/test_slett_konto_data.py` -- CASCADE for CV → Analyse → Brev/CVForbedring, udekrypterbar CV, og e-posten som bytes i en kopi av databasen (også CV-teksten)
-- [ ] `docs/testplan.md` -- seksjonen «Story 1.4» med manuelle sjekker: hele flyten, Avbryt, bare tastatur, 320 px, mørk modus og tilbakeknappen etter sletting
+- [x] `app/kjerne/meldinger.py` -- legg til `KONTO_SLETTET`, og tekstene for siden og lenken hvis malene ikke har dem -- AD-20
+- [x] `app/kontoer/tjenester.py` -- `slett_konto(request)`: i `transaction.atomic`, lagre brukeren, `logout(request)`, slett øktene med samme `_auth_user_id` og slett `Bruker` -- AD-11, AD-2
+- [x] `app/kontoer/views.py` og `urls.py` -- `slett_konto`, `min-konto/slett-konto/`: `GET` viser siden, `POST` kaller tjenesten, legger inn meldingen og sender til `kontoer:logg_inn` -- FR-17
+- [x] `app/templates/kontoer/slett_konto.html` -- tittel og h1, og `{% include "felles/bekreftelse.html" %}` med `fare=True` og `avbryt_url` til Min konto -- UX-DR28
+- [x] `app/templates/kontoer/min_konto.html` -- seksjonen «Slett konto» etter beslutning 1B -- UX-DR28
+- [x] `app/kontoer/tests/test_slett_konto.py` -- radene i matrisen som bare trenger `Bruker` og økter: vis siden, slett med melding (`follow=True`), ikke innlogget, avbryt, økt i en annen nettleser, annen bruker, registrere på nytt, PUT gir 405, `no-store`
+- [x] `app/tests/test_slett_konto_data.py` -- CASCADE for CV → Analyse → Brev/CVForbedring, udekrypterbar CV, og e-posten som bytes i en kopi av databasen (også CV-teksten)
+- [x] `docs/testplan.md` -- seksjonen «Story 1.4» med manuelle sjekker: hele flyten, Avbryt, bare tastatur, 320 px, mørk modus og tilbakeknappen etter sletting
 
 **Acceptance Criteria:**
 - Gitt at kontoen er slettet, når brukeren trykker tilbakeknappen til Min konto, så sendes brukeren til Logg inn (`no-store` og `login_required`).
 - Gitt hele testsamlingen, når den kjøres, så er alt grønt, og `makemigrations --check` finner ingen endringer.
 
 ## Implementation Notes
+
+- `kontoer/tjenester.py` er ny: `slett_konto(request)`. Tekstene på sidene står i malene, som i de andre malene. Bare `KONTO_SLETTET` er lagt i `kjerne/meldinger.py`.
+- `kontoer/tests/test_min_konto.py` ble endret, selv om den ikke sto i oppgavelisten. Testen fra 1.3 sammenlignet hele sideteksten, og seksjonen «Slett konto» endret den. Etter gjennomgangen sjekker den bare at maldelen står nøyaktig én gang.
+- Bytetesten i `app/tests/test_slett_konto_data.py` ble sjekket med `secure_delete = OFF` i en midlertidig kopi, og da feilet den.
+- Testplanen for 1.1 og 1.3 nevner fortsatt at sletting «kommer i story 1.4». Merknaden i `personvern.html` om å sjekke teksten igjen etter 1.4 står også igjen, fordi spec-en sier at personverntekst ikke skal endres her.
 
 ## Spec Change Log
 
@@ -115,3 +121,20 @@ with transaction.atomic():
 **Commands:**
 - `cd app && DJANGO_SETTINGS_MODULE=config.settings_test .venv/Scripts/python -m pytest -q` -- expected: alt grønt
 - `cd app && DJANGO_SETTINGS_MODULE=config.settings_test .venv/Scripts/python manage.py makemigrations --check --dry-run` -- expected: «No changes detected»
+
+Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). 16 funn, der noen gjelder det samme: 5 rettinger, 1 utsatt, resten avvist.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| B1/E1/V1 | `logout` kjøres før `bruker.delete()`. Feiler slettingen, er brukeren logget ut, men kontoen finnes. Tilbakerullingen er ikke testet | medium | Stemmer: økten i minnet er tømt før tilbakerullingen. Øktene og brukeren slettes nå i transaksjonen, og `logout` kommer etterpå. Ny test med `Bruker.delete` som feiler. Den testen gikk også gjennom med den gamle rekkefølgen, så Claude la til en test som kaller tjenesten direkte og sjekker at økten i minnet ikke tømmes (feiler med den gamle rekkefølgen, sjekket med mutasjon) | patch |
+| B2/E2 | Alle øktene lastes inn i minnet og slettes én om gangen | low | Enkel retting: `.iterator()` og én `delete()`. Full skanning er begrunnet i docstringen | patch |
+| B5 | Ingen test av at innlogging feiler etter sletting | low | Billig test, og den dekker raden «Hele flyten» i testplanen | patch |
+| B10 | Testen av Min konto sammenligner hele sideteksten og må endres i 2.5 | low | Stemmer. Sjekker nå at teksten og hver overskrift fra maldelen står nøyaktig én gang | patch |
+| V2/B6 | Begrunnelsen for at meldingen legges inn etter utloggingen er unøyaktig, og docstringen om `secure_delete` lover for mye | low | Stemmer: med `FallbackStorage` ligger meldingen normalt i kaka. Kommentarene er rettet, og docstringen sier at garantien gjelder selve databasefila | patch |
+| B3 | Testen av udekrypterbare data dekker bare `CV` | low | Stemmer, men de andre modellene har ennå ingen krypterte felt. Ført i `deferred-work.md` | defer |
+| B4 | Hjelperen `okter_for` dekoder øktene slik tjenesten gjør | low | Testen med to nettlesere og den nye tilbakerullingstesten sjekker kjente øktnøkler, uavhengig av hjelperen | reject |
+| B7 | Sprintstatus og spec-en stemmer ikke | false | Begge oppdateres i steg 5 | reject |
+| B8 | KI-logg mangler | false | Lages før pull requesten | reject |
+| B9 | Sletting krever ikke passordet igjen | low | Ikke krevd i FR-17 eller UX-DR28. Bekreftelsessiden og CSRF hindrer sletting ved et uhell. Nevnt for gruppa i KI-loggen | reject |
+| E3 | `slett_konto` med anonym bruker kaster `NotImplementedError` | false | Viewet har `login_required`, så tjenesten nås aldri uten innlogging | reject |
+| E4 | En innlogging samtidig med slettingen kan etterlate en økt | low | Svært sjeldent. Økten inneholder ingen e-post og virker ikke uten brukeren | reject |

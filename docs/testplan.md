@@ -73,6 +73,21 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 |---|---|---|---|---|---|
 | Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette alt». Avsnittet «Slette alt» lover sletting i Min konto, som først kommer med story 1.4 og 2.5. Det er ikke en feil i 1.3 | | | ikke kjørt |
 
+## Story 1.4: Slette konto
+
+**Hva:** «Slett konto» i Min konto, bekreftelsessiden `/min-konto/slett-konto/` og meldingen etterpå i nettleseren, også bare med tastatur og med tilbakeknappen (FR-17, UX-DR28). De automatiske testene står i `kontoer/tests/test_slett_konto.py` og `tests/test_slett_konto_data.py`.
+
+**Oppsett:** start appen etter README og lag en konto med en oppdiktet e-post, for eksempel `emma@eksempel.no`. Kontoen slettes i sjekkene, så lag en ny før hver sjekk som sletter.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Hele flyten | Logg inn, åpne Min konto og trykk den grå knappen «Slett konto» nederst. Trykk den røde knappen «Slett konto» på neste side | Bekreftelsessiden har overskriften «Slett konto» og teksten «Er du sikker? Dette kan ikke angres. …». Etter slettingen kommer du til Logg inn med «Kontoen din er slettet.». Innlogging med samme e-post og passord gir «Feil e-post eller passord.», og e-posten kan registreres på nytt | | | ikke kjørt |
+| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto, fortsatt innlogget. Ingenting er slettet | | | ikke kjørt |
+| Bare tastatur | Fra Min konto: gå med Tab til «Slett konto» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på «Avbryt» går til Min konto, og Enter på den røde knappen sletter kontoen | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og se på seksjonen «Slett konto» i Min konto og på bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
+| Mørk modus | Slå på mørk modus og se på Min konto, bekreftelsessiden og meldingen på Logg inn | Teksten, den grå og den røde knappen og meldingen er lesbare | | | ikke kjørt |
+| Tilbakeknappen etter sletting | Slett kontoen, og trykk tilbakeknappen i nettleseren én eller flere ganger, til Min konto og bekreftelsessiden | Nettleseren viser ikke sidene fra hurtigbufferen. Du sendes til Logg inn, og e-posten vises ikke | | | ikke kjørt |
+
 ## Story 2.1: Lese CV-teksten fra PDF og TXT
 
 **Hva:** at CV-teksten fra `les_cv()` inneholder alle fakta i `fakta_i_cv` i fasiten for A, B og C (SM-2, AD-17). Fasiten er skrevet med egne ord, så det kan ikke sjekkes med en test. Ordrekkefølgen og kolonnene i C sjekkes automatisk i `dokumenter/tests/test_pdf_innlesing.py`. D har samme CV som A, og sjekken av `fakta_i_cv` for D venter på `Fasit` i story 4.5 (issue #84).

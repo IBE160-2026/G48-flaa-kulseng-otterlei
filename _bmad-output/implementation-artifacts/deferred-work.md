@@ -36,3 +36,7 @@ Funn fra bmad-build som hører til en senere story.
   summary: Story 1.2 setter `LOGIN_URL`, som story 2.2 regner med (`/logg-inn/`). Til da gir `/min-konto/` uten innlogging 404 på Djangos standardadresse `/accounts/login/`.
   evidence: Funn E2/B11 i gjennomgang 1 av 1.1 ble avvist fordi `LOGIN_URL` hører til 1.2. KI-loggen for 1.1 sier at 2.2 bygges med `LOGIN_URL = "/logg-inn/"`.
   status: Løst i story 1.2. `LOGIN_URL = "kontoer:logg_inn"` (som gir `/logg-inn/`), `LOGIN_REDIRECT_URL = "kontoer:min_konto"` og `LOGOUT_REDIRECT_URL = "kontoer:logg_inn"` står i `config/settings.py`. Story 2.2 endrer `LOGIN_REDIRECT_URL` til `/`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-slette-konto.md`
+  summary: Testen for at sletting av konto virker med udekrypterbare data, dekker bare `CV`. Den må utvides når `Analyse`, `Brev` og `CVForbedring` får krypterte felt (story 3.1 og 4.x–6.x).
+  evidence: Funn B3 i gjennomgangen av 1.4. `test_cv_som_ikke_kan_dekrypteres_slettes_likevel` i `app/tests/test_slett_konto_data.py` lager bare en udekrypterbar CV, fordi de andre modellene ennå ikke har krypterte felt.
