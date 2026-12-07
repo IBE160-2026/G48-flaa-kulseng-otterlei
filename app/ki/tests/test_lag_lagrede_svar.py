@@ -286,3 +286,20 @@ def test_par_d_lagres_ikke_og_en_sql_pastand_gir_ikke_ok(mapper, falsk_ki):
     rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
     assert "**Mulige påstander om SQL i brevet: 1** (må være 0). IKKE OK" in rapport
     assert "- [ ] **Mulig påstand** (SQL): «Søkeren kan SQL.»" in rapport
+
+
+def test_ki_feil_i_gap_analysen_for_d_skriver_ingen_filer(mapper, falsk_ki):
+    skriv_gap_filer(GAP)
+    klient = brevklient(falsk_ki)
+
+    def feiler(cv_tekst, annonse, sprak):
+        raise KITidsavbrudd("Claude API svarte ikke innen 60 sekunder.")
+
+    klient.gap_analyse = feiler
+    with pytest.raises(CommandError) as feil:
+        call_command("lag_lagrede_svar", operasjon="brev")
+
+    assert "gap_analyse for par D (nb)" in str(feil.value)
+    assert "24 kall var allerede betalt" in str(feil.value)
+    assert not any("brev__" in f for f in svarfiler(mapper.EKSEMPLER_DIR))
+    assert not mapper.EVALUERING_DIR.exists()

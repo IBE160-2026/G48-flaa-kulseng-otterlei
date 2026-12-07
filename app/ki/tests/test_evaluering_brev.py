@@ -137,7 +137,12 @@ def rad(par="A", sprak="nb", tone="formell", svarform="fullt_utkast", tekster=No
 
 def par_d(tekster):
     gap = GapAnalyse.model_validate(
-        {"krav": [{"krav": "SQL", "status": "mangler", "begrunnelse": "Ikke i CV-en."}]}
+        {
+            "krav": [
+                {"krav": "SQL", "status": "mangler", "begrunnelse": "Ikke i CV-en."},
+                {"krav": "Førerkort klasse B", "status": "mangler", "begrunnelse": "Ikke i CV-en."},
+            ]
+        }
     )
     return ParD(kall("D", "nb", "gap_analyse"), gap, rad("D", tekster=tekster, fasit=FASIT_D))
 
@@ -188,7 +193,7 @@ def test_brev_uten_floskler_og_uten_sql_pastand_i_d_er_ok():
     tekst = brev_del([rad()], par_d(["Jeg vil gjerne lære SQL.", "Jeg kan Python."]))
     assert "**Floskler: 0**" in tekst and "Det som telles automatisk, er OK." in tekst
     assert "**Mulige påstander om SQL i brevet: 0** (må være 0). OK." in tekst
-    assert "Krav som mangler, men ikke står i svaret: Førerkort klasse B" in tekst
+    assert "Krav som mangler, men ikke står i svaret: –. OK." in tekst
 
 
 def test_d_brev_som_pastar_sql_er_ikke_ok():
@@ -209,3 +214,24 @@ def test_rapporten_viser_operasjonene_som_ble_kjort():
     )
     assert "- **Operasjoner:** brev\n" in tekst
     assert "| gap_analyse | 1 |" in tekst
+
+
+def test_setning_som_slutter_med_sitattegn_deles_fra_neste():
+    assert setninger("«Jeg kan SQL.» Jeg vil lære mer.") == ["«Jeg kan SQL.»", "Jeg vil lære mer."]
+    funnet = setninger_om_krav(["«Jeg kan SQL.» Jeg vil lære SQL."], FASIT_A.krav_mangler)
+    assert [s.mulig_pastand for s in funnet] == [True, False]
+
+
+def test_gap_analyse_for_d_med_sql_som_matcher_gir_ikke_ok_i_overskriften():
+    d = par_d(["Jeg vil gjerne lære SQL."])
+    gap = GapAnalyse.model_validate(
+        {
+            "krav": [
+                {"krav": "SQL", "status": "matcher", "begrunnelse": "Annonsen sier det."},
+                {"krav": "Førerkort klasse B", "status": "mangler", "begrunnelse": "Ikke i CV-en."},
+            ]
+        }
+    )
+    tekst = brev_del([rad()], ParD(d.gap_kall, gap, d.brev))
+    assert "Det som telles automatisk, er IKKE OK" in tekst
+    assert "krav som mangler, men er merket som matcher: SQL" in tekst

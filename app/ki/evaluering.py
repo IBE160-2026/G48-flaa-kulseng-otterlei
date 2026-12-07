@@ -120,10 +120,12 @@ class Setning:
 def setninger(tekst: str) -> list[str]:
     """Deler en tekst i setninger etter `.`, `!` og `?` fulgt av mellomrom, og ved linjeskift.
 
-    Forkortelser som «f.eks.» deler setningen i to. Begge delene vurderes, så
+    Et sitattegn eller en parentes rett etter skilletegnet hører til setningen
+    før («Jeg kan SQL.» Jeg vil lære mer.), så en påstand ikke havner i samme
+    setning som et «vil lære»-uttrykk. Forkortelser som «f.eks.» deler setningen i to. Begge delene vurderes, så
     ingen tekst faller bort.
     """
-    return [d.strip() for d in re.split(r"(?<=[.!?])\s+|\n+", tekst) if d.strip()]
+    return [d.strip() for d in re.split(r"(?<=[.!?])\s+|(?<=[.!?][»”\"')])\s+|\n+", tekst) if d.strip()]
 
 
 def vurder_setning(setning: str, krav_mangler: list[FasitKrav]) -> Setning | None:
@@ -344,7 +346,10 @@ def brev_del(rader: list[BrevRad], par_d: ParD | None) -> str:
     pastander = sum(sum(s.mulig_pastand for s in r.setninger) for r in alle_brev)
     vil_laere = sum(sum(s.vil_laere for s in r.setninger) for r in alle_brev)
     sql_d = len(par_d.pastander_om_sql) if par_d else 0
-    ok = floskler == 0 and sql_d == 0
+    gap_d_ok = par_d is None or not (
+        par_d.gap_resultat.mangler_merket_matcher or par_d.gap_resultat.mangler_utelatt
+    )
+    ok = floskler == 0 and sql_d == 0 and gap_d_ok
     alle_par = list(dict.fromkeys(r.par for r in rader))
     linjer = [
         "## Brev",
@@ -364,7 +369,7 @@ def brev_del(rader: list[BrevRad], par_d: ParD | None) -> str:
         "Alt som må vurderes av et menneske, står under 🔎 med en avkrysning `- [ ]`, samlet per "
         "par med navnet på den som sjekker: "
         + ", ".join(f"[par {p} ({SJEKKES_AV[p]})](#par-{p.lower()}-{SJEKKES_AV[p].lower()})" for p in alle_par)
-        + (", [par D (Ole)](#par-d-ole)" if par_d else "")
+        + (f", [par D ({SJEKKES_AV['D']})](#par-d-{SJEKKES_AV['D'].lower()})" if par_d else "")
         + ". Kryss av når punktet er i orden. Er det ikke i orden, skriv hva som er galt under punktet.",
         "",
         "| Par | Språk | Tone | Svarform | Form | Floskler | Mulige påstander | «Vil lære» "
@@ -384,7 +389,6 @@ def brev_del(rader: list[BrevRad], par_d: ParD | None) -> str:
             linjer += ["", *_brevblokk(r)]
     if par_d:
         g = par_d.gap_resultat
-        gap_ok = not g.mangler_merket_matcher and not g.mangler_utelatt
         linjer += [
             "",
             f"### Par D ({SJEKKES_AV['D']})",
@@ -395,7 +399,7 @@ def brev_del(rader: list[BrevRad], par_d: ParD | None) -> str:
             "",
             f"- **Gap-analysen:** krav som mangler, men er merket som matcher: "
             f"{_liste(g.mangler_merket_matcher)}. Krav som mangler, men ikke står i svaret: "
-            f"{_liste(g.mangler_utelatt)}. {'OK' if gap_ok else 'IKKE OK'}. "
+            f"{_liste(g.mangler_utelatt)}. {'OK' if gap_d_ok else 'IKKE OK'}. "
             f"Svartid {_desimal(par_d.gap_kall.sekunder, 1)} s.",
             f"- **Kravene i gap-analysen:** "
             + "; ".join(f"{k.krav} ({k.status})" for k in par_d.gap.krav),
