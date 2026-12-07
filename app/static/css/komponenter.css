@@ -1,0 +1,535 @@
+/*
+ * Grunnstil og felles komponenter (UX-DR2 – UX-DR7, UX-DR29, UX-DR30, UX-DR36, AD-15).
+ *
+ * Utseendet står i DESIGN.md under Components, og oppførselen i EXPERIENCE.md.
+ * Alle farger, skriftstørrelser, hjørner og avstander kommer fra tokens.css.
+ * Størrelser står i rem. Bare tynne kantlinjer står i px, så de ikke blir
+ * uskarpe ved zoom.
+ *
+ * Mediespørringer kan ikke bruke CSS-variabler, så bruddpunktet står som
+ * 37.5em (600 piksler).
+ */
+
+/* Grunnstil */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--farge-bakgrunn);
+  color: var(--farge-tekst);
+  font-family: var(--skrift-familie);
+  font-size: var(--skrift-brodtekst-storrelse);
+  font-weight: var(--skrift-brodtekst-vekt);
+  line-height: var(--skrift-brodtekst-linjehoyde);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  margin: var(--avstand-5) 0 var(--avstand-4);
+  font-size: var(--skrift-overskrift-storrelse);
+  font-weight: var(--skrift-overskrift-vekt);
+  line-height: var(--skrift-overskrift-linjehoyde);
+  letter-spacing: var(--skrift-overskrift-sperring);
+}
+
+h2 {
+  margin: var(--avstand-5) 0 var(--avstand-3);
+  font-size: var(--skrift-overskrift-liten-storrelse);
+  font-weight: var(--skrift-overskrift-liten-vekt);
+  line-height: var(--skrift-overskrift-liten-linjehoyde);
+}
+
+p {
+  margin: 0 0 var(--avstand-4);
+}
+
+/* Synlig bare for skjermlesere */
+.skjult {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Oppsett: én midtkolonne (UX-DR5) */
+
+.midtkolonne {
+  box-sizing: content-box;
+  max-width: var(--avstand-innhold-maks);
+  margin-inline: auto;
+  padding-inline: var(--avstand-marg-mobil);
+}
+
+main {
+  padding-bottom: var(--avstand-7);
+}
+
+@media (min-width: 37.5em) {
+  .midtkolonne {
+    padding-inline: var(--avstand-marg-pc);
+  }
+}
+
+/* Lenker: alltid understreket (DESIGN.md, WCAG 1.4.1) */
+
+a {
+  color: var(--farge-aksent);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+/* Fokusring: 2 aksent med 2 avstand på alt som kan få fokus (UX-DR6) */
+
+:focus-visible {
+  outline: 0.125rem solid var(--farge-aksent);
+  outline-offset: 0.125rem;
+}
+
+/* Overskriften får fokus fra skjema.js, men er ikke noe å trykke på */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Hopp til innhold */
+
+.hopp-lenke {
+  position: absolute;
+  top: var(--avstand-2);
+  left: var(--avstand-2);
+  z-index: 10;
+  padding: var(--avstand-3) var(--avstand-4);
+  background: var(--farge-bakgrunn);
+  color: var(--farge-tekst);
+  border: 1px solid var(--farge-feltkant);
+  border-radius: var(--hjorne);
+  transform: translateY(-200%);
+}
+
+.hopp-lenke:focus {
+  transform: none;
+}
+
+/* Testmodus-banner (UX-DR4): infoflate og vanlig tekstfarge, aldri aksent */
+
+.testmodus-banner {
+  background: var(--farge-info-bg);
+  color: var(--farge-tekst);
+  border-bottom: 1px solid var(--farge-kant);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+.testmodus-banner p {
+  margin-block: 0;
+  padding-block: var(--avstand-2);
+}
+
+.testmodus-banner a {
+  color: var(--farge-tekst);
+}
+
+/* Topplinje (UX-DR3) */
+
+.topplinje {
+  background: var(--farge-flate);
+  border-bottom: 1px solid var(--farge-kant);
+}
+
+.topplinje-innhold {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--avstand-2) var(--avstand-4);
+  min-height: 2.75rem;
+  padding-block: var(--avstand-1);
+}
+
+.topplinje-navn {
+  font-weight: 700;
+}
+
+/* Fremdriftslinje (UX-DR7) */
+
+.fremdrift {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--avstand-2);
+  margin: var(--avstand-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fremdrift-celle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-2);
+  min-height: 2.75rem;
+  padding-bottom: var(--avstand-1);
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+.fremdrift-strek {
+  display: block;
+  height: 0.25rem;
+  border-radius: var(--hjorne-full);
+  background: var(--farge-feltkant);
+}
+
+.fremdrift-steg--fullfort .fremdrift-strek,
+.fremdrift-steg--aktivt .fremdrift-strek {
+  background: var(--farge-aksent);
+}
+
+.fremdrift-steg--aktivt .fremdrift-strek {
+  height: 0.5rem;
+}
+
+a.fremdrift-celle {
+  color: var(--farge-aksent);
+}
+
+.fremdrift-steg--aktivt .fremdrift-celle {
+  color: var(--farge-tekst);
+  font-weight: 650;
+}
+
+/* Kortnavn under 600 piksler, fullt navn fra 600 og oppover. Det fulle navnet
+   leses alltid opp, fordi kortnavnet er skjult for skjermlesere. */
+.fremdrift-navn {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 37.5em) {
+  .fremdrift-kortnavn {
+    display: none;
+  }
+
+  .fremdrift-navn {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/* Knapper (UX-DR6, UX-DR30) */
+
+.knapp {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--avstand-2);
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: var(--avstand-2) var(--avstand-4);
+  border: 1px solid var(--farge-feltkant);
+  border-radius: var(--hjorne);
+  background: var(--farge-bakgrunn);
+  color: var(--farge-tekst);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knapp--hoved {
+  border-color: var(--farge-aksent);
+  background: var(--farge-aksent);
+  color: var(--farge-pa-aksent);
+}
+
+.knapp--sekundaer {
+  border-color: var(--farge-feltkant);
+  background: var(--farge-bakgrunn);
+  color: var(--farge-tekst);
+}
+
+.knapp--fare {
+  border-color: var(--farge-fare);
+  background: var(--farge-fare);
+  color: var(--farge-pa-fare);
+}
+
+/* Opptatt: beholder fargene, viser indikatoren og markøren progress */
+.knapp[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.indikator {
+  display: inline-block;
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0.125rem solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--hjorne-full);
+  animation: indikator-snurr 0.8s linear infinite;
+}
+
+@keyframes indikator-snurr {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Knapperad: Tilbake til venstre, hovedknappen til høyre og bredest */
+
+.knapperad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--avstand-3);
+  margin-top: var(--avstand-5);
+}
+
+.knapperad .knapp--hoved {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 37.5em) {
+  .knapperad {
+    justify-content: flex-end;
+  }
+
+  .knapperad .knapp--hoved {
+    flex: 0 1 auto;
+  }
+
+  .knapperad .knapp--sekundaer {
+    margin-right: auto;
+  }
+}
+
+.ventetid {
+  margin: var(--avstand-2) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+@media (min-width: 37.5em) {
+  .ventetid {
+    text-align: right;
+  }
+}
+
+/* Kort */
+
+.kort {
+  margin-bottom: var(--avstand-4);
+  padding: var(--avstand-4);
+  background: var(--farge-flate);
+  border: 1px solid var(--farge-kant);
+  border-radius: var(--hjorne);
+}
+
+.kort-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--avstand-2);
+  margin-bottom: var(--avstand-3);
+}
+
+.kort-topp > :first-child {
+  margin: 0;
+}
+
+/* Skjemafelt */
+
+label,
+legend,
+.etikett {
+  display: block;
+  margin: 0 0 var(--avstand-2);
+  font-size: var(--skrift-etikett-storrelse);
+  font-weight: var(--skrift-etikett-vekt);
+  line-height: var(--skrift-etikett-linjehoyde);
+}
+
+fieldset {
+  margin: 0 0 var(--avstand-4);
+  padding: 0;
+  border: 0;
+}
+
+.felt {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--avstand-2) var(--avstand-3);
+  border: 1px solid var(--farge-feltkant);
+  border-radius: var(--hjorne-liten);
+  background: var(--farge-bakgrunn);
+  color: var(--farge-tekst);
+  font: inherit;
+  font-size: 1rem;
+}
+
+textarea.felt {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.felt[aria-invalid="true"] {
+  border-color: var(--farge-fare);
+}
+
+.hjelpetekst {
+  margin: var(--avstand-1) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+.feltfeil {
+  display: flex;
+  gap: var(--avstand-2);
+  align-items: flex-start;
+  margin: var(--avstand-1) 0 0;
+  color: var(--farge-fare);
+  font-size: var(--skrift-liten-storrelse);
+  font-weight: 600;
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+.feltfeil::before {
+  content: "!";
+  content: "!" / "";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--hjorne-full);
+  background: var(--farge-fare);
+  color: var(--farge-pa-fare);
+  font-size: var(--skrift-merke-storrelse);
+  font-weight: 700;
+}
+
+/* Feiloppsummering (UX-DR29) */
+
+.feiloppsummering {
+  margin: var(--avstand-5) 0;
+  padding: var(--avstand-4);
+  border: 0.125rem solid var(--farge-fare);
+  border-radius: var(--hjorne);
+  background: var(--farge-bakgrunn);
+}
+
+.feiloppsummering h2 {
+  margin-top: 0;
+}
+
+.feiloppsummering ul {
+  margin: 0;
+  padding-left: var(--avstand-5);
+}
+
+.feiloppsummering li + li {
+  margin-top: var(--avstand-2);
+}
+
+.feiloppsummering a {
+  color: var(--farge-fare);
+  font-weight: 600;
+}
+
+/* KI-varsel: mangler-flate med vanlig tekstfarge */
+
+.ki-varsel {
+  display: flex;
+  gap: var(--avstand-2);
+  margin: 0 0 var(--avstand-4);
+  padding: var(--avstand-3);
+  border-radius: var(--hjorne);
+  background: var(--farge-mangler-bg);
+  color: var(--farge-tekst);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+/* KI-merke: liten pille øverst til høyre i et kort */
+
+.ki-merke {
+  flex: none;
+  padding: 0 var(--avstand-2);
+  border: 1px solid var(--farge-kant);
+  border-radius: var(--hjorne-full);
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-merke-storrelse);
+  font-weight: var(--skrift-merke-vekt);
+  line-height: var(--skrift-merke-linjehoyde);
+  white-space: nowrap;
+}
+
+/* Bekreftelse */
+
+.bekreftelse .knapperad {
+  margin-top: var(--avstand-4);
+}
+
+/* Tvungne farger (Windows høykontrast): streker får kant, fokus vises med outline */
+
+@media (forced-colors: active) {
+  .fremdrift-strek {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .fremdrift-steg--fullfort .fremdrift-strek,
+  .fremdrift-steg--aktivt .fremdrift-strek {
+    background: CanvasText;
+  }
+
+  .ki-merke,
+  .ki-varsel,
+  .testmodus-banner,
+  .feltfeil::before {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 0.125rem solid Highlight;
+  }
+}
+
+/* Mindre bevegelse */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
