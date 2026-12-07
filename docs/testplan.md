@@ -65,3 +65,17 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 |---|---|---|---|---|---|
 | Første kjøring | Kjør kommandoen over | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav som mangler, men er merket som matcher | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 0 for alle tre parene, 6 kall, 23 sekunder, 0,0914 USD. Tre fasitkrav ble ikke funnet på grunn av manglende alias i fasiten (se [rapporten](evaluering/2026-12-07.md)). Aliasene ble lagt til etterpå |
 | Eksempel A gjennom steg 1–3 | Trykk eksempelknappen A i steg 1 og «Analyser» i steg 2, i testmodus | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 2.1, 2.4 og 4.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 5.2: Lagrede brev og evaluering av brevene
+
+**Hva:** at `lag_lagrede_svar --operasjon brev` lager de 24 brevene for A, B og C og en rapport med 0 floskler og ingen påstand om SQL i brevet for par D (FR-6 – FR-8, NFR-3, NFR-11, SM-4, SM-5). Kjøringen koster penger på API-kontoen.
+
+**Oppsett:** som for story 4.5. Gap-analysene fra 4.5 må være lagret. Nøkkelordresultatet kommer fra fasiten til story 3.1 finnes.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon brev` fra `app/` | 24 brevfiler og rapporten i `docs/evaluering/`, med 0 floskler og 0 mulige påstander om SQL i brevet for par D | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 26 kall, 0,5975 USD, 5–10 sekunder per brev. 0 floskler, 0 påstander om SQL for D. 4 mulige påstander, som må sjekkes for hånd (se [rapporten](evaluering/2026-12-07-2.md)) |
+| Manuell sjekk, par A og D | Gå gjennom 🔎-delene for par A og D i rapporten, og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | | Ole | |
+| Manuell sjekk, par B | Som over, for par B | Som over | | Haakon | |
+| Manuell sjekk, par C | Som over, for par C | Som over | | Henrik | |
+| Brevet i steg 4 | Lag et brev for eksempel A i testmodus | Steg 4 viser det lagrede brevet for valgene | | | Venter på story 5.3 og 5.4. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |

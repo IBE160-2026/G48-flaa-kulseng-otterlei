@@ -28,3 +28,6 @@ Funn fra bmad-build som hører til en senere story.
   summary: Evalueringsrapporten bør også vise krav i svaret som ikke finnes i fasiten og er merket som matcher, og sjekke at sitatene i `begrunnelse` står i CV-teksten.
   evidence: Funn fra KI-gjennomgangen av story 4.5 (Edge Case Hunter og Blind Hunter). `sammenlign_gap` måler bare fasitkravene. Et oppdiktet krav eller sitat blir ikke fanget. Begge kan sjekkes uten API-kall mot `kildetekst()`. Det er en ny måling utover akseptansekriteriene i 4.5.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
+  summary: Når `nokkelord.match` finnes (story 3.1), skal `lag_lagrede_svar` lage nøkkelordresultatet med den i stedet for `nokkelord` i fasiten, og brevene lages på nytt hvis `mangler` blir en annen.
+  evidence: Ole bestemte 2026-12-07 at `--operasjon brev` bruker `funnet`, `mangler` og `andel` fra fasiten til 3.1 finnes, så brevene kunne lages før sjekkpunktet 10. desember. Hvert brev har listen som ble sendt, i `meta.mangler`, så forskjellen kan sjekkes.

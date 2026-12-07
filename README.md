@@ -72,9 +72,10 @@ De lagrede svarene i testmodus lages av én kommando i KI-modus, kjørt fra `app
 ```sh
 python manage.py lag_lagrede_svar                          # alle operasjonene
 python manage.py lag_lagrede_svar --operasjon gap_analyse  # bare én operasjon
+python manage.py lag_lagrede_svar --operasjon brev         # bare brevene, med de lagrede gap-analysene
 ```
 
-Kommandoen spør Claude API for eksempelparene A, B og C og skriver svarene til `app/testdata/eksempler/<par>/svar/`. I samme kjøring skriver den en evalueringsrapport til [`docs/evaluering/`](docs/evaluering/), som måler svarene mot fasiten og viser tokenbruk og kostnad. Den nekter å kjøre i testmodus. Hvert kall koster penger: gap-analysen er 6 kall, rundt 0,10 USD. Sensor trenger ikke å kjøre den, fordi svarene er sjekket inn. Endres en prompt i `app/ki/prompter/`, feiler en test til kommandoen er kjørt på nytt.
+Kommandoen spør Claude API for eksempelparene A, B og C og skriver svarene til `app/testdata/eksempler/<par>/svar/`. I samme kjøring skriver den en evalueringsrapport til [`docs/evaluering/`](docs/evaluering/), som måler svarene mot fasiten og viser tokenbruk og kostnad. Den nekter å kjøre i testmodus. Hvert kall koster penger: gap-analysen er 6 kall, rundt 0,10 USD, og brevene er 26 kall (24 lagrede brev og gap-analysen og brevet for par D, bare til rapporten). Det som ikke kan måles i kode, som om et brev påstår noe søkeren ikke kan, er merket 🔎 med avkrysninger i rapporten, og gruppa sjekker det for hånd. Sensor trenger ikke å kjøre den, fordi svarene er sjekket inn. Endres en prompt i `app/ki/prompter/`, feiler en test til kommandoen er kjørt på nytt.
 
 Kjør ikke `lag_env.py` på nytt for å «fikse» `.env`. Skriptet overskriver aldri en `.env` som finnes, fordi en ny krypteringsnøkkel gjør dokumentene i databasen uleselige. Vil du starte helt på nytt, sletter du både `app/.env` og `app/db.sqlite3` og kjører `lag_env.py` og `migrate` igjen. Mangler en av nøklene, stopper appen med en melding om å kjøre `python lag_env.py`.
 
