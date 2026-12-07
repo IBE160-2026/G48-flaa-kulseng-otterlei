@@ -129,3 +129,8 @@ Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verificati
 | B8 | Personvernsiden har ingen vei tilbake, og skjemaet mister det som er skrevet | low | Stemmer delvis: tilbakeknappen virker, men passordet og avkrysningen må fylles inn igjen. Rettingen er et UX-valg for gruppa | reject |
 | B9 | `max_length=254` gjentar modellen | low | Kosmetisk. Verdien er den samme som `EmailField` i modellen | reject |
 | B10 | «allerede registrert» avslører kontoer, og det finnes ingen begrensning på antall registreringer | false | Meldingen står ordrett i akseptansekriteriene. Begrensning på antall forsøk er utenfor FR-12 for en lokal app | reject |
+
+Etter gjennomgangen fra Ole i PR #100 (2026-12-08):
+- Funn 2: `createsuperuser` og `changepassword` godtok et passord på åtte mellomrom, fordi `MinimumLengthValidator` teller rå lengde. Rettet med `kontoer/validering.py` (`MinimumLengdeUtenMellomrom`) i `AUTH_PASSWORD_VALIDATORS`, med tester.
+- Funn 3 (B8 over): lenken til personvernsiden åpnes nå i en ny fane, med «(åpnes i ny fane)» i lenketeksten, så skjemaet blir stående.
+- Funn 1 følges opp i issue #103. Funn 4 er med vilje: spec-en er `done` når storyen er bygget, og sprintstatus står på `review` til PR-en er flettet.

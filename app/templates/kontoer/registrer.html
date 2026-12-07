@@ -38,7 +38,7 @@
       {{ felt }}
       <label for="{{ felt.auto_id }}">{{ felt.label }}</label>
     </div>
-    <p class="hjelpetekst" id="{{ felt.auto_id }}_helptext"><a href="{% url 'kontoer:personvern' %}">{{ felt.help_text }}</a></p>
+    <p class="hjelpetekst" id="{{ felt.auto_id }}_helptext"><a href="{% url 'kontoer:personvern' %}" target="_blank" rel="noopener">{{ felt.help_text }} (åpnes i ny fane)</a></p>
     {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
   </div>
   {% endwith %}
