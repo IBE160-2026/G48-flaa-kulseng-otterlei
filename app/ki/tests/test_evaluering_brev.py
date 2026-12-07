@@ -213,7 +213,7 @@ def test_d_brev_som_pastar_sql_er_ikke_ok():
 
 def test_tabellen_har_en_rad_per_brev_med_svartid_og_tokens():
     tekst = brev_del([rad()], None)
-    assert "| A | nb | formell | fullt utkast | 2 avsnitt | 0 | 0 | 1 | 12,3 | 2 000 | 800 | 0,0240 |" in tekst
+    assert "| A | nb | formell | fullt utkast | 2 avsnitt | 0 | 0 | 1 | 0 | 12,3 | 2 000 | 800 | 0,0240 |" in tekst
 
 
 def test_rapporten_viser_operasjonene_som_ble_kjort():
