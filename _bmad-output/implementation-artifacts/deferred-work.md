@@ -30,3 +30,9 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-registrere-konto.md`
   summary: Story 1.2 trekker ut feltmarkeringen (etikett, felt, hjelpetekst og feilblokken `<auto_id>_error`) til `templates/felles/felt.html` og bruker den både i innloggingen og i `kontoer/registrer.html`.
   evidence: Funn B3 i gjennomgang 1 av 1.1: markeringen er kopiert tre ganger i `registrer.html`, og id-ene må stemme med `aria-describedby` fra Django. Innloggingen er det andre skjemaet.
+  status: Løst i story 1.2. `templates/felles/felt.html` brukes for E-post og Passord i både `kontoer/registrer.html` og `kontoer/logg_inn.html`. Avkrysningen har sin egen markering.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-registrere-konto.md`
+  summary: Story 1.2 setter `LOGIN_URL`, som story 2.2 regner med (`/logg-inn/`). Til da gir `/min-konto/` uten innlogging 404 på Djangos standardadresse `/accounts/login/`.
+  evidence: Funn E2/B11 i gjennomgang 1 av 1.1 ble avvist fordi `LOGIN_URL` hører til 1.2. KI-loggen for 1.1 sier at 2.2 bygges med `LOGIN_URL = "/logg-inn/"`.
+  status: Løst i story 1.2. `LOGIN_URL = "kontoer:logg_inn"` (som gir `/logg-inn/`), `LOGIN_REDIRECT_URL = "kontoer:min_konto"` og `LOGOUT_REDIRECT_URL = "kontoer:logg_inn"` står i `config/settings.py`. Story 2.2 endrer `LOGIN_REDIRECT_URL` til `/`.

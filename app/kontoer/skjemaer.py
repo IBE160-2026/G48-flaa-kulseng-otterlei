@@ -1,4 +1,4 @@
-"""Skjemaet for registrering (FR-12, NFR-3, AD-2, AD-11, AD-15, AD-20).
+"""Skjemaene for registrering og innlogging (FR-12, FR-13, NFR-3, AD-2, AD-10, AD-11, AD-15, AD-20).
 
 `RegistreringSkjema` har feltene E-post, Passord og avkrysningen for
 personvern. E-posten normaliseres med `BrukerManager.normalize_email` før
@@ -8,12 +8,20 @@ issue #60). Den eneste passordregelen er minst `PASSORD_MIN` tegn, talt uten
 mellomrom først og sist som de andre grensene (FR-12, AD-15). Passordet
 lagres slik det ble skrevet, bare som hash med `set_password` (NFR-3).
 
+`InnloggingSkjema` er Djangos `AuthenticationForm` med E-post og Passord.
+Feil e-post og feil passord gir samme melding, `INNLOGGING_FEILET`, som en
+feil uten felt, så den står i feiloppsummeringen (FR-13, AD-20). E-posten
+normaliseres av `BrukerManager.get_by_natural_key` når Django slår opp
+brukeren, så store bokstaver og mellomrom først og sist logger inn (AD-11,
+issue #60).
+
 Alle feiltekster kommer fra `kjerne/meldinger.py` (AD-20), og grensen fra
 `kjerne/grenser.py` (AD-15). Skjemaet importerer ingen andre apper enn
 kjerne (AD-2).
 """
 
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm
 
 from kjerne import meldinger
 from kjerne.grenser import PASSORD_MIN
@@ -74,3 +82,27 @@ class RegistreringSkjema(forms.ModelForm):
         if commit:
             bruker.save()
         return bruker
+
+
+class InnloggingSkjema(AuthenticationForm):
+    # Feltet heter username, fordi AuthenticationForm sender det videre til
+    # authenticate(). EmailField fjerner mellomrom først og sist.
+    username = forms.EmailField(
+        label="E-post",
+        widget=forms.EmailInput(attrs={"autocomplete": "email", "class": "felt"}),
+    )
+    password = forms.CharField(
+        label="Passord",
+        # Passordet skal brukes slik det er skrevet, også mellomrom.
+        strip=False,
+        # render_value=False: passordet fylles aldri inn igjen i skjemaet.
+        widget=forms.PasswordInput(
+            render_value=False, attrs={"autocomplete": "current-password", "class": "felt"}
+        ),
+    )
+
+    # Samme melding for ukjent e-post, feil passord og deaktivert konto (FR-13).
+    error_messages = {
+        "invalid_login": meldinger.INNLOGGING_FEILET,
+        "inactive": meldinger.INNLOGGING_FEILET,
+    }

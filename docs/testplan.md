@@ -48,6 +48,23 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Personvernsiden | Trykk «Les hvordan appen behandler CV-en din» uten å være logget inn | Siden åpnes og forklarer hva som lagres, hvor lenge, hva som sendes til KI, navn og kontaktinformasjon i CV-teksten, at KI-tjenesten er Claude fra Anthropic, og at alt kan slettes | | | ikke kjørt |
 | 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Feltene, avkrysningen og feilene er lesbare | | | ikke kjørt |
 
+## Story 1.2: Logge inn og ut
+
+**Hva:** Logg inn på `/logg-inn/`, Logg ut i topplinjen og meldingen om utløpt økt i nettleseren, også bare med tastatur og med tilbakeknappen (FR-13, FR-14, UX-DR3, UX-DR34). De automatiske testene står i `kontoer/tests/test_innlogging.py`, `kjerne/tests/test_utlopt_okt.py` og `kjerne/tests/test_topplinje.py`.
+
+**Oppsett:** start appen etter README og lag en konto med en oppdiktet e-post, for eksempel `emma@eksempel.no`. Logg ut før sjekkene som starter utlogget.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Vellykket innlogging | Trykk «Logg inn» på startsiden, skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til Min konto. Topplinjen viser «Min konto» og «Logg ut» til høyre | | | ikke kjørt |
+| Feil passord og ukjent e-post | Logg inn med feil passord, og så med en e-post som ikke finnes | Begge gangene: tittelen starter med «Feil: », og «Noe må rettes» viser «Feil e-post eller passord.». Passordfeltet er tomt | | | ikke kjørt |
+| Bare tastatur | Last `/logg-inn/` og bruk bare Tab, Shift+Tab og Enter. Logg inn, og gå så med Tab til «Logg ut» og trykk Enter | Rekkefølgen starter med «Hopp til innhold», og i skjemaet er den E-post, Passord, «Logg inn» og lenken til registreringen. Fokusringen synes på alt. Enter på «Logg ut» logger ut og sender til Logg inn | | | ikke kjørt |
+| Tilbakeknappen etter utlogging | Logg inn, åpne Min konto, trykk «Logg ut», og trykk så tilbakeknappen i nettleseren | Nettleseren viser ikke Min konto fra hurtigbufferen. Du sendes til Logg inn, og e-posten din vises ikke | | | ikke kjørt |
+| Utløpt økt | Logg inn, og slett kaka `sessionid` i nettleseren og erstatt den med en tilfeldig verdi (Utviklerverktøy → Application → Cookies), eller slett økten i databasen. Last Min konto på nytt | Du kommer til Logg inn med «Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret.». Last siden på nytt: meldingen er borte | | | ikke kjørt |
+| Uten økt | Åpne `/min-konto/` i et privat vindu | Du kommer til Logg inn uten melding | | | ikke kjørt |
+| Topplinjen, 320 px og 44 px | Logg inn, sett bredden til 320 px og mål «Min konto» og «Logg ut» med inspektøren | Begge står til høyre (eller på egen linje) uten hamburgermeny og uten vannrett rulling. Hver er minst 44 px høy. «Logg ut» ser ut som en lenke | | | ikke kjørt |
+| Mørk modus | Slå på mørk modus og se på Logg inn, topplinjen og meldingen om utløpt økt | Teksten og lenkene er lesbare | | | ikke kjørt |
+
 ## Story 2.1: Lese CV-teksten fra PDF og TXT
 
 **Hva:** at CV-teksten fra `les_cv()` inneholder alle fakta i `fakta_i_cv` i fasiten for A, B og C (SM-2, AD-17). Fasiten er skrevet med egne ord, så det kan ikke sjekkes med en test. Ordrekkefølgen og kolonnene i C sjekkes automatisk i `dokumenter/tests/test_pdf_innlesing.py`. D har samme CV som A, og sjekken av `fakta_i_cv` for D venter på `Fasit` i story 4.5 (issue #84).

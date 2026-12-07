@@ -59,3 +59,8 @@ DOKUMENTER_ULESELIGE_RAD = (
 BRUKER_FINNES = "Denne e-posten er allerede registrert."
 PASSORD_FOR_KORT = f"Passordet må ha minst {PASSORD_MIN} tegn."
 PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
+
+# Innlogging (FR-13, UX-DR34). Samme melding for feil e-post og feil passord,
+# så ingen kan finne ut hvilke e-poster som har konto.
+INNLOGGING_FEILET = "Feil e-post eller passord."
+OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."

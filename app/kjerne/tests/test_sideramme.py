@@ -1,7 +1,8 @@
 """FR-9, NFR-7, NFR-8, UX-DR2 – UX-DR7, UX-DR29, UX-DR30, AD-14, AD-15: siderammen.
 
-Testmodus-banneret, <title> med «Feil: », feiloppsummeringen, fremdriftslinjen
-i base.html og at alle maldelene kan vises for en bruker som ikke er logget inn.
+Testmodus-banneret, <title> med «Feil: », feiloppsummeringen, meldingene,
+fremdriftslinjen i base.html, feltmarkeringen i felles/felt.html og at alle
+maldelene kan vises for en bruker som ikke er logget inn.
 """
 
 import re
@@ -23,6 +24,8 @@ MALDELER = {
     "fremdriftslinje": {"aktivt_steg": 2, "siste_steg": 3},
     "knapperad": {"hovedknapp": "Analyser", "tilbake_url": "/cv/", "ki": True},
     "feiloppsummering": {},  # skjema med feil legges til i testen
+    "felt": {},  # felt fra et skjema med feil legges til i testen
+    "meldinger": {"messages": ["Du ble logget ut. Logg inn igjen."]},
     "ki_varsel": {},
     "ki_merke": {},
     "bekreftelse": {
@@ -158,6 +161,8 @@ def test_maldelene_vises_for_bruker_som_ikke_er_logget_inn(foresporsel, navn):
     context = dict(MALDELER[navn])
     if navn == "feiloppsummering":
         context["skjema"] = SkjemaMedFeil(data={})
+    if navn == "felt":
+        context["felt"] = SkjemaMedFeil(data={})["annonse"]
     html = vis(f"felles/{navn}.html", foresporsel, **context)
     assert tekst(html)
 
@@ -242,3 +247,39 @@ def test_startsiden_i_ki_modus_uten_banner(client):
 
 def test_startsiden_godtar_bare_get_og_head(client):
     assert client.post("/").status_code == 405
+
+
+def test_felt_med_hjelpetekst_og_feil(foresporsel):
+    class Skjema(forms.Form):
+        passord = forms.CharField(label="Passord", help_text="Minst 8 tegn.")
+
+    html = vis("felles/felt.html", foresporsel, felt=Skjema(data={})["passord"])
+    assert '<label for="id_passord">Passord</label>' in html
+    assert '<p class="hjelpetekst" id="id_passord_helptext">Minst 8 tegn.</p>' in html
+    assert '<div id="id_passord_error"><p class="feltfeil">' in html
+    tag = re.search(r"<input[^>]*>", html).group(0)
+    assert 'aria-invalid="true"' in tag
+    assert re.search(r'aria-describedby="[^"]*\bid_passord_error\b', tag)
+
+
+def test_felt_uten_hjelpetekst_og_feil(foresporsel):
+    class Skjema(forms.Form):
+        epost = forms.EmailField(label="E-post")
+
+    html = vis("felles/felt.html", foresporsel, felt=Skjema()["epost"])
+    assert "hjelpetekst" not in html
+    assert "_error" not in html
+
+
+def test_meldinger_vises_under_feiloppsummeringen(foresporsel):
+    html = vis(
+        "base.html", foresporsel, skjema=SkjemaMedFeil(data={}), messages=["Kontoen din er slettet."]
+    )
+    main = re.search(r"<main[^>]*>(.*?)</main>", html, flags=re.S).group(1)
+    assert '<div class="melding" role="status">' in main
+    assert "<p>Kontoen din er slettet.</p>" in main
+    assert main.index("feiloppsummering") < main.index('class="melding"')
+
+
+def test_ingen_meldinger_ingen_statusboks(foresporsel):
+    assert 'class="melding"' not in vis("base.html", foresporsel)

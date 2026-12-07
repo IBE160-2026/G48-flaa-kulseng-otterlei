@@ -1,10 +1,21 @@
 {% comment %}
-  Topplinjen (UX-DR3). Til Epic 1 viser den bare appnavnet. Lenken til steget
-  brukeren står i, «Min konto» og «Logg ut» kommer for innloggede brukere i
-  Epic 1 og 2.
+  Topplinjen (UX-DR3, FR-13). Viser appnavnet. For innloggede står «Min konto»
+  (lenke) og «Logg ut» til høyre. Logg ut er en knapp i et lite POST-skjema,
+  stylet som lenke, fordi utlogging bare skjer med POST. Ingen hamburgermeny,
+  heller ikke på mobil. Besøkende ser bare appnavnet. Story 2.2 gjør
+  appnavnet til en lenke til steget brukeren står i.
 {% endcomment %}
 <div class="topplinje">
   <div class="midtkolonne topplinje-innhold">
     <span class="topplinje-navn">Søknadshjelpen</span>
+    {% if user.is_authenticated %}
+    <nav class="topplinje-lenker" aria-label="Konto">
+      <a class="topplinje-lenke" href="{% url 'kontoer:min_konto' %}">Min konto</a>
+      <form class="topplinje-skjema" method="post" action="{% url 'kontoer:logg_ut' %}">
+        {% csrf_token %}
+        <button type="submit" class="topplinje-lenke lenkeknapp">Logg ut</button>
+      </form>
+    </nav>
+    {% endif %}
   </div>
 </div>
