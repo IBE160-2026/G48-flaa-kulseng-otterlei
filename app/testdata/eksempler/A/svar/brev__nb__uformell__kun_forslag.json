@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-07",
     "mangler": [
@@ -13,14 +13,14 @@
     "svarform": "kun_forslag",
     "avsnitt": [],
     "punkter": [
-      "Fortell at du søker sommerjobben som junior utvikler hos Kystdata AS, og at du er tredjeårsstudent i informatikk ved Høgskolen i Fjordvik.",
-      "Vis at du har erfaring med Python. Nevn budsjettverktøyet ditt som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib.",
-      "Skriv om bachelorprosjektet, der dere er tre som lager en værvarsel-app i Python. Den henter værdata fra et åpent API, og det passer godt med oppgaven om å hente ut og sammenstille data.",
-      "Svar på kravet om Git med noe konkret. I bachelorprosjektet bruker du Git og GitHub med egne brancher og pull requests.",
-      "Annonsen nevner kundebesøk på anlegg langs kysten. Her kan du vise til jobben i Fjordlys Telekom AS, der du svarer på rundt 40 henvendelser per vakt og hjelper kunder med å feilsøke ruter og nettverk.",
-      "Fortell at du lærer opp nye kolleger i kundesystemet. Det viser at du kan forklare ting til andre og samarbeide med et team.",
-      "Vil du nevne SQL, kan du skrive at du er motivert for å lære det i jobben med kundenes databaser.",
-      "Avslutt kort med hvorfor åtte uker med ekte oppgaver og en fast veileder frister deg."
+      "Skriv kort hvorfor du søker sommerjobben som junior utvikler hos Kystdata AS, og at du er tredjeårsstudent i informatikk ved Høgskolen i Fjordvik.",
+      "Vis at du har erfaring med Python: nevn bachelorprosjektet der dere lager en værvarsel-app som henter værdata fra et åpent API, og budsjettverktøyet ditt som leser CSV-filer og lager diagram med matplotlib.",
+      "Fortell om Git-erfaringen din fra bachelorprosjektet, der dere er tre personer og bruker Git og GitHub med egne brancher og pull requests. Det passer med at du skal jobbe sammen med utviklerteamet.",
+      "Knytt budsjettverktøyet til oppgaven med å hente ut og sammenstille data: du har lest inn data fra filer og laget diagram av dem.",
+      "Skriv om kundeservicejobben hos Fjordlys Telekom AS, der du svarer på rundt 40 henvendelser per vakt og hjelper kunder med å feilsøke ruter og nettverk. Det kan vise at du er vant til å snakke med kunder, noe som passer med kundebesøkene på anleggene.",
+      "Nevn at du lærer opp nye kolleger i kundesystemet hos Fjordlys Telekom AS, som et eksempel på at du kan forklare ting til andre.",
+      "Hvis du vil, kan du skrive at du er motivert for å lære SQL i løpet av sommeren, men ikke skriv at du kan det.",
+      "Avslutt med at du gjerne vil fortelle mer i et intervju, og at du ser frem til å høre fra dem."
     ]
   }
 }

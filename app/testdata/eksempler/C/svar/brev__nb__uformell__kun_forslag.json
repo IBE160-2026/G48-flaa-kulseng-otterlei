@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-07",
     "mangler": [
@@ -12,14 +12,14 @@
     "svarform": "kun_forslag",
     "avsnitt": [],
     "punkter": [
-      "Fortell kort hvorfor du søker graduate-programmet hos Nordhavn Shipping Group, og knytt det til at du vil jobbe med forsyningskjeder etter bacheloren, slik du skriver i profilen din.",
-      "Skriv om bacheloren i logistikk ved Høgskolen i Fjordvik, som du blir ferdig med i 2027. Den passer kravet om bachelorgrad i logistikk og at programmet starter i august 2027.",
-      "Nevn emnene logistikkstyring, innkjøp og operasjonsanalyse. Koble innkjøp til rotasjonen i procurement og leverandørmøtene som annonsen nevner.",
-      "Trekk fram bacheloroppgaven om plassering av varer på lageret hos en lokal grossist. Den passer godt med oppgaven om å foreslå forbedringer i lagerflyten.",
-      "Skriv om deltidsjobben som lagermedarbeider hos Nordlys Distribusjon AS siden 2023, med plukk og pakk. Gjerne med et konkret eksempel på hva du lærte om hvordan et lager fungerer.",
-      "Vis at du kan analysere lagernivåer ved å nevne at du kan lagerstyring og varetelling, og at du bruker Excel med pivottabeller og diagrammer.",
-      "Nevn at du snakker flytende engelsk, siden annonsen krever flytende engelsk skriftlig og muntlig.",
-      "Annonsen ber om SAP. Hvis du vil ta det med, kan du skrive at du er motivert for å lære SAP i løpet av programmet."
+      "Fortell at du søker på Graduate Trainee-programmet i Supply Chain and Logistics hos Nordhavn Shipping Group, og at du går tredje år på bachelor i logistikk ved Høgskolen i Fjordvik, som du blir ferdig med i 2027. Det passer med kravet om bachelor i logistikk og med programstart i august 2027.",
+      "Skriv om bacheloroppgaven din om plassering av varer på lageret hos en lokal grossist. Koble den til oppgaven i annonsen om å analysere lagernivåer og foreslå forbedringer i lagerflyten.",
+      "Nevn deltidsjobben som lagermedarbeider hos Nordlys Distribusjon AS siden 2023, der du jobber med plukk og pakk. Det viser at du kjenner lagerarbeid fra innsiden, noe som er nyttig i rotasjonen i warehousing.",
+      "Trekk fram emnene innkjøp og operasjonsanalyse fra studiet. Vis hvordan de henger sammen med leverandørmøtene og innkjøpsprosjektene i programmet.",
+      "Skriv at du har flytende engelsk, siden annonsen krever det både skriftlig og muntlig. Du kan også nevne at du har grunnleggende tysk, fordi selskapet jobber over hele Nord-Europa.",
+      "Nevn at du kan bruke Excel med pivottabeller og diagrammer. Det kan være relevant når du skal analysere lagernivåer.",
+      "Annonsen ber om erfaring med SAP, og det står ikke i CV-en din. Du kan skrive at du er motivert for å lære SAP i programmet, men ikke at du kan det.",
+      "Du kan skrive kort at du er interessert i hvordan varer kommer fra fabrikk til kunde, og at du vil jobbe med forsyningskjeder etter bacheloren. Det passer godt med et program som har rotasjoner i lager, transportplanlegging og innkjøp."
     ]
   }
 }

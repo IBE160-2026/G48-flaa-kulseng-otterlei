@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "c06ecad7b03742d9c3cf1629a768a375ca813efee60bf5e53e3a635d915e1d6a",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-07",
     "mangler": [
@@ -13,11 +13,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Dear Hiring Manager,\nI'm applying for the summer job as a junior developer at Kystdata AS in Ålesund. I'm a third-year computer science student at Høgskolen i Fjordvik, and I'd like to spend eight weeks working on real tasks with your development team in summer 2027.",
-      "Python is what I use most. I've taken courses in Python programming, object-oriented programming, web development and systems development. In my bachelor project, three of us are building a weather app in Python that fetches data from an open API and shows the forecast in the terminal. On my own, I made a budgeting tool in Python that reads bank statements from CSV files and draws charts with matplotlib. That project taught me how to take raw data and turn it into something useful, which sounds close to the work on your internal tools.",
-      "You also ask for Git experience. In the bachelor project, we use Git and GitHub with separate branches and pull requests, so I'm used to working on shared code and reviewing changes. I haven't worked with SQL yet. Your tasks include pulling data from customer databases, and I'm motivated to learn SQL so I can do that well.",
-      "Since 2024 I've worked part-time in customer service at Fjordlys Telekom AS. I handle around 40 phone and chat enquiries per shift, help customers troubleshoot routers and networks, and train new colleagues in the customer system. That has made me comfortable explaining technical things to people who aren't developers, which could be useful on customer visits along the coast.",
-      "I'd be glad to tell you more about my projects and what I could do for Kystdata this summer. Thanks for reading.\nKind regards\nEmma Haugen"
+      "Dear Hiring Manager,\nI'm applying for the summer job as a junior developer at Kystdata AS in Ålesund. I'm a third-year computer science student at Høgskolen i Fjordvik, and I'd like to spend summer 2027 working on real tasks with your development team.",
+      "You're looking for experience with Python. Python is the language I've worked with most in my studies, through courses in Python programming, object-oriented programming and systems development. I've also used it in two projects. In 2024, I built a budget tool on my own that reads bank statements from CSV files and makes charts with matplotlib. Right now, I'm part of a three-person team building a weather forecast app in Python for our bachelor project. It fetches weather data from an open API and shows the forecast in the terminal.",
+      "You also ask for experience with Git. In the bachelor project, we use Git and GitHub with our own branches and pull requests. That's how we keep our work apart and review each other's changes. I know SQL is on your list too. I haven't worked with it yet, and I'm motivated to learn it, since getting data out of customer databases is part of the job.",
+      "The job also includes customer visits along the coast. Since 2024, I've worked part-time in customer service at Fjordlys Telekom AS. I answer phone calls and chats from private customers, around 40 inquiries per shift, and help them troubleshoot routers and networks. I also train new colleagues in the customer system. So I'm used to explaining technical things to people who just want them to work.",
+      "Thanks for reading my application. I'd be glad to talk more about my projects and how I could help your team this summer.\nKind regards\nEmma Haugen"
     ],
     "punkter": []
   }
