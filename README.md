@@ -117,7 +117,7 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── config/                    Innstillinger, testinnstillinger og URL-er
 │   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil, fremdriftslinjen og startsiden (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11)
-│   ├── dokumenter/                CV-modellen, foreløpig bare koblingen til brukeren (AD-8)
+│   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), og les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13)
 │   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8)
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
