@@ -2,7 +2,7 @@
 title: 'Story 4.4: Claude-klient og prompt for gap-analysen'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'review'
 route: 'dispatch'
 baseline_commit: '28f9b1c'
 context:
@@ -65,9 +65,9 @@ context:
 
 ## Tasks & Acceptance
 
-- [ ] `ClaudeKlient` lages med `timeout=60` og `max_retries=0`, og kaller `messages.parse` med `KI_MODELL`, `effort`, `max_tokens` og `GapAnalyse`, uten `temperature`, `top_p` og `top_k`.
-- [ ] Promptene leses fra fila, og datamerkene fjernes i alle fire operasjonene.
-- [ ] Hver feil i tabellen gir riktig `KIFeil`, med én test for forbruksgrensen via `error_code` og én via meldingen.
-- [ ] Ingen nøkkel, CV-tekst eller annonse i unntakstekster eller logger.
-- [ ] `hent_klient()` gir `ClaudeKlient` i KI-modus.
-- [ ] Rad for den manuelle prøven i `docs/testplan.md`.
+- [x] `ClaudeKlient` lages med `timeout=60` og `max_retries=0`, og kaller `messages.parse` med `KI_MODELL`, `effort`, `max_tokens` og `GapAnalyse`, uten `temperature`, `top_p` og `top_k`.
+- [x] Promptene leses fra fila, og datamerkene fjernes i alle fire operasjonene.
+- [x] Hver feil i tabellen gir riktig `KIFeil`, med én test for forbruksgrensen via `error_code` og én via meldingen.
+- [x] Ingen nøkkel, CV-tekst eller annonse i unntakstekster eller logger.
+- [x] `hent_klient()` gir `ClaudeKlient` i KI-modus.
+- [x] Rad for den manuelle prøven i `docs/testplan.md`.
