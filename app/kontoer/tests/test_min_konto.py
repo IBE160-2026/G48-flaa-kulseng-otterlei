@@ -48,7 +48,12 @@ def test_to_brukere_etter_hverandre_ser_bare_sin_egen_epost(client, emma, jonas)
     assert "jonas@eksempel.no" not in html
 
     client.post(reverse("kontoer:logg_ut"))
-    client.force_login(jonas)
+    assert "_auth_user_id" not in client.session
+    respons = client.post(
+        reverse("kontoer:logg_inn"),
+        {"username": "jonas@eksempel.no", "password": PASSORD},
+    )
+    assert respons.status_code == 302
     html = client.get(reverse("kontoer:min_konto")).content.decode()
     assert "jonas@eksempel.no" in html
     assert "emma@eksempel.no" not in html
@@ -74,4 +79,5 @@ def test_personverntekst_skrives_ikke_pa_nytt_i_malen_for_min_konto(client, emma
     client.force_login(emma)
     side = tekst(main(client.get(reverse("kontoer:min_konto")).content.decode()))
     maldel = tekst(render_to_string("kontoer/personvern.html"))
+    assert side.count(maldel) == 1
     assert side.replace(maldel, "").strip() == "Min konto Du er logget inn som emma@eksempel.no ."
