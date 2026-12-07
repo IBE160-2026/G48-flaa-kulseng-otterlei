@@ -76,6 +76,9 @@ KI_MODELL = _tekst("KI_MODELL", "claude-opus-5-5")
 # kjerne.testmodus.er_testmodus() leser verdien (FR-9, AD-14).
 TESTMODUS = _sann("TESTMODUS", "false") or not ANTHROPIC_API_KEY
 
+# Eksempelparene med fasit og lagrede KI-svar. Testene kan bytte mappen (AD-6).
+EKSEMPLER_DIR = BASE_DIR / "testdata" / "eksempler"
+
 # Appen kjøres bare lokalt, og runserver viser ikke CSS og JavaScript uten
 # DEBUG (AD-14, AD-18).
 DEBUG = _sann("DJANGO_DEBUG", "true")

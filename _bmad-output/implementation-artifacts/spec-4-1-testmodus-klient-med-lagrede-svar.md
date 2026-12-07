@@ -43,7 +43,7 @@ context:
 | Klientvalg | Overstyring / testmodus / KI-modus | `falsk_ki` / `TestmodusKlient` / `KIUgyldigNokkel` | `KIUgyldigNokkel` til story 4.4 |
 
 **Beslutninger (Ole, 2026-12-07):**
-- `les_cv()` fra story 2.1 finnes ikke ennå. `ki/eksempelpar.py` henter referanseteksten gjennom `_referansetekst(par)`, som importerer `dokumenter.pdf_innlesing.les_cv` når den kalles. Testene bytter ut `_referansetekst` og bruker egne tekster, så de virker nå. I appen virker testmodus først når story 2.1 er flettet. Ole valgte dette framfor å vente på 2.1 eller å bruke `cv_kilde.txt` som referansetekst, og avklarer med Haakon at fila lages i 4.1. Story 2.1 legger `hent_eksempelpar` og `Fasit` til i den samme fila.
+- `les_cv()` fra story 2.1 finnes ikke ennå. `ki/eksempelpar.py` leser CV-fila gjennom `_les_cv(filnavn, innhold)`, som importerer `dokumenter.pdf_innlesing.les_cv` når den kalles. Testene bytter ut `_les_cv` med en som leser fila som UTF-8, og bruker egne filer, så de virker nå. I appen virker testmodus først når story 2.1 er flettet. Ole valgte dette framfor å vente på 2.1 eller å bruke `cv_kilde.txt` som referansetekst, og avklarer med Haakon at fila lages i 4.1. Story 2.1 legger `hent_eksempelpar` og `Fasit` til i den samme fila.
 - En svarfil som ikke validerer, gir `KIUgyldigSvar`. Det står ikke i storyen. Det er Claudes forslag, valgt av Ole.
 - Pull requesten lages når PR #73 (story 0.4) er flettet i `main`.
 
@@ -52,10 +52,10 @@ context:
 ## Code Map
 
 - `app/config/settings.py` -- legg til `EKSEMPLER_DIR = BASE_DIR / "testdata" / "eksempler"`.
-- `app/ki/eksempelpar.py` -- ny: `PAR_I_TESTMODUS`, `eksempel_hash`, `svarfil`, `_referansetekst`, `_par_hasher` (cachet) og `finn_par`.
+- `app/ki/eksempelpar.py` -- ny: `PAR_I_TESTMODUS`, `eksempel_hash`, `svarfil`, `_les_cv`, `_referansetekst`, `_par_hasher` (cachet) og `finn_par`.
 - `app/ki/testmodus_klient.py` -- ny: `TestmodusKlient` med de fire operasjonene.
 - `app/ki/__init__.py` -- `hent_klient()` velger klient etter AD-3.
-- `app/ki/tests/` -- `test_eksempelpar.py`, `test_testmodus_klient.py`, og `test_hent_klient.py` oppdateres.
+- `app/ki/tests/` -- `test_eksempelpar.py`, `test_testmodus_klient.py`, og `test_hent_klient.py` oppdateres. `conftest.py` der lager eksempelmappen og tømmer cachen.
 
 ## Tasks & Acceptance
 
