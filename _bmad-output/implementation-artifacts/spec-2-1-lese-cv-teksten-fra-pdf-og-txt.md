@@ -2,9 +2,10 @@
 title: 'Story 2.1: Lese CV-teksten fra PDF og TXT'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
-review_loop_iteration: 0
+review_loop_iteration: 1
+baseline_commit: '72447df444c2519ae89432c170a5033cd976854b'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
 ---
@@ -67,21 +68,72 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/dokumenter/pdf_innlesing.py` -- `les_cv`, feiltypene og kolonnelesingen (se Design Notes) -- FR-1, AD-13
-- [ ] `app/kjerne/meldinger.py` -- de tre meldingene -- AD-20
-- [ ] `app/dokumenter/models.py` + `migrations/0002_*.py` -- `filnavn` og `tekst` (`KryptertTekstFelt`), `fil` (`KryptertBinaerFelt`) -- FR-1, AD-9
-- [ ] `app/dokumenter/tests/test_pdf_innlesing.py` -- matrisen, ordrekkefølgen for A, C og D, venstre og høyre kolonne i C som sammenhengende blokker, og B mot fila -- SM-2
-- [ ] `app/ki/tests/test_eksempelpar.py` -- `finn_par` gir A, B og C for de ekte filene uten å bytte ut `_les_cv`, og `cv_kilde.txt` for D er lik A -- issue #75, AD-6
-- [ ] `docs/testplan.md` -- seksjon for `fakta_i_cv` mot `les_cv` for A, B og C, «ikke kjørt» til Haakon har sjekket -- AD-17, SM-2
-- [ ] `deferred-work.md`, `README.md` -- D-testen for `fakta_i_cv` venter på #84, sjekken av `CONTENT_LENGTH` gjøres i 2.2 (#74), og mappestrukturen
+- [x] `app/dokumenter/pdf_innlesing.py` -- `les_cv`, feiltypene og kolonnelesingen (se Design Notes) -- FR-1, AD-13
+- [x] `app/kjerne/meldinger.py` -- de tre meldingene -- AD-20
+- [x] `app/dokumenter/models.py` + `migrations/0002_*.py` -- `filnavn` og `tekst` (`KryptertTekstFelt`), `fil` (`KryptertBinaerFelt`) -- FR-1, AD-9
+- [x] `app/dokumenter/tests/test_pdf_innlesing.py` -- matrisen, ordrekkefølgen for A, C og D, venstre og høyre kolonne i C som sammenhengende blokker, og B mot fila -- SM-2
+- [x] `app/ki/tests/test_eksempelpar.py` -- `finn_par` gir A, B og C for de ekte filene uten å bytte ut `_les_cv`, og `cv_kilde.txt` for D er lik A -- issue #75, AD-6
+- [x] `docs/testplan.md` -- seksjon for `fakta_i_cv` mot `les_cv` for A, B og C, «ikke kjørt» til Haakon har sjekket -- AD-17, SM-2
+- [x] `deferred-work.md`, `README.md` -- D-testen for `fakta_i_cv` venter på #84, sjekken av `CONTENT_LENGTH` gjøres i 2.2 (#74), og mappestrukturen
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` gir ingen endringer
 - Given `TestmodusKlient` i appen, when `ki.eksempelpar.finn_par` kalles med teksten fra `les_cv` og annonsen for A, B eller C, then gir den paret uten `ModuleNotFoundError`
 
+## Implementation Notes
+
+- **`fil` og de andre feltene er påkrevd.** Migreringen `0002` er skrevet for hånd med `preserve_default=False`, fordi `makemigrations` ikke kan spørre om standardverdi uten terminal. Fiksturen `kjede` i `analyse/tests/test_models.py` fyller inn feltene.
+- **cp1252:** De fem bytene som ikke finnes i cp1252, blir `�` (`errors="replace"`) i stedet for en feil. Spec-en sier ikke hva som skal skje, og en TXT som ikke er UTF-8, er nesten alltid laget på Windows.
+- **Ødelagt PDF:** Alle unntak fra `pdfplumber` og kolonnelesingen blir `TomPDF() from None`, så ingen del av fila følger med i unntaket (AD-9).
+- **`tests/test_arkitektur.py`** sjekket ikke at `dokumenter` ikke importerer `ki`, slik Code Map sa. Testen er lagt til.
+- **`ki/eksempelpar.py`** er ikke endret. Docstringen sier fortsatt at `les_cv` kommer i story 2.1, og at `hent_eksempelpar` og `Fasit` legges til her. #84 endrer den samme fila.
+- Verifisert: 284 bestått og 1 hoppet over. `makemigrations --check` med `config.settings_test` gir «No changes detected».
+- **Gjennomgang 1, E5:** `_finn_kolonner` teller bare ord med bokstaver og uten sifre mot `LANG_LINJE_MIN_ORD` (`_er_ord`), og docstringen i modulen sier det samme. Ny test: A uten FERDIGHETER med «2024 – 2027» leses som én kolonne. Testen feiler med den gamle tellingen.
+- **Gjennomgang 1, B1:** `TomPDF` kastes etter `except`-blokken, så `__context__` er `None`. `test_odelagt_pdf_gir_tom_pdf` sjekker `__context__ is None`.
+- **Gjennomgang 1, V1:** Ny test med to referanser side om side nederst (4 linjer) under et avsnitt over hele bredden. Siden leses som én kolonne, og testen feiler med `KOLONNE_MIN_LINJER = 0`.
+- **Gjennomgang 1, B6:** Ny test med to kolonner fra toppen av siden (`forste == 0`, ingen topp). Venstre kolonne kommer før høyre, og testen feiler når grenen `skille = y0` endres.
+- **Gjennomgang 1, B8:** Krypteringstesten sjekker at hver kolonne starter med `gAAAAA` og dekrypteres med `kjerne.kryptering.dekrypter` til verdien som ble lagret. Den misvisende kommentaren er fjernet.
+- **Gjennomgang 1, V-a:** Docstringen i `0002` sier at kolonnene er NOT NULL, og at standardverdiene bare fyller rader som finnes fra før.
+- **Gjennomgang 1, B12:** Tom linje mellom de to nye punktene i `deferred-work.md`.
+
+## Spec Change Log
+
+- **Gjennomgang 1 (2026-12-07), bad_spec. Bare kolonneregelen ble endret. Resten av koden ble ikke rullet tilbake.**
+  - **Funn:** E5 (Edge Case Hunter). Regelen «minst to linjer med tre eller flere ord til venstre» teller «2024 – 2027» som tre ord. Prøvd med A uten FERDIGHETER og mellomrom rundt tankestreken: alle datoene kom før teksten.
+  - **Endret:** Design Notes. Bare ord med bokstaver og uten sifre teller.
+  - **Unngår:** at en vanlig CV med datokolonne og «år – år» blir lest i feil rekkefølge.
+  - **KEEP:** All annen kode og alle tester beholdes. Endringen gjelder én telling i `_finn_kolonner` og en ny test. Å rulle tilbake og lage rundt 600 linjer på nytt ville gitt samme kode. Dette avviker fra bmad-build, som ellers ruller tilbake all kode ved bad_spec, på samme måte som i story 0.4.
+
+## Review Triage Log
+
+Gjennomgang 1 (2026-12-07), tre lag: Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V).
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| E5 | Datoer med flere ord deler en datokolonne-CV i to kolonner | medium | Prøvd: A uten FERDIGHETER med «2024 – 2027» gir alle datoene før teksten | bad_spec |
+| V1 | Regelen om minst 5 linjer er ikke dekket av noen test | medium | Bekreftet av laget med mutasjon: alle testene passerer med regelen fjernet | patch: test med kort hale i to deler |
+| B1 | `raise TomPDF() from None` beholder det opprinnelige unntaket i `__context__` | low | Riktig, Python setter `__context__` også med `from None`. Docstringen og testen lover mer enn koden gjør | patch: kast utenfor `except`, test `__context__ is None` |
+| B8 | Krypteringstesten beviser ikke kryptering | medium | Et Fernet-token er base64url og kan aldri inneholde `%`, `.` eller mellomrom, så testen ville passert også uten kryptering (FR-15) | patch: kolonnene starter med `gAAAAA` og dekrypteres til verdien |
+| B6 | Kolonner fra toppen av siden (`forste == 0`) er ikke testet | low | Riktig, grenen `skille = y0` kjøres ikke av noen test | patch: test med to kolonner fra toppen |
+| V-a | «Feltene er påkrevd» stemmer ikke | low | `get_default()` gir `''`, så `CV.objects.create(bruker=…)` virker. Feltene er bare `NOT NULL` | patch: rett ordlyden i docstringen til migreringen |
+| B12 | `deferred-work.md` mangler tom linje mellom de nye punktene | low | Riktig | patch |
+| B2, E1, E2 | Den brede `except` gjør en feil i kolonnekoden om til `TomPDF`, og `crop` kan få en boks utenfor siden | low | Riktig at en feil ville vist meldingen om skannet PDF, men ingen slik feil er vist. Retting krever ekstra greiner | avvist |
+| B3 | Passordbeskyttet PDF gir meldingen om skannet PDF | low | Riktig, men sjelden for en CV. Ny melding krever en beslutning | avvist |
+| B4, E6, E7 | TXT med binært innhold eller UTF-16 gir uleselig tekst | low | Riktig. Brukeren ser teksten i 2.2 og kan laste opp på nytt. UTF-16 er ikke med i AD-13 | avvist, nevnt for gruppa |
+| B5, E4 | En linje over hele bredden under kolonnene gjør at kolonnene ikke finnes | low | Riktig, siden leses da som før. Sentrerte sidetall når ikke stripen i C. Retting krever mer logikk | avvist |
+| B7, E9 | Ingen grense for antall sider | low | Appen kjøres lokalt av én bruker, og fila er høyst 5 MB | avvist |
+| B9 | Utdaterte docstringer i `ki/eksempelpar.py` | low | Riktig, men spec-en sier at fila ikke endres, og #84 skriver den om | avvist |
+| B10 | Testen går ikke gjennom den late importen i `_les_cv` | false | `finn_par` kaller `_par_hasher` → `_referansetekst` → `_les_cv`, som importerer `les_cv` | avvist |
+| B11 | KI-logg og sprintstatus mangler | false | Lages i steg 5, før pull requesten | avvist |
+| B13 | Ingen test av 5 MB PDF, «.txt» uten navn eller mellomrom etter endelsen | low | Koden gir `FeilFiltype` for de to siste. Sjeldent | avvist |
+| E3 | `crop` uten `strict` kan ta med tegn i begge deler | low | Bare når linjer overlapper i høyden. Ikke sett i testdataene | avvist |
+| E8 | TXT med BOM og `%PDF-` slipper gjennom | low | Konstruert tilfelle | avvist |
+| E10 | Arkitekturtesten ser ikke relative importer | low | Ingen relative importer i koden, og mønsteret er fra før | avvist |
+| V-b | `finn_par`-testen bruker samme `les_cv` som referansen | false | Testen skal bare vise at koblingen virker (#75). Teksten testes i `test_pdf_innlesing.py` | avvist |
+
 ## Design Notes
 
-Kolonnestripen (prøvd på A, C og D 2026-12-07 med en prototype): Del hver side i linjer etter `top` fra `extract_words()`. Gå nedenfra og opp, og hold snittet av de ledige x-intervallene mellom 15 % og 85 % av sidebredden. Stopp når ingen stripe er minst 12 pt bred. Linjene fra der og ned er kolonnene, og det over er toppen. Godta stripen bare når det er minst 5 linjer, og venstre side har minst to linjer med tre eller flere ord. Uten den siste regelen blir en CV med datokolonne (A uten FERDIGHETER) delt feil. Resultat: C har stripen ved x ≈ 204–244, og A og D får ingen. Ordene kommer i samme rekkefølge som i `cv_kilde.txt` for alle tre (170, 133 og 170 ord).
+Kolonnestripen (prøvd på A, C og D 2026-12-07 med en prototype): Del hver side i linjer etter `top` fra `extract_words()`. Gå nedenfra og opp, og hold snittet av de ledige x-intervallene mellom 15 % og 85 % av sidebredden. Stopp når ingen stripe er minst 12 pt bred. Linjene fra der og ned er kolonnene, og det over er toppen. Godta stripen bare når det er minst 5 linjer, og venstre side har minst to linjer med tre eller flere ord som har bokstaver og ingen sifre. Årstall, tankestreker og kulepunkt teller altså ikke. Uten den siste regelen blir en CV med datokolonne delt feil, både med «2024–2027» (A uten FERDIGHETER) og med «2024 – 2027», der tankestreken og årstallene ellers blir tre ord (gjennomgang 1). Resultat: C har stripen ved x ≈ 204–244 med fire lange linjer til venstre, og A og D får ingen. A uten FERDIGHETER har null lange linjer, både med og uten mellomrom rundt tankestreken. Ordene kommer i samme rekkefølge som i `cv_kilde.txt` for alle tre (170, 133 og 170 ord).
 
 ## Verification
 
