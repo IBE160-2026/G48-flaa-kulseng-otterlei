@@ -2,7 +2,7 @@
 title: 'Story 5.2: Lagrede brev og evaluering av brevene'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '7d8e684a75b4bde015907fc8606b3a42a69a3591'
@@ -73,16 +73,31 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/ki/evaluering.py` -- regelen for påstander, telling av floskler og `brev_del` med 🔎-avsnitt per par og en egen del for D -- ren logikk.
-- [ ] `app/ki/management/commands/lag_lagrede_svar.py` -- `lag_brev`. Gap-analysen kommer fra samme kjøring eller fra fil, `mangler` lages med `samle_mangler`, og det blir 24 filer pluss gap og brev for D.
-- [ ] `app/ki/tests/` -- tester for regelen med eksemplene fra issue #28 (begge språk), flosklene, brevdelen, kommandoen (tabellen over) og de 24 ekte filene.
-- [ ] Den ekte kjøringen: `lag_lagrede_svar --operasjon brev`. Filene og rapporten sjekkes inn.
-- [ ] `README.md`, `docs/testplan.md`, `deferred-work.md` -- brevene, kjøringen og fallbacken for `nokkelord.match`.
+- [x] `app/ki/evaluering.py` -- regelen for påstander, telling av floskler og `brev_del` med 🔎-avsnitt per par og en egen del for D -- ren logikk.
+- [x] `app/ki/management/commands/lag_lagrede_svar.py` -- `lag_brev`. Gap-analysen kommer fra samme kjøring eller fra fil, `mangler` lages med `samle_mangler`, og det blir 24 filer pluss gap og brev for D.
+- [x] `app/ki/tests/` -- tester for regelen med eksemplene fra issue #28 (begge språk), flosklene, brevdelen, kommandoen (tabellen over) og de 24 ekte filene.
+- [x] Den ekte kjøringen: `lag_lagrede_svar --operasjon brev`. Filene og rapporten sjekkes inn.
+- [x] `README.md`, `docs/testplan.md`, `deferred-work.md` -- brevene, kjøringen og fallbacken for `nokkelord.match`.
 
 **Acceptance Criteria:**
 - Gitt den ekte kjøringen, så er de 24 filene og rapporten sjekket inn, rapporten viser 0 floskler, og D-brevet har ingen mulig påstand om SQL, eller funnet er forklart i PR-en.
 - Gitt de lagrede brevene, når testene kjøres, så finnes alle 24 og validerer mot `Brev` med svarformen fra filnavnet, og hashen av `brev.md` stemmer.
 - Gitt PR-en, så har den en sjekkliste per par (A: Ole, B: Haakon, C: Henrik) som lenker til 🔎-delene i rapporten.
+
+## Review Triage Log
+
+Gjennomgang 1 (2026-12-07): de tre agentene (Blind Hunter, Edge Case Hunter, Verification Gap) stoppet før de ga funn, fordi kontoen nådde 5-timersgrensen. Ole valgte at Claude gikk gjennom endringen selv i økta, med de samme tre perspektivene: hva som er feil eller mangler (B), kanttilfeller (E) og hva testene ikke dekker (V). Endringen som ble lest, er diffen fra `baseline_commit` uten de 24 brevfilene og rapporten.
+
+| Funn | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|
+| E1: en setning som slutter med et sitattegn («Jeg kan SQL.» Jeg vil lære mer.), deles ikke, så påstanden havner under «vil lære» | low | `setninger` delte bare rett etter `.`, `!` og `?`. Ingen av de 24 brevene har det, men regelen skal gjenbrukes i Epic 6 | patch: `setninger` deler også etter sitattegn og parentes, med test |
+| B1: overskriften sier «OK» selv om gap-analysen for D merker SQL som matcher | medium | `ok` så bare på floskler og påstander om SQL, mens gap-sjekken for D bare sto lenger ned | patch: `gap_d_ok` er med i `ok`, med test |
+| B2: lenken til D-delen hadde «Ole» skrevet inn, mens overskriften bruker `SJEKKES_AV` | low | Endres den som sjekker D, peker lenken feil | patch: lenken bruker `SJEKKES_AV["D"]` |
+| V1: en KI-feil i gap-analysen for D er ikke testet | low | Feilmeldingen og at ingen filer skrives, var bare testet for brevkallene | patch: ny test i `test_lag_lagrede_svar.py` |
+| E2: `mangler` i engelske brev blander gap-analysens engelske navn og fasitens norske nøkkelord (A: «Driver's licence class B», «førerkort klasse B», «SQL») | low | `samle_mangler` fjerner bare like skrivemåter, og nøkkelordene i fasiten er på norsk. Brevene ble likevel riktige | defer: til story 3.1 og 5.4 (deferred-work) |
+| E3: en ødelagt eller gammel gap-fil gir en Python-feil i stedet for `CommandError` | low | Gjelder bare utviklere. Hash-testen feiler allerede når gap-fila er laget med en eldre prompt | avvist |
+| B3: rapporten forklarer treffregelen for fasitkrav også når bare `brev` kjøres | false | Regelen (krav og alias som hele ord) brukes også for setningene i brevene, så teksten gjelder | avvist |
+| E4: tegn som `*` og `|` i brevteksten kan gi rar formatering i rapporten | low | Ingen av brevene har det, og avsnittene står i en liste, ikke i en tabell | avvist |
 
 ## Design Notes
 
