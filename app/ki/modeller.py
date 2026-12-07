@@ -6,9 +6,9 @@ promptene i `ki/prompter/` forutsetter (se tabellen i `ki/prompter/README.md`).
 Verdiene i `Innstillinger` er de samme som i `kjerne/valg.py` (AD-16).
 """
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 SprakKode = Literal["nb", "en"]
 ToneKode = Literal["formell", "uformell"]
@@ -38,14 +38,43 @@ class GapAnalyse(BaseModel):
     krav: list[Krav]
 
 
-class Brev(BaseModel):
-    """Søknadsbrevet som avsnitt (fullt utkast) eller punkter (kun forslag) (FR-6, AD-8).
+class BrevTekst(BaseModel):
+    """Skjemaet Claude svarer i for brevet (FR-6, FR-7, AD-4).
 
-    Story 5.1 legger til `svarform` og sjekken av at akkurat ett av feltene er tomt.
+    Det har ikke `svarform`, så modellen ikke kan velge en annen svarform enn
+    brukeren. `ClaudeKlient` lager `Brev` av svaret med svarformen fra
+    `Innstillinger`.
     """
 
     avsnitt: list[str]
     punkter: list[str]
+
+
+class Brev(BaseModel):
+    """Søknadsbrevet som avsnitt (fullt utkast) eller punkter (kun forslag) (FR-6, FR-7, AD-8).
+
+    `svarform` settes av koden ut fra `Innstillinger`, ikke av KI. Akkurat ett
+    av `avsnitt` og `punkter` er tomt: `fullt_utkast` har avsnitt og ingen
+    punkter, `kun_forslag` har punkter og ingen avsnitt. Visning og eksport
+    leser alltid `svarform`.
+
+    `analyse/` importerer typen gjennom modulen (`from ki import modeller as
+    ki_modeller`, så `ki_modeller.Brev`), så den ikke forveksles med
+    Django-modellen `analyse.models.Brev`.
+    """
+
+    svarform: SvarformKode
+    avsnitt: list[str]
+    punkter: list[str]
+
+    @model_validator(mode="after")
+    def _ett_felt_etter_svarformen(self) -> Self:
+        if self.svarform == "fullt_utkast":
+            if not self.avsnitt or self.punkter:
+                raise ValueError("Et fullt utkast skal ha avsnitt og ingen punkter.")
+        elif not self.punkter or self.avsnitt:
+            raise ValueError("Kun forslag skal ha punkter og ingen avsnitt.")
+        return self
 
 
 class CVForslag(BaseModel):
