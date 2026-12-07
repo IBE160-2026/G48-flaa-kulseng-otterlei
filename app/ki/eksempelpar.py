@@ -13,7 +13,8 @@ Dette er det eneste stedet som vet hvordan eksempelparene ser ut (AD-6).
 - `hent_eksempelpar(par)` gir CV-fila, annonsen og `Fasit` for A, B, C og D.
   Fasiten leses bare herfra (AD-17).
 - `kildetekst(par)` gir CV-teksten fra `cv_kilde.txt` eller `cv.txt`, uten
-  kolonnemerkene. `lag_lagrede_svar` bruker den til `les_cv` finnes.
+  kolonnemerkene. `lag_lagrede_svar` bruker den til kommandoen byttes til
+  `les_cv` (se deferred-work).
 
 Referanseteksten til et par er `les_cv()` (AD-13) på parets CV-fil og
 `annonse.txt`. Hashene regnes ut første gang de trengs, huskes med
@@ -81,8 +82,9 @@ def svarfil(par: str, operasjon: str, **innstillinger: str) -> Path:
 def _les_cv(filnavn: str, innhold: bytes) -> str:
     """Leser CV-fila med `dokumenter.pdf_innlesing.les_cv` (AD-2, AD-13).
 
-    Importen skjer her og ikke øverst, fordi `les_cv` kommer i story 2.1.
-    Til da virker testmodus bare i testene, som bytter ut denne funksjonen.
+    Importen skjer her og ikke øverst, fordi `les_cv` kommer i story 2.1
+    (PR #92), som kan bli flettet etter denne. Til den er flettet, virker
+    testmodus bare i testene, som bytter ut denne funksjonen.
     """
     from dokumenter.pdf_innlesing import les_cv
 
@@ -198,8 +200,8 @@ def kildetekst(par: str) -> tuple[str, str]:
     `cv.txt`. Linjene `[VENSTRE]` og `[HØYRE]` blir tomme linjer, så kolonnene
     står som egne avsnitt. Story 2.1 krever at
     `les_cv` gir ordene i samme rekkefølge, så Claude får den samme teksten som
-    appen vil sende. `lag_lagrede_svar` bruker denne til `les_cv` finnes
-    (Ole 2026-12-07).
+    appen vil sende. `lag_lagrede_svar` bruker denne til kommandoen byttes til
+    `les_cv` (se deferred-work, Ole 2026-12-07).
     """
     mappe = Path(settings.EKSEMPLER_DIR) / par
     fil = mappe / "cv_kilde.txt"
