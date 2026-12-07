@@ -63,10 +63,10 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/ki/prompter/brev.md`, `cv_forbedring.md` og `nokkelord_forklaring.md` -- stram inn regel 2 med samme ordlyd.
-- [ ] `app/ki/evaluering.py` og testene -- Oles regel i brevdelen, testen for formuleringene og testen for prompten.
-- [ ] Den ekte kjøringen: `lag_lagrede_svar --operasjon brev`. Filene og den nye rapporten sjekkes inn, og rapporten får en merknad om hvorfor brevene er laget på nytt.
-- [ ] `docs/testplan.md`, PR #86 og issue #87 -- ny kjøring, og at bare den nye rapporten sjekkes for hånd, av alle par.
+- [x] `app/ki/prompter/brev.md`, `cv_forbedring.md` og `nokkelord_forklaring.md` -- stram inn regel 2 med samme ordlyd.
+- [x] `app/ki/evaluering.py` og testene -- Oles regel i brevdelen, testen for formuleringene og testen for prompten.
+- [x] Den ekte kjøringen: `lag_lagrede_svar --operasjon brev`. Filene og den nye rapporten sjekkes inn, og rapporten får en merknad om hvorfor brevene er laget på nytt.
+- [x] `docs/testplan.md`, PR #86 og issue #87 -- ny kjøring, og at bare den nye rapporten sjekkes for hånd, av alle par.
 
 **Acceptance Criteria:**
 - Gitt den nye `brev.md`, når testene kjøres, så stemmer hashen for alle 24 brevfilene, og testen for formuleringene består.
