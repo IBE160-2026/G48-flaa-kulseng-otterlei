@@ -13,7 +13,7 @@ from cryptography.fernet import Fernet
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
-from kjerne.grenser import CV_FIL_MAKS_BYTE
+from kjerne.grenser import CV_FIL_MAKS_BYTE, PASSORD_MIN
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -155,7 +155,7 @@ AUTH_USER_MODEL = "kontoer.Bruker"
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-        "OPTIONS": {"min_length": 8},
+        "OPTIONS": {"min_length": PASSORD_MIN},
     },
 ]
 

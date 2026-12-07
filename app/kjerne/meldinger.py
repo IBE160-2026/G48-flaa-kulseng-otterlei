@@ -4,6 +4,8 @@ Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
 feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
 """
 
+from kjerne.grenser import PASSORD_MIN
+
 # KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
 KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
 
@@ -52,3 +54,8 @@ DOKUMENTER_ULESELIGE_RAD = (
     "Har du den gamle .env, kan du legge den tilbake. Ellers må dokumentene "
     "slettes og CV-en lastes opp på nytt."
 )
+
+# Registrering (FR-12, UX-DR34)
+BRUKER_FINNES = "Denne e-posten er allerede registrert."
+PASSORD_FOR_KORT = f"Passordet må ha minst {PASSORD_MIN} tegn."
+PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
