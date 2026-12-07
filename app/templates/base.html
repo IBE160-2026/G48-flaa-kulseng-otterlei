@@ -1,0 +1,41 @@
+{% load static %}<!doctype html>
+{% comment %}
+  Felles sideramme for alle sider (UX-DR2, AD-15, AD-21).
+
+  Variabler fra viewet:
+  - skjema: skjemaet på siden. Har det feil, starter <title> med «Feil: »,
+    og feiloppsummeringen står øverst i <main> (UX-DR29).
+  - aktivt_steg og siste_steg: gir fremdriftslinjen på stegsidene (UX-DR7),
+    og data-steg på <main>, som static/js/skjema.js bruker for fokus til h1.
+  Variabel fra context processoren: testmodus (FR-9, AD-14).
+
+  Blokker: tittel (hele <title>, uten «Feil: ») og innhold (med én h1).
+{% endcomment %}
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if skjema.errors %}Feil: {% endif %}{% block tittel %}Søknadshjelpen{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/komponenter.css' %}">
+  <script src="{% static 'js/skjema.js' %}" defer></script>
+</head>
+<body>
+  <a class="hopp-lenke" href="#innhold">Hopp til innhold</a>
+  <header>
+    {% include "felles/testmodus_banner.html" %}
+    {% include "felles/topplinje.html" %}
+  </header>
+  {% if aktivt_steg %}
+  <nav class="midtkolonne" aria-label="Fremdrift">
+    {% include "felles/fremdriftslinje.html" %}
+  </nav>
+  {% endif %}
+  <main id="innhold" class="midtkolonne"{% if aktivt_steg %} data-steg="{{ aktivt_steg }}"{% endif %}>
+    {% include "felles/feiloppsummering.html" %}
+    {% block innhold %}{% endblock %}
+    <div id="statusmelding" class="skjult" aria-live="polite"></div>
+  </main>
+</body>
+</html>
