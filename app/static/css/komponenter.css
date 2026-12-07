@@ -401,6 +401,34 @@ textarea.felt {
   border-color: var(--farge-fare);
 }
 
+.feltgruppe {
+  margin-bottom: var(--avstand-4);
+}
+
+/* Avkrysning: boksen og etiketten på samme linje, med minst 44 px høy
+   trykkflate. Etiketten kan også trykkes på. */
+.avkrysning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--avstand-3);
+}
+
+.avkrysning input[type="checkbox"] {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.625rem 0;
+  accent-color: var(--farge-aksent);
+}
+
+.avkrysning label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding-block: var(--avstand-2);
+}
+
 .hjelpetekst {
   margin: var(--avstand-1) 0 0;
   color: var(--farge-tekst-dempet);
