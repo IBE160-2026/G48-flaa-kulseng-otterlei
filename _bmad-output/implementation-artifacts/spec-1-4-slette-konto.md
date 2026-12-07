@@ -76,7 +76,7 @@ context:
 
 **Execution:**
 - [x] `app/kjerne/meldinger.py` -- legg til `KONTO_SLETTET`, og tekstene for siden og lenken hvis malene ikke har dem -- AD-20
-- [x] `app/kontoer/tjenester.py` -- `slett_konto(request)`: i `transaction.atomic`, lagre brukeren, `logout(request)`, slett øktene med samme `_auth_user_id` og slett `Bruker` -- AD-11, AD-2
+- [x] `app/kontoer/tjenester.py` -- `slett_konto(request)`: lagre brukeren, i `transaction.atomic` slett øktene med samme `_auth_user_id` og `Bruker`, og kall `logout(request)` etter transaksjonen (endret etter B1) -- AD-11, AD-2
 - [x] `app/kontoer/views.py` og `urls.py` -- `slett_konto`, `min-konto/slett-konto/`: `GET` viser siden, `POST` kaller tjenesten, legger inn meldingen og sender til `kontoer:logg_inn` -- FR-17
 - [x] `app/templates/kontoer/slett_konto.html` -- tittel og h1, og `{% include "felles/bekreftelse.html" %}` med `fare=True` og `avbryt_url` til Min konto -- UX-DR28
 - [x] `app/templates/kontoer/min_konto.html` -- seksjonen «Slett konto» etter beslutning 1B -- UX-DR28
@@ -99,29 +99,6 @@ context:
 
 ## Review Triage Log
 
-## Design Notes
-
-Slettingen i tjenesten, i grove trekk:
-
-```python
-with transaction.atomic():
-    bruker = request.user
-    pk = str(bruker.pk)
-    logout(request)
-    for okt in Session.objects.all():
-        if okt.get_decoded().get("_auth_user_id") == pk:
-            okt.delete()
-    bruker.delete()
-```
-
-`messages.success(request, KONTO_SLETTET)` kommer i viewet etter kallet. Etter `logout` har `request` en ny, tom økt, og `FallbackStorage` legger meldingen i kaka.
-
-## Verification
-
-**Commands:**
-- `cd app && DJANGO_SETTINGS_MODULE=config.settings_test .venv/Scripts/python -m pytest -q` -- expected: alt grønt
-- `cd app && DJANGO_SETTINGS_MODULE=config.settings_test .venv/Scripts/python manage.py makemigrations --check --dry-run` -- expected: «No changes detected»
-
 Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). 16 funn, der noen gjelder det samme: 5 rettinger, 1 utsatt, resten avvist.
 
 | Funn | Påstand | Vurdering | Begrunnelse | Rute |
@@ -138,3 +115,40 @@ Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verificati
 | B9 | Sletting krever ikke passordet igjen | low | Ikke krevd i FR-17 eller UX-DR28. Bekreftelsessiden og CSRF hindrer sletting ved et uhell. Nevnt for gruppa i KI-loggen | reject |
 | E3 | `slett_konto` med anonym bruker kaster `NotImplementedError` | false | Viewet har `login_required`, så tjenesten nås aldri uten innlogging | reject |
 | E4 | En innlogging samtidig med slettingen kan etterlate en økt | low | Svært sjeldent. Økten inneholder ingen e-post og virker ikke uten brukeren | reject |
+
+Etter gjennomgangen fra Ole i PR #104 (2026-12-08). Alle fire er rettet:
+
+| Funn | Påstand | Rettet slik |
+|---|---|---|
+| Ole 1 | Dobbeltklikk eller to faner gir to `POST`, og den andre gir meldingen om utløpt økt | `felles/bekreftelse.html` har `data-en-gang`, og `skjema.js` stopper en ny innsending. `kontoer:slett_konto` er lagt i `SIDER_UTEN_MELDING` i `kjerne/mellomvare.py`, så en ny `POST` med død økt gir ingen melding. Testen feiler uten rettingen |
+| Ole 2 | `PUT` uten innlogging gir 302, ikke 405 | `require_http_methods` står nå over `login_required`. Testen dekker innlogget og ikke innlogget |
+| Ole 3 | `transaction.atomic()` på SQLite kan gi «database is locked» | `"transaction_mode": "IMMEDIATE"` i `DATABASES`, med test |
+| Ole 4 | Oppgavelisten og Design Notes beskriver den gamle rekkefølgen, og tabellen lå under Verification | Rettet her |
+
+## Design Notes
+
+Slettingen i tjenesten, i grove trekk:
+
+```python
+bruker = request.user
+pk = str(bruker.pk)
+with transaction.atomic():
+    nokler = [
+        okt.session_key
+        for okt in Session.objects.iterator()
+        if okt.get_decoded().get("_auth_user_id") == pk
+    ]
+    Session.objects.filter(session_key__in=nokler).delete()
+    bruker.delete()
+logout(request)
+```
+
+Feiler slettingen, rulles alt tilbake, og brukeren er fortsatt logget inn (endret etter B1).
+
+`messages.success(request, KONTO_SLETTET)` kommer i viewet etter kallet. Etter `logout` har `request` en ny, tom økt. `FallbackStorage` legger meldingen i kaka, og bruker økten bare når kaka blir for stor.
+
+## Verification
+
+**Commands:**
+- `cd app && DJANGO_SETTINGS_MODULE=config.settings_test .venv/Scripts/python -m pytest -q` -- expected: alt grønt
+- `cd app && DJANGO_SETTINGS_MODULE=config.settings_test .venv/Scripts/python manage.py makemigrations --check --dry-run` -- expected: «No changes detected»
