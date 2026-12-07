@@ -35,11 +35,11 @@ project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
-  epic-0: in-progress
+  epic-0: done
   0-1-appen-starter-i-testmodus-etter-readme: done
   0-2-testene-kjører-automatisk-på-github: done
-  0-3-felles-sideramme-og-designtokens: review
-  0-4-felles-kjerne-og-ki-grensesnitt: review
+  0-3-felles-sideramme-og-designtokens: done
+  0-4-felles-kjerne-og-ki-grensesnitt: done
   epic-0-retrospective: optional
 
   epic-1: backlog
