@@ -252,7 +252,7 @@ def test_flere_feil_samtidig(client, url):
 def test_passordreglene_bruker_grensen():
     assert settings.AUTH_PASSWORD_VALIDATORS == [
         {
-            "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+            "NAME": "kontoer.validering.MinimumLengdeUtenMellomrom",
             "OPTIONS": {"min_length": grenser.PASSORD_MIN},
         },
     ]
@@ -338,3 +338,30 @@ def test_startsiden_lenker_til_registrer(client):
     html = client.get(reverse("kjerne:start")).content.decode()
     assert f'<a href="{reverse("kontoer:registrer")}">Registrer deg</a>' in html
     assert "Innlogging kommer snart" not in html
+
+
+@pytest.mark.parametrize("passord", [" " * grenser.PASSORD_MIN, " abc ", "	" * 10])
+def test_passordregelen_gjelder_ogsa_utenfor_registreringen(passord):
+    # createsuperuser og changepassword bruker AUTH_PASSWORD_VALIDATORS (#100).
+    from django.contrib.auth.password_validation import validate_password
+    from django.core.exceptions import ValidationError
+
+    with pytest.raises(ValidationError) as feil:
+        validate_password(passord)
+    assert feil.value.messages == [meldinger.PASSORD_FOR_KORT]
+
+
+def test_passord_med_mellomrom_rundt_godtas_av_passordregelen():
+    from django.contrib.auth.password_validation import validate_password
+
+    validate_password("  hemmelig1  ")
+
+
+def test_lenken_til_personvern_apnes_i_ny_fane(client):
+    # Skjemaet blir stående i den første fanen (#100, funn B8).
+    html = client.get(reverse("kontoer:registrer")).content.decode()
+    lenke = re.search(r'<a href="/personvern/"[^>]*>[^<]*</a>', html).group(0)
+    assert 'target="_blank"' in lenke
+    assert 'rel="noopener"' in lenke
+    assert "(åpnes i ny fane)" in lenke
+
