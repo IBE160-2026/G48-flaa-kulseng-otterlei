@@ -37,6 +37,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-07 | [Story 4.1: Testmodus-klient med lagrede svar](2026-12-07-story-4-1.md) | Ole |
 | 2026-12-07 | [Fletting av #72 og #73, og Epic 0 ferdig i sprintstatusen](2026-12-07-fletting-epic-0.md) | Haakon |
 | 2026-12-07 | [Story 2.1: Lese CV-teksten fra PDF og TXT](2026-12-07-story-2-1.md) | Haakon |
+| 2026-12-07 | [Story 3.1: Finne og matche nøkkelord i kode](2026-12-07-story-3-1.md) | Ole |
 
 ## Slik skriver du et innlegg
 
