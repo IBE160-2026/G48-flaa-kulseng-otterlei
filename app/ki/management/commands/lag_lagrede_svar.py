@@ -13,9 +13,9 @@ kallene har lyktes. En KI-feil midt i kjøringen etterlater derfor de gamle
 filene uendret.
 
 `OPERASJONER` er lista over operasjonene, i den rekkefølgen de kjøres. Story
-4.6 og 6.1 legger til sine her, med en funksjon som gir svarfilene, kallene og
+4.6 legger til sin her, med en funksjon som gir svarfilene, kallene og
 rapportdelen. Funksjonen får resultatene fra operasjonene før den, så `brev`
-kan bruke gap-analysene fra samme kjøring.
+og `cv_forbedring` kan bruke gap-analysene fra samme kjøring.
 
 `brev` (story 5.2) lager 24 brev for A, B og C: to språk, to toner og to
 svarformer. `mangler` lages med `samle_mangler()` av gap-analysen på brevets
@@ -24,6 +24,12 @@ den lagrede fila når bare `--operasjon brev` kjøres. Til `nokkelord.match`
 kommer i story 3.1, lages nøkkelordresultatet av `nokkelord` i fasiten (Ole
 2026-12-07). Par D får en gap-analyse og et brev (norsk, formelt, fullt
 utkast) bare til rapporten.
+
+`cv_forbedring` (story 6.1) lager 6 forslagslister for A, B og C: én per
+språk. `mangler` lages på samme måte som for brevene, og gap-analysene kommer
+fra samme kjøring eller fra de lagrede filene. Par D får en gap-analyse og
+forslag på norsk bare til rapporten: 8 kall med `--operasjon cv_forbedring`.
+I hele kjøringen brukes gap-analysen for D fra `brev`, så det blir 7 kall.
 
 Til `les_cv` kommer i story 2.1, leses CV-teksten fra `cv_kilde.txt` eller
 `cv.txt` med `eksempelpar.kildetekst()` (Ole 2026-12-07).
@@ -58,7 +64,8 @@ SVARFORMER = ("fullt_utkast", "kun_forslag")
 class Resultat:
     """Det en operasjon gir: innholdet i svarfilene, kallene og rapportdelen.
 
-    `gap` er gap-analysene per (par, språk), så `brev` kan bruke dem.
+    `gap` er gap-analysene per (par, språk), så `brev` kan bruke dem, og
+    `gap_d` er gap-analysen for par D fra `brev`.
     """
 
     filer: dict[Path, dict]
@@ -66,6 +73,8 @@ class Resultat:
     rapportdel: str
     cv_kilder: dict[str, str]
     gap: dict[tuple[str, str], GapAnalyse] = field(default_factory=dict)
+    # Kallet og gap-analysen for par D, så `cv_forbedring` kan bruke den fra `brev`.
+    gap_d: tuple[evaluering.Kall, GapAnalyse] | None = None
 
 
 def _meta(operasjon: str, cv_kilde: str, dato: str) -> dict:
@@ -157,16 +166,36 @@ def _nokkelordresultat(par: str) -> Nokkelordresultat:
     return Nokkelordresultat(funnet=fasit.funnet, mangler=fasit.mangler, andel=fasit.andel)
 
 
-def lag_brev(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat:
-    """Brevene for A, B og C i alle åtte kombinasjonene, og par D til rapporten: 26 kall (FR-6 – FR-8).
+def _mangler_per_par(tidligere: list[Resultat]) -> dict[tuple[str, str], list[str]]:
+    """`samle_mangler()` for A, B og C på begge språk.
 
-    Gap-analysene hentes før første kall, så en manglende fil ikke koster noe.
+    Hentes før første kall, så en manglende gap-fil ikke koster noe.
     """
-    mangler = {
+    return {
         (par, sprak): samle_mangler(_hent_gap(par, sprak, tidligere), _nokkelordresultat(par))
         for par in eksempelpar.PAR_I_TESTMODUS
         for sprak in SPRAK
     }
+
+
+def _gap_for_d(
+    klient: KIKlient, tidligere: list[Resultat], kall: list[evaluering.Kall]
+) -> tuple[evaluering.Kall, GapAnalyse]:
+    """Gap-analysen for par D på norsk, bare til rapporten. Kallet legges til i `kall`."""
+    cv_d, _ = eksempelpar.kildetekst("D")
+    start = time.perf_counter()
+    try:
+        gap_d = klient.gap_analyse(cv_d, eksempelpar.hent_eksempelpar("D").annonse, "nb")
+    except KIFeil as feil:
+        raise _ki_feil(feil, "gap_analyse for par D (nb)", [*_alle_kall(tidligere), *kall]) from None
+    gap_kall = _kall(klient, "gap_analyse", "D", "nb (bare til rapporten)", start)
+    kall.append(gap_kall)
+    return gap_kall, gap_d
+
+
+def lag_brev(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat:
+    """Brevene for A, B og C i alle åtte kombinasjonene, og par D til rapporten: 26 kall (FR-6 – FR-8)."""
+    mangler = _mangler_per_par(tidligere)
     filer: dict[Path, dict] = {}
     rader: list[evaluering.BrevRad] = []
     cv_kilder = {}
@@ -202,25 +231,66 @@ def lag_brev(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat
             }
 
     # Par D: gap-analysen og brevet lages bare til rapporten, og ingen fil skrives (NFR-3).
-    cv_d, cv_kilde_d = eksempelpar.kildetekst("D")
-    cv_kilder["D"] = cv_kilde_d
-    start = time.perf_counter()
-    try:
-        gap_d = klient.gap_analyse(cv_d, eksempelpar.hent_eksempelpar("D").annonse, "nb")
-    except KIFeil as feil:
-        raise _ki_feil(feil, "gap_analyse for par D (nb)", [*_alle_kall(tidligere), *kall]) from None
-    gap_kall = _kall(klient, "gap_analyse", "D", "nb (bare til rapporten)", start)
-    kall.append(gap_kall)
+    gap_kall, gap_d = _gap_for_d(klient, tidligere, kall)
     brev_d = spor_brev(
         "D", "nb", "formell", "fullt_utkast", samle_mangler(gap_d, _nokkelordresultat("D"))
     )
     par_d = evaluering.ParD(gap_kall, gap_d, brev_d)
-    return Resultat(filer, kall, evaluering.brev_del(rader, par_d), cv_kilder)
+    return Resultat(
+        filer, kall, evaluering.brev_del(rader, par_d), cv_kilder, gap_d=(gap_kall, gap_d)
+    )
+
+
+def lag_cv_forbedring(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat:
+    """CV-forslagene for A, B og C på begge språk, og par D til rapporten (FR-18, SM-4).
+
+    8 kall med `--operasjon cv_forbedring`. I hele kjøringen brukes gap-analysen
+    for D fra `brev`, så det blir 7 kall, og begge rapportdelene viser samme analyse.
+    """
+    mangler = _mangler_per_par(tidligere)
+    filer: dict[Path, dict] = {}
+    rader: list[evaluering.CVRad] = []
+    cv_kilder = {}
+    kall: list[evaluering.Kall] = []
+
+    def spor_cv(par: str, sprak: str, liste: list[str]) -> evaluering.CVRad:
+        eksempel = eksempelpar.hent_eksempelpar(par)
+        cv_tekst, cv_kilde = eksempelpar.kildetekst(par)
+        cv_kilder[par] = cv_kilde
+        start = time.perf_counter()
+        try:
+            forbedringer = klient.cv_forbedring(cv_tekst, eksempel.annonse, sprak, liste)
+        except KIFeil as feil:
+            raise _ki_feil(
+                feil, f"cv_forbedring for par {par} ({sprak})", [*_alle_kall(tidligere), *kall]
+            ) from None
+        kall.append(_kall(klient, "cv_forbedring", par, sprak, start))
+        return evaluering.CVRad(
+            kall[-1], par, sprak, forbedringer, liste, eksempel.fasit, cv_tekst
+        )
+
+    for par in eksempelpar.PAR_I_TESTMODUS:
+        for sprak in SPRAK:
+            liste = mangler[(par, sprak)]
+            rad = spor_cv(par, sprak, liste)
+            rader.append(rad)
+            filer[eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)] = {
+                "meta": {**_meta("cv_forbedring", cv_kilder[par], dato), "mangler": liste},
+                "svar": rad.forbedringer.model_dump(mode="json"),
+            }
+
+    # Par D: gap-analysen og forslagene lages bare til rapporten, og ingen fil skrives (NFR-3).
+    fra_brev = next((r.gap_d for r in tidligere if r.gap_d is not None), None)
+    gap_kall, gap_d = fra_brev or _gap_for_d(klient, tidligere, kall)
+    cv_d = spor_cv("D", "nb", samle_mangler(gap_d, _nokkelordresultat("D")))
+    par_d = evaluering.CVParD(gap_kall, gap_d, cv_d)
+    return Resultat(filer, kall, evaluering.cv_del(rader, par_d), cv_kilder)
 
 
 OPERASJONER: dict[str, Callable[[KIKlient, str, list[Resultat]], Resultat]] = {
     "gap_analyse": lag_gap_analyse,
     "brev": lag_brev,
+    "cv_forbedring": lag_cv_forbedring,
 }
 
 
