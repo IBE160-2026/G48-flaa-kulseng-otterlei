@@ -1,7 +1,7 @@
 """Grensesnittet til KI-laget og feilene det kan kaste (FR-5 – FR-11, FR-18, FR-21, NFR-5, AD-3).
 
 `KIKlient` har nøyaktig fire operasjoner. Testmodus og Claude får hver sin
-implementasjon (`TestmodusKlient` i story 4.1 og `ClaudeKlient` i story 4.4),
+implementasjon (`TestmodusKlient` i `ki/testmodus_klient.py` og `ClaudeKlient` i story 4.4),
 og testene bruker `FalskKlient` fra `app/conftest.py` (AD-17). Inn og ut går
 bare tekst og pydantic-modeller (AD-2).
 
