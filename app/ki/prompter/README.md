@@ -24,10 +24,10 @@ Promptene som KI-laget sender til Claude (AD-5). Det er én fil per operasjon i 
 |---|---|
 | `{{cv_tekst}}` | CV-teksten etter steg 1 |
 | `{{annonse}}` | Stillingsannonsen |
-| `{{sprak}}` | `norsk bokmål` eller `engelsk`, ut fra `sprak` (`nb`/`en`) |
-| `{{tone}}` | `formell` eller `uformell` |
-| `{{svarform}}` | `fullt utkast` eller `kun forslag` |
-| `{{mangler}}` | Resultatet av `ki.mangler.samle_mangler()` (story 5.1): krav som mangler i gap-analysen og nøkkelord som mangler, ett per linje med «- » foran, eller `(ingen)` |
+| `{{sprak}}` | `norsk bokmål` eller `engelsk`, ut fra `sprak` (`nb`/`en`) (`ki.prompt.SPRAK_NAVN`) |
+| `{{tone}}` | `formell` eller `uformell` (`ki.prompt.TONE_NAVN`) |
+| `{{svarform}}` | `fullt utkast` eller `kun forslag` (`ki.prompt.SVARFORM_NAVN`) |
+| `{{mangler}}` | Resultatet av `ki.mangler.samle_mangler()`: krav som mangler i gap-analysen og nøkkelord som mangler, ett per linje med «- » foran, eller `(ingen)` (`ki.prompt.punktliste()`) |
 | `{{funnet}}`, `{{mangler_nokkelord}}` | Nøkkelordene fra `Nokkelordresultat`, ett per linje med «- » foran, eller `(ingen)` |
 | `{{andel}}` | Andelen som prosent uten desimaler, f.eks. `50 %` |
 
@@ -50,7 +50,7 @@ Hver systemprompt har de samme fem reglene først, så hver fil kan leses alene.
 | Modell | Felt promptene forutsetter |
 |---|---|
 | `GapAnalyse` | `krav: list[Krav]`, der `Krav` har `krav`, `status` (`matcher`/`mangler`) og `begrunnelse` (§3 i arkitekturen) |
-| `Brev` | `avsnitt: list[str]` og `punkter: list[str]`, der akkurat ett er tomt (AD-8). Story 5.1 har også `svarform` i modellen. Promptene forutsetter at koden setter den ut fra `Innstillinger`, ikke at modellen fyller den ut |
+| `Brev` | `svarform`, `avsnitt: list[str]` og `punkter: list[str]`, der akkurat ett av `avsnitt` og `punkter` er tomt (AD-8). Claude får skjemaet `BrevTekst`, som bare har `avsnitt` og `punkter`. Koden lager `Brev` med `svarform` fra `Innstillinger`, og passer feltene ikke med svarformen, blir svaret avvist (`KIUgyldigSvar`) |
 | `CVForbedringer` | `forslag: list[CVForslag]`, der `CVForslag` har `del_av_cv` (ordrett utdrag fra CV-teksten) og `forslag` (story 6.1) |
 | `Forklaring` | `forklaring: str` og `omformuleringer: list[Omformulering]`, der `Omformulering` har `nokkelord` og `forslag` |
 

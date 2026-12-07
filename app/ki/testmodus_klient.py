@@ -6,6 +6,8 @@ annonsen hører til med `ki.eksempelpar.finn_par()`, leser fila fra
 
 - Ingen treff, eller ingen fil for innstillingene: `IkkeITestmodus` (FR-11).
 - En fil som ikke kan leses som returtypen: `KIUgyldigSvar`.
+- Et brev med en annen `svarform` enn innstillingene: `KIUgyldigSvar`. De
+  lagrede brevene er `model_dump` av `Brev` og har `svarform` (AD-6).
 
 Svarene avhenger bare av paret, operasjonen og innstillingene i filnavnet.
 `mangler`, `onskede_nokkelord` og `resultat` brukes ikke i testmodus, fordi
@@ -41,7 +43,7 @@ class TestmodusKlient:
     def brev(
         self, cv_tekst: str, annonse: str, innstillinger: Innstillinger, mangler: list[str]
     ) -> Brev:
-        return self._svar(
+        brev = self._svar(
             Brev,
             cv_tekst,
             annonse,
@@ -50,6 +52,12 @@ class TestmodusKlient:
             tone=innstillinger.tone,
             svarform=innstillinger.svarform,
         )
+        if brev.svarform != innstillinger.svarform:
+            raise KIUgyldigSvar(
+                f"Det lagrede brevet har svarformen {brev.svarform}, men "
+                f"{innstillinger.svarform} ble valgt."
+            )
+        return brev
 
     def cv_forbedring(
         self, cv_tekst: str, annonse: str, sprak: SprakKode, mangler: list[str]
