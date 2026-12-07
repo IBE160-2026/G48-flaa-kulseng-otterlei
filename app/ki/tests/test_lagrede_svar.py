@@ -17,6 +17,7 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
 """
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -136,10 +137,20 @@ def test_testmodus_gir_det_lagrede_brevet_for_par_a(monkeypatch):
 NYE_FAKTA = ["brukt mest", "jobbet mest", "used most", "use most", "hver dag", "every day", "much of"]
 
 
+def nye_fakta_i(tekst: str) -> list[str]:
+    """Formuleringene i `NYE_FAKTA` som står som hele ord i teksten, uansett store og små bokstaver."""
+    return [f for f in NYE_FAKTA if re.search(rf"(?<!\w){re.escape(f)}(?!\w)", tekst, re.IGNORECASE)]
+
+
+def test_nye_fakta_i_finner_hele_ord_uansett_store_og_sma_bokstaver():
+    assert nye_fakta_i("Python is what I USE MOST.") == ["use most"]
+    assert nye_fakta_i("Vi bruker Git hver dag, og jeg har jobbet mest med Python.") == ["jobbet mest", "hver dag"]
+    assert nye_fakta_i("I chose it because most tools use Python.") == []
+
+
 @pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
 def test_brevet_har_ikke_de_nye_faktaene_fra_sjekken_for_hand(par, sprak, tone, svarform):
     fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
     brev = Brev.model_validate(les(fil)["svar"])
-    tekst = " ".join(brev.avsnitt + brev.punkter).casefold()
-    funnet = [f for f in NYE_FAKTA if f in tekst]
+    funnet = nye_fakta_i(" ".join(brev.avsnitt + brev.punkter))
     assert funnet == [], f"{par}/{fil.name} har {funnet}, som ikke står i CV-en (issue #89)."

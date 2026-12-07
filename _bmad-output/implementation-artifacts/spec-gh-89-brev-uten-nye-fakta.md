@@ -2,7 +2,7 @@
 title: 'Issue #89: Brevene skal ikke legge til nye fakta om søkeren'
 type: 'bugfix'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '8b7bfc11f2089a62cc879b0b4df8f0fc0a177dfc'
@@ -72,6 +72,17 @@ context:
 - Gitt den nye `brev.md`, når testene kjøres, så stemmer hashen for alle 24 brevfilene, og testen for formuleringene består.
 - Gitt den nye kjøringen, så viser rapporten 0 floskler og 0 mulige påstander om SQL i D-brevet, og ingen av de 25 brevene har formuleringene fra sjekken.
 - Gitt den gamle rapporten `2026-12-07-2.md`, så er den uendret.
+
+## Review Triage Log
+
+Gjennomgang 1 (2026-12-07): Gjennomgangsagentene kunne ikke kjøres, fordi kontoen fortsatt var over 5-timersgrensen (nullstilles 19:40). Claude gikk derfor gjennom endringen selv, som i story 5.2, med de samme tre perspektivene: hva som er feil eller mangler (B), kanttilfeller (E) og hva testene ikke dekker (V). Endringen som ble lest, er diffen fra `baseline_commit` uten brevfilene og rapportene.
+
+| Funn | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|
+| E1: testen for formuleringene søker etter deler av ord, så «use most» treffer «because most» | low | `f in tekst` uten grenser for hele ord | patch: `nye_fakta_i` søker etter hele ord, med test |
+| V1: raden «Brev med nytt faktum» i tabellen var bare vist ved at testen feilet på de gamle brevene, ikke med en test som blir værende | low | Testen kjører bare mot de lagrede brevene | patch: `test_nye_fakta_i_finner_hele_ord_uansett_store_og_sma_bokstaver` |
+| B1: én variant står igjen i de nye brevene («worked with most in my studies»), og testen fanger den ikke | medium | Lista inneholder bare formuleringene fra sjekken. Det står i Design Notes at testen ikke fanger nye varianter | avvist: Ole valgte å beholde brevene og vurdere setningen for hånd. Det står i merknaden i rapporten |
+| B2: begrunnelsen om intervjuet passer dårlig i `nokkelord_forklaring.md` | low | Forklaringen handler om nøkkelordanalysen, ikke om et brev | avvist: Ole valgte samme ordlyd i de tre promptene, og regelen gjelder fortsatt |
 
 ## Design Notes
 
