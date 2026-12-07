@@ -9,6 +9,8 @@
  * aria-disabled="true" (ikke disabled, så den beholder fokus og verdien
  * sendes med), teksten «Jobber …» med en indikator, og statusen skrives i
  * aria-live-området #statusmelding. Nye innsendinger av skjemaet stoppes.
+ * Skjemaer med data-en-gang (bekreftelsen før sletting) stoppes også ved
+ * ny innsending, men uten «Jobber …».
  *
  * Fokus: når siden lastes, får feiloppsummeringen fokus hvis den finnes.
  * Ellers får h1 fokus, men bare på stegsider (<main data-steg>) og bare når
@@ -61,6 +63,14 @@
     var skjema = hendelse.target;
     var kiKnapp = skjema.querySelector("[data-ki]");
     if (!kiKnapp) {
+      // Skjemaer som bare kan sendes én gang, som bekreftelsen før sletting.
+      if (skjema.hasAttribute("data-en-gang")) {
+        if (skjema.hasAttribute("data-sendes")) {
+          hendelse.preventDefault();
+        } else {
+          skjema.setAttribute("data-sendes", "");
+        }
+      }
       return;
     }
 

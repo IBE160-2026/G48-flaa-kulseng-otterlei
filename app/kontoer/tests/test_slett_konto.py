@@ -12,6 +12,7 @@ fordi kontoer ikke importerer andre apper (AD-2).
 import re
 
 import pytest
+from django.conf import settings
 from django.contrib.sessions.models import Session
 from django.test import Client
 from django.urls import reverse
@@ -79,7 +80,7 @@ def test_get_viser_bekreftelsessiden_og_sletter_ingenting(client, url, emma):
     assert html.count("<h1") == 1
     assert "<h1>Slett konto</h1>" in html
     assert TEKST in tekst(main(html))
-    assert '<form method="post" class="bekreftelse">' in html
+    assert '<form method="post" class="bekreftelse" data-en-gang>' in html
     assert 'class="knapp knapp--fare">Slett konto</button>' in html
     avbryt = reverse("kontoer:min_konto")
     assert f'<a class="knapp knapp--sekundaer" href="{avbryt}">Avbryt</a>' in html
@@ -167,8 +168,11 @@ def test_avbryt_gar_til_min_konto_og_sletter_ingenting(client, url, emma):
     assert innlogget(client)
 
 
-def test_put_gir_405(client, url, emma):
-    client.force_login(emma)
+@pytest.mark.parametrize("innlogget", [True, False])
+def test_put_gir_405(client, url, emma, innlogget):
+    # Metoden sjekkes før innloggingen (Ole i #104).
+    if innlogget:
+        client.force_login(emma)
     assert client.put(url).status_code == 405
     assert Bruker.objects.filter(pk=emma.pk).exists()
 
@@ -219,6 +223,26 @@ def test_feil_i_slettingen_logger_ikke_ut_okten_i_minnet(client, emma, monkeypat
     assert request.user == emma
     assert request.session.session_key == nokkel
     assert request.session.get("_auth_user_id") == str(emma.pk)
+
+
+def test_andre_post_etter_sletting_gir_ingen_melding_om_utlopt_okt(client, url, emma):
+    # Dobbeltklikk eller to faner (Ole i #104): den andre forespørselen
+    # kommer med en død økt.
+    client.force_login(emma)
+    gammel_okt = client.cookies[settings.SESSION_COOKIE_NAME].value
+    client.post(url)
+
+    client.cookies[settings.SESSION_COOKIE_NAME] = gammel_okt
+    respons = client.post(url, follow=True)
+    assert respons.redirect_chain[0] == (f"{reverse('kontoer:logg_inn')}?next={url}", 302)
+    assert meldinger.OKT_UTLOPT not in respons.content.decode()
+
+
+def test_bekreftelsen_kan_bare_sendes_en_gang(client, url, emma):
+    # skjema.js stopper en ny innsending av skjemaer med data-en-gang.
+    client.force_login(emma)
+    html = client.get(url).content.decode()
+    assert '<form method="post" class="bekreftelse" data-en-gang>' in html
 
 
 def test_innlogging_etter_sletting_feiler(client, url, emma):

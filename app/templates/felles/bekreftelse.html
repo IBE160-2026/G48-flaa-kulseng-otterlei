@@ -1,6 +1,7 @@
 {% comment %}
   Bekreftelse før en handling som ikke kan angres (FR-16, FR-17, AD-22).
   Et vanlig skjema med POST til samme adresse, så den virker uten JavaScript.
+  data-en-gang gjør at skjema.js stopper en ny innsending ved dobbeltklikk.
 
   Variabler:
   - tekst: hva som skjer, for eksempel «Analysen og utkastet slettes. CV-en beholdes.»
@@ -8,7 +9,7 @@
   - fare: sann gir rød fareknapp (bare ved sletting), ellers hovedknapp
   - avbryt_url: hvor «Avbryt» går
 {% endcomment %}
-<form method="post" class="bekreftelse">
+<form method="post" class="bekreftelse" data-en-gang>
   {% csrf_token %}
   <p>{{ tekst }}</p>
   <div class="knapperad">

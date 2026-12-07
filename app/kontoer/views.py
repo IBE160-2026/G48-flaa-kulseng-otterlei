@@ -84,8 +84,8 @@ def min_konto(request: HttpRequest) -> HttpResponse:
 
 
 @never_cache
-@login_required
 @require_http_methods(["GET", "HEAD", "POST"])
+@login_required
 def slett_konto(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         tjenester.slett_konto(request)

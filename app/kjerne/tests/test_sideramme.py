@@ -207,7 +207,7 @@ def test_bekreftelse_med_fareknapp(foresporsel):
         fare=True,
         avbryt_url="/min-konto/",
     )
-    assert '<form method="post" class="bekreftelse">' in html
+    assert '<form method="post" class="bekreftelse" data-en-gang>' in html
     assert 'name="csrfmiddlewaretoken"' in html
     assert 'class="knapp knapp--fare">Slett konto</button>' in html
     assert '<a class="knapp knapp--sekundaer" href="/min-konto/">Avbryt</a>' in html
