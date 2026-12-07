@@ -1,4 +1,4 @@
-"""Sidene i kontoer (FR-12, FR-13, FR-14, NFR-3, NFR-4, AD-2, AD-5, AD-10, AD-11, AD-20).
+"""Sidene i kontoer (FR-12, FR-13, FR-14, FR-17, NFR-3, NFR-4, AD-2, AD-5, AD-10, AD-11, AD-20).
 
 - `registrer`: skjemaet for å lage en konto. Vellykket registrering lager
   kontoen, logger inn og sender til Min konto. Feil vises med feilkontrakten
@@ -18,6 +18,11 @@
   hurtigbufferen (FR-13).
 - `logg_ut`: Djangos `LogoutView`, som bare godtar `POST` og sender til
   Logg inn (`LOGOUT_REDIRECT_URL`, FR-13).
+- `slett_konto`: bekreftelsessiden for å slette kontoen (story 1.4, FR-17).
+  `GET` viser siden og sletter ingenting. `POST` sletter kontoen til
+  `request.user` med `tjenester.slett_konto`, legger inn `KONTO_SLETTET`
+  etter utloggingen og sender til Logg inn. Adressen har ingen ID
+  (AD-10).
 
 Registreringen og innloggingen bruker Djangos skjemaer og views direkte,
 som er unntaket fra regelen om at skriving går gjennom `tjenester.py`.
@@ -26,6 +31,7 @@ Kontoer importerer ingen andre apper enn kjerne (AD-2).
 
 from urllib.parse import urlsplit
 
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
@@ -37,6 +43,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
 from kjerne import meldinger
+from kontoer import tjenester
 from kontoer.skjemaer import InnloggingSkjema, RegistreringSkjema
 
 
@@ -74,6 +81,19 @@ def personvern(request: HttpRequest) -> HttpResponse:
 @require_safe
 def min_konto(request: HttpRequest) -> HttpResponse:
     return render(request, "kontoer/min_konto.html")
+
+
+@never_cache
+@login_required
+@require_http_methods(["GET", "HEAD", "POST"])
+def slett_konto(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        tjenester.slett_konto(request)
+        # Etter utloggingen: FallbackStorage bruker økten når kaka blir for
+        # stor, og utloggingen tømmer økten (AD-20).
+        messages.success(request, meldinger.KONTO_SLETTET)
+        return redirect("kontoer:logg_inn")
+    return render(request, "kontoer/slett_konto.html")
 
 
 @method_decorator(require_http_methods(["GET", "HEAD", "POST"]), name="dispatch")

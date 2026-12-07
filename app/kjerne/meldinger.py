@@ -64,3 +64,8 @@ PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
 # så ingen kan finne ut hvilke e-poster som har konto.
 INNLOGGING_FEILET = "Feil e-post eller passord."
 OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
+
+# Slette konto (FR-17, UX-DR28). Legges inn etter utloggingen, fordi
+# FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
+# økten (AD-20).
+KONTO_SLETTET = "Kontoen din er slettet."
