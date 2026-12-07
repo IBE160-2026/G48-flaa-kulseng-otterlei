@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% comment %}
+  Min konto (FR-12, beslutning i spec-en for story 1.1). Viser bare e-posten
+  til den som er logget inn. Story 1.3 tar inn personverntekst fra
+  kontoer/personvern.html, og story 1.4 og 2.5 legger til sletting.
+{% endcomment %}
+{% block tittel %}Min konto – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Min konto</h1>
+<p>Du er logget inn som <strong>{{ request.user.email }}</strong>.</p>
+{% endblock %}
