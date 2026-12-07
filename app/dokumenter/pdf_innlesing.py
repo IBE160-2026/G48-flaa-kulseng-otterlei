@@ -108,8 +108,6 @@ def _les_txt(innhold: bytes) -> str:
 
 
 def _les_pdf(innhold: bytes) -> str:
-    # Ødelagt eller kryptert PDF. `TomPDF` kastes utenfor `except`, så det
-    # opprinnelige unntaket ikke følger med i `__context__` (AD-9).
     sider = None
     try:
         with pdfplumber.open(io.BytesIO(innhold)) as pdf:
