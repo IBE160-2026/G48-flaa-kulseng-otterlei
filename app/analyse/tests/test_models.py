@@ -10,7 +10,7 @@ from kontoer.models import Bruker
 @pytest.fixture
 def kjede(db):
     bruker = Bruker.objects.create_user("ola@eksempel.no", "passord123")
-    cv = CV.objects.create(bruker=bruker)
+    cv = CV.objects.create(bruker=bruker, filnavn="cv.txt", fil=b"CV", tekst="CV")
     analyse = Analyse.objects.create(cv=cv)
     Brev.objects.create(analyse=analyse)
     CVForbedring.objects.create(analyse=analyse)
