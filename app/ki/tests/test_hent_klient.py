@@ -1,17 +1,30 @@
-"""AD-3, AD-17: ki.hent_klient() og fiksturen falsk_ki."""
+"""FR-9, AD-3, AD-14, AD-17: ki.hent_klient() og fiksturen falsk_ki."""
 
 import inspect
 
 import pytest
+from django.test import override_settings
 
 import ki
 from ki.modeller import Brev, Innstillinger
-from ki.port import KIFeil, KIKlient, KITidsavbrudd
+from ki.port import KIFeil, KIKlient, KITidsavbrudd, KIUgyldigNokkel
+from ki.testmodus_klient import TestmodusKlient
 
 
-def test_uten_overstyring_finnes_ingen_klient_for_story_4_1():
-    with pytest.raises(NotImplementedError, match="story 4.1"):
+def test_i_testmodus_gir_hent_klient_testmodus_klienten():
+    assert isinstance(ki.hent_klient(), TestmodusKlient)
+
+
+@override_settings(TESTMODUS=False)
+def test_i_ki_modus_kastes_ki_ugyldig_nokkel_til_claude_klienten_finnes():
+    with pytest.raises(KIUgyldigNokkel, match="story 4.4"):
         ki.hent_klient()
+
+
+@override_settings(TESTMODUS=False)
+def test_overstyringen_brukes_ogsa_i_ki_modus(falsk_ki):
+    klient = falsk_ki()
+    assert ki.hent_klient() is klient
 
 
 def test_falsk_ki_gir_svaret_og_husker_kallet(falsk_ki):
@@ -55,8 +68,7 @@ def test_overstyringen_fjernes_nar_testen_rydder_opp(falsk_ki, monkeypatch):
     # falsk_ki bruker monkeypatch, så undo() gjør det samme som slutten av testen.
     falsk_ki()
     monkeypatch.undo()
-    with pytest.raises(NotImplementedError):
-        ki.hent_klient()
+    assert isinstance(ki.hent_klient(), TestmodusKlient)
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,106 @@
+"""Eksempelparene i testmodus: hash og filnavn for de lagrede svarene (FR-9 – FR-11, AD-6).
+
+Dette er det eneste stedet som vet hvordan eksempelparene ser ut (AD-6).
+`TestmodusKlient`, eksempelknappen (story 2.4) og `lag_lagrede_svar`
+(story 4.5) bruker funksjonene her.
+
+- `eksempel_hash(cv_tekst, annonse)` er sha256 av de to tekstene etter
+  `kjerne.tekst.normaliser()`, med `"\\n\\x1e\\n"` mellom.
+- `svarfil(par, operasjon, **innstillinger)` gir stien til den lagrede
+  svarfila, for eksempel `testdata/eksempler/A/svar/gap_analyse__en.json`.
+- `finn_par(cv_tekst, annonse)` gir paret (A, B eller C) tekstene hører til,
+  eller `None`.
+
+Referanseteksten til et par er `les_cv()` (AD-13) på parets CV-fil og
+`annonse.txt`. Hashene regnes ut første gang de trengs, huskes med
+`functools.cache` og lagres ikke på disk, så `migrate` og testene ikke leser
+PDF-ene ved oppstart. Eksemplene ligger i `settings.EKSEMPLER_DIR`.
+
+Story 2.1 legger til `hent_eksempelpar` og `Fasit` i denne fila.
+"""
+
+import functools
+import hashlib
+from pathlib import Path
+from typing import get_args
+
+from django.conf import settings
+
+from ki.modeller import SprakKode, SvarformKode, ToneKode
+from kjerne.tekst import normaliser
+
+# Par D har samme CV som A og brukes bare i evalueringen (AD-6).
+PAR_I_TESTMODUS = ("A", "B", "C")
+
+OPERASJONER = ("gap_analyse", "brev", "cv_forbedring", "nokkelord_forklaring")
+
+SKILLE = "\n\x1e\n"
+
+
+def eksempel_hash(cv_tekst: str, annonse: str) -> str:
+    """Hashen som avgjør om en CV og en annonse er et eksempelpar (AD-6)."""
+    tekst = normaliser(cv_tekst) + SKILLE + normaliser(annonse)
+    return hashlib.sha256(tekst.encode("utf-8")).hexdigest()
+
+
+def svarfil(par: str, operasjon: str, **innstillinger: str) -> Path:
+    """Stien til den lagrede svarfila for et par og en operasjon (AD-6).
+
+    Filnavnet er `<operasjon>__<sprak>.json`, og for brev
+    `brev__<sprak>__<tone>__<svarform>.json`. Andre innstillinger enn disse
+    gir `ValueError`, så klienten og `lag_lagrede_svar` ikke kan lage ulike
+    filnavn.
+    """
+    if operasjon not in OPERASJONER:
+        raise ValueError(f"Ukjent operasjon: {operasjon!r}")
+    if operasjon == "brev":
+        forventet = {"sprak": SprakKode, "tone": ToneKode, "svarform": SvarformKode}
+    else:
+        forventet = {"sprak": SprakKode}
+    if set(innstillinger) != set(forventet):
+        raise ValueError(
+            f"{operasjon} trenger innstillingene {sorted(forventet)}, fikk {sorted(innstillinger)}"
+        )
+    for navn, lovlige in forventet.items():
+        if innstillinger[navn] not in get_args(lovlige):
+            raise ValueError(f"Ugyldig {navn}: {innstillinger[navn]!r}")
+
+    filnavn = "__".join([operasjon, *(innstillinger[navn] for navn in forventet)]) + ".json"
+    return Path(settings.EKSEMPLER_DIR) / par / "svar" / filnavn
+
+
+def _les_cv(filnavn: str, innhold: bytes) -> str:
+    """Leser CV-fila med `dokumenter.pdf_innlesing.les_cv` (AD-2, AD-13).
+
+    Importen skjer her og ikke øverst, fordi `les_cv` kommer i story 2.1.
+    Til da virker testmodus bare i testene, som bytter ut denne funksjonen.
+    """
+    from dokumenter.pdf_innlesing import les_cv
+
+    return les_cv(filnavn, innhold)
+
+
+def _cv_fil(par: str) -> Path:
+    """CV-fila til paret: `cv.pdf` for A og C, `cv.txt` for B."""
+    mappe = Path(settings.EKSEMPLER_DIR) / par
+    pdf = mappe / "cv.pdf"
+    return pdf if pdf.exists() else mappe / "cv.txt"
+
+
+def _referansetekst(par: str) -> tuple[str, str]:
+    """CV-teksten fra `les_cv()` og annonsen til paret (AD-6)."""
+    cv_fil = _cv_fil(par)
+    cv_tekst = _les_cv(cv_fil.name, cv_fil.read_bytes())
+    annonse = (Path(settings.EKSEMPLER_DIR) / par / "annonse.txt").read_text(encoding="utf-8")
+    return cv_tekst, annonse
+
+
+@functools.cache
+def _par_hasher() -> dict[str, str]:
+    """Hash -> par for A, B og C. Regnes ut én gang, første gang den trengs (AD-6)."""
+    return {eksempel_hash(*_referansetekst(par)): par for par in PAR_I_TESTMODUS}
+
+
+def finn_par(cv_tekst: str, annonse: str) -> str | None:
+    """Paret CV-en og annonsen hører til, eller `None` (FR-10, FR-11)."""
+    return _par_hasher().get(eksempel_hash(cv_tekst, annonse))
