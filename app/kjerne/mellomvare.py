@@ -30,6 +30,10 @@ from kjerne import meldinger
 from kjerne.feil import Dekrypteringsfeil
 
 
+# Sider der en død økt er ventet, så meldingen om utløpt økt ville vært feil.
+SIDER_UTEN_MELDING = ("kontoer:logg_ut",)
+
+
 class UtloptOktMellomvare:
     def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
         self.get_response = get_response
@@ -37,7 +41,7 @@ class UtloptOktMellomvare:
     def __call__(self, request: HttpRequest) -> HttpResponse:
         utlopt = self._okten_er_utlopt(request)
         svar = self.get_response(request)
-        if utlopt and svar.status_code == 302:
+        if utlopt and svar.status_code == 302 and not self._utlogging(request):
             til = svar.get("Location", "")
             if til.startswith(resolve_url(settings.LOGIN_URL)):
                 messages.info(request, meldinger.OKT_UTLOPT)
@@ -48,9 +52,18 @@ class UtloptOktMellomvare:
         if not request.COOKIES.get(settings.SESSION_COOKIE_NAME):
             return False
         # Å lese økten får den lastet. Finnes den ikke, eller er den utløpt,
-        # setter Django session_key til None.
+        # setter Django session_key til None. Kan innholdet ikke dekodes (for
+        # eksempel etter ny SECRET_KEY), blir økten tom, men beholder nøkkelen.
+        # Django lagrer aldri en tom økt, så en tom økt med kake er død.
         request.session.get("_ingen_nokkel")
-        return request.session.session_key is None
+        return request.session.session_key is None or not request.session.keys()
+
+    @staticmethod
+    def _utlogging(request: HttpRequest) -> bool:
+        # Den som selv trykker «Logg ut», skal ikke få beskjed om at
+        # økten utløp (Ole i #101).
+        treff = getattr(request, "resolver_match", None)
+        return treff is not None and treff.view_name in SIDER_UTEN_MELDING
 
 
 class DekrypteringsfeilMellomvare:

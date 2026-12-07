@@ -109,3 +109,22 @@ def test_dod_oktkake_ved_innlogging_gir_ingen_melding(client):
     )
     assert respons.redirect_chain == [(reverse("kontoer:min_konto"), 302)]
     assert meldinger.OKT_UTLOPT not in respons.content.decode()
+
+
+def test_okt_som_ikke_kan_dekodes_gir_melding(innlogget):
+    # For eksempel etter at SECRET_KEY er byttet (Ole i #101).
+    Session.objects.update(session_data="kan-ikke-dekodes")
+
+    respons = innlogget.get(reverse("kontoer:min_konto"), follow=True)
+    assert respons.redirect_chain == [("/logg-inn/?next=/min-konto/", 302)]
+    assert meldinger.OKT_UTLOPT in respons.content.decode()
+
+
+def test_logg_ut_med_utlopt_okt_gir_ingen_melding(innlogget):
+    # Brukeren valgte selv å logge ut (Ole i #101, funn E2 i spec-en for 1.2).
+    Session.objects.all().delete()
+
+    respons = innlogget.post(reverse("kontoer:logg_ut"), follow=True)
+    assert respons.redirect_chain[0] == (reverse("kontoer:logg_inn"), 302)
+    assert meldinger.OKT_UTLOPT not in respons.content.decode()
+

@@ -136,3 +136,8 @@ Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verificati
 | E7/B6 | `meldinger.html` viser ikke nivå, og `role="status"` leses kanskje ikke opp ved lasting | low | Story 1.4 har bare én bekreftelse. Vurderes når en side får flere nivåer | reject |
 | B9 | KI-logg mangler, og endringen i spec-en er ikke i diffen | false | KI-loggen kommer i steg 5. Spec-en holdes bevisst utenfor diffen som gjennomgås | reject |
 | V-a | `"inactive"` i `error_messages` kan ikke nås med `ModelBackend` | low | Stemmer, men den gir samme melding hvis motoren byttes. Ufarlig | reject |
+
+Etter gjennomgangen fra Ole i PR #101 (2026-12-08):
+- Funn 1: en økt som ikke kan dekodes (for eksempel etter ny `SECRET_KEY`) ga ingen melding, fordi Django beholder nøkkelen og gir en tom økt. `UtloptOktMellomvare` regner nå også en tom økt med kake som død. Django lagrer aldri en tom økt, så det gir ingen falske treff.
+- Funn 2 (E2/B1 over, som var avvist): «Logg ut» med utløpt økt ga meldingen om utløpt økt. Mellomvaren hopper nå over sidene i `SIDER_UTEN_MELDING` (`kontoer:logg_ut`).
+- Begge har tester, og begge testene feiler uten rettingen (sjekket med mutasjon).
