@@ -11,6 +11,7 @@ import re
 
 import pytest
 from django.conf import settings
+from django.shortcuts import resolve_url
 from django.urls import reverse
 
 from kjerne import grenser, meldinger
@@ -93,8 +94,8 @@ def test_skjemaet_har_feltene_og_knappen(client, url):
 
     assert re.search(r'<button type="submit" class="knapp knapp--hoved">Registrer</button>', html)
     assert "<title>Registrer deg – Søknadshjelpen</title>" in html
-    # Ikke Logg inn (story 1.2) eller to passordfelt.
-    assert "Logg inn" not in html
+    # Lenken til Logg inn (story 1.2), og ikke to passordfelt.
+    assert f'<a href="{reverse("kontoer:logg_inn")}">Har du allerede en konto? Logg inn</a>' in html
     assert html.count('type="password"') == 1
 
 
@@ -285,7 +286,9 @@ def test_min_konto_viser_eposten_til_den_som_er_logget_inn(client):
 def test_min_konto_krever_innlogging(client):
     respons = client.get(reverse("kontoer:min_konto"))
     assert respons.status_code == 302
-    assert respons["Location"].startswith(settings.LOGIN_URL)
+    # LOGIN_URL er et URL-navn fra story 1.2.
+    assert respons["Location"].startswith(resolve_url(settings.LOGIN_URL))
+    assert resolve_url(settings.LOGIN_URL) == reverse("kontoer:logg_inn")
 
 
 def test_min_konto_godtar_ikke_post(client):

@@ -47,6 +47,10 @@ def test_meldingene_star_ordrett():
     assert meldinger.BRUKER_FINNES == "Denne e-posten er allerede registrert."
     assert meldinger.PASSORD_FOR_KORT == "Passordet må ha minst 8 tegn."
     assert meldinger.PERSONVERN_MANGLER == "Du må krysse av for at du har lest om personvern."
+    assert meldinger.INNLOGGING_FEILET == "Feil e-post eller passord."
+    assert meldinger.OKT_UTLOPT == (
+        "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
+    )
 
 
 def test_ki_varselet_i_malen_er_det_samme_som_i_meldinger():

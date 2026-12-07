@@ -2,11 +2,11 @@
 {% comment %}
   Registrer (FR-12, UX-DR26, UX-DR29, UX-DR34, UX-DR36, AD-20).
 
-  Feltene får aria-invalid="true" og aria-describedby fra Django. Id-ene på
-  hjelpeteksten og feilene må derfor være <auto_id>_helptext og
-  <auto_id>_error, som Django peker til. Feiloppsummeringen kommer fra
+  E-post og Passord bruker felles/felt.html. Avkrysningen har sin egen
+  markering, men samme id-er: <auto_id>_helptext og <auto_id>_error, som
+  aria-describedby fra Django peker til. Feiloppsummeringen kommer fra
   base.html, fordi skjemaet heter skjema. Passordet fylles aldri inn igjen.
-  Lenken til Logg inn kommer i story 1.2.
+  Lenken til Logg inn kom i story 1.2.
 {% endcomment %}
 {% block tittel %}Registrer deg – Søknadshjelpen{% endblock %}
 {% block innhold %}
@@ -15,22 +15,8 @@
 <form method="post" action="{% url 'kontoer:registrer' %}">
   {% csrf_token %}
 
-  {% with felt=skjema.email %}
-  <div class="feltgruppe">
-    <label for="{{ felt.auto_id }}">{{ felt.label }}</label>
-    {{ felt }}
-    {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
-  </div>
-  {% endwith %}
-
-  {% with felt=skjema.passord %}
-  <div class="feltgruppe">
-    <label for="{{ felt.auto_id }}">{{ felt.label }}</label>
-    {{ felt }}
-    <p class="hjelpetekst" id="{{ felt.auto_id }}_helptext">{{ felt.help_text }}</p>
-    {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
-  </div>
-  {% endwith %}
+  {% include "felles/felt.html" with felt=skjema.email %}
+  {% include "felles/felt.html" with felt=skjema.passord %}
 
   {% with felt=skjema.personvern %}
   <div class="feltgruppe">
@@ -45,4 +31,5 @@
 
   {% include "felles/knapperad.html" with hovedknapp="Registrer" %}
 </form>
+<p><a href="{% url 'kontoer:logg_inn' %}">Har du allerede en konto? Logg inn</a></p>
 {% endblock %}
