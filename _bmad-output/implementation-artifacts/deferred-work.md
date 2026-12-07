@@ -17,6 +17,15 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-0-4-felles-kjerne-og-ki-grensesnitt.md`
   summary: Story 2.1 må gi en tydelig melding når opplastingen er for stor, fordi Django da ikke legger noen fil i `request.FILES`, og skjemaet ellers bare sier at fila mangler.
   evidence: Etter gjennomgang 1 i story 0.4 har `FILE_UPLOAD_HANDLERS` bare `MemoryFileUploadHandler`, så ingen CV skrives ukryptert til disk (AD-9). En forespørsel over `CV_FIL_MAKS_BYTE` pluss 1 MB blir ikke lest inn som fil. Story 2.1 kan sjekke `request.META["CONTENT_LENGTH"]` før skjemaet valideres.
+  status: Flyttet til story 2.2, fordi sjekken hører til opplastingsviewet. Story 2.1 la meldingen i `kjerne/meldinger.py` (issue #74, se under).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-lese-cv-teksten-fra-pdf-og-txt.md`
+  summary: Testen av at `fakta_i_cv` for par D er lik den for A, lages når `Fasit` og `hent_eksempelpar` finnes i story 4.5 (issue #84).
+  evidence: Story 2.1 lager ikke `Fasit` (avtalt i issue #75). Testen av at `cv_kilde.txt` for D er lik A ligger i `ki/tests/test_eksempelpar.py`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-lese-cv-teksten-fra-pdf-og-txt.md`
+  summary: Opplastingsviewet i story 2.2 sjekker `request.META["CONTENT_LENGTH"]` og viser «Filen er større enn 5 MB.» (`meldinger.FIL_FOR_STOR`) når forespørselen er for stor, med egen test (issue #74).
+  evidence: Story 2.1 la meldingen i `kjerne/meldinger.py`, og `les_cv` gir `ForStorFil` når fila når fram. En forespørsel over `CV_FIL_MAKS_BYTE` pluss 1 MB blir ikke lest inn som fil, så `les_cv` ser den aldri (beslutning i spec-en for 2.1).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
   summary: Det siste akseptansekriteriet i story 4.5, at eksempelknappen A i steg 1 fulgt av «Analyser» i steg 2 viser den lagrede gap-analysen i steg 3, testes gjennom sidene når story 2.4 og 4.2 finnes.
@@ -27,4 +36,3 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
   summary: Evalueringsrapporten bør også vise krav i svaret som ikke finnes i fasiten og er merket som matcher, og sjekke at sitatene i `begrunnelse` står i CV-teksten.
   evidence: Funn fra KI-gjennomgangen av story 4.5 (Edge Case Hunter og Blind Hunter). `sammenlign_gap` måler bare fasitkravene. Et oppdiktet krav eller sitat blir ikke fanget. Begge kan sjekkes uten API-kall mot `kildetekst()`. Det er en ny måling utover akseptansekriteriene i 4.5.
-
