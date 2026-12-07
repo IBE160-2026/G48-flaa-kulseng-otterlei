@@ -28,7 +28,13 @@ CV-teksten og annonsen havner derfor aldri i unntakstekster, og klienten
 logger ingenting (AD-10).
 
 Bare CV-teksten, annonsen og språket sendes, aldri noe fra kontoen (NFR-4).
+
+`siste_bruk` er tokenbruken i det siste kallet som fikk et svar fra API-et.
+Feiler `messages.parse` selv, finnes ikke svaret, og `siste_bruk` er `None`. Evaluerings-
+rapporten fra `lag_lagrede_svar` regner kostnaden ut fra den (NFR-9, story 4.5).
 """
+
+from dataclasses import dataclass
 
 import anthropic
 import pydantic
@@ -63,6 +69,14 @@ FORBRUKSGRENSE_MELDING = "You have reached your specified"
 UGYLDIGE_STOPP = {"refusal", "max_tokens"}
 
 
+@dataclass(frozen=True)
+class Tokenbruk:
+    """Tokens inn og ut i ett kall. Tenkingen er med i tokens ut (AD-4)."""
+
+    inn: int
+    ut: int
+
+
 def lag_anthropic_klient() -> anthropic.Anthropic:
     """Klienten mot Claude API, med innstillingene i AD-4."""
     return anthropic.Anthropic(
@@ -95,6 +109,7 @@ class ClaudeKlient:
     def __init__(self, klient: anthropic.Anthropic | None = None) -> None:
         # Testene sender inn en falsk klient, så ingen test bruker nettverket (AD-17).
         self._klient = klient if klient is not None else lag_anthropic_klient()
+        self.siste_bruk: Tokenbruk | None = None
 
     def gap_analyse(self, cv_tekst: str, annonse: str, sprak: SprakKode) -> GapAnalyse:
         prompt = bygg("gap_analyse", cv_tekst=cv_tekst, annonse=annonse, sprak=SPRAK_NAVN[sprak])
@@ -117,6 +132,7 @@ class ClaudeKlient:
 
     def _spor[T: pydantic.BaseModel](self, prompt: Prompt, returtype: type[T]) -> T:
         """Sender ett kall og gir svaret som returtypen, eller kaster en `KIFeil`."""
+        self.siste_bruk = None
         try:
             svar = self._klient.messages.parse(
                 model=settings.KI_MODELL,
@@ -143,6 +159,9 @@ class ClaudeKlient:
             # feile her før stop_reason kan sjekkes.
             raise KIUgyldigSvar("Svaret fra Claude passet ikke med formatet.") from None
 
+        # Tokens betales også når svaret avvises, så bruken settes før sjekkene av
+        # stop_reason. Kastet parse() over, finnes ikke svaret, og bruken er ukjent.
+        self.siste_bruk = Tokenbruk(inn=svar.usage.input_tokens, ut=svar.usage.output_tokens)
         if svar.stop_reason in UGYLDIGE_STOPP:
             raise KIUgyldigSvar(f"Claude stoppet med stop_reason={svar.stop_reason}.")
         if not isinstance(svar.parsed_output, returtype):
