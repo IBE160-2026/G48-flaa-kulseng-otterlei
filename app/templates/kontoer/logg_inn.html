@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% comment %}
+  Logg inn (FR-13, UX-DR29, UX-DR34, UX-DR36, AD-20).
+
+  Feltene bruker felles/felt.html. Feil e-post og feil passord gir samme
+  melding, som står i feiloppsummeringen fra base.html (viewet gir skjemaet
+  videre som skjema). Passordet fylles aldri inn igjen. next er bare med når
+  LoginView har funnet at adressen er trygg. Meldingen om utløpt økt kommer
+  fra felles/meldinger.html i base.html.
+{% endcomment %}
+{% block tittel %}Logg inn – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Logg inn</h1>
+<form method="post" action="{% url 'kontoer:logg_inn' %}">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+  {% include "felles/felt.html" with felt=skjema.username %}
+  {% include "felles/felt.html" with felt=skjema.password %}
+
+  {% include "felles/knapperad.html" with hovedknapp="Logg inn" %}
+</form>
+<p><a href="{% url 'kontoer:registrer' %}">Har du ikke en konto? Registrer deg</a></p>
+{% endblock %}

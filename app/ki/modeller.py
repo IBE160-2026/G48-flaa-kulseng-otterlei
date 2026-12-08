@@ -56,7 +56,8 @@ class Brev(BaseModel):
     `svarform` settes av koden ut fra `Innstillinger`, ikke av KI. Akkurat ett
     av `avsnitt` og `punkter` er tomt: `fullt_utkast` har avsnitt og ingen
     punkter, `kun_forslag` har punkter og ingen avsnitt. Visning og eksport
-    leser alltid `svarform`.
+    leser alltid `svarform`. Et avsnitt eller punkt kan ikke være tomt eller
+    bare mellomrom (issue #108).
 
     `analyse/` importerer typen gjennom modulen (`from ki import modeller as
     ki_modeller`, så `ki_modeller.Brev`), så den ikke forveksles med
@@ -69,6 +70,8 @@ class Brev(BaseModel):
 
     @model_validator(mode="after")
     def _ett_felt_etter_svarformen(self) -> Self:
+        if any(not tekst.strip() for tekst in self.avsnitt + self.punkter):
+            raise ValueError("Avsnitt og punkter kan ikke være tomme eller bare mellomrom.")
         if self.svarform == "fullt_utkast":
             if not self.avsnitt or self.punkter:
                 raise ValueError("Et fullt utkast skal ha avsnitt og ingen punkter.")

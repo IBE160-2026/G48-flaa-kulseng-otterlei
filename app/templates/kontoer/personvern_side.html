@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% comment %}
+  Personvernsiden /personvern/ (NFR-4, UX-DR26, UX-DR27, AD-5). Åpen uten
+  innlogging. Teksten står i maldelen kontoer/personvern.html.
+{% endcomment %}
+{% block tittel %}Personvern – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Personvern</h1>
+{% include "kontoer/personvern.html" %}
+{% endblock %}

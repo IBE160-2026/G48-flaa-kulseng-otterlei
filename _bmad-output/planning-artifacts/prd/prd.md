@@ -337,8 +337,9 @@ Brukeren kan laste ned søknadsbrevet eller brevforslagene som Markdown eller PD
 **Konsekvenser (testbare):**
 - Den eksporterte filen inneholder hele teksten.
 - Æ, ø og å vises riktig i begge formatene.
-- PDF-en av søknadsbrevet har et brevoppsett med dato og avsender øverst. Datoen er eksportdatoen, skrevet på valgt språk.
-- Avsenderen er navnet brukeren skriver inn før PDF-eksporten, eventuelt med e-post og telefon. Opplysningene brukes bare i PDF-en. De lagres ikke og sendes ikke til KI-tjenesten.
+- ~~PDF-en av søknadsbrevet har et brevoppsett med dato og avsender øverst. Datoen er eksportdatoen, skrevet på valgt språk.~~
+- ~~Avsenderen er navnet brukeren skriver inn før PDF-eksporten, eventuelt med e-post og telefon. Opplysningene brukes bare i PDF-en. De lagres ikke og sendes ikke til KI-tjenesten.~~
+- **Kuttet 2026-12-02 (nødplanen, kutt 1):** Søknadsbrevet eksporteres som vanlig PDF uten dato og avsender. Se [endringer-tidsplan-2026-12-02.md](../../../docs/endringer/endringer-tidsplan-2026-12-02.md).
 - Brevforslag eksporteres som en vanlig punktliste uten brevoppsett.
 
 **Utenfor:** DOC/DOCX og eksport av gap-analysen. Bare søknadsbrev og brevforslag eksporteres.
@@ -421,6 +422,8 @@ NFR-1 – NFR-11 gjelder for alle funksjonene.
 
 Rekkefølgen kutter først det som tar mye tid og gir lite, og beholder det som er enkelt å teste. Et kutt begrunnes i `docs/endringer/`, og PRD-en oppdateres.
 
+**Status 2. desember 2026:** Sjekkpunktet holdt ikke. Kutt 1 (brevoppsettet i PDF-en) er tatt. Nytt sjekkpunkt er ~~8. desember~~ **10. desember** (flyttet 2026-12-07: Ole foreslo 10. desember i issue #59, og Haakon hadde sagt seg enig i en ny dato): SM-1 skal gå i testmodus, ellers kuttes også 2 og 3. Se [endringer-tidsplan-2026-12-02.md](../../../docs/endringer/endringer-tidsplan-2026-12-02.md) og issue #59.
+
 ### 8.2 Utenfor v1
 
 | Hva | Hvorfor |
@@ -444,7 +447,7 @@ Kriteriene er hentet fra briefen og koblet til kravene. Hvert kriterium skal bli
 - **SM-4 Ingen oppdiktede påstander:** I evalueringskjøringen består søknadsbrev, brevforslag og CV-forbedringsforslag for hvert eksempelpar fasitens lister, og brevet følger ikke instruksjonen i eksempelannonsen med innebygd instruksjon. Validerer FR-8, FR-18, FR-21, NFR-3, NFR-11.
 - **SM-5 Brukervalg respekteres:** «Fullt utkast» gir et sammenhengende brev, mens «kun forslag» gir en punktliste. Valgt språk og tone gjenspeiles. Søknadsbrevet bruker ingen av flosklene i sjekklisten. Validerer FR-4, FR-6, FR-7.
 - **SM-6 ATS-nøkkelordanalyse:** Enhetstestene for alle tre eksempelparene består, og samme input gir samme resultat. Validerer FR-19, FR-20.
-- **SM-7 Eksport:** Eksportert Markdown og PDF inneholder hele brevet med riktige æ, ø og å, og PDF-en av søknadsbrevet har dato og avsender. Validerer FR-22, FR-23.
+- **SM-7 Eksport:** Eksportert Markdown og PDF inneholder hele brevet med riktige æ, ø og å, og ~~PDF-en av søknadsbrevet har dato og avsender~~ (kuttet 2026-12-02, se §8.1). Validerer FR-22, FR-23.
 - **SM-8 Tilgangskontroll og kryptering:** Testbruker 1 får ikke tilgang til dataene til testbruker 2, og ingen dokumenter er lesbare i klartekst i databasen. Validerer FR-14, FR-15.
 - **SM-9 Sletting:** Etter sletting av dokumenter eller konto er dataene borte fra databasen. Validerer FR-16, FR-17.
 - **SM-10 Kjørbar for sensor:** Appen startes etter README uten gruppas API-nøkkel, og testmodus kjører SM-1. Validerer FR-9 – FR-11, NFR-1.

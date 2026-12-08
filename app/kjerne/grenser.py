@@ -18,3 +18,6 @@ ONSKEDE_NOKKELORD_MAKS = 20
 
 # Den redigerte brevteksten ved eksport i tegn (AD-22)
 BREV_MAKS = 30_000
+
+# Passordet i tegn, og ingen andre passordregler (FR-12, AD-11)
+PASSORD_MIN = 8

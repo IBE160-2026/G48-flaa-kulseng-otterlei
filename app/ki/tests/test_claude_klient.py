@@ -203,6 +203,8 @@ def test_kun_forslag_gir_brev_med_svarformen_fra_innstillingene():
         (KUN_FORSLAG, BrevTekst(avsnitt=["Avsnitt."], punkter=["Punkt."])),
         (FULLT_UTKAST, BrevTekst(avsnitt=[], punkter=[])),
         (KUN_FORSLAG, BrevTekst(avsnitt=[], punkter=[])),
+        (FULLT_UTKAST, BrevTekst(avsnitt=["  "], punkter=[])),
+        (KUN_FORSLAG, BrevTekst(avsnitt=[], punkter=["Nevn Git.", " "])),
     ],
     ids=[
         "utkast-med-punkter",
@@ -211,6 +213,8 @@ def test_kun_forslag_gir_brev_med_svarformen_fra_innstillingene():
         "forslag-begge-fylt",
         "utkast-begge-tomme",
         "forslag-begge-tomme",
+        "utkast-bare-mellomrom",
+        "forslag-ett-tomt-punkt",
     ],
 )
 def test_brev_med_feil_felt_for_svarformen_gir_ki_ugyldig_svar(innstillinger, tekst):

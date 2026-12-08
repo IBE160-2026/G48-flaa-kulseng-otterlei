@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% comment %}
+  Registrer (FR-12, UX-DR26, UX-DR29, UX-DR34, UX-DR36, AD-20).
+
+  E-post og Passord bruker felles/felt.html. Avkrysningen har sin egen
+  markering, men samme id-er: <auto_id>_helptext og <auto_id>_error, som
+  aria-describedby fra Django peker til. Feiloppsummeringen kommer fra
+  base.html, fordi skjemaet heter skjema. Passordet fylles aldri inn igjen.
+  Lenken til Logg inn kom i story 1.2.
+{% endcomment %}
+{% block tittel %}Registrer deg – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Registrer deg</h1>
+<p>Alle feltene må fylles ut.</p>
+<form method="post" action="{% url 'kontoer:registrer' %}">
+  {% csrf_token %}
+
+  {% include "felles/felt.html" with felt=skjema.email %}
+  {% include "felles/felt.html" with felt=skjema.passord %}
+
+  {% with felt=skjema.personvern %}
+  <div class="feltgruppe">
+    <div class="avkrysning">
+      {{ felt }}
+      <label for="{{ felt.auto_id }}">{{ felt.label }}</label>
+    </div>
+    <p class="hjelpetekst" id="{{ felt.auto_id }}_helptext"><a href="{% url 'kontoer:personvern' %}" target="_blank" rel="noopener">{{ felt.help_text }} (åpnes i ny fane)</a></p>
+    {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+  </div>
+  {% endwith %}
+
+  {% include "felles/knapperad.html" with hovedknapp="Registrer" %}
+</form>
+<p><a href="{% url 'kontoer:logg_inn' %}">Har du allerede en konto? Logg inn</a></p>
+{% endblock %}
