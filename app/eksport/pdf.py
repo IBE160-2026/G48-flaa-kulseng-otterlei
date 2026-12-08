@@ -9,12 +9,18 @@ fortsetter under teksten og ikke under punkttegnet. Ingen overskrift,
 avsender eller dato (story 7.4 er kuttet).
 
 Metadataene er `lang` fra `Analyse.sprak` og tittelen «Søknadsbrev» eller
-«Brevforslag», aldri navn, e-post eller ID.
+«Brevforslag», aldri navn, e-post eller ID. PDF-leseren viser tittelen i
+vinduet i stedet for filnavnet (`DisplayDocTitle`).
+
+Tabulator, vertikal tabulator og sideskift (`\\t`, `\\x0b`, `\\x0c`) blir
+mellomrom, fordi DejaVu Sans ikke har tegn for dem, og «Hei\\tdu» ellers ville
+blitt «Heidu». Det gjøres bare her, så Markdown beholder dem.
 
 Tegn som mangler i fonten (for eksempel «🦊» og «中»), faller bort uten
-krasj. `fpdf2` logger dem på `fpdf.output` med selve tegnene, og det er tegn
-fra brevteksten. Loggeren dempes derfor her, så teksten aldri havner i
-loggene (AD-10).
+krasj. `fpdf2` logger dem på `fpdf.output` med selve tegnene, og
+`fontTools.subset` logger navnene på alle glyfene i brevet på INFO. Begge
+deler kommer fra brevteksten, så begge loggerne dempes her, og teksten og
+tegnsettet havner aldri i loggene (AD-10).
 
 `FILNAVN` gir filnavnet etter `Brev.svarform`, aldri navn, e-post eller ID.
 """
@@ -22,12 +28,17 @@ loggene (AD-10).
 import logging
 from pathlib import Path
 
-from fpdf import FPDF
+from fpdf import FPDF, ViewerPreferences
 
 from kjerne.valg import Svarform
 
-# fpdf2 logger tegn som mangler i fonten, med tegnene, på WARNING (AD-10).
+# fpdf2 logger tegn som mangler i fonten, med tegnene, på WARNING, og
+# fontTools logger glyfnavnene i brevet på INFO (AD-10).
 logging.getLogger("fpdf.output").setLevel(logging.ERROR)
+logging.getLogger("fontTools.subset").setLevel(logging.WARNING)
+
+# Tegn som DejaVu Sans mangler og som ellers ville limt ord sammen.
+_MELLOMROM = str.maketrans({"\t": " ", "\x0b": " ", "\x0c": " "})
 
 FONT = Path(__file__).resolve().parent / "fonter" / "DejaVuSans.ttf"
 
@@ -54,12 +65,14 @@ def lag_pdf(deler: list[str], svarform: str, sprak: str) -> bytes:
     pdf = FPDF(format="A4")
     pdf.set_title(TITTEL[svarform])
     pdf.set_lang(sprak)
+    pdf.viewer_preferences = ViewerPreferences(display_doc_title=True)
     pdf.set_margins(MARG_MM, MARG_MM, MARG_MM)
     pdf.set_auto_page_break(True, margin=MARG_MM)
     pdf.add_font("DejaVu", "", FONT)
     pdf.set_font("DejaVu", "", SKRIFTSTORRELSE)
     pdf.add_page()
 
+    deler = [del_.translate(_MELLOMROM) for del_ in deler]
     if svarform == Svarform.KUN_FORSLAG:
         _skriv_punkter(pdf, deler)
     else:
@@ -78,9 +91,6 @@ def _skriv_punkter(pdf: FPDF, punkter: list[str]) -> None:
     for nummer, tekst in enumerate(punkter):
         if nummer:
             pdf.ln(PUNKTLUFT_MM)
-        # Punkttegnet skal stå på samme side som starten av punktet.
-        if pdf.will_page_break(LINJEHOYDE_MM):
-            pdf.add_page()
         pdf.cell(INNRYKK_MM, LINJEHOYDE_MM, "•")
         pdf.multi_cell(
             pdf.epw - INNRYKK_MM, LINJEHOYDE_MM, tekst, align="L", new_x="LMARGIN", new_y="NEXT"

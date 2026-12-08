@@ -73,13 +73,16 @@ def test_kun_forslag_blir_punktliste_uten_doble_punkttegn():
 
 
 def test_punktene_har_hengende_innrykk():
-    innhold = lag_pdf(["Kort.", "Langt punkt " * 30], Svarform.KUN_FORSLAG, "nb")
+    langt_punkt = " ".join(f"ord{nummer}" for nummer in range(1, 41))
+    innhold = lag_pdf(["Kort.", langt_punkt], Svarform.KUN_FORSLAG, "nb")
     kort, langt, fortsettelse, *_ = linjer(innhold)
-    assert kort["text"].startswith("• ")
-    assert langt["text"].startswith("• Langt punkt")
+    assert kort["text"] == "• Kort."
+    assert langt["text"].startswith("• ord1 ")
     assert kort["x0"] == pytest.approx(langt["x0"])
-    # Neste linje i punktet starter under teksten, ikke under «•».
-    assert fortsettelse["text"].startswith("Langt punkt") or fortsettelse["text"].startswith("punkt")
+    # Neste linje i punktet starter med ordet etter det siste på linjen over,
+    # under teksten og ikke under «•».
+    siste = int(langt["text"].split()[-1].removeprefix("ord"))
+    assert fortsettelse["text"].split()[0] == f"ord{siste + 1}"
     assert fortsettelse["x0"] > langt["x0"] + 10
 
 
@@ -94,6 +97,11 @@ def test_naer_grensen_gir_flere_sider_med_hele_teksten():
         assert len(pdf.pages) > 1
     # Linjeskiftene i PDF-en kommer der linjene brytes, så de sammenlignes som mellomrom.
     assert " ".join(tekst(innhold).split()) == " ".join(tekstfelt.split())
+
+
+@pytest.mark.parametrize("skille", ["\t", "\x0b", "\x0c"])
+def test_tabulator_og_sideskift_blir_mellomrom(skille):
+    assert tekst(lag_pdf([f"Hei{skille}du"], Svarform.FULLT_UTKAST, "nb")) == "Hei du"
 
 
 def test_langt_ord_uten_mellomrom_er_med():
@@ -111,6 +119,8 @@ def test_tegn_som_mangler_i_fonten_faller_bort_uten_logg(caplog, mangler):
     assert mangler not in caplog.text
     assert mangler.encode("unicode-escape").decode() not in caplog.text
     assert not [post for post in caplog.records if post.name.startswith("fpdf.output")]
+    # fontTools logger ellers glyfnavnene i brevet, altså tegnsettet (AD-10).
+    assert not [post for post in caplog.records if "Glyph names" in post.getMessage()]
 
 
 def test_emoji_som_finnes_i_fonten_er_med():
@@ -129,6 +139,7 @@ def test_metadataene_har_lang_og_tittel_uten_navn(svarform, sprak, tittel):
     with les(innhold) as pdf:
         assert pdf.doc.catalog["Lang"] == sprak.encode()
         assert pdf.metadata["Title"] == tittel
+        assert pdf.doc.catalog["ViewerPreferences"]["DisplayDocTitle"] is True
         assert "Author" not in pdf.metadata
         assert "Ås" not in " ".join(str(verdi) for verdi in pdf.metadata.values())
 
