@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% comment %}
+  Steg 4: søknaden (FR-6, FR-7, NFR-4, UX-DR7, UX-DR15, UX-DR20, UX-DR36,
+  AD-8, AD-15, story 5.3).
+
+  Variabler fra viewet analyse.views.brev:
+  - brev: Brev-raden til brukeren, uten tomme avsnitt og punkter.
+  - kun_forslag: sann når Brev.svarform er kun forslag. Da vises punktene
+    som liste, ellers avsnittene som <p> (AD-8).
+  - sprak: språket fra Analyse, som gir lang på brevet (UX-DR36).
+  - nytt_brev: sann rett etter at et nytt brev er laget (story 5.4). Da
+    skaleres ✓-merket inn én gang (UX-DR20).
+  - aktivt_steg og siste_steg: 4, for fremdriftslinjen i base.html.
+
+  KI-varselet og «Laget av KI» kommer fra maldelene i felles/ (NFR-4,
+  UX-DR15). All tekst går gjennom Djangos escaping, aldri |safe (AD-15).
+  Tekstfeltet, kopiering og nedlasting kommer i story 5.5 og Epic 7.
+{% endcomment %}
+{% block tittel %}Søknad – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<div class="utkast-klart">
+  <div class="utkast-merke{% if nytt_brev %} utkast-merke--nytt{% endif %}" aria-hidden="true">✓</div>
+  {% if kun_forslag %}
+  <h1>Forslagene er klare</h1>
+  <p>Bruk dem når du skriver brevet ditt. Lykke til!</p>
+  {% else %}
+  <h1>Utkastet er klart</h1>
+  <p>Les gjennom og tilpass det før du sender. Lykke til!</p>
+  {% endif %}
+</div>
+
+{% include "felles/ki_varsel.html" %}
+
+<section class="kort" aria-labelledby="brev-tittel">
+  <div class="kort-topp">
+    <h2 id="brev-tittel">{% if kun_forslag %}Brevforslagene{% else %}Søknadsbrevet{% endif %}</h2>
+    {% include "felles/ki_merke.html" %}
+  </div>
+  <div class="brev" lang="{{ sprak }}">
+    {% if kun_forslag %}
+    <ul>
+      {% for punkt in brev.punkter %}
+      <li>{{ punkt }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    {% for avsnitt in brev.avsnitt %}
+    <p>{{ avsnitt }}</p>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
