@@ -24,3 +24,20 @@ Henrik hadde fått svar på PR-ene sine og ba Claude sjekke hva han kunne svare 
 ### Åpne punkter
 - Issue #136 lukkes når #120 er flettet.
 - Issue #112: de manuelle sjekkene for steg 4 i nettleseren er ikke kjørt.
+
+## 2026-12-08 kl. 20:26 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude si fra når testene på #111 var ferdige, og deretter flette #111.
+
+### Plan
+- Vente på testene på GitHub med `gh pr checks --watch`.
+- Flette med `gh pr merge 111 --merge --delete-branch`.
+
+### Resultat
+- Testene på #111 besto på både Linux og Windows. #111 er flettet inn i `main` (`257b7c6`).
+- **Feil fra Claude:** Claude hadde sagt at GitHub ville bytte basen til #114 til `main` når branchen for 5.3 ble slettet. Det skjedde ikke. GitHub lukket #114 i stedet. Claude la branchen tilbake på `96f18b5`, åpnet #114 igjen og byttet basen til `main`. Etterpå var #114 åpen, godkjent og uten konflikt, med de samme 13 filene, og branchen for 5.3 ble slettet på nytt.
+- Riktig rekkefølge for resten av kjeden: bytt basen til neste PR til `main` først, og flett og slett branchen etterpå.
+
+### Åpne punkter
+- Sprintstatusen på `main` har fortsatt 5.3 som `review`.
