@@ -53,6 +53,11 @@ Funn fra bmad-build som hører til en senere story.
   summary: Kopieringsknappen («Kopier teksten») ligger nå inne i eksportskjemaet. At den ikke sender skjemaet, er bare sjekket med en test av kildeteksten (`type = "button"`) og en manuell rad i testplanen.
   evidence: Repoet har ingen nettleser- eller JavaScript-tester (ingen Playwright, Selenium eller package.json). Hvis knappen blir en submit-knapp, sendes skjemaet uten `format`, og brukeren får en feil i stedet for kopiert tekst. Den manuelle raden «Kopiering sender ikke skjemaet» må kjøres før fletting, eller det må lages en nettlesertest.
 
+<<<<<<< HEAD
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-3-laste-ned-som-pdf.md`
+  summary: UX-DR23 i `epics.md` (linje 182) beskriver fortsatt feltene Navn, E-post og Telefon, som ble kuttet med story 7.4 2026-12-02.
+  evidence: EXPERIENCE.md og AD-13 er strøket og oppdatert, men lista med UX-krav i `epics.md` er ikke det. Den som leser kravet alene, tror at avsenderfeltene skal finnes i steg 4.
+=======
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
   summary: Det siste akseptansekriteriet i story 4.5, at eksempelknappen A i steg 1 fulgt av «Analyser» i steg 2 viser den lagrede gap-analysen i steg 3, testes gjennom sidene når story 2.4 og 4.2 finnes.
   evidence: Sidene for steg 1–3 finnes ikke ennå. Ole godtok 2026-12-07 at kriteriet testes rett mot `TestmodusKlient` for par A (`ki/tests/test_lagrede_svar.py`), og raden står i `docs/testplan.md`.
@@ -82,3 +87,4 @@ Funn fra bmad-build som hører til en senere story.
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
   status: Løst 2026-12-08. `app/nokkelord/tests/test_fasit.py` kjører `finn_nokkelord` og `match` på A, B og C med `hent_eksempelpar()` og `les_cv()` og sammenligner med `nokkelord` i fasiten.
+>>>>>>> feature/story-7-2-markdown

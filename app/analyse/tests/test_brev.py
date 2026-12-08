@@ -18,6 +18,9 @@ statusområdet med `aria-live` finnes fra start, og steg 4 laster `kopier.js`.
 Story 7.2: tekstfeltet, statusområdet og kortet «Last ned» ligger i ett
 `POST`-skjema til `eksport:brev` med `csrf`, og knappen «Last ned Markdown»
 sender `format=markdown`. Selve eksporten testes i `eksport/tests/`.
+
+Story 7.3: «Last ned PDF» står foran «Last ned Markdown» i det samme kortet
+og sender `format=pdf`.
 """
 
 import html as htmlmodul
@@ -463,3 +466,17 @@ def test_tekstfeltet_har_ikke_feil_uten_eksport(client, emma, utkast):
     assert "aria-invalid" not in tekstfeltet(html).group(1)
     assert "Noe må rettes" not in html
     assert "<title>Søknad – Søknadshjelpen</title>" in html
+
+
+# Story 7.3: laste ned som PDF (FR-23). Selve eksporten testes i
+# eksport/tests/test_pdf_view.py.
+
+
+def test_last_ned_pdf_star_foran_markdown_i_samme_skjema(client, emma, utkast):
+    skjema = eksportskjemaet(main(hent(client, emma).content.decode()))
+    kort = re.search(r'<section class="kort last-ned".*?</section>', skjema, flags=re.S).group(0)
+    knapper = re.findall(r"<button\b[^>]*>[^<]*</button>", kort)
+    assert knapper == [
+        '<button type="submit" class="knapp knapp--sekundaer" name="format" value="pdf">Last ned PDF</button>',
+        '<button type="submit" class="knapp knapp--sekundaer" name="format" value="markdown">Last ned Markdown</button>',
+    ]

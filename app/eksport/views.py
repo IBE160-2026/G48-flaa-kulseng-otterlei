@@ -1,13 +1,17 @@
-"""Sidene i eksport (FR-23, NFR-4, AD-2, AD-10, AD-15, AD-20, AD-22, story 7.2).
+"""Sidene i eksport (FR-23, NFR-4, AD-2, AD-10, AD-13, AD-15, AD-20, AD-22, story 7.2 og 7.3).
 
 - `brev`: tar imot tekstfeltet i steg 4 med `POST` til `/resultat/brev/eksport/`
   og svarer med brevet som fil. Uten innlogging sendes brukeren til Logg
   inn med `next` til steg 4, ikke til denne adressen, som bare tar `POST`.
-  `GET` for den som er innlogget, gir 405. Brevet hentes med `request.user`, og adressen
-  har ingen ID (AD-10). Uten `Brev` sendes brukeren til det siste steget som
-  kan nås (AD-22). `Brev.svarform` bestemmer om teksten deles i avsnitt eller
-  punkter, og filnavnet. Er teksten tom eller for lang, eller formatet ukjent,
-  vises steg 4 på nytt med status 200, feiloppsummeringen og teksten brukeren
+  `GET` for den som er innlogget, gir 405. Brevet hentes med `request.user`,
+  og adressen har ingen ID (AD-10). Uten `Brev` sendes brukeren til det
+  siste steget som kan nås (AD-22). Knappen som ble trykket (`format`),
+  bestemmer om filen blir PDF (`eksport.pdf`, med `lang` fra
+  `Analyse.sprak`, story 7.3) eller Markdown (`eksport.markdown`, story
+  7.2). `Brev.svarform` bestemmer om teksten deles i avsnitt eller punkter,
+  og filnavnet. Oppdelingen, skjemaet og feilene er de samme for begge
+  formatene. Er teksten tom eller for lang, eller formatet ukjent, vises
+  steg 4 på nytt med status 200, feiloppsummeringen og teksten brukeren
   skrev (AD-20).
 
 Den redigerte teksten lagres aldri: ikke i `Brev`, i økten, i Django-meldinger
@@ -23,7 +27,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from analyse import tjenester
-from eksport.markdown import FILNAVN, lag_markdown
+from eksport import markdown, pdf
 from eksport.skjemaer import EksportSkjema
 from eksport.tekst import del_opp, normaliser_linjeskift
 from kjerne import meldinger
@@ -44,11 +48,15 @@ def brev(request: HttpRequest) -> HttpResponse:
     if skjema.is_valid():
         deler = del_opp(skjema.cleaned_data["brevtekst"], funnet.svarform)
         if deler:
-            respons = HttpResponse(
-                lag_markdown(deler, funnet.svarform).encode("utf-8"),
-                content_type="text/markdown; charset=utf-8",
-            )
-            filnavn = FILNAVN[funnet.svarform]
+            if skjema.cleaned_data["format"] == "pdf":
+                innhold = pdf.lag_pdf(deler, funnet.svarform, funnet.analyse.sprak)
+                content_type = "application/pdf"
+                filnavn = pdf.FILNAVN[funnet.svarform]
+            else:
+                innhold = markdown.lag_markdown(deler, funnet.svarform).encode("utf-8")
+                content_type = "text/markdown; charset=utf-8"
+                filnavn = markdown.FILNAVN[funnet.svarform]
+            respons = HttpResponse(innhold, content_type=content_type)
             respons["Content-Disposition"] = f'attachment; filename="{filnavn}"'
             return respons
         # Teksten hadde bare punkttegn, for eksempel «–». Ingen tom fil.

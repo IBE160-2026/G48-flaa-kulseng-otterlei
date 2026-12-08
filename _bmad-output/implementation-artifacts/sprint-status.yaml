@@ -91,6 +91,6 @@ development_status:
   epic-7: in-progress
   7-1-kopiere-teksten: review
   7-2-laste-ned-som-markdown: review
-  7-3-laste-ned-som-pdf: backlog
+  7-3-laste-ned-som-pdf: review
   7-4-brevoppsett-med-dato-og-avsender-i-pdf-en: backlog  # Kuttet 2026-12-02 (nødplanen, kutt 1), bygges ikke. Se docs/endringer/endringer-tidsplan-2026-12-02.md
   epic-7-retrospective: optional

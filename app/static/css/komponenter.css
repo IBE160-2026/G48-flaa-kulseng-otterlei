@@ -653,8 +653,9 @@ textarea.felt.brev {
   text-align: center;
 }
 
-/* Last ned i steg 4 (FR-23, story 7.2). Kortet ligger under kopieringen,
-   og knappene står side om side til venstre. Story 7.3 legger til PDF. */
+/* Last ned i steg 4 (FR-23, story 7.2 og 7.3). Kortet ligger under
+   kopieringen, og «Last ned PDF» og «Last ned Markdown» står side om side
+   til venstre. */
 
 .last-ned h3 {
   margin: 0;
