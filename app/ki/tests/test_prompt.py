@@ -177,6 +177,13 @@ def test_brevet_ber_om_riktig_annonse_og_kobling_til_stillingen():
     assert "Ikke skriv generelle råd om brevskriving" in system
 
 
+def test_brevet_rangerer_ikke_og_beholder_navn():
+    """Issue #89 og #94, andre runde: «the language I have used most» og «Nordlys Distribution AS»."""
+    system = prompt.les_prompt("brev").system
+    assert "men ikke at søkeren har brukt det mest" in system
+    assert "Behold navn på firmaer og skoler slik de står i CV-en" in system
+
+
 def test_cv_eksempelet_skal_ikke_si_mer_enn_cv_en():
     """Issue #94: eksempelet la inn «lager oversikter» fra annonsen som erfaring (par B)."""
     system = prompt.les_prompt("cv_forbedring").system

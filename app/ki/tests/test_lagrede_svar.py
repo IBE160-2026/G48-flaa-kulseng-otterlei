@@ -153,6 +153,7 @@ BREVFUNN = [
     "motivered",
     "verktøy for fiskeri",
     "tools for the fisheries",
+    "Nordlys Distribution",  # andre runde: oversatt firmanavn
 ]
 # Issue #94: sjekken av par B i 2026-12-07-5.md.
 CVFUNN = ["lager oversikt", "lager oversikter"]

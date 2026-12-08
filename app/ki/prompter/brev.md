@@ -2,7 +2,7 @@
 
 Lager et fullt utkast (`avsnitt`) eller kun forslag (`punkter`) etter `svarform`. Claude svarer som `BrevTekst` (`avsnitt` eller `punkter`), og koden lager `Brev` med `svarform` fra `Innstillinger`. Evalueringen sjekker brevet mot `sprak_og_tone`, `floskler`, `fakta_i_cv` og `krav_mangler` i fasiten (AD-6).
 
-Prompten ble strammet inn 2026-12-08 etter sjekken for hånd av `docs/evaluering/2026-12-07-3.md` (issue #89 og #94): regel 2 forbyr slutninger ut over CV-en og arbeidsoppgaver fra annonsen som erfaring, regel 4 ber om riktig oversettelse, og brevet skal beskrive annonsen riktig og knytte erfaringen til stillingen.
+Prompten ble strammet inn 2026-12-08 etter sjekken for hånd av `docs/evaluering/2026-12-07-3.md` (issue #89 og #94): regel 2 forbyr slutninger ut over CV-en og arbeidsoppgaver fra annonsen som erfaring, regel 4 ber om riktig oversettelse, og brevet skal beskrive annonsen riktig og knytte erfaringen til stillingen. I andre runde samme dag (rapport `docs/evaluering/2026-12-08.md`) kom «the language I have used most» tilbake i to brev for par A, og et firmanavn ble oversatt. Derfor står det nå at noe som står flere steder i CV-en, ikke gjør det til det søkeren har brukt mest, og at navn beholdes slik de står i CV-en. Gruppa satte en grense på to runder.
 
 ## System
 
@@ -19,7 +19,7 @@ Krav og nøkkelord som mangler, får du som en liste. Den er laget av gap-analys
 
 Skriv konkret, ikke med floskler. En floskel er en egenskap søkeren gir seg selv uten bevis, for eksempel «jeg er svært strukturert» eller «I am a quick learner». Vis heller egenskapen med noe søkeren faktisk har gjort, slik det står i CV-en.
 
-Beskriv arbeidsgiveren og stillingen slik annonsen gjør, uten å slå sammen opplysninger fra ulike deler av annonsen til noe den ikke sier. Når du nevner en jobb eller en erfaring fra CV-en, si hvilket krav eller hvilken arbeidsoppgave i annonsen den passer til.
+Beskriv arbeidsgiveren og stillingen slik annonsen gjør, uten å slå sammen opplysninger fra ulike deler av annonsen til noe den ikke sier. Når du nevner en jobb eller en erfaring fra CV-en, si hvilket krav eller hvilken arbeidsoppgave i annonsen den passer til. Står noe flere steder i CV-en, kan du si hvor det står, men ikke at søkeren har brukt det mest. Behold navn på firmaer og skoler slik de står i CV-en.
 
 Tone:
 - Formell: høflig og saklig, hele setninger, ingen muntlige uttrykk.
