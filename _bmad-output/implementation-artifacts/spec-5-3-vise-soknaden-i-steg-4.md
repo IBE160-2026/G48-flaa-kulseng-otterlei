@@ -2,7 +2,7 @@
 title: 'Story 5.3: Vise søknaden i steg 4'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '719cf5e919058f3d63750fca4b5b000dfca9f414'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -72,13 +72,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/analyse/models.py` + `migrations/0002_*.py` -- felt på `Brev` og `Analyse.sprak` -- datamodellen (AD-8, AD-9)
-- [ ] `app/analyse/tjenester.py` -- ny: `siste_steg(bruker)` og `hent_brev(bruker)`, som gir brevet med tomme oppføringer fjernet, eller `None` -- views kaller bare tjenester (AD-2)
-- [ ] `app/analyse/views.py`, `app/analyse/urls.py`, `app/config/urls.py` -- `brev`-viewet og `analyse:brev` -- steg 4
-- [ ] `app/templates/analyse/brev.html` -- siden -- UX-DR20, UX-DR36
-- [ ] `app/static/css/komponenter.css` -- ✓-merket, animasjonen og brevtypografien -- DESIGN.md
-- [ ] `app/analyse/tests/test_brev.py`, `test_tjenester.py` -- matrisen over og `siste_steg` 1–4 -- AD-17, AD-22
-- [ ] `_bmad-output/implementation-artifacts/sprint-status.yaml` -- 5-3 til `review` når ferdig
+- [x] `app/analyse/models.py` + `migrations/0002_*.py` -- felt på `Brev` og `Analyse.sprak` -- datamodellen (AD-8, AD-9)
+- [x] `app/analyse/tjenester.py` -- ny: `siste_steg(bruker)` og `hent_brev(bruker)`, som gir brevet med tomme oppføringer fjernet, eller `None` -- views kaller bare tjenester (AD-2)
+- [x] `app/analyse/views.py`, `app/analyse/urls.py`, `app/config/urls.py` -- `brev`-viewet og `analyse:brev` -- steg 4
+- [x] `app/templates/analyse/brev.html` -- siden -- UX-DR20, UX-DR36
+- [x] `app/static/css/komponenter.css` -- ✓-merket, animasjonen og brevtypografien -- DESIGN.md
+- [x] `app/analyse/tests/test_brev.py`, `test_tjenester.py` -- matrisen over og `siste_steg` 1–4 -- AD-17, AD-22
+- [x] `_bmad-output/implementation-artifacts/sprint-status.yaml` -- 5-3 til `review` når ferdig
 
 **Acceptance Criteria:**
 - Gitt `nytt_brev` i konteksten, når steg 4 vises, så har ✓-merket animasjonsklassen, og ellers ikke. 5.4 setter flagget.
@@ -86,9 +86,34 @@ context:
 
 ## Implementation Notes
 
+- `tjenester.sti_til_siste_steg(bruker)` er lagt til ved siden av `siste_steg`, så viewet bare kaller tjenester (AD-2) og stien slås opp i `kjerne.fremdrift.STEG` ett sted. `siste_steg` gir et tall (1–4), som story 2.2 og fremdriftslinjen trenger.
+- Viewet sender `kun_forslag` (sann når `Brev.svarform` er kun forslag) og `sprak` til malen. Alt annet enn kun forslag vises som avsnitt.
+- `lang` står på `<div class="brev">` rundt avsnittene eller punktlisten, ikke på hvert `<p>`.
+- Migreringen heter `0002_brev_og_sprak.py`. Standardverdiene er norsk, formell, fullt utkast og tomme lister.
+- Ved `prefers-reduced-motion` får `.utkast-merke--nytt` `animation: none` i tillegg til den globale regelen, så merket står helt stille.
+- Linjeskift inne i et avsnitt eller punkt beholdes med `white-space: pre-line`.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+| # | Funn | Kilde | Vurdering | Begrunnelse | Rute |
+|---|------|-------|-----------|-------------|------|
+| 1 | `nytt_brev` brukes opp før viderekobling uten brev | edge, blind | low | Skjer bare hvis flagget er satt uten brev, som 5.4 ikke gjør. Rettingen er bare å flytte én linje. | patch |
+| 2 | `HEAD` bruker opp `nytt_brev` | edge, blind | low | Forhåndshenting med `HEAD` rett etter en viderekobling fra `POST` er lite sannsynlig, og rettingen krever en ny gren. | avvist |
+| 3 | Docstringen i `models.py` sier at valideringen i `ki.modeller.Brev` finnes | edge, blind | low | `ki/modeller.py:41` har ennå ingen sjekk (kommer i 5.1). | patch |
+| 4 | Ikke-streng eller ikke-liste i `avsnitt` og `punkter` gir 500 | edge, blind | false | Bare `analyse` skriver til `Brev`, og 5.4 lagrer fra `ki.modeller.Brev` (`list[str]`). Ingen vei inn er vist. | avvist |
+| 5 | Helt tomt brev vises som tomt kort | edge, blind | low | Beslutning 3A legger dette til valideringen i 5.1. Henrik valgte 3A framfor 3B. | avvist (beslutning 3A) |
+| 6 | `hent_brev` endrer ORM-objektet, og en senere `.save()` kan lagre filtrerte lister | blind | low | Ingen kaller `.save()`, og 5.5 lagrer aldri. Dersom det skjer, fjernes bare blanke oppføringer. | avvist |
+| 7 | KI-logg mangler | blind | false | Den skrives i PR-steget, i samme PR. | avvist |
+| 8 | Planen for 2.2 og 3.2 er ikke oppdatert etter 1A og 2A | blind | medium | Haakons Claude bygger etter `epics.md` og kan lage `siste_steg` og `sprak` på nytt, med en migreringskonflikt. Haakon har fått beskjed i issue #110. | patch (notat i `epics.md`) |
+| 9 | Testen for `|safe` fanger ikke `| safe` eller `filter safe` | blind | low | Django godtar `{{ x \| safe }}` (sjekket). Rettingen er direkte. | patch |
+| 10 | Krypteringstesten dekrypterer bare `avsnitt` | blind | low | Rettingen er én linje. | patch |
+| 11 | Ingen test for meldinger og logger | blind | false | Koden skriver ingen meldinger eller logger. | avvist |
+| 12 | Ingen beskrivelse av hvordan steg 4 kan prøves | blind | low | Det står under «Hva bør sjekkes» i PR-en. | avvist |
+| 13 | `sprak` sendes som egen variabel | blind | low | Kosmetisk. | avvist |
+| 14 | README nevner ikke `sti_til_siste_steg()` | blind | low | Rettingen er direkte. | patch |
+| 15 | Migreringen 0002 er ikke testet mot rader som finnes fra før | verification-gap | medium | Allerede verifisert, og agenten kjørte den selv med riktig resultat. Det finnes ingen ekte data før 5.4. | defer |
 
 ## Design Notes
 

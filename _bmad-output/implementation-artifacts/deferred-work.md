@@ -40,3 +40,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-slette-konto.md`
   summary: Testen for at sletting av konto virker med udekrypterbare data, dekker bare `CV`. Den må utvides når `Analyse`, `Brev` og `CVForbedring` får krypterte felt (story 3.1 og 4.x–6.x).
   evidence: Funn B3 i gjennomgangen av 1.4. `test_cv_som_ikke_kan_dekrypteres_slettes_likevel` i `app/tests/test_slett_konto_data.py` lager bare en udekrypterbar CV, fordi de andre modellene ennå ikke har krypterte felt.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-3-vise-soknaden-i-steg-4.md`
+  summary: Ingen test kjører migreringen analyse 0002 mot rader som fantes før (0001 → rad → 0002 → les uten Dekrypteringsfeil).
+  evidence: Testdatabasen bygges alltid på nytt. En prøve utenfor repoet viste at 0002 virker i dag, men ingenting låser det. Testen bør legges til når ekte data finnes, eller når neste migrering rører et kryptert felt.
