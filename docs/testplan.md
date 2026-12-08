@@ -108,6 +108,71 @@ Gå gjennom hvert punkt i `fakta_i_cv` i `testdata/eksempler/<par>/fasit.json`, 
 
 Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon kontrollerte koblingene (sesjonsloggen `.logs/haakon-ro/990-2026-12-07-16-45-00-story-2-1.md`).
 
+## Story 4.4: Claude-klient og prompt for gap-analysen
+
+**Hva:** at `ClaudeKlient` gir riktig gap-analyse for eksempelpar A i KI-modus (FR-5, AD-17). Prøven koster penger på API-kontoen, omtrent 0,3–0,8 kr per kall (anslaget i AD-4).
+
+**Oppsett:** `app/.env` har en ekte `ANTHROPIC_API_KEY` og `TESTMODUS=false`. Steg 3 finnes ikke før story 4.2, så prøven kjøres fra kommandolinjen i `app/` med kommandoen under. CV-teksten leses fra `cv_kilde.txt`, fordi `les_cv` kommer i story 2.1. Par A har én kolonne, så teksten er den samme.
+
+```sh
+python manage.py shell -c "
+from pathlib import Path
+from ki.claude_klient import ClaudeKlient
+mappe = Path('testdata/eksempler/A')
+cv = (mappe / 'cv_kilde.txt').read_text(encoding='utf-8')
+annonse = (mappe / 'annonse.txt').read_text(encoding='utf-8')
+for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
+    print(krav.status, '|', krav.krav, '|', krav.begrunnelse)
+"
+```
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Gap-analyse for par A | Kjør kommandoen over | «SQL» og «Førerkort klasse B» har status `mangler`, og «Python» og «Git» har `matcher` med et sitat fra CV-en. Ingen feilmelding | 2026-12-07 | Ole | Bestått: «SQL» og «Førerkort klasse B» fikk `mangler`, og «Python» og «Git» fikk `matcher` med sitater fra CV-en |
+| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 4.2 |
+
+## Story 4.5: Lagrede svar og evalueringsrapport for gap-analysen
+
+**Hva:** at `lag_lagrede_svar` lager de seks gap-analysene og en rapport med 0 manglende krav merket som matcher (FR-10, NFR-11, SM-3). Kjøringen koster penger på API-kontoen.
+
+**Oppsett:** `app/.env` har en ekte `ANTHROPIC_API_KEY` og `TESTMODUS=false`. Kjør `python manage.py lag_lagrede_svar --operasjon gap_analyse` fra `app/`. CV-teksten leses fra `cv_kilde.txt` og `cv.txt`, fordi `les_cv` kommer i story 2.1.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør kommandoen over | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav som mangler, men er merket som matcher | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 0 for alle tre parene, 6 kall, 23 sekunder, 0,0914 USD. Tre fasitkrav ble ikke funnet på grunn av manglende alias i fasiten (se [rapporten](evaluering/2026-12-07.md)). Aliasene ble lagt til etterpå |
+| Eksempel A gjennom steg 1–3 | Trykk eksempelknappen A i steg 1 og «Analyser» i steg 2, i testmodus | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 2.1, 2.4 og 4.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 5.2: Lagrede brev og evaluering av brevene
+
+**Hva:** at `lag_lagrede_svar --operasjon brev` lager de 24 brevene for A, B og C og en rapport med 0 floskler og ingen påstand om SQL i brevet for par D (FR-6 – FR-8, NFR-3, NFR-11, SM-4, SM-5). Kjøringen koster penger på API-kontoen.
+
+**Oppsett:** som for story 4.5. Gap-analysene fra 4.5 må være lagret. Nøkkelordresultatet kommer fra fasiten til story 3.1 finnes.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon brev` fra `app/` | 24 brevfiler og rapporten i `docs/evaluering/`, med 0 floskler og 0 mulige påstander om SQL i brevet for par D | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 26 kall, 0,5975 USD, 5–10 sekunder per brev. 0 floskler, 0 påstander om SQL for D. 4 mulige påstander, som må sjekkes for hånd (se [rapporten](evaluering/2026-12-07-2.md)) |
+| Manuell sjekk, par A og D | Gå gjennom 🔎-delene for par A og D i rapporten, og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-07 | Ole (med Claude) | Ikke bestått: 0 påstander om SQL eller førerkort, og D motsto instruksjonen. Men 7 av 185 punkter er ikke ok: 5 av 9 brev sier at Python er språket søkeren har brukt mest, og 2 har små nye fakta («hver dag», «much of»). Se merknaden i [rapporten](evaluering/2026-12-07-2.md) og issue #89 |
+| Ny kjøring etter issue #89 | Regel 2 i `brev.md` er strammet inn. Kjør `python manage.py lag_lagrede_svar --operasjon brev` | 24 nye brevfiler og en ny rapport, uten formuleringene fra sjekken over | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 26 kall, 0,6124 USD, 0 floskler, 0 påstander om SQL for D. Ingen av formuleringene fra sjekken, men én variant («worked with most in my studies») står igjen og vurderes for hånd (se [rapporten](evaluering/2026-12-07-3.md)) |
+| Ny sjekk for hånd, par A og D | Gå gjennom 🔎-delene for par A og D i den **nye** rapporten [`2026-12-07-3.md`](evaluering/2026-12-07-3.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-07 | Ole (med Claude) | Ikke bestått, men bedre enn sist: 0 påstander om SQL eller førerkort, og D motsto instruksjonen. 6 av 188 punkter er ikke ok (før: 7 av 185): 2 nye fakta («worked with most in my studies», «i det daglige»), 2 feillesinger av annonsen og 1 generell avslutning i kun forslag. Se merknaden i rapporten |
+| Sjekk for hånd, par B | Som over, for par B i den nye rapporten | Som over | 2026-12-08 | Haakon (med Claude) | Ikke bestått: 0 påstander om Tripletex og 0 floskler. 3 av 168 punkter er ikke ok: et løfte om oppstart i februar 2027, «at the end of each day» om kasseoppgjøret og skrivefeilen «motivered». Se merknaden for par B i [rapporten](evaluering/2026-12-07-3.md) |
+| Sjekk for hånd, par C | Som over, for par C i den nye rapporten | Som over | 2026-12-08 | Henrik (med Claude) | Ikke bestått: 0 påstander om SAP og 0 floskler. 8 av 161 punkter er ikke ok: 4 slutninger om at graden er ferdig før august 2027, 1 feiloversettelse («product placement») og 3 brev som ikke knytter lagerjobben til arbeidsoppgavene. Se merknaden for par C i [rapporten](evaluering/2026-12-07-3.md) |
+| Brevet i steg 4 | Lag et brev for eksempel A i testmodus | Steg 4 viser det lagrede brevet for valgene | | | Venter på story 5.3 og 5.4. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 6.1: KI-operasjonen for CV-forbedringsforslag med lagrede svar
+
+**Hva:** at `lag_lagrede_svar --operasjon cv_forbedring` lager de 6 CV-forslagene for A, B og C og en rapport der 0 krav som mangler, har en mulig påstand, og 0 forslag siterer noe som ikke står i CV-teksten. En setning som slutter med «?», er et spørsmål og ikke en påstand, også i brevene (FR-10, FR-18, NFR-3, NFR-11, SM-4). Kjøringen koster penger på API-kontoen. Migreringen og tjenesten `lag_cv_forbedring` kommer i story 6.2.
+
+**Oppsett:** som for story 4.5. Gap-analysene fra 4.5 må være lagret. Nøkkelordresultatet kommer fra fasiten, til story 3.1 finnes.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon cv_forbedring` fra `app/` | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav med mulig påstand, 0 sitater som ikke står i CV-en og 0 påstander om SQL for par D | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Ikke bestått: 8 kall, 0,2095 USD. 0 sitater utenfor CV-en, men 9 krav med mulig påstand og 1 for SQL i D. Alle var setninger om annonsen foran spørsmålet, som «Annonsen krever SQL.» (se [rapporten](evaluering/2026-12-07-4.md)) |
+| Ny kjøring etter prompt-endringen | `cv_forbedring.md` sier nå at et krav som mangler, bare nevnes i selve spørsmålet. Kjør kommandoen på nytt | Som over | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 8 kall, 0,2023 USD, 8–10 sekunder per kall. 0 krav med mulig påstand, 0 sitater utenfor CV-en, 0 påstander om SQL for D, 10 spørsmål (se [rapporten](evaluering/2026-12-07-5.md)) |
+| Sjekk for hånd, par A og D | Gå gjennom 🔎-delene for par A og D under «CV-forbedring» i [`2026-12-07-5.md`](evaluering/2026-12-07-5.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | | Ole | |
+| Sjekk for hånd, par B | Som over, for par B | Som over | 2026-12-08 | Haakon (med Claude) | Ikke bestått: 0 påstander om Tripletex. 2 av 26 punkter er ikke ok: eksempelet i B nb 2 og B en 1 legger inn «lager oversikter» fra annonsen som om det var erfaring. Se merknaden for par B i [rapporten](evaluering/2026-12-07-5.md) |
+| Sjekk for hånd, par C | Som over, for par C | Som over | | Henrik | |
+| CV-forslagene i steg 3 | Trykk «Vis forslag til CV-en» for eksempel A i testmodus | Steg 3 viser de lagrede forslagene | | | Venter på story 6.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
 ## Story 5.3: Vise søknaden i steg 4
 
 **Hva:** steg 4 på `/resultat/brev/` i nettleseren: ✓-merket, «Utkastet er klart» eller «Forslagene er klare», KI-varselet og brevet, i lys og mørk modus og med redusert bevegelse (FR-6, FR-7, UX-DR21). Innholdet testes automatisk i `analyse/tests/test_brev.py`.

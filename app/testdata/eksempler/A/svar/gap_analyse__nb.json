@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "476688bc5ef9556585c31d7591afdfdaa5fee5b438b8be5097fca9a9023bda1d",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07"
+  },
+  "svar": {
+    "krav": [
+      {
+        "krav": "Python",
+        "status": "matcher",
+        "begrunnelse": "CV-en nevner \"Budsjettverktøy i Python (eget prosjekt)\" under prosjekter, bachelorprosjektet \"værvarsel-app i Python\" (pågår) og \"Python\" under ferdigheter."
+      },
+      {
+        "krav": "SQL",
+        "status": "mangler",
+        "begrunnelse": "CV-en nevner ikke SQL eller databaser."
+      },
+      {
+        "krav": "Git",
+        "status": "matcher",
+        "begrunnelse": "I bachelorprosjektet (pågår) står det \"Bruker Git og GitHub med egne brancher og pull requests\", og \"Git\" er oppført under verktøy i ferdigheter."
+      },
+      {
+        "krav": "Førerkort klasse B",
+        "status": "mangler",
+        "begrunnelse": "CV-en nevner ikke førerkort."
+      }
+    ]
+  }
+}

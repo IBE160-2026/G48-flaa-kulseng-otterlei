@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "forslag": [
+      {
+        "del_av_cv": "Tredjeårsstudent i informatikk som liker å programmere i Python og å løse problemer for folk.",
+        "forslag": "Make the profile point more directly at a junior developer role working on Python tools. You could mention the Python projects and the Git/GitHub use that the CV already describes, e.g. \"Third-year computer science student who programs in Python, with project work using Git and GitHub, and part-time customer service experience.\" This matches the posting's requirements for Python and Git using only facts from your CV."
+      },
+      {
+        "del_av_cv": "Bruker Git og GitHub med egne brancher og pull requests",
+        "forslag": "The posting asks for experience with Git, and this line shows it. Consider moving the PROSJEKTER section above ERFARING so the Python and Git work appears earlier, and keep the wording that you work in a team of three with your own branches and pull requests, since the job involves working with a development team."
+      },
+      {
+        "del_av_cv": "Leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib",
+        "forslag": "One task in the posting is extracting and compiling data. This project shows that you read data from files and present it, so you could phrase it to highlight that, e.g. \"Reads and processes bank statement data from CSV files in Python and visualises it with matplotlib.\""
+      },
+      {
+        "del_av_cv": "Hjelper kunder med å feilsøke ruter og nettverk",
+        "forslag": "The job includes customer visits, so your customer-facing technical support is relevant. Consider placing this bullet first under the Fjordlys Telekom role, since troubleshooting with customers is closer to the posting than call volume alone."
+      },
+      {
+        "del_av_cv": "Programmering: Python, HTML, CSS",
+        "forslag": "Do you have experience with SQL? If so, it should be in the CV, for example in this skills line or in a project description."
+      },
+      {
+        "del_av_cv": "Språk: norsk (morsmål), engelsk (flytende)",
+        "forslag": "Do you have a driver's licence class B (førerkort klasse B)? If so, it should be in the CV, for example as a separate line near your skills."
+      }
+    ]
+  }
+}

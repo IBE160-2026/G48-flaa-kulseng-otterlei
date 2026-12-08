@@ -53,6 +53,38 @@ Funn fra bmad-build som hører til en senere story.
   summary: Kopieringsknappen («Kopier teksten») ligger nå inne i eksportskjemaet. At den ikke sender skjemaet, er bare sjekket med en test av kildeteksten (`type = "button"`) og en manuell rad i testplanen.
   evidence: Repoet har ingen nettleser- eller JavaScript-tester (ingen Playwright, Selenium eller package.json). Hvis knappen blir en submit-knapp, sendes skjemaet uten `format`, og brukeren får en feil i stedet for kopiert tekst. Den manuelle raden «Kopiering sender ikke skjemaet» må kjøres før fletting, eller det må lages en nettlesertest.
 
+<<<<<<< HEAD
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-3-laste-ned-som-pdf.md`
   summary: UX-DR23 i `epics.md` (linje 182) beskriver fortsatt feltene Navn, E-post og Telefon, som ble kuttet med story 7.4 2026-12-02.
   evidence: EXPERIENCE.md og AD-13 er strøket og oppdatert, men lista med UX-krav i `epics.md` er ikke det. Den som leser kravet alene, tror at avsenderfeltene skal finnes i steg 4.
+=======
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
+  summary: Det siste akseptansekriteriet i story 4.5, at eksempelknappen A i steg 1 fulgt av «Analyser» i steg 2 viser den lagrede gap-analysen i steg 3, testes gjennom sidene når story 2.4 og 4.2 finnes.
+  evidence: Sidene for steg 1–3 finnes ikke ennå. Ole godtok 2026-12-07 at kriteriet testes rett mot `TestmodusKlient` for par A (`ki/tests/test_lagrede_svar.py`), og raden står i `docs/testplan.md`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
+  summary: Når `les_cv` finnes (story 2.1), skal `lag_lagrede_svar` lese CV-teksten med den i stedet for `eksempelpar.kildetekst()`, og testen for par A i `test_lagrede_svar.py` skal bruke den ekte referanseteksten. Sjekk at `les_cv` på `cv.pdf` gir samme tekst som `kildetekst()` etter `normaliser()`, ellers kjøres kommandoen på nytt.
+  evidence: Ole bestemte 2026-12-07 at kommandoen bruker `cv_kilde.txt` og `cv.txt` til 2.1 finnes, så svarene kunne lages før sjekkpunktet 10. desember. Svarfilene har `cv_kilde` i `meta`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
+  summary: Evalueringsrapporten bør også vise krav i svaret som ikke finnes i fasiten og er merket som matcher, og sjekke at sitatene i `begrunnelse` står i CV-teksten.
+  evidence: Funn fra KI-gjennomgangen av story 4.5 (Edge Case Hunter og Blind Hunter). `sammenlign_gap` måler bare fasitkravene. Et oppdiktet krav eller sitat blir ikke fanget. Begge kan sjekkes uten API-kall mot `kildetekst()`. Det er en ny måling utover akseptansekriteriene i 4.5.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
+  summary: Når `nokkelord.match` finnes (story 3.1), skal `lag_lagrede_svar` lage nøkkelordresultatet med den i stedet for `nokkelord` i fasiten, og brevene lages på nytt hvis `mangler` blir en annen.
+  evidence: Ole bestemte 2026-12-07 at `--operasjon brev` bruker `funnet`, `mangler` og `andel` fra fasiten til 3.1 finnes, så brevene kunne lages før sjekkpunktet 10. desember. Hvert brev har listen som ble sendt, i `meta.mangler`, så forskjellen kan sjekkes.
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
+  summary: `mangler` i engelske brev blander gap-analysens engelske kravnavn og de norske nøkkelordene, for eksempel «Driver's licence class B» og «førerkort klasse B» for par A. Story 3.1 og 5.4 bør avgjøre om listen skal slå sammen samme krav på tvers av språk.
+  evidence: Funn E2 i gjennomgangen av story 5.2. `samle_mangler` fjerner bare like skrivemåter. Brevene ble riktige, men prompten får samme krav to ganger.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-1-ki-operasjonen-for-cv-forbedringsforslag.md`
+  summary: Migreringen for `CVForbedring` (`KryptertJSONFelt`, `OneToOne` til `Analyse` med `CASCADE`) og tjenesten `analyse.tjenester.lag_cv_forbedring(bruker)`, med testen at `falsk_ki(feil=KITidsavbrudd())` ikke lagrer noe, lages i story 6.2. Kriteriene er flyttet fra 6.1 til 6.2 i `epics.md`.
+  evidence: Ole bestemte 2026-12-07 at de flyttes, fordi `CV` og `Analyse` ikke har feltene tjenesten trenger (CV-teksten, annonsen, språket og gap-analysen) før story 2.1, 3.3 og 4.2. Story 6.1 lager bare KI-operasjonen, de lagrede svarene og CV-delen av rapporten.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-1-ki-operasjonen-for-cv-forbedringsforslag.md`
+  summary: Story 6.2 må avgjøre hva steg 3 gjør med et CV-forslag der `del_av_cv` ikke står i CV-teksten: vise det, merke det eller la det være ute.
+  evidence: Funn B5 i gjennomgangen av story 6.1. `ClaudeKlient.cv_forbedring` sjekker ikke sitatet, og bare evalueringsrapporten (`ki.evaluering.cv_del`) måler det. I KI-modus kan et oppdiktet sitat derfor komme rett til brukeren.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-finne-og-matche-nokkelord-i-kode.md`
+  summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
+  evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
+  status: Løst 2026-12-08. `app/nokkelord/tests/test_fasit.py` kjører `finn_nokkelord` og `match` på A, B og C med `hent_eksempelpar()` og `les_cv()` og sammenligner med `nokkelord` i fasiten.
+>>>>>>> feature/story-7-2-markdown
