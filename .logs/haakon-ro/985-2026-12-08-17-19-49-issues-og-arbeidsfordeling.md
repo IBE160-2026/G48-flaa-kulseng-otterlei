@@ -50,3 +50,23 @@ Haakon ba Claude lage en issue for rekkefølgen på #111 og #123, og så gå gje
 
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
+
+## 2026-12-08 kl. 19:45 — HaakonRO
+
+### Oppgave
+Haakon spurte om det var andre PR-er han kunne se over («er det andre pr eg kan se over nå?»). Claude anbefalte #111, fordi den stopper både Haakons og Henriks stablede PR-er. Haakon svarte «ja gå over #111» og «post den som godkjenning».
+
+### Plan
+- Sjekke `siste_steg` og `Analyse.sprak` mot 2.2 og 3.3 (#110).
+- Flette `main` inn i #111 i en midlertidig mappe og kjøre testene, uten å pushe.
+
+### Resultat
+- **#111 er testet** med `main` flettet inn: 827 bestått og 1 hoppet over. `makemigrations --check` fant ingen endringer. Bare `sprint-status.yaml` og tabellen i `docs/ki-logg/README.md` gir konflikt.
+- **Godkjenningen av #111 er postet.** Den ber Henrik:
+  - flette inn `main` på nytt
+  - rette den utdaterte teksten om #108 i `analyse/models.py` og i KI-logginnlegget, som er Ole sitt punkt 2
+- **#99 (3.1) er flettet**, så 3.2 og 3.3 kan startes.
+- Flettingen av 2.2 oppå 5.3 gir konflikter i `analyse/` og `config/urls.py`. De løses i #123 (issue #125).
+
+### Åpne punkter
+- Issue #125: #123 tilpasses når #111 er flettet.
