@@ -1,4 +1,4 @@
-"""AD-2, AD-8, AD-9, AD-10, AD-22: tjenestene i analyse (story 5.3).
+"""FR-1, FR-2, AD-2, AD-8, AD-9, AD-10, AD-22: tjenestene i analyse (story 5.3).
 
 - `siste_steg` gir 1 uten CV, 2 med CV, 3 med `Analyse` og 4 med `Brev`, og
   `sti_til_siste_steg` gir stien fra `kjerne.fremdrift.STEG`.
@@ -8,8 +8,13 @@
 - `avsnitt` og `punkter` ligger kryptert i databasen (AD-9).
 - Story 2.2: `siste_steg` leser ikke de krypterte feltene, og `CVForbedring`
   alene gir ikke steg 4. En ny opplasting med `dokumenter.tjenester.lagre_cv`
-  sletter `Analyse`, `Brev` og `CVForbedring` (AD-8). Den testen står her,
-  fordi `dokumenter` ikke importerer `analyse` (AD-2).
+  sletter `Analyse`, `Brev` og `CVForbedring` (AD-8).
+- Story 2.3: `lagre_cv_tekst` sletter kjeden når teksten er endret etter
+  `normaliser()`, og beholder den når teksten er uendret eller ikke kan
+  lagres. `har_analyse` ser analysen gjennom `cv.analyse`.
+
+Testene for 2.2 og 2.3 står her, fordi `dokumenter` ikke importerer
+`analyse` (AD-2).
 """
 
 from pathlib import Path
@@ -21,8 +26,9 @@ from django.db import connection
 from analyse import tjenester
 from analyse.models import Analyse, Brev, CVForbedring
 from dokumenter.models import CV
-from dokumenter.tjenester import lagre_cv
+from dokumenter.tjenester import har_analyse, lagre_cv, lagre_cv_tekst
 from kjerne.feil import BrukerFeil
+from kjerne.grenser import CV_TEKST_MAKS
 from kjerne.kryptering import dekrypter
 from kjerne.valg import Sprak, Svarform, Tone
 from kontoer.models import Bruker
@@ -206,3 +212,69 @@ def test_mislykket_opplasting_beholder_analysen():
         lagre_cv(bruker, "cv.docx", b"PK\x03\x04")
     assert Analyse.objects.exists()
     assert tjenester.siste_steg(bruker) == 3
+
+
+# Story 2.3: rettet CV-tekst og analysen (FR-2, AD-8)
+
+
+def test_endret_tekst_sletter_analysen_og_resten():
+    bruker = lag_bruker()
+    brev = lag_brev(bruker)
+    CVForbedring.objects.create(analyse=brev.analyse)
+    lagre_cv_tekst(bruker, "CV med rettet tekst")
+    assert CV.objects.get(bruker=bruker).tekst == "CV med rettet tekst"
+    assert not Analyse.objects.exists()
+    assert not Brev.objects.exists()
+    assert not CVForbedring.objects.exists()
+    assert tjenester.siste_steg(bruker) == 2
+
+
+def test_uendret_tekst_etter_normaliser_beholder_analysen():
+    bruker = lag_bruker()
+    lag_brev(bruker)  # tekst="CV"
+    lagre_cv_tekst(bruker, "  CV \r\n")
+    assert Analyse.objects.exists()
+    assert Brev.objects.exists()
+    assert tjenester.siste_steg(bruker) == 4
+
+
+@pytest.mark.parametrize(
+    "tekst", ["", "   ", "a" * (CV_TEKST_MAKS + 1)], ids=["tom", "mellomrom", "for lang"]
+)
+def test_mislykket_retting_beholder_analysen(tekst):
+    bruker = lag_bruker()
+    lag_analyse(bruker)
+    with pytest.raises(BrukerFeil):
+        lagre_cv_tekst(bruker, tekst)
+    assert CV.objects.get().tekst == "CV"
+    assert Analyse.objects.exists()
+
+
+def test_endret_tekst_sletter_ikke_analysen_til_en_annen_bruker():
+    emma = lag_bruker()
+    jonas = lag_bruker("jonas@eksempel.no")
+    lag_analyse(emma)
+    lag_brev(jonas)
+    lagre_cv_tekst(emma, "Emma rettet")
+    assert not Analyse.objects.filter(cv__bruker=emma).exists()
+    assert Analyse.objects.filter(cv__bruker=jonas).exists()
+    assert tjenester.siste_steg(jonas) == 4
+
+
+def test_har_analyse():
+    emma = lag_bruker()
+    jonas = lag_bruker("jonas@eksempel.no")
+    lag_analyse(emma)
+    lag_cv(jonas)
+    assert har_analyse(CV.objects.get(bruker=emma)) is True
+    assert har_analyse(CV.objects.get(bruker=jonas)) is False
+
+
+def test_har_analyse_leser_ikke_de_krypterte_feltene(django_assert_num_queries):
+    bruker = lag_bruker()
+    lag_brev(bruker)
+    cv = CV.objects.only("pk").get(bruker=bruker)
+    with connection.cursor() as cursor:
+        cursor.execute("UPDATE dokumenter_cv SET filnavn = 'x', fil = 'x', tekst = 'x'")
+    with django_assert_num_queries(1):
+        assert har_analyse(cv) is True

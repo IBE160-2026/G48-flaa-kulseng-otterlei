@@ -119,7 +119,7 @@ Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon k
 | `/` uten innlogging | Åpne <http://localhost:8000> i et privat vindu | Du kommer til Logg inn, som lenker til registreringen | | | ikke kjørt |
 | Registrering havner i steg 1 | Registrer en ny konto | Du kommer til «Hvilken CV vil du bruke?» på `/cv/`. Fremdriftslinjen viser steg 1 som aktivt og resten som låst | | | ikke kjørt |
 | Innlogging havner i steg 1 | Logg ut og logg inn igjen | Du kommer til `/cv/` | | | ikke kjørt |
-| Last opp A | Velg `A/cv.pdf` og trykk «Last opp» | Siden lastes på nytt. Under «Sjekk at teksten ble riktig» står «cv.pdf» og CV-teksten til Emma Haugen i et tekstfelt du kan skrive i | | | ikke kjørt |
+| Last opp A | Velg `A/cv.pdf` og trykk «Last opp» | Siden lastes på nytt med «Vil du bruke cv.pdf?». Under «Sjekk at teksten ble riktig» står CV-teksten til Emma Haugen i et tekstfelt du kan skrive i | | | ikke kjørt |
 | Last opp B | Velg `B/cv.txt` og trykk «Last opp» | Teksten til Sofie Lunde erstatter den forrige, med æ, ø og å riktig | | | ikke kjørt |
 | Last opp C | Velg `C/cv.pdf` og trykk «Last opp» | Teksten vises, og venstre kolonne står samlet før høyre | | | ikke kjørt |
 | Oppdater etter opplasting | Trykk F5 etter en opplasting | Nettleseren spør ikke om å sende skjemaet på nytt (Post/Redirect/Get) | | | ikke kjørt |
@@ -128,9 +128,29 @@ Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon k
 | TXT lagret som UTF-16 | Lagre en tekstfil i Notisblokk med koding «UTF-16 LE» (eldre versjoner: «Unicode») og last den opp | «Bare PDF og TXT kan lastes opp.» | | | ikke kjørt |
 | PDF uten tekst | Last opp en skannet PDF, eller en PDF med bare et bilde | «Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et tekstprogram, eller en TXT-fil.» | | | ikke kjørt |
 | Ingen fil | Trykk «Last opp» uten å velge fil | Nettleseren stopper skjemaet, fordi feltet har `required`. Meldingen «Velg en PDF- eller TXT-fil.» fra tjeneren testes automatisk (`test_ingen_fil_gir_feil_som_lenker_til_feltet`) | | | ikke kjørt |
-| Bare tastatur | Last `/cv/` og bruk Tab, mellomrom og Enter | Rekkefølgen er filfeltet, «Last opp» og tekstfeltet med CV-teksten. Mellomrom åpner filvelgeren. Fokusringen synes på alt | | | ikke kjørt |
+| Bare tastatur | Last `/cv/` uten CV (eller `/cv/?ny=1`) og bruk Tab, mellomrom og Enter | Rekkefølgen er filfeltet og «Last opp» (med CV: «Tilbake» før «Last opp»). Mellomrom åpner filvelgeren. Fokusringen synes på alt | | | ikke kjørt |
 | Appnavnet | Trykk «Søknadshjelpen» i topplinjen | Du kommer til `/cv/` | | | ikke kjørt |
 | 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Filfeltet, knappen og tekstfeltet er lesbare | | | ikke kjørt |
+
+Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet for opplastingen når du har en CV. Sjekkene over som laster opp en ny fil, starter da med «Last opp ny».
+
+## Story 2.3: Rette CV-teksten og bruke en lagret CV
+
+**Hva:** at CV-teksten kan rettes og lagres, at en lagret CV tilbys når du kommer tilbake, og at «Last opp ny» virker (FR-2, UX-DR9, UX-DR11, UX-DR35). Varselet når en analyse finnes, kan ikke sjekkes i nettleseren før Epic 4 lager analyser, og testes automatisk i `analyse/tests/test_views.py`. De automatiske testene står i `dokumenter/tests/test_views.py`, `dokumenter/tests/test_tjenester.py`, `analyse/tests/test_views.py` og `analyse/tests/test_tjenester.py`.
+
+**Oppsett:** som for story 2.2. Last opp `B/cv.txt` først.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Lagret CV | Åpne `/cv/` etter opplastingen | «Vil du bruke cv.txt?» med teksten under «Sjekk at teksten ble riktig», hovedknappen «Bruk denne og gå videre» og «Last opp ny». Ikke filfeltet | | | ikke kjørt |
+| Rette teksten | Endre et ord i tekstfeltet og trykk «Bruk denne og gå videre» | Siden lastes på nytt med «CV-teksten er lagret.» og den rettede teksten. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
+| Logge inn på nytt | Logg ut og logg inn igjen | «Vil du bruke cv.txt?» med den rettede teksten | | | ikke kjørt |
+| Tom tekst | Slett all teksten og trykk «Bruk denne og gå videre» | Nettleseren stopper skjemaet, fordi feltet har `required`. Med bare mellomrom: «Noe må rettes» med «Skriv inn CV-teksten, eller last opp en ny fil.», og den lagrede teksten er uendret | | | ikke kjørt |
+| For lang tekst | Lim inn over 30 000 tegn og trykk «Bruk denne og gå videre» | «Noe må rettes» med «CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen.». Teksten du limte inn, står fortsatt i feltet | | | ikke kjørt |
+| Last opp ny | Trykk «Last opp ny» | «Hvilken CV vil du bruke?» med filfeltet og «Tilbake». «Tilbake» viser den lagrede CV-en igjen, uendret | | | ikke kjørt |
+| Ny fil | Trykk «Last opp ny», velg `A/cv.pdf` og trykk «Last opp» | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
+| Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | | | ikke kjørt |
+| Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | | | ikke kjørt |
 
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 

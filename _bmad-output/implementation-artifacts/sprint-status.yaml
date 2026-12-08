@@ -52,7 +52,7 @@ development_status:
   epic-2: in-progress
   2-1-lese-cv-teksten-fra-pdf-og-txt: done
   2-2-laste-opp-cv-og-se-teksten: review
-  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: backlog
+  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: review
   2-4-prøve-med-eksempel-a-b-eller-c: backlog
   2-5-slette-dokumentene-mine: backlog
   epic-2-retrospective: optional

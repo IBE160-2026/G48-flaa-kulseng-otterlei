@@ -52,6 +52,12 @@ CV_TEKST_FOR_LANG = (
     "CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen."
 )
 
+# Rettet CV-tekst og lagret CV i steg 1 (FR-2, UX-DR9, UX-DR11, beslutninger
+# i spec-en for story 2.3)
+CV_TEKST_TOM_RETTET = "Skriv inn CV-teksten, eller last opp en ny fil."
+CV_TEKST_LAGRET = "CV-teksten er lagret."
+ANALYSEN_ERSTATTES = "Dette erstatter analysen og utkastet du har nå."
+
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
 DOKUMENTER_ULESELIGE_ARSAK = (

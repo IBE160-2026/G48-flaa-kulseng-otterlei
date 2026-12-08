@@ -1,4 +1,4 @@
-"""FR-1, FR-2, FR-14, FR-15, SM-8, AD-8, AD-9, AD-20: `lagre_cv` og `hent_cv` i dokumenter/tjenester.py.
+"""FR-1, FR-2, FR-14, FR-15, SM-8, AD-8, AD-9, AD-20: `lagre_cv`, `lagre_cv_tekst`, `har_analyse` og `hent_cv` i dokumenter/tjenester.py.
 
 Dekker tjenestedelen av matrisen i spec-en for story 2.2: gyldig PDF og TXT,
 ny opplasting, feil type (også TXT med NUL-byte, #91), PDF uten tekst, for
@@ -8,6 +8,13 @@ opprinnelige unntaket, filnavnet eller innholdet (AD-9). Filnavn, tekst og
 filinnhold finnes ikke i klartekst i `dokumenter_cv` (SM-8). At en ny
 opplasting sletter `Analyse`, testes i `analyse/tests/test_tjenester.py`,
 fordi `dokumenter` ikke importerer `analyse` (AD-2).
+
+Story 2.3: `lagre_cv_tekst` lagrer rettet tekst med LF som linjeskift og
+uten mellomrom først og sist, kryptert. Uendret tekst etter `normaliser()`
+skriver ingenting. Tom tekst og over `CV_TEKST_MAKS` tegn gir `BrukerFeil`, og
+ingenting lagres. Bare brukerens egen CV endres. At endret tekst sletter
+analysen, og at uendret tekst beholder den, testes også i
+`analyse/tests/test_tjenester.py`.
 """
 
 import logging
@@ -16,11 +23,12 @@ from pathlib import Path
 import pytest
 from django.conf import settings
 from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from fpdf import FPDF
 
 from dokumenter.models import CV
 from dokumenter.pdf_innlesing import les_cv
-from dokumenter.tjenester import hent_cv, lagre_cv
+from dokumenter.tjenester import har_analyse, hent_cv, lagre_cv, lagre_cv_tekst
 from kjerne import meldinger
 from kjerne.feil import BrukerFeil
 from kjerne.grenser import CV_FIL_MAKS_BYTE, CV_TEKST_MAKS
@@ -178,3 +186,89 @@ def test_filnavn_tekst_og_fil_finnes_ikke_i_klartekst(emma):
     for klartekst in ("sofie_lunde", "Sofie Lunde", "Kristiansund", "sofie.lunde@example.com"):
         assert klartekst not in radtekst
     assert all(kolonne.startswith("gAAAAA") for kolonne in rad)
+
+
+# Story 2.3: `lagre_cv_tekst` og `har_analyse` (FR-2, AD-8)
+
+
+def test_rettet_tekst_lagres_uten_mellomrom_forst_og_sist(emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    cv = lagre_cv_tekst(emma, "  \r\nEmma Haugen\r\n\r\nRettet\rerfaring \n ")
+    assert cv.tekst == "Emma Haugen\n\nRettet\nerfaring"
+    lagret = CV.objects.get(bruker=emma)
+    assert lagret.tekst == "Emma Haugen\n\nRettet\nerfaring"
+    # Filnavnet og fila er som før.
+    assert (lagret.filnavn, lagret.fil) == ("cv.txt", B_TXT)
+
+
+def test_rettet_tekst_er_kryptert(emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    lagre_cv_tekst(emma, "Kari Nordmann HEMMELIG")
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT tekst FROM dokumenter_cv")
+        (tekst,) = cursor.fetchone()
+    assert "HEMMELIG" not in tekst
+    assert tekst.startswith("gAAAAA")
+
+
+def test_uendret_tekst_etter_normaliser_skriver_ingenting(emma):
+    lagre_cv(emma, "cv.txt", b"Emma Haugen\n\nErfaring")
+    with CaptureQueriesContext(connection) as sporringer:
+        cv = lagre_cv_tekst(emma, " Emma Haugen  \r\n\r\n\r\nErfaring\r\n")
+    assert cv.tekst == "Emma Haugen\n\nErfaring"
+    # Bare SELECT av CV-en (og savepoints fra transaksjonen): ingen UPDATE
+    # og ingen DELETE.
+    sql = [sporring["sql"].upper() for sporring in sporringer.captured_queries]
+    assert sum(s.startswith("SELECT") for s in sql) == 1
+    assert not any(s.startswith(("UPDATE", "DELETE", "INSERT")) for s in sql)
+
+
+@pytest.mark.parametrize(
+    ("tekst", "melding"),
+    [
+        pytest.param("", meldinger.CV_TEKST_TOM_RETTET, id="tom"),
+        pytest.param(" \r\n\t ", meldinger.CV_TEKST_TOM_RETTET, id="bare mellomrom"),
+        pytest.param(
+            " " + "a" * (CV_TEKST_MAKS + 1) + "\r\n", meldinger.CV_TEKST_FOR_LANG, id="30 001 tegn"
+        ),
+    ],
+)
+def test_feil_i_rettet_tekst_lagrer_ingenting(emma, tekst, melding):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    for_ = CV.objects.get().tekst
+    with pytest.raises(BrukerFeil) as feil:
+        lagre_cv_tekst(emma, tekst)
+    assert feil.value.melding == melding
+    assert CV.objects.get().tekst == for_
+
+
+def test_rettet_tekst_med_akkurat_maks_tegn_lagres(emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    lagre_cv_tekst(emma, "\r\n" + "a" * CV_TEKST_MAKS + "  ")
+    assert CV.objects.get().tekst == "a" * CV_TEKST_MAKS
+
+
+def test_rettet_tekst_endrer_bare_brukerens_egen_cv(emma, jonas):
+    lagre_cv(emma, "cv.pdf", A_PDF)
+    lagre_cv(jonas, "cv.txt", B_TXT)
+    emma_for = CV.objects.get(bruker=emma).tekst
+    lagre_cv_tekst(jonas, "Jonas rettet")
+    assert CV.objects.get(bruker=jonas).tekst == "Jonas rettet"
+    assert CV.objects.get(bruker=emma).tekst == emma_for
+
+
+def test_rettet_tekst_uten_cv_gir_does_not_exist(emma):
+    # Viewet sender brukeren til /cv/ før tjenesten kalles.
+    with pytest.raises(CV.DoesNotExist):
+        lagre_cv_tekst(emma, "Emma Haugen")
+    assert not CV.objects.exists()
+
+
+def test_har_analyse_uten_analyse(emma):
+    assert har_analyse(lagre_cv(emma, "cv.txt", B_TXT)) is False
+
+
+def test_meldingene_for_rettet_tekst_har_ordlyden_fra_spec_en():
+    assert meldinger.CV_TEKST_TOM_RETTET == "Skriv inn CV-teksten, eller last opp en ny fil."
+    assert meldinger.CV_TEKST_LAGRET == "CV-teksten er lagret."
+    assert meldinger.ANALYSEN_ERSTATTES == "Dette erstatter analysen og utkastet du har nå."

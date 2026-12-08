@@ -12,11 +12,22 @@ Bare `dokumenter` skriver til og sletter `CV`, og bare gjennom denne modulen
   med den `Analyse` og resten av kjeden, og en ny lages i samme transaksjon
   (AD-8). Slettingen leser ikke de krypterte feltene (`.only("pk")`), så den
   virker også når de gamle dataene ikke kan dekrypteres.
+- `lagre_cv_tekst(bruker, tekst)`: eneste sted som lagrer rettet CV-tekst
+  (story 2.3, FR-2). Linjeskift gjøres om til LF, og mellomrom først og
+  sist fjernes. Tom tekst eller over `CV_TEKST_MAKS` tegn gir `BrukerFeil`,
+  og ingenting lagres. Er teksten lik den lagrede etter
+  `kjerne.tekst.normaliser()`, endres ingenting. Ellers slettes `Analyse`
+  (og med den `Brev` og `CVForbedring`), og teksten lagres i samme
+  transaksjon (AD-8).
+- `har_analyse(cv)`: sann når CV-en har en `Analyse`. Brukes til varselet
+  «Dette erstatter analysen og utkastet du har nå.» i steg 1 (UX-DR11).
 - `hent_cv(bruker)`: CV-en til brukeren, eller `None`. Views henter alltid
   med `request.user` (AD-10).
 
-Feilene har aldri med filnavn eller innhold (AD-9). `dokumenter` importerer
-aldri `ki` eller `analyse` (AD-2).
+`dokumenter` ser analysen bare gjennom den omvendte relasjonen `cv.analyse`
+(`CV.analyse.related.related_model`) og leser aldri de krypterte feltene i
+den (`.only("pk")`, `exists()`). Feilene har aldri med filnavn eller innhold
+(AD-9). `dokumenter` importerer aldri `ki` eller `analyse` (AD-2, AD-22).
 """
 
 from django.db import transaction
@@ -26,6 +37,7 @@ from dokumenter.pdf_innlesing import InnlesingFeil, les_cv
 from kjerne import meldinger
 from kjerne.feil import BrukerFeil
 from kjerne.grenser import CV_TEKST_MAKS
+from kjerne.tekst import normaliser
 
 
 def lagre_cv(bruker, filnavn: str, innhold: bytes) -> CV:
@@ -46,6 +58,40 @@ def lagre_cv(bruker, filnavn: str, innhold: bytes) -> CV:
     with transaction.atomic():
         CV.objects.filter(bruker=bruker).only("pk").delete()
         return CV.objects.create(bruker=bruker, filnavn=filnavn, fil=innhold, tekst=tekst)
+
+
+def _analyser(cv: CV):
+    """Analysen til CV-en som queryset, uten å importere `analyse` (AD-2)."""
+    return CV.analyse.related.related_model.objects.filter(cv=cv)
+
+
+def har_analyse(cv: CV) -> bool:
+    """Sann når CV-en har en `Analyse` (UX-DR11). Leser ingen krypterte felt."""
+    return _analyser(cv).exists()
+
+
+def lagre_cv_tekst(bruker, tekst: str) -> CV:
+    """Lagrer CV-teksten brukeren har rettet (FR-2, AD-8).
+
+    Brukeren må ha en CV (`CV.DoesNotExist` ellers). Viewet sjekker det først.
+    Lesingen, sammenligningen og skrivingen skjer i én transaksjon, så en
+    samtidig `lagre_cv` ikke kan komme imellom (SQLite med IMMEDIATE).
+    """
+    ny = tekst.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not ny:
+        raise BrukerFeil(meldinger.CV_TEKST_TOM_RETTET)
+    if len(ny) > CV_TEKST_MAKS:
+        raise BrukerFeil(meldinger.CV_TEKST_FOR_LANG)
+
+    with transaction.atomic():
+        cv = CV.objects.get(bruker=bruker)
+        # Uendret tekst skal ikke slette analysen (AD-8).
+        if normaliser(ny) == normaliser(cv.tekst):
+            return cv
+        _analyser(cv).only("pk").delete()
+        cv.tekst = ny
+        cv.save(update_fields=["tekst"])
+    return cv
 
 
 def hent_cv(bruker) -> CV | None:
