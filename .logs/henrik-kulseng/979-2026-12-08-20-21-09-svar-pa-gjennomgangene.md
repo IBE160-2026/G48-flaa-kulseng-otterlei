@@ -1,0 +1,26 @@
+# Svar på gjennomgangene av #111 og #120
+
+## 2026-12-08 kl. 20:21 — Henrik Kulseng
+
+### Oppgave
+Henrik hadde fått svar på PR-ene sine og ba Claude sjekke hva han kunne svare på. Han ba om at alt ble rettet, og at testen Ole foreslo i #111 skulle med. Fortsettelse av [main inn i kjeden](980-2026-12-08-19-48-28-main-inn-i-kjeden.md).
+
+### Plan
+- Lese gjennomgangene og kommentarene på #111, #114, #115, #116, #118 og #120.
+- Rette #111 på 5.3-branchen og flette rettingene opp gjennom kjeden. Rette #120 på 5.7.
+- Arbeide i en worktree i `/tmp`, utenfor iCloud, så det ikke ble laget flere «… 2»-kopier.
+- Pushe, oppdatere PR-beskrivelsen av #111 og svare på #111, #120 og issue #136.
+
+### Resultat
+- **#111 (5.3)**, rettet i `96f18b5`:
+  - `epic-5-context.md` er slått sammen for hånd med punktene fra `main`. Ved den første flettingen (`1888bdc`) beholdt Claude bare den ene siden, selv om Ole hadde bedt om noe annet. I 5.5 ble fila slått sammen for hånd én gang til (`142717a`).
+  - Docstringen i `app/analyse/models.py`, «Gjenstår» i KI-logginnlegget og PR-beskrivelsen viser nå til valideringen fra #108 på `main`.
+  - Ny test `analyse/tests/test_brev_felt.py` (Oles forslag, Henrik bestemte at den skulle med).
+- **#120 (5.7)**, rettet i `83099f4`: `slett_analyse` sletter med `.only("pk")` (issue #136), og det er lagt til to nye tester. Testen som sjekker spørringen, feilet før rettingen. Loggene fra kvelden har fått nye numre (982 → 981 og 981 → 980), fordi 982 var brukt i #126.
+- **Flettinger opp gjennom kjeden:** `142717a` (5.5), `6bae7fd` (7.1), `be0ebb9` (7.2), `7065b98` (7.3) og `f3373c1` (5.7).
+- **Testene:** 832 bestått på 5.3 og 977 på 5.7. `makemigrations --check` gir ingen endringer. Alle seks PR-ene står som `MERGEABLE`.
+- **Svart på:** #111, #120 og issue #136. #114–#118 var godkjent uten merknader og trengte ikke svar.
+
+### Åpne punkter
+- Issue #136 lukkes når #120 er flettet.
+- Issue #112: de manuelle sjekkene for steg 4 i nettleseren er ikke kjørt.
