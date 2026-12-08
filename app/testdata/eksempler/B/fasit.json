@@ -18,10 +18,10 @@
   ],
   "krav_matcher": [
     { "krav": "Excel", "alias": [] },
-    { "krav": "Regnskapsforståelse", "alias": ["regnskap"] }
+    { "krav": "Regnskapsforståelse", "alias": ["regnskap", "accounting knowledge", "understanding of accounting"] }
   ],
   "krav_mangler": [
-    { "krav": "Tripletex", "alias": ["regnskapsprogram", "regnskapssystem"] }
+    { "krav": "Tripletex", "alias": ["regnskapsprogram", "regnskapssystem", "accounting software", "accounting system"] }
   ],
   "nokkelord": {
     "i_annonsen": ["Excel", "regnskap", "Tripletex"],

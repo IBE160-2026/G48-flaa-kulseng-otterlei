@@ -21,8 +21,8 @@
     { "krav": "Git", "alias": [] }
   ],
   "krav_mangler": [
-    { "krav": "SQL", "alias": ["databasespørringer"] },
-    { "krav": "Førerkort klasse B", "alias": ["førerkort", "sertifikat", "driver's license", "driving licence"] }
+    { "krav": "SQL", "alias": ["databasespørringer", "database queries"] },
+    { "krav": "Førerkort klasse B", "alias": ["førerkort", "sertifikat", "driver's license", "driver's licence", "driving licence"] }
   ],
   "nokkelord": {
     "i_annonsen": ["Git", "Python", "SQL", "førerkort klasse B"],
