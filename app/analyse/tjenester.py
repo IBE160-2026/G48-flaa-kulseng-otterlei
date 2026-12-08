@@ -13,11 +13,23 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   som er tomme etter `strip()`, er fjernet (beslutning 3A i spec-en for
   story 5.3, issue #108). Endringen gjelder bare objektet som returneres og
   lagres ikke.
+- `brevtekst(brev)`: teksten i tekstfeltet i steg 4 (story 5.5). Fullt utkast
+  har én tom linje mellom avsnittene, og kun forslag har ett punkt per linje
+  med «– » foran, etter `Brev.svarform` (AD-8). Eksporten i Epic 7 deler
+  teksten tilbake på tomme linjer og linjeskift. Derfor blir tomme linjer inne
+  i et avsnitt til ett linjeskift, og linjeskift inne i et punkt til mellomrom.
 """
+
+import re
 
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
 from kjerne.fremdrift import STEG
+from kjerne.valg import Svarform
+
+PUNKTTEGN = "– "
+_TOMME_LINJER = re.compile(r"[ \t]*\n\s*\n\s*")
+_LINJESKIFT = re.compile(r"\s*\n\s*")
 
 
 def siste_steg(bruker) -> int:
@@ -48,3 +60,12 @@ def hent_brev(bruker) -> Brev | None:
     brev.avsnitt = [avsnitt for avsnitt in brev.avsnitt if avsnitt.strip()]
     brev.punkter = [punkt for punkt in brev.punkter if punkt.strip()]
     return brev
+
+
+def brevtekst(brev: Brev) -> str:
+    """Brevet som én tekst til tekstfeltet i steg 4, ut fra `Brev.svarform` (story 5.5)."""
+    if brev.svarform == Svarform.KUN_FORSLAG:
+        return "\n".join(
+            PUNKTTEGN + _LINJESKIFT.sub(" ", punkt.strip()) for punkt in brev.punkter
+        )
+    return "\n\n".join(_TOMME_LINJER.sub("\n", avsnitt.strip()) for avsnitt in brev.avsnitt)

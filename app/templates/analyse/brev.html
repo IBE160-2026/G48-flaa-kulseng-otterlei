@@ -1,20 +1,28 @@
 {% extends "base.html" %}
 {% comment %}
-  Steg 4: søknaden (FR-6, FR-7, NFR-4, UX-DR7, UX-DR15, UX-DR20, UX-DR36,
-  AD-8, AD-15, story 5.3).
+  Steg 4: søknaden (FR-6, FR-7, NFR-4, NFR-7, UX-DR7, UX-DR15, UX-DR20,
+  UX-DR21, UX-DR36, AD-8, AD-10, AD-15, AD-22, story 5.3 og 5.5).
 
   Variabler fra viewet analyse.views.brev:
-  - brev: Brev-raden til brukeren, uten tomme avsnitt og punkter.
-  - kun_forslag: sann når Brev.svarform er kun forslag. Da vises punktene
-    som liste, ellers avsnittene som <p> (AD-8).
-  - sprak: språket fra Analyse, som gir lang på brevet (UX-DR36).
+  - brevtekst: brevet som én tekst fra analyse.tjenester.brevtekst, med
+    tomme linjer mellom avsnittene eller «– » foran hvert punkt (story 5.5).
+  - kun_forslag: sann når Brev.svarform er kun forslag. Det gir etiketten
+    «Brevforslagene», ellers «Søknadsbrevet» (AD-8).
+  - sprak: språket fra Analyse, som gir lang på tekstfeltet (UX-DR21, UX-DR36).
+  - brev_maks: kjerne.grenser.BREV_MAKS, som maxlength (AD-15).
   - nytt_brev: sann rett etter at et nytt brev er laget (story 5.4). Da
     skaleres ✓-merket inn én gang (UX-DR20).
   - aktivt_steg og siste_steg: 4, for fremdriftslinjen i base.html.
 
   KI-varselet og «Laget av KI» kommer fra maldelene i felles/ (NFR-4,
   UX-DR15). All tekst går gjennom Djangos escaping, aldri |safe (AD-15).
-  Tekstfeltet, kopiering og nedlasting kommer i story 5.5 og Epic 7.
+  Brevet står i et tekstfelt med fast name="brevtekst", som kopieringen og
+  eksporten i Epic 7 bruker. Endringene sendes ikke og lagres aldri (AD-10,
+  AD-22). autocomplete="off" hindrer at Firefox fyller inn den redigerte
+  teksten igjen når siden lastes på nytt, så det ikke ser ut som endringene
+  ble lagret. Malen har et linjeskift rett etter <textarea>, fordi
+  nettleseren tar bort det første. Ellers kunne et linjeskift først i
+  teksten forsvinne.
 {% endcomment %}
 {% block tittel %}Søknad – Søknadshjelpen{% endblock %}
 {% block innhold %}
@@ -33,21 +41,11 @@
 
 <section class="kort" aria-labelledby="brev-tittel">
   <div class="kort-topp">
-    <h2 id="brev-tittel">{% if kun_forslag %}Brevforslagene{% else %}Søknadsbrevet{% endif %}</h2>
+    <h2 id="brev-tittel"><label for="brevtekst">{% if kun_forslag %}Brevforslagene{% else %}Søknadsbrevet{% endif %}</label></h2>
     {% include "felles/ki_merke.html" %}
   </div>
-  <div class="brev" lang="{{ sprak }}">
-    {% if kun_forslag %}
-    <ul>
-      {% for punkt in brev.punkter %}
-      <li>{{ punkt }}</li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    {% for avsnitt in brev.avsnitt %}
-    <p>{{ avsnitt }}</p>
-    {% endfor %}
-    {% endif %}
-  </div>
+  <p class="hjelpetekst brev-hjelp" id="brevtekst-hjelp">Endringene dine lagres ikke. Kopier eller last ned når du er ferdig.</p>
+  <textarea class="felt brev" id="brevtekst" name="brevtekst" lang="{{ sprak }}" rows="16" maxlength="{{ brev_maks }}" autocomplete="off" aria-describedby="brevtekst-hjelp">
+{{ brevtekst }}</textarea>
 </section>
 {% endblock %}
