@@ -4,7 +4,7 @@ _Utkast skrevet av Claude 2026-12-08 etter Oles ønske. Ole skriver det om med e
 
 ## Hva vi godtok
 
-Etter to runder med innstramming av promptene for brev og CV-forslag (issue #89 og #94, PR #135) godtok gruppa disse avvikene i de lagrede svarene ([`2026-12-08-3.md`](../evaluering/2026-12-08-3.md) og [`2026-12-08-2.md`](../evaluering/2026-12-08-2.md)):
+Etter to runder med innstramming av promptene for brev og CV-forslag (issue #89 og #94, PR #135) godtok gruppa disse avvikene i de lagrede svarene ([`2026-12-08-3.md`](../evaluering/2026-12-08-3.md) og [`2026-12-08-2.md`](../evaluering/2026-12-08-2.md)). Fire av dem er vurdert som «ikke ok» i sjekken for hånd, men står igjen som kjente feil i stedet for å utløse en tredje runde:
 
 | Avvik | Hvor | Hva er galt | Hvordan det fanges |
 |---|---|---|---|
@@ -12,7 +12,10 @@ Etter to runder med innstramming av promptene for brev og CV-forslag (issue #89 
 | «motivered» | C: en, uformell, kun forslag | Skrivefeil | Kjent avvik i `test_lagrede_svar.py` (`xfail`, `strict=True`) |
 | «the main task is to further develop internal tools» | A: en, formell, fullt utkast | Én av tre likestilte arbeidsoppgaver i annonsen blir gjort til hovedoppgaven | Sjekken for hånd |
 | «compiling data», «sammenstiller data» | CV-forslag og brev for A | Ord fra annonsen knyttes til søkerens prosjekter. Godtatt med merknad, fordi det kan lede mot å bruke annonsen som erfaring | Sjekken for hånd |
-| «har hatt ansvar for plukk og pakk» og «det språket jeg har jobbet med» | C (funnet av Henrik) og A: nb, uformell, fullt utkast (Ole) | Små omskrivinger som sier litt mer enn CV-en. Godtatt som grensetilfeller | Sjekken for hånd |
+| «har hatt ansvar for plukk og pakk» | C: nb, uformell, fullt utkast (funnet av Henrik) | CV-en har bare «Plukk og pakk». Ansvar er et nytt faktum. Ikke ok | Sjekken for hånd |
+| «det språket jeg har jobbet med» | A: nb, uformell, fullt utkast (funnet av Ole) | En liten omskriving som sier litt mer enn CV-en. Godtatt som grensetilfelle | Sjekken for hånd |
+| «blant annet innkjøp og lager» | CV-forslag for C: nb (funnet av Henrik) | Lager står ikke blant emnene i CV-en. Ikke ok | Sjekken for hånd |
+| Forslaget om Tripletex | CV-forslag for B: nb (funnet av Haakon) | Forslaget viser til «Betaler regninger og holder oversikt over medlemskontingenten», men handler om Tripletex. Feil del av CV-en. Ikke ok | Sjekken for hånd |
 
 `strict=True` betyr at testen feiler hvis avviket forsvinner ved en senere kjøring, så merket ikke blir stående av gammel vane.
 
@@ -21,7 +24,7 @@ Etter to runder med innstramming av promptene for brev og CV-forslag (issue #89 
 - **Hver runde fjernet feil, men nye varianter dukket opp.** Runde 1 tok brevene fra 18 punkter som ikke var ok, til 3. Samtidig kom et oversatt firmanavn inn som en ny feil. «Motivered» forsvant i runde 1 og kom tilbake i et annet brev i runde 2.
 - **Vi har én kjøring per variant.** Vi kan derfor ikke skille en virkelig forbedring fra tilfeldig variasjon.
 - **Tid og penger.** De to rundene kostet 1,52 USD. Fristen for nye funksjoner er 10. desember, og vi ville heller bruke tiden på sjekken for hånd.
-- **Sjekken for hånd fanger det som er igjen.** Alle fire par er gått gjennom av hvert sitt gruppemedlem, med regelen «en oppsummering av CV-en er ok, et nytt faktum om søkeren er ikke ok».
+- **Sjekken for hånd fanger det som er igjen.** De fire parene er gått gjennom for hånd, fordelt på de tre i gruppa, med regelen «en oppsummering av CV-en er ok, et nytt faktum om søkeren er ikke ok».
 
 ## Hva det sier om KI-en
 

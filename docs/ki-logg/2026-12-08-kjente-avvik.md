@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-08 |
 | **Hvem** | Ole |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | Branchen `docs/refleksjon-kjente-avvik` |
+| **Commits / PR** | Branchen `docs/refleksjon-kjente-avvik`, [PR #139](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/139) |
 
 ## Mål
 
@@ -25,6 +25,7 @@ Avgjøre om issue #89 og #94 skulle lukkes med kjente avvik eller få en ny rund
 
 - Ole valgte å lukke issuene med kjente avvik i stedet for en tredje runde.
 - Utkastet er Claudes. Ole skriver det om med egne ord før det går inn i refleksjonsrapporten.
+- Henrik ba om endringer i PR #139. «Har hatt ansvar for plukk og pakk» var vurdert som «ikke ok», ikke som grensetilfelle. To funn i CV-forslagene manglet (lager hos C og Tripletex hos B). Setningen om hvem som sjekket parene var feil, fordi Ole tok både A og D. Claude rettet dette etter Oles ja. Henrik var enig i å stoppe etter to runder.
 
 ## Resultat
 
