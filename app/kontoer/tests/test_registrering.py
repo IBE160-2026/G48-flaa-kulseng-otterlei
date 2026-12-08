@@ -325,8 +325,11 @@ def test_personvernsiden_forklarer_alle_punktene(client):
     assert "fjerne dem når du retter CV-teksten" in tekst
     # Hvem KI-tjenesten er
     assert "Claude fra Anthropic" in tekst
-    # Alt kan slettes når som helst
-    assert "slette dokumentene dine eller hele kontoen når som helst" in tekst
+    # Dokumentene kan slettes når som helst, og kontoen beholdes da. Bare
+    # sletting av kontoen sletter alt (story 2.5 og 1.4, issue #103).
+    assert "slette dokumentene dine i Min konto når som helst" in tekst
+    assert "men kontoen beholdes" in tekst
+    assert "Sletter du hele kontoen, slettes alt appen har lagret om deg" in tekst
 
 
 def test_personvernsiden_godtar_ikke_post(client):
