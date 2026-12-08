@@ -64,7 +64,12 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Story 2.3 og 2.4 legger flere skjemaer i steg 1 (rettet CV-tekst og eksempelknapper). Feiloppsummeringen i `base.html` leser bare context-variabelen `skjema`, så den må få vite hvilket skjema som har feil (#63 B8b).
   evidence: I story 2.2 har steg 1 ett skjema, `CVOpplastingSkjema`, som views gir videre som `skjema`.
+  status: Løst for 2.3 med én synlig form per tilstand. Steg 1 viser enten opplastingen (`CVOpplastingSkjema`, uten CV eller med `?ny=1`) eller den lagrede CV-en (`CVTekstSkjema`), og skjemaet heter alltid `skjema`, så `base.html` er uendret. Eksempelknappene i story 2.4 må passe inn i samme regel (for eksempel som egne `POST`-knapper uten felt i opplastingen).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Appnavnet i topplinjen er en lenke fra story 2.2 og får derfor vanlig lenkefarge og understreking. Gruppa bør se om det skal ha egen stil (UX-DR3).
   evidence: Spec-en for 2.2 sier at det ikke trengs ny CSS. Lenken har klassene `topplinje-navn` og `topplinje-lenke`, så den er minst 44 px høy.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-rette-cv-teksten-og-bruke-en-lagret-cv.md`
+  summary: Test av at `lagre_cv_tekst` sletter analysen og kjeden også når `Analyse`, `Brev` eller `CVForbedring` har krypterte felt som ikke kan dekrypteres.
+  evidence: Funn B5 i gjennomgangen av 2.3. Slettingen bruker `.only("pk")`, men modellene har ingen krypterte felt på branchen ennå, så testen kan ikke vise noe før Epic 3–6 legger dem til.

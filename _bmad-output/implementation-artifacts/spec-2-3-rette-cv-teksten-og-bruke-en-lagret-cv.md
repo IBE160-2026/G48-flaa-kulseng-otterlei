@@ -2,7 +2,8 @@
 title: 'Story 2.3: Rette CV-teksten og bruke en lagret CV'
 type: 'feature'
 created: '2026-12-08'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '48b876e504eae0d8302ce1d0e8356c247dc0fc43'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -71,13 +72,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/meldinger.py` -- tre nye tekster -- AD-20
-- [ ] `app/dokumenter/tjenester.py` -- `lagre_cv_tekst`, `har_analyse` -- FR-2, AD-8
-- [ ] `app/dokumenter/skjemaer.py` -- `CVTekstSkjema` -- UX-DR9
-- [ ] `app/dokumenter/views.py`, `urls.py` -- tilstandene i `cv`, ny `cv_tekst` -- UX-DR9, UX-DR35
-- [ ] `app/templates/dokumenter/cv.html`, `felles/knapperad.html` -- se Design Notes -- UX-DR9, UX-DR11
-- [ ] Tester: `dokumenter/tests/test_tjenester.py`, `test_views.py`, `analyse/tests/test_tjenester.py` (analysen slettes eller beholdes), `analyse/tests/test_views.py` (varselet) -- hele matrisen, at tekstfeltet viser nøyaktig `"\n" + escape(tekst)`, `never_cache` på begge views, og at teksten ikke står i meldingen eller i Location
-- [ ] `docs/testplan.md`, `deferred-work.md` (#63 B8b løst med én form per tilstand, eksempelknappene i 2.4), `README.md` hvis den beskriver steg 1 -- dokumentasjon
+- [x] `app/kjerne/meldinger.py` -- tre nye tekster -- AD-20
+- [x] `app/dokumenter/tjenester.py` -- `lagre_cv_tekst`, `har_analyse` -- FR-2, AD-8
+- [x] `app/dokumenter/skjemaer.py` -- `CVTekstSkjema` -- UX-DR9
+- [x] `app/dokumenter/views.py`, `urls.py` -- tilstandene i `cv`, ny `cv_tekst` -- UX-DR9, UX-DR35
+- [x] `app/templates/dokumenter/cv.html`, `felles/knapperad.html` -- se Design Notes -- UX-DR9, UX-DR11
+- [x] Tester: `dokumenter/tests/test_tjenester.py`, `test_views.py`, `analyse/tests/test_tjenester.py` (analysen slettes eller beholdes), `analyse/tests/test_views.py` (varselet) -- hele matrisen, at tekstfeltet viser nøyaktig `"\n" + escape(tekst)`, `never_cache` på begge views, og at teksten ikke står i meldingen eller i Location
+- [x] `docs/testplan.md`, `deferred-work.md` (#63 B8b løst med én form per tilstand, eksempelknappene i 2.4), `README.md` hvis den beskriver steg 1 -- dokumentasjon
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` gir ingen endringer.
@@ -97,6 +98,34 @@ context:
 
 ## Implementation Notes
 
+- `lagre_cv_tekst` henter CV-en med `CV.objects.get(bruker=…)` og gir `CV.DoesNotExist` uten CV. Viewet `cv_tekst` sender til `/cv/` før tjenesten kalles, så det skjer ikke fra nettleseren.
+- `CVTekstSkjema.tekst` er en vanlig `CharField` med `strip=True`, så tom tekst og bare mellomrom gir feltfeilen `CV_TEKST_TOM_RETTET` (lenke til `#id_tekst`) før tjenesten kalles. Tjenesten sjekker det samme, så den er trygg også uten skjemaet.
+- Feltet har `required`, så nettleseren stopper helt tom tekst. Feilen fra tjeneren testes automatisk.
+- Tilstanden velges i `cv`: `POST` (opplasting) viser alltid opplastingen ved feil, med «Tilbake» når brukeren har en CV. `cv_tekst` viser tilstanden med lagret CV ved feil. Begge bruker `_vis_steg_1`, som bare sjekker `har_analyse` i tilstanden med lagret CV.
+- Varselteksten kommer fra `meldinger.ANALYSEN_ERSTATTES` gjennom konteksten (`analysen_erstattes`), så malen ikke har teksten selv (AD-20).
+- Avsnittet «Teksten er hentet fra <filnavn>» fra 2.2 er fjernet, fordi filnavnet står i h1.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-08): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). 19 funn, der noen gjelder det samme: 4 rettinger, 1 utsatt og resten avvist.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| V1 | `cv` henter CV-en før opplastingen, så en ny opplasting stopper når den gamle CV-en ikke kan dekrypteres | medium | Stemmer: `hent_cv` dekrypterer i `from_db_value` før `lagre_cv` når fram. CV-en hentes nå bare for visningen, og en view-test er lagt til | patch |
+| B6/E2 | `lagre_cv_tekst` leser og sammenligner utenfor transaksjonen, så samtidig opplasting kan gi 500 eller en analyse som overlever | low | Stemmer, men er sjelden. Lesingen er flyttet inn i transaksjonen, som er `IMMEDIATE` i SQLite. Direkte retting | patch |
+| B2 | Radene «Last opp A» og «Bare tastatur» for 2.2 i testplanen stemmer ikke lenger | low | Stemmer: filnavnet står i h1, og filfeltet og tekstfeltet står aldri på samme side | patch |
+| B11 | Ubrukt fikstur, feil testnavn, og `HEAD` uten innlogging er ikke testet | low | Direkte rettinger | patch |
+| B5 | Ingen test av at slettingen av analysen tåler krypterte felt som ikke kan leses | low | `Analyse`, `Brev` og `CVForbedring` har ingen krypterte felt på branchen, så testen kan ikke skrives ennå | defer |
+| B1 | For lang tekst gir feil uten lenke til feltet og uten `aria-invalid` | low | Følger feilkontrakten i spec-en (`add_error(None, …)`, AD-20), som i 2.2. Kan endres hvis gruppa vil | reject |
+| B3 | Sprintstatus er `in-progress`, mens spec-en er `in-review` | false | Sprintstatus settes til `review` i steg 5, som i 2.2 | reject |
+| B4 | KI-logg mangler | false | Lages i steg 5 | reject |
+| V-a/B-a | «CV-teksten er lagret.» vises også når endringen bare gjelder mellomrom og linjeskift og derfor ikke lagres | low | Slik spec-en og AD-8 sier («samme melding»). Nevnes for gruppa | reject |
+| B7 | CV-en hentes og dekrypteres to ganger per lagring | low | To spørringer på én rad. Ingen feil, og rettingen endrer signaturen til tjenesten | reject |
+| E3 | CV-en kan slettes mellom `hent_cv` og `get()` i samme forespørsel | low | Krever sletting i nøyaktig samme øyeblikk. Ingen vanlig bruk når dit | reject |
+| B8/E5 | Tekst over 2,5 MB gir 400 i stedet for meldingen om for lang tekst | low | Krever at brukeren limer inn over 2,5 MB tekst. Retting krever en ny sjekk som for #74 | reject |
+| B9 | Varselet er et vanlig avsnitt, og knappen peker ikke til det med `aria-describedby` | low | UX-DR11 sier bare at teksten står over knappen, og den gjør det. Retting krever en ny parameter i knapperaden. Nevnes for gruppa | reject |
+| B10 | `_vis_steg_1` velger tilstand ut fra skjemaets type | false | Ingen feil i dag. Eksempelknappene i 2.4 viser ingen skjemafeil | reject |
+| E1 | En gammel fane kan skrive gammel tekst over en ny CV | low | Krever to faner og opplasting i den ene. Retting krever et skjult felt | reject |
+| E4/E6 | Tekst med NUL-tegn gir Djangos egen melding, ikke en fra `kjerne/meldinger.py` | low | En nettleser sender nesten aldri NUL fra et tekstfelt | reject |
