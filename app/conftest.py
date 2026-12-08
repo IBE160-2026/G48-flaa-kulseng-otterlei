@@ -5,7 +5,7 @@ Den setter `ki._overstyring`, som `ki.hent_klient()` returnerer, og fjerner
 den etter testen.
 
     def test_brev(falsk_ki):
-        klient = falsk_ki(svar={"brev": Brev(avsnitt=["Hei"], punkter=[])})
+        klient = falsk_ki(svar={"brev": Brev(svarform="fullt_utkast", avsnitt=["Hei"], punkter=[])})
         ...
         assert klient.kall[0][0] == "brev"
 

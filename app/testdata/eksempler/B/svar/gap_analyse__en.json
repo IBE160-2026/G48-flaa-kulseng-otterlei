@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "476688bc5ef9556585c31d7591afdfdaa5fee5b438b8be5097fca9a9023bda1d",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07"
+  },
+  "svar": {
+    "krav": [
+      {
+        "krav": "Excel",
+        "status": "matcher",
+        "begrunnelse": "The CV lists \"Excel: pivottabeller, HVIS, FINN.RAD og diagrammer\" under Ferdigheter, the course \"Excel for økonomer\" under Utdanning, and \"Fører regnskapet for foreningen i Excel\" under the treasurer role."
+      },
+      {
+        "krav": "Accounting knowledge",
+        "status": "matcher",
+        "begrunnelse": "Under Utdanning the CV lists the courses \"regnskap og skatt\" and \"finansregnskap\" in the ongoing bachelor's degree, and under Verv it states \"Fører regnskapet for foreningen i Excel og legger det fram på årsmøtet\" as treasurer."
+      },
+      {
+        "krav": "Tripletex",
+        "status": "mangler",
+        "begrunnelse": "The CV does not mention Tripletex or any other accounting software."
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ Promptene som KI-laget sender til Claude (AD-5). Det er én fil per operasjon i 
 | [`cv_forbedring.md`](cv_forbedring.md) | `cv_forbedring(cv_tekst, annonse, sprak, mangler)` | FR-18 |
 | [`nokkelord_forklaring.md`](nokkelord_forklaring.md) | `nokkelord_forklaring(cv_tekst, annonse, sprak, resultat)` | FR-21 |
 
-**Status: utkast.** De justeres etter evalueringsrapporten (AD-6, NFR-11). Bare `gap_analyse.md` er prøvd mot API-et, med ett kall hver for par A og D på norsk og par C på engelsk 2026-11-24. Status for alle kravene stemte med fasiten. Se [KI-loggen](../../../docs/ki-logg/2026-11-24-provekjoring-gap-analyse.md).
+**Status:** `gap_analyse.md`, `brev.md` og `cv_forbedring.md` er prøvd mot API-et og har lagrede svar laget med `lag_lagrede_svar` (story 4.5, 5.2 og 6.1). De justeres etter evalueringsrapportene i `docs/evaluering/` (AD-6, NFR-11). `cv_forbedring.md` ble endret etter første kjøring 2026-12-07: et krav som mangler, nevnes nå bare i selve spørsmålet, fordi setninger som «Annonsen krever SQL.» ga 9 krav med mulig påstand ([første rapport](../../../docs/evaluering/2026-12-07-4.md), [ny rapport](../../../docs/evaluering/2026-12-07-5.md)). `nokkelord_forklaring.md` er fortsatt et utkast (story 4.6). Den første prøven av `gap_analyse.md` 2026-11-24 står i [KI-loggen](../../../docs/ki-logg/2026-11-24-provekjoring-gap-analyse.md).
 
 ## Format
 
@@ -24,10 +24,10 @@ Promptene som KI-laget sender til Claude (AD-5). Det er én fil per operasjon i 
 |---|---|
 | `{{cv_tekst}}` | CV-teksten etter steg 1 |
 | `{{annonse}}` | Stillingsannonsen |
-| `{{sprak}}` | `norsk bokmål` eller `engelsk`, ut fra `sprak` (`nb`/`en`) |
-| `{{tone}}` | `formell` eller `uformell` |
-| `{{svarform}}` | `fullt utkast` eller `kun forslag` |
-| `{{mangler}}` | Resultatet av `ki.mangler.samle_mangler()` (story 5.1): krav som mangler i gap-analysen og nøkkelord som mangler, ett per linje med «- » foran, eller `(ingen)` |
+| `{{sprak}}` | `norsk bokmål` eller `engelsk`, ut fra `sprak` (`nb`/`en`) (`ki.prompt.SPRAK_NAVN`) |
+| `{{tone}}` | `formell` eller `uformell` (`ki.prompt.TONE_NAVN`) |
+| `{{svarform}}` | `fullt utkast` eller `kun forslag` (`ki.prompt.SVARFORM_NAVN`) |
+| `{{mangler}}` | Resultatet av `ki.mangler.samle_mangler()`: krav som mangler i gap-analysen og nøkkelord som mangler, ett per linje med «- » foran, eller `(ingen)` (`ki.prompt.punktliste()`) |
 | `{{funnet}}`, `{{mangler_nokkelord}}` | Nøkkelordene fra `Nokkelordresultat`, ett per linje med «- » foran, eller `(ingen)` |
 | `{{andel}}` | Andelen som prosent uten desimaler, f.eks. `50 %` |
 
@@ -50,7 +50,7 @@ Hver systemprompt har de samme fem reglene først, så hver fil kan leses alene.
 | Modell | Felt promptene forutsetter |
 |---|---|
 | `GapAnalyse` | `krav: list[Krav]`, der `Krav` har `krav`, `status` (`matcher`/`mangler`) og `begrunnelse` (§3 i arkitekturen) |
-| `Brev` | `avsnitt: list[str]` og `punkter: list[str]`, der akkurat ett er tomt (AD-8). Story 5.1 har også `svarform` i modellen. Promptene forutsetter at koden setter den ut fra `Innstillinger`, ikke at modellen fyller den ut |
+| `Brev` | `svarform`, `avsnitt: list[str]` og `punkter: list[str]`, der akkurat ett av `avsnitt` og `punkter` er tomt (AD-8). Claude får skjemaet `BrevTekst`, som bare har `avsnitt` og `punkter`. Koden lager `Brev` med `svarform` fra `Innstillinger`, og passer feltene ikke med svarformen, blir svaret avvist (`KIUgyldigSvar`) |
 | `CVForbedringer` | `forslag: list[CVForslag]`, der `CVForslag` har `del_av_cv` (ordrett utdrag fra CV-teksten) og `forslag` (story 6.1) |
 | `Forklaring` | `forklaring: str` og `omformuleringer: list[Omformulering]`, der `Omformulering` har `nokkelord` og `forslag` |
 
