@@ -6,15 +6,31 @@ resten (AD-8). Story 0.4 lager bare koblingene. Hver story legger til sine
 felt med egen migrering (story 3.1, 4.x, 5.x og 6.x), og alt dokumentinnhold
 skal i de krypterte feltene i `kjerne/felt.py` (AD-9). Bare `analyse`
 skriver til modellene (AD-2).
+
+Story 5.3 (migrering 0002) la til:
+
+- `Analyse.sprak`: språket for analysen og brevet, som gir `lang` i steg 3
+  og 4. Story 3.3 setter det når analysen lages.
+- `Brev.svarform` og `Brev.tone`: valgene brukeren gjorde. Alt som viser
+  brevet, leser `svarform` (AD-8).
+- `Brev.avsnitt` (fullt utkast) og `Brev.punkter` (kun forslag): lister av
+  tekst i krypterte felt (AD-9). Det er meningen at akkurat én av dem har
+  innhold, ut fra `svarform`. Story 5.1 legger til den sjekken i
+  `ki.modeller.Brev`. Modellen sjekker det ikke selv, og visningen følger
+  alltid `svarform`.
 """
 
 from django.db import models
+
+from kjerne.felt import KryptertJSONFelt
+from kjerne.valg import Sprak, Svarform, Tone
 
 
 class Analyse(models.Model):
     cv = models.OneToOneField(
         "dokumenter.CV", on_delete=models.CASCADE, related_name="analyse"
     )
+    sprak = models.CharField(max_length=2, choices=Sprak.choices, default=Sprak.NORSK)
 
     class Meta:
         verbose_name = "analyse"
@@ -28,6 +44,12 @@ class Brev(models.Model):
     analyse = models.OneToOneField(
         Analyse, on_delete=models.CASCADE, related_name="brev"
     )
+    svarform = models.CharField(
+        max_length=12, choices=Svarform.choices, default=Svarform.FULLT_UTKAST
+    )
+    tone = models.CharField(max_length=8, choices=Tone.choices, default=Tone.FORMELL)
+    avsnitt = KryptertJSONFelt(default=list)
+    punkter = KryptertJSONFelt(default=list)
 
     class Meta:
         verbose_name = "brev"
