@@ -1,4 +1,4 @@
-"""Sidene i dokumenter (FR-1, FR-2, FR-13, FR-14, AD-2, AD-9, AD-10, AD-20, UX-DR8, UX-DR9, UX-DR11, UX-DR35).
+"""Sidene i dokumenter (FR-1, FR-2, FR-13, FR-14, FR-16, AD-2, AD-9, AD-10, AD-20, UX-DR8, UX-DR9, UX-DR11, UX-DR28, UX-DR34, UX-DR35).
 
 - `cv`: steg 1 på `/cv/` (story 2.2 og 2.3). Steget har to tilstander, med
   én synlig form hver, som heter `skjema` i konteksten. Da virker
@@ -23,6 +23,16 @@
   lagret.» (Post/Redirect/Get). Uten CV sendes brukeren til `/cv/`, og
   ingenting lagres. Steg 2 finnes ikke før Epic 3, så til da blir
   «Bruk denne og gå videre» stående i steg 1.
+- `slett_dokumenter`: bekreftelsessiden `/min-konto/slett-dokumenter/`
+  (story 2.5, FR-16, UX-DR28). Adressen begynner med `/min-konto/`, men
+  viewet ligger her, fordi bare `dokumenter` sletter `CV` (AD-2, AD-8).
+  Min konto og siden for dekrypteringsfeil lenker hit med URL-navnet.
+  `GET` viser siden og sletter ingenting. `POST` sletter med
+  `tjenester.slett_cv` og sender til steg 1 med «Dokumentene dine er
+  slettet.» (Post/Redirect/Get, UX-DR34). Verken `GET` eller `POST` leser
+  CV-en, så siden virker når dokumentene ikke kan dekrypteres (AD-9). En
+  ny `POST` uten CV gir samme svar (#63 E12), og meldingen legges ikke inn
+  på nytt når den alt ligger i kø. Kontoen beholdes.
 
 Feil vises med feilkontrakten: bare `BrukerFeil` fanges, og skjemaet vises
 på nytt med `add_error(None, …)` og status 200, med brukerens tekst i
@@ -44,7 +54,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
 from dokumenter.skjemaer import CVOpplastingSkjema, CVTekstSkjema
-from dokumenter.tjenester import har_analyse, hent_cv, lagre_cv, lagre_cv_tekst
+from dokumenter.tjenester import har_analyse, hent_cv, lagre_cv, lagre_cv_tekst, slett_cv
 from kjerne import meldinger
 from kjerne.feil import BrukerFeil
 
@@ -128,3 +138,25 @@ def cv_tekst(request: HttpRequest) -> HttpResponse:
             return redirect("dokumenter:cv")
 
     return _vis_steg_1(request, skjema, cv)
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def slett_dokumenter(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        slett_cv(request.user)
+        # To POST-er før neste GET (dobbeltklikk uten JavaScript, to faner)
+        # skal gi meldingen én gang. `used = False` gjør at lesingen ikke
+        # bruker opp meldingene som ligger i kø.
+        storage = messages.get_messages(request)
+        i_ko = any(str(melding) == meldinger.DOKUMENTER_SLETTET for melding in storage)
+        storage.used = False
+        if not i_ko:
+            messages.success(request, meldinger.DOKUMENTER_SLETTET)
+        return redirect("dokumenter:cv")
+    return render(
+        request,
+        "dokumenter/slett_dokumenter.html",
+        {"tekst": meldinger.DOKUMENTER_SLETT_BEKREFTELSE},
+    )

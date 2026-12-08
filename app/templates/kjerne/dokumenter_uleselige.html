@@ -1,12 +1,18 @@
 {% extends "base.html" %}
 {% comment %}
   Siden for dekrypteringsfeil (AD-9). Mellomvaren i kjerne/mellomvare.py sender
-  brukeren hit. Tekstene står i kjerne/meldinger.py. Knappen «Slett mine
-  dokumenter» legges inn i story 2.5.
+  brukeren hit. Tekstene står i kjerne/meldinger.py. For innloggede står
+  knappen «Slett mine dokumenter», som går til bekreftelsessiden i dokumenter
+  (story 2.5, beslutning 2 i spec-en). Lenken bruker bare URL-navnet, så
+  kjerne importerer ikke dokumenter (AD-2). Besøkende har ingen dokumenter å
+  slette og får ingen knapp.
 {% endcomment %}
 {% block tittel %}{{ tittel }} – Søknadshjelpen{% endblock %}
 {% block innhold %}
 <h1>{{ tittel }}</h1>
 <p>{{ arsak }}</p>
 <p>{{ rad }}</p>
+{% if user.is_authenticated %}
+<p><a class="knapp knapp--sekundaer" href="{% url 'dokumenter:slett_dokumenter' %}">Slett mine dokumenter</a></p>
+{% endif %}
 {% endblock %}
