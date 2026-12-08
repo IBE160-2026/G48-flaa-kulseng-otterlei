@@ -27,6 +27,20 @@ Funn fra bmad-build som hører til en senere story.
   summary: Opplastingsviewet i story 2.2 sjekker `request.META["CONTENT_LENGTH"]` og viser «Filen er større enn 5 MB.» (`meldinger.FIL_FOR_STOR`) når forespørselen er for stor, med egen test (issue #74).
   evidence: Story 2.1 la meldingen i `kjerne/meldinger.py`, og `les_cv` gir `ForStorFil` når fila når fram. En forespørsel over `CV_FIL_MAKS_BYTE` pluss 1 MB blir ikke lest inn som fil, så `les_cv` ser den aldri (beslutning i spec-en for 2.1).
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-registrere-konto.md`
+  summary: Story 1.2 trekker ut feltmarkeringen (etikett, felt, hjelpetekst og feilblokken `<auto_id>_error`) til `templates/felles/felt.html` og bruker den både i innloggingen og i `kontoer/registrer.html`.
+  evidence: Funn B3 i gjennomgang 1 av 1.1: markeringen er kopiert tre ganger i `registrer.html`, og id-ene må stemme med `aria-describedby` fra Django. Innloggingen er det andre skjemaet.
+  status: Løst i story 1.2. `templates/felles/felt.html` brukes for E-post og Passord i både `kontoer/registrer.html` og `kontoer/logg_inn.html`. Avkrysningen har sin egen markering.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-registrere-konto.md`
+  summary: Story 1.2 setter `LOGIN_URL`, som story 2.2 regner med (`/logg-inn/`). Til da gir `/min-konto/` uten innlogging 404 på Djangos standardadresse `/accounts/login/`.
+  evidence: Funn E2/B11 i gjennomgang 1 av 1.1 ble avvist fordi `LOGIN_URL` hører til 1.2. KI-loggen for 1.1 sier at 2.2 bygges med `LOGIN_URL = "/logg-inn/"`.
+  status: Løst i story 1.2. `LOGIN_URL = "kontoer:logg_inn"` (som gir `/logg-inn/`), `LOGIN_REDIRECT_URL = "kontoer:min_konto"` og `LOGOUT_REDIRECT_URL = "kontoer:logg_inn"` står i `config/settings.py`. Story 2.2 endrer `LOGIN_REDIRECT_URL` til `/`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-slette-konto.md`
+  summary: Testen for at sletting av konto virker med udekrypterbare data, dekker bare `CV`. Den må utvides når `Analyse`, `Brev` og `CVForbedring` får krypterte felt (story 3.1 og 4.x–6.x).
+  evidence: Funn B3 i gjennomgangen av 1.4. `test_cv_som_ikke_kan_dekrypteres_slettes_likevel` i `app/tests/test_slett_konto_data.py` lager bare en udekrypterbar CV, fordi de andre modellene ennå ikke har krypterte felt.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-finne-og-matche-nokkelord-i-kode.md`
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.

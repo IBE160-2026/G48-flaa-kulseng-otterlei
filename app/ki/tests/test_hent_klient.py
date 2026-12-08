@@ -7,7 +7,8 @@ from django.test import override_settings
 
 import ki
 from ki.modeller import Brev, Innstillinger
-from ki.port import KIFeil, KIKlient, KITidsavbrudd, KIUgyldigNokkel
+from ki.claude_klient import ClaudeKlient
+from ki.port import KIFeil, KIKlient, KITidsavbrudd
 from ki.testmodus_klient import TestmodusKlient
 
 
@@ -15,10 +16,9 @@ def test_i_testmodus_gir_hent_klient_testmodus_klienten():
     assert isinstance(ki.hent_klient(), TestmodusKlient)
 
 
-@override_settings(TESTMODUS=False)
-def test_i_ki_modus_kastes_ki_ugyldig_nokkel_til_claude_klienten_finnes():
-    with pytest.raises(KIUgyldigNokkel, match="story 4.4"):
-        ki.hent_klient()
+@override_settings(TESTMODUS=False, ANTHROPIC_API_KEY="sk-ant-testnokkel")
+def test_i_ki_modus_gir_hent_klient_claude_klienten():
+    assert isinstance(ki.hent_klient(), ClaudeKlient)
 
 
 @override_settings(TESTMODUS=False)
@@ -28,7 +28,7 @@ def test_overstyringen_brukes_ogsa_i_ki_modus(falsk_ki):
 
 
 def test_falsk_ki_gir_svaret_og_husker_kallet(falsk_ki):
-    brev = Brev(avsnitt=["Hei."], punkter=[])
+    brev = Brev(svarform="fullt_utkast", avsnitt=["Hei."], punkter=[])
     klient = falsk_ki(svar={"brev": brev})
     innstillinger = Innstillinger(
         sprak="nb", tone="formell", svarform="fullt_utkast", onskede_nokkelord=[]
