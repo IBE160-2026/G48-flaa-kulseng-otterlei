@@ -50,6 +50,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Gjennomgang av story 5.1 og 5.2, og sjekk for hånd av par C](2026-12-08-gjennomgang-5-1-5-2-par-c.md) | Henrik |
 | 2026-12-08 | [Epic 1: rettinger etter gjennomgangen fra Ole](2026-12-08-epic-1-gjennomgang.md) | Haakon |
 | 2026-12-08 | [Rettinger i tidsplanen og kuttet etter gjennomgangen av #66](2026-12-08-rettinger-tidsplan.md) | Henrik |
+| 2026-12-08 | [Gjennomgang av 5.2: brevene for par B](2026-12-08-gjennomgang-5-2-par-b.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
