@@ -56,6 +56,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Gjennomgang av 5.2: brevene for par B](2026-12-08-gjennomgang-5-2-par-b.md) | Haakon |
 | 2026-12-08 | [Story 5.3: Vise søknaden i steg 4](2026-12-08-story-5-3.md) | Henrik |
 | 2026-12-08 | [Story 5.5: Rette brevet i steg 4](2026-12-08-story-5-5.md) | Henrik |
+| 2026-12-08 | [Story 7.1: Kopiere teksten](2026-12-08-story-7-1.md) | Henrik |
 | 2026-12-08 | [UX-DR23: avsenderfeltene som er kuttet](2026-12-08-ux-dr23-avsender.md) | Henrik |
 
 ## Slik skriver du et innlegg

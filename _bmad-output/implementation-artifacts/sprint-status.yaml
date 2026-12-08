@@ -88,8 +88,8 @@ development_status:
   6-2-vise-cv-forslagene-i-steg-3: backlog
   epic-6-retrospective: optional
 
-  epic-7: backlog
-  7-1-kopiere-teksten: backlog
+  epic-7: in-progress
+  7-1-kopiere-teksten: review
   7-2-laste-ned-som-markdown: backlog
   7-3-laste-ned-som-pdf: backlog
   7-4-brevoppsett-med-dato-og-avsender-i-pdf-en: backlog  # Kuttet 2026-12-02 (nødplanen, kutt 1), bygges ikke. Se docs/endringer/endringer-tidsplan-2026-12-02.md

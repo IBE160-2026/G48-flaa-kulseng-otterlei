@@ -632,6 +632,27 @@ textarea.felt.brev {
   margin: 0 0 var(--avstand-2);
 }
 
+/* Kopier teksten i steg 4 (UX-DR22, story 7.1). Knappen legges inn av
+   kopier.js og fyller bredden, som i mockupen. Statusområdet har fast høyde,
+   så siden ikke hopper når «Kopiert!» kommer og går. */
+
+.kopier-rad {
+  margin-top: var(--avstand-3);
+}
+
+.kopier-rad .knapp {
+  width: 100%;
+}
+
+.kopier-status {
+  min-height: calc(var(--skrift-liten-linjehoyde) * 1em);
+  margin: var(--avstand-2) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+  text-align: center;
+}
+
 /* Bekreftelse */
 
 .bekreftelse .knapperad {

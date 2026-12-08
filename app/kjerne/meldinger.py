@@ -65,6 +65,12 @@ PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
 INNLOGGING_FEILET = "Feil e-post eller passord."
 OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
 
+# Kopiere brevet i steg 4 (FR-22, UX-DR22, story 7.1). Malen gir dem til
+# static/js/kopier.js som data-attributter, så skriptet ikke har egen tekst.
+KOPIER_KNAPP = "Kopier teksten"
+KOPIERT = "Kopiert!"
+KOPIER_MARKERT = "Teksten er markert. Kopier den med Ctrl+C (Cmd+C på Mac)."
+
 # Slette konto (FR-17, UX-DR28). Legges inn etter utloggingen, fordi
 # FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
 # økten (AD-20).
