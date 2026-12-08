@@ -74,7 +74,7 @@ Haakon spurte om det var andre PR-er han kunne se over («er det andre pr eg kan
 ## 2026-12-08 kl. 20:05 — HaakonRO
 
 ### Oppgave
-Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haakon ba Claude legge ut godkjenningene («1»), og så «gløm 120».
+Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haakon ba Claude legge ut godkjenningene («1»). Etterpå ba han Claude godkjenne #120 også, og la Henrik rette funnet der.
 
 ### Plan
 - Gå gjennom #126, #114, #115, #116, #118 og #120 i den rekkefølgen de skal flettes.
@@ -82,10 +82,10 @@ Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haak
 
 ### Resultat
 - **Testene på toppen av stabelen** (`c239970`): 970 bestått og 1 hoppet over. `makemigrations --check` fant ingen endringer.
-- **Godkjent:** #126, #114, #115, #116 og #118.
-- **#120 er ikke gjennomgått på GitHub,** etter Haakons beskjed. Claude fant at `slett_analyse` sletter uten `.only("pk")`. Haakon retter det selv i story 3.3.
+- **Godkjent:** #126, #114, #115, #116, #118 og #120.
+- **#120 er godkjent** med ett punkt Henrik bør rette: `slett_analyse` sletter uten `.only("pk")` (AD-9).
 - **Issue #131 har fått en kommentar** om at eksporten i #116 løser problemet for sin egen `POST`-adresse med `redirect_to_login`.
 
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
-- Issue #136: `slett_analyse` må slette med `.only("pk")`. Haakon retter det i 3.3.
+- Issue #136: `slett_analyse` må slette med `.only("pk")`. Henrik er bedt om å rette det i #120.
