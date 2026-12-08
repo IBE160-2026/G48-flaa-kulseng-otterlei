@@ -25,3 +25,26 @@ Haakon spurte hvilke issues som kan lukkes. Han ba Claude om å:
 
 ### Åpne punkter
 - Issue #125 (fra #110): #111 flettes før #123, og #123 tilpasses Henriks `siste_steg`.
+
+## 2026-12-08 kl. 17:31 — HaakonRO
+
+### Oppgave
+Haakon ba Claude lage en issue for rekkefølgen på #111 og #123, og så gå gjennom #99 (story 3.1, Ole) og skrive et utkast til gjennomgang. Haakon ba om at gjennomgangen ble postet som godkjenning.
+
+### Plan
+- Lage issue #125 og merke #123 med «Flettes etter #111».
+- Flette `main` inn i #99 i en midlertidig worktree, kjøre testene og prøve `finn_nokkelord` og `match` mot AD-7.
+- Skrive et utkast som Haakon leser før det postes.
+
+### Resultat
+- **Issue #125 er laget.** Beskrivelsen og en kommentar i #123 sier at den flettes etter #111.
+- **#99 er testet** med `main` flettet inn:
+  - 613 bestått og 1 hoppet over.
+  - `makemigrations --check` fant ingen endringer.
+  - 13 grensetilfeller ga det AD-7 sier.
+- **Godkjenningen av #99 er postet.**
+  - Det eneste funnet er at PR-beskrivelsen er utdatert om testen mot fasiten.
+  - Svarene på Oles tre spørsmål om AD-7 er Claudes forslag, og Haakon godtok dem: ingen endring av AD-7, og ønsket «C» føres som kjent begrensning.
+
+### Åpne punkter
+- Issue #125: #123 tilpasses når #111 er flettet.
