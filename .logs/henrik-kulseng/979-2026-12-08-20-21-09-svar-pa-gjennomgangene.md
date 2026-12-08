@@ -40,4 +40,23 @@ Henrik ba Claude si fra når testene på #111 var ferdige, og deretter flette #1
 - Riktig rekkefølge for resten av kjeden: bytt basen til neste PR til `main` først, og flett og slett branchen etterpå.
 
 ### Åpne punkter
-- Sprintstatusen på `main` har fortsatt 5.3 som `review`.
+- ~~Sprintstatusen på `main` har fortsatt 5.3 som `review`.~~ Løst, se under.
+
+## 2026-12-08 kl. 20:32 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude sette 5.3 til `done` og flette resten av kjeden (#114 → #115 → #116 → #118 → #120).
+
+### Plan
+- Sette 5.3, 5.5, 5.7 og 7.1–7.3 til `done` i én commit på toppen av kjeden (#120), så ingen av de andre PR-ene fikk konflikt i `sprint-status.yaml`. Claude hadde først foreslått å gjøre det på #114.
+- For hver PR: vente på grønne tester, bytte basen til neste PR til `main`, flette og slette branchen.
+
+### Resultat
+- Sprintstatusen: `5f2e7a7`.
+- Flettet: #114 (`52b64f6`), #115 (`21d7a38`), #116 (`dd15966`), #118 (`44590bf`) og #120 (`c9c40a1`). Branchene er slettet på GitHub og lokalt.
+- Skriptet stoppet én gang etter #114, fordi GitHub ennå ikke hadde regnet ut om #115 kunne flettes («UNKNOWN»). Claude la inn venting på svaret og fortsatte fra #115.
+- Issue #136 er lukket.
+
+### Åpne punkter
+- Issue #112: de manuelle sjekkene for steg 4 i nettleseren.
+- Issue #125: #123 (2.2) kan nå tilpasses `main` med 5.3 inne. Det er Haakons jobb.
