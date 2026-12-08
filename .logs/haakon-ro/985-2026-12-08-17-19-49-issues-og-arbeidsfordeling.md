@@ -24,4 +24,4 @@ Haakon spurte hvilke issues som kan lukkes. Han ba Claude om å:
 - **#39** kan trolig lukkes, men den er Oles issue og ble ikke lukket.
 
 ### Åpne punkter
-- Issue #110: #123 må tilpasses Henriks `siste_steg` når #111 er flettet.
+- Issue #125 (fra #110): #111 flettes før #123, og #123 tilpasses Henriks `siste_steg`.
