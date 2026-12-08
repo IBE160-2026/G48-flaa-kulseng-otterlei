@@ -1,31 +1,45 @@
 {% extends "base.html" %}
 {% comment %}
-  Steg 1: CV (FR-1, FR-2, UX-DR8, UX-DR29, AD-20, story 2.2).
+  Steg 1: CV (FR-1, FR-2, UX-DR8, UX-DR9, UX-DR11, UX-DR29, AD-20, story
+  2.2 og 2.3).
 
-  Skjemaet har filfeltet fra felles/felt.html (etikett, hjelpetekst,
-  aria-invalid og feltfeil) og hovedknappen «Last opp». Feiloppsummeringen
-  kommer fra base.html, fordi skjemaet heter skjema. Har brukeren en CV,
-  vises filnavnet og CV-teksten i et redigerbart felt under «Sjekk at
-  teksten ble riktig». Feltet har ingen lagreknapp ennå: lagring av rettet
-  tekst, «Bruk denne og gå videre» og «Last opp ny» kommer i story 2.3, og
-  eksempelknappene i story 2.4.
+  To tilstander, med ett skjema hver. Skjemaet heter skjema, så
+  feiloppsummeringen fra base.html virker for begge (#63 B8b).
 
-  Linjeskiftet rett etter <textarea> fjernes av nettleseren, så en tekst som
-  starter med et linjeskift, vises som den er.
+  - Opplasting (tekst_tilstand er usann): uten CV, eller etter «Last opp
+    ny» (?ny=1). Filfeltet fra felles/felt.html og hovedknappen «Last opp».
+    Har brukeren en CV, er «Tilbake» til /cv/ sekundærknappen.
+  - Lagret CV (tekst_tilstand er sann): «Vil du bruke <filnavn>?» med
+    CV-teksten i et redigerbart felt fra felles/felt.html, som sendes til
+    /cv/tekst/. Varselet om at analysen erstattes står rett over knapperaden
+    når har_analyse er sann. Hovedknappen er «Bruk denne og gå videre», og
+    «Last opp ny» lenker til ?ny=1. Eksempelknappene kommer i story 2.4.
+
+  Djangos Textarea har et linjeskift rett etter <textarea>, som nettleseren
+  fjerner, så en tekst som starter med et linjeskift, vises som den er.
 {% endcomment %}
 {% block tittel %}Steg 1 av 4: CV – Søknadshjelpen{% endblock %}
 {% block innhold %}
+{% url 'dokumenter:cv' as cv_url %}
+{% if tekst_tilstand %}
+<h1>Vil du bruke {{ cv.filnavn }}?</h1>
+<form method="post" action="{% url 'dokumenter:cv_tekst' %}">
+  {% csrf_token %}
+  {% include "felles/felt.html" with felt=skjema.tekst %}
+  {% if har_analyse %}<p>{{ analysen_erstattes }}</p>{% endif %}
+  {% include "felles/knapperad.html" with hovedknapp="Bruk denne og gå videre" tilbake_url=cv_url|add:"?ny=1" sekundaer_tekst="Last opp ny" %}
+</form>
+{% else %}
 <h1>Hvilken CV vil du bruke?</h1>
 <p>Last opp CV-en din, så henter vi ut teksten.</p>
-<form method="post" action="{% url 'dokumenter:cv' %}" enctype="multipart/form-data">
+<form method="post" action="{{ cv_url }}" enctype="multipart/form-data">
   {% csrf_token %}
   {% include "felles/felt.html" with felt=skjema.fil %}
+  {% if cv %}
+  {% include "felles/knapperad.html" with hovedknapp="Last opp" tilbake_url=cv_url %}
+  {% else %}
   {% include "felles/knapperad.html" with hovedknapp="Last opp" %}
+  {% endif %}
 </form>
-{% if cv %}
-<h2 id="cv-tekst-tittel">Sjekk at teksten ble riktig</h2>
-<p>Teksten er hentet fra <strong>{{ cv.filnavn }}</strong>.</p>
-<textarea id="cv-tekst" class="felt" rows="20" aria-labelledby="cv-tekst-tittel">
-{{ cv.tekst }}</textarea>
 {% endif %}
 {% endblock %}
