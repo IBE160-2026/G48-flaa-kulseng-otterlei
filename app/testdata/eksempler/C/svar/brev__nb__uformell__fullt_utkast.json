@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker på Graduate Trainee – Supply Chain and Logistics hos Nordhavn Shipping Group i Bergen. Jeg er tredjeårsstudent i logistikk, og jeg vil jobbe med forsyningskjeder etter bacheloren. Et program med rotasjoner i lager, transportplanlegging og innkjøp passer godt med det jeg har studert.",
+      "Dere ser etter noen med bachelor i logistikk, økonomi eller noe lignende. Jeg tar en bachelor i logistikk ved Høgskolen i Fjordvik, som jeg etter planen blir ferdig med i 2027. Der har jeg hatt emner i logistikkstyring, innkjøp, operasjonsanalyse og bedriftsøkonomi. I bacheloroppgaven ser jeg på plassering av varer på lageret hos en lokal grossist. Det henger tett sammen med oppgaven deres om å analysere lagernivåer og foreslå bedre flyt på lageret.",
+      "Siden 2023 har jeg jobbet deltid som lagermedarbeider hos Nordlys Distribusjon AS ved siden av studiene. Der har jeg blant annet jobbet med plukk og pakk. Jeg har også truckførerbevis (T1 og T4) og har lagerstyring og varetelling blant ferdighetene mine. Til analysearbeidet kan jeg bruke Excel, blant annet pivottabeller og diagrammer.",
+      "Dere krever flytende engelsk, skriftlig og muntlig. Engelsk er et språk jeg snakker flytende, og norsk er morsmålet mitt. Jeg har ikke jobbet med SAP, men jeg er motivert for å lære det i løpet av programmet.",
+      "Jeg vil gjerne fortelle mer om bacheloroppgaven og lagerjobben min i et intervju. Takk for at du leste søknaden min.\nMed vennlig hilsen\nJonas Eide"
+    ],
+    "punkter": []
+  }
+}

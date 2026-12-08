@@ -1408,10 +1408,7 @@ slik at jeg får råd jeg faktisk kan bruke uten å dikte opp erfaring.
 **Når** KI-tjenesten svarer
 **Så** hentes svaret som strukturert utdata validert mot `CVForbedringer`, og feil oversettes til `KIFeil` på samme måte som for de andre operasjonene (AD-4)
 
-**Gitt** `analyse/models.py`
-**Når** migreringen for storyen kjøres
-**Så** har `CVForbedring` et `KryptertJSONFelt` med forslagene, og raden peker på `Analyse` med `OneToOne` og `CASCADE` (AD-8, AD-9)
-**Og** `analyse.tjenester.lag_cv_forbedring(bruker)` kjører kallet inne i `ki_las`, utenfor en databasetransaksjon, og overskriver bare `CVForbedring`, ikke analysen eller brevet (AD-8, AD-12)
+*Migreringen for `CVForbedring` og tjenesten `analyse.tjenester.lag_cv_forbedring(bruker)` er flyttet til story 6.2 (Ole 2026-12-07). `CV` og `Analyse` har ikke feltene tjenesten trenger før story 2.1, 3.3 og 4.2 er ferdige.*
 
 **Gitt** `python manage.py lag_lagrede_svar`
 **Når** kommandoen kjøres i KI-modus
@@ -1426,7 +1423,8 @@ slik at jeg får råd jeg faktisk kan bruke uten å dikte opp erfaring.
 
 **Gitt** testene for storyen
 **Når** de kjøres uten nettverk
-**Så** sjekker de at `TestmodusKlient` gir gyldige `CVForbedringer` for hvert par og begge språk, at hashen av promptfilen stemmer med `meta` i de lagrede svarene (AD-6), og at `lag_cv_forbedring` med `falsk_ki(feil=KITidsavbrudd())` ikke lagrer noe (AD-17)
+**Så** sjekker de at `TestmodusKlient` gir gyldige `CVForbedringer` for hvert par og begge språk, og at hashen av promptfilen stemmer med `meta` i de lagrede svarene (AD-6)
+**Og** testen av `lag_cv_forbedring` med `falsk_ki(feil=KITidsavbrudd())` hører til story 6.2, sammen med tjenesten
 
 ### Story 6.2: Vise CV-forslagene i steg 3
 
@@ -1470,6 +1468,17 @@ slik at jeg kan tilpasse CV-en til stillingen før jeg søker.
 **Gitt** to testbrukere
 **Når** bruker 1 åpner `/resultat/`
 **Så** ser bruker 1 aldri forslagene til bruker 2, og URL-en har ingen ID (FR-14, AD-10)
+
+*De to kriteriene under er flyttet hit fra story 6.1 (Ole 2026-12-07), fordi `CV` og `Analyse` ikke har feltene tjenesten trenger før story 2.1, 3.3 og 4.2 er ferdige.*
+
+**Gitt** `analyse/models.py`
+**Når** migreringen for storyen kjøres
+**Så** har `CVForbedring` et `KryptertJSONFelt` med forslagene, og raden peker på `Analyse` med `OneToOne` og `CASCADE` (AD-8, AD-9)
+**Og** `analyse.tjenester.lag_cv_forbedring(bruker)` kjører kallet inne i `ki_las`, utenfor en databasetransaksjon, og overskriver bare `CVForbedring`, ikke analysen eller brevet (AD-8, AD-12)
+
+**Gitt** `lag_cv_forbedring`
+**Når** den kjøres med `falsk_ki(feil=KITidsavbrudd())` uten nettverk
+**Så** lagres ingenting (AD-17)
 
 ## Epic 7: Ta med søknaden ut (P8)
 

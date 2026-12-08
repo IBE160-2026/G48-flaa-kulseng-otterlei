@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Innled med å vise til stillingen som regnskapsassistent i 20 % deltid hos Bjørk Regnskap AS, og nevn at du studerer bachelor i økonomi og administrasjon ved Høgskolen i Fjordvik og går andre år.",
+      "Knytt kravet om regnskapsforståelse til emnene du har tatt, særlig regnskap og skatt, finansregnskap og bedriftsøkonomi.",
+      "Beskriv vervet som kasserer i Økonomistudentenes forening, der du fører regnskapet i Excel, legger det fram på årsmøtet, betaler regninger og holder oversikt over medlemskontingenten, og vis hvordan dette henger sammen med arbeidsoppgaver som å føre bilag og fakturaer.",
+      "Vis til kravet om god kjennskap til Excel ved å nevne konkret at du bruker pivottabeller, HVIS, FINN.RAD og diagrammer, og at du har tatt emnet Excel for økonomer, noe som er relevant for å lage oversikter og rapporter til kundene.",
+      "Fortell om arbeidet som butikkmedarbeider ved Nærbutikken Solsiden siden 2023, der du har ansvar for kasseoppgjør og telling av kontanter ved stenging, og knytt dette til oppgaven med å avstemme bankkontoer.",
+      "Nevn at du har kombinert studier med en deltidsstilling på 40 %, som et konkret eksempel på at du kan kombinere en 20 % stilling med studiene.",
+      "Dersom du ønsker å omtale Tripletex, kan du skrive at du er motivert for å lære programmet, uten å antyde at du har erfaring med det.",
+      "Avslutt med å nevne at du bor i Kristiansund, og at du gjerne utdyper erfaringen din i et intervju."
+    ]
+  }
+}

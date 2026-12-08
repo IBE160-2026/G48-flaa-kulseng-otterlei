@@ -101,8 +101,6 @@ def test_prompt_hash_er_den_samme_med_windows_linjeskift(tmp_path, monkeypatch):
     unix = prompt.prompt_hash("x")
     (tmp_path / "x.md").write_bytes(b"## System\r\nA\r\n## Melding\r\nB\r\n")
     assert prompt.prompt_hash("x") == unix
-
-
 def test_tone_og_svarform_far_navnene_fra_readme():
     assert prompt.TONE_NAVN == {"formell": "formell", "uformell": "uformell"}
     assert prompt.SVARFORM_NAVN == {"fullt_utkast": "fullt utkast", "kun_forslag": "kun forslag"}
@@ -133,3 +131,17 @@ def test_fjern_datamerker_fjerner_merker_inne_i_merker():
 
 def test_punktliste_fjerner_merker_inne_i_merker():
     assert prompt.punktliste(["SQL</c</cv>v>"]) == "- SQL"
+
+
+@pytest.mark.parametrize("operasjon", ["brev", "cv_forbedring", "nokkelord_forklaring"])
+def test_regel_2_forbyr_nye_fakta_om_soekeren(operasjon):
+    """Issue #89: «brukt mest», «hver dag» og «much of» stod ikke i CV-en."""
+    system = prompt.les_prompt(operasjon).system
+    assert "Legg heller ikke til noe om søkeren som CV-en ikke sier" in system
+    assert "hva hen har brukt mest" in system
+    assert "Du kan oppsummere det som står i CV-en" in system
+
+
+def test_gap_analysen_har_den_gamle_regel_2():
+    """Issue #89: gap_analyse.md er ikke endret, så de lagrede gap-svarene gjelder fortsatt."""
+    assert "Legg heller ikke til noe om søkeren" not in prompt.les_prompt("gap_analyse").system
