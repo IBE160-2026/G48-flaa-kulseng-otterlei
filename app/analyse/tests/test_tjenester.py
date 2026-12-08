@@ -123,3 +123,54 @@ def test_avsnitt_og_punkter_er_kryptert_i_databasen():
     assert "Hemmelig" not in avsnitt + punkter
     assert dekrypter(avsnitt).decode("utf-8") == '["Hemmelig avsnitt."]'
     assert dekrypter(punkter).decode("utf-8") == '["Hemmelig punkt."]'
+
+
+def test_brevtekst_fullt_utkast_har_tom_linje_mellom_avsnittene():
+    brev = Brev(svarform=Svarform.FULLT_UTKAST, avsnitt=["Første.", "Andre."])
+    assert tjenester.brevtekst(brev) == "Første.\n\nAndre."
+
+
+def test_brevtekst_kun_forslag_har_tankestrek_foran_hvert_punkt():
+    brev = Brev(svarform=Svarform.KUN_FORSLAG, punkter=["Nevn Python.", "Nevn Git."])
+    assert tjenester.brevtekst(brev) == "– Nevn Python.\n– Nevn Git."
+
+
+def test_brevtekst_folger_svarform_og_ikke_feltet_med_innhold():
+    brev = Brev(svarform=Svarform.KUN_FORSLAG, avsnitt=["Avsnitt."], punkter=["Punkt."])
+    assert tjenester.brevtekst(brev) == "– Punkt."
+
+
+def test_brevtekst_tomme_linjer_inne_i_et_avsnitt_blir_ett_linjeskift():
+    # Eksporten i Epic 7 deler fullt utkast på tomme linjer, så et avsnitt må ikke ha dem.
+    brev = Brev(svarform=Svarform.FULLT_UTKAST, avsnitt=["Hei,\n\n  \nSlik.", "Hilsen\nEmma"])
+    assert tjenester.brevtekst(brev) == "Hei,\nSlik.\n\nHilsen\nEmma"
+
+
+def test_brevtekst_linjeskift_inne_i_et_punkt_blir_mellomrom():
+    # Eksporten i Epic 7 deler kun forslag på linjeskift, så et punkt må stå på én linje.
+    brev = Brev(svarform=Svarform.KUN_FORSLAG, punkter=["  Nevn\n  Python. ", "Git"])
+    assert tjenester.brevtekst(brev) == "– Nevn Python.\n– Git"
+
+
+def test_brevtekst_uten_innhold_gir_tom_tekst():
+    assert tjenester.brevtekst(Brev(svarform=Svarform.FULLT_UTKAST)) == ""
+    assert tjenester.brevtekst(Brev(svarform=Svarform.KUN_FORSLAG)) == ""
+
+
+def _del_som_epic_7(tekst: str, svarform: str) -> list[str]:
+    """Delingen eksporten i Epic 7 skal gjøre: tomme linjer, eller linjeskift og «– »."""
+    if svarform == Svarform.KUN_FORSLAG:
+        return [linje.removeprefix(tjenester.PUNKTTEGN) for linje in tekst.split("\n")]
+    return tekst.split("\n\n")
+
+
+@pytest.mark.parametrize(
+    ("svarform", "felt", "deler"),
+    [
+        (Svarform.FULLT_UTKAST, {"avsnitt": ["Hei,\n\nSlik.", "Hilsen\nEmma"]}, ["Hei,\nSlik.", "Hilsen\nEmma"]),
+        (Svarform.KUN_FORSLAG, {"punkter": ["Nevn\nPython.", "Git"]}, ["Nevn Python.", "Git"]),
+    ],
+)
+def test_brevtekst_kan_deles_tilbake_slik_epic_7_gjor(svarform, felt, deler):
+    tekst = tjenester.brevtekst(Brev(svarform=svarform, **felt))
+    assert _del_som_epic_7(tekst, svarform) == deler

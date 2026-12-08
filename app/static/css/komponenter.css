@@ -617,35 +617,19 @@ textarea.felt {
   }
 }
 
-/* Brevet: letter-typografi (DESIGN.md). Linjeskift i teksten beholdes. */
+/* Brevet i steg 4: tekstfeltet med letter-typografi (DESIGN.md, UX-DR21,
+   story 5.5). Minst 16 linjer: 16 × linjeavstanden 1,65 = 26,4em, pluss
+   polstringen og kanten. Feltet kan gjøres høyere, men ikke lavere. */
 
-.brev {
+textarea.felt.brev {
+  min-height: calc(26.4em + 2 * var(--avstand-2) + 2px);
   font-size: var(--skrift-brev-storrelse);
   font-weight: var(--skrift-brev-vekt);
   line-height: var(--skrift-brev-linjehoyde);
 }
 
-.brev p,
-.brev li {
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.brev p {
-  margin: 0 0 var(--avstand-4);
-}
-
-.brev p:last-child {
-  margin-bottom: 0;
-}
-
-.brev ul {
-  margin: 0;
-  padding-left: var(--avstand-5);
-}
-
-.brev li + li {
-  margin-top: var(--avstand-2);
+.brev-hjelp {
+  margin: 0 0 var(--avstand-2);
 }
 
 /* Bekreftelse */

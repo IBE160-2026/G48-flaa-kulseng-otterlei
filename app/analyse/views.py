@@ -8,6 +8,8 @@
   `nytt_brev` er et engangsflagg i økten som story 5.4 setter etter at
   brevet er lagret. Er det satt, skaleres ✓-merket inn én gang. Brevteksten
   legges aldri i økten. Til story 5.4 godtar viewet bare `GET` og `HEAD`.
+  Fra story 5.5 står brevet i et tekstfelt (`brevtekst`). Endringene der
+  sendes ikke til viewet og lagres aldri (AD-10, AD-22).
 
 Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2).
 """
@@ -19,6 +21,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from analyse import tjenester
+from kjerne.grenser import BREV_MAKS
 from kjerne.valg import Svarform
 
 
@@ -34,9 +37,10 @@ def brev(request: HttpRequest) -> HttpResponse:
         request,
         "analyse/brev.html",
         {
-            "brev": funnet,
+            "brevtekst": tjenester.brevtekst(funnet),
             "kun_forslag": funnet.svarform == Svarform.KUN_FORSLAG,
             "sprak": funnet.analyse.sprak,
+            "brev_maks": BREV_MAKS,
             "nytt_brev": nytt_brev,
             "aktivt_steg": 4,
             "siste_steg": 4,

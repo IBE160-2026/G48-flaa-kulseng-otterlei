@@ -1,13 +1,19 @@
-"""FR-6, FR-7, FR-14, NFR-4, UX-DR7, UX-DR15, UX-DR20, UX-DR36, AD-8, AD-10, AD-15, AD-22: steg 4.
+"""FR-6, FR-7, FR-14, NFR-4, NFR-7, UX-DR7, UX-DR15, UX-DR20, UX-DR21, UX-DR36, AD-8, AD-10, AD-15, AD-22: steg 4.
 
 Story 5.3: `/resultat/brev/` viser brevet til den som er logget inn, med
 fremdriftslinjen på steg 4, KI-varselet over brevet, ✓-merket med tekstene
-fra UX-DR20 og brevkortet med «Laget av KI». Fullt utkast vises som avsnitt
-og kun forslag som punktliste, med `lang` fra `Analyse.sprak`. Uten `Brev`
-sendes brukeren til det siste steget som kan nås. Testene lager `Brev`-radene
-selv og bruker ingen KI (AD-17).
+fra UX-DR20 og brevkortet med «Laget av KI». Uten `Brev` sendes brukeren til
+det siste steget som kan nås. Testene lager `Brev`-radene selv og bruker
+ingen KI (AD-17).
+
+Story 5.5: brevet står i et tekstfelt (`name="brevtekst"`) med `lang` fra
+`Analyse.sprak`, 16 linjer, `maxlength` og etiketten «Søknadsbrevet» eller
+«Brevforslagene». Fullt utkast har tomme linjer mellom avsnittene, og kun
+forslag har «– » foran hvert punkt. Over feltet står at endringene ikke
+lagres, og siden har ikke noe skjema som sender teksten.
 """
 
+import html as htmlmodul
 import re
 from pathlib import Path
 
@@ -16,6 +22,7 @@ from django.urls import reverse
 
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
+from kjerne.grenser import BREV_MAKS
 from kjerne.valg import Sprak, Svarform
 from kontoer.models import Bruker
 
@@ -33,9 +40,19 @@ def main(html: str) -> str:
     return re.search(r"<main.*?</main>", html, flags=re.S).group(0)
 
 
-def brevet(html: str) -> str:
-    """Innholdet i <div class="brev">."""
-    return re.search(r'<div class="brev".*?</div>', html, flags=re.S).group(0)
+def tekstfeltet(html: str) -> re.Match:
+    """Tekstfeltet med brevet: gruppe 1 er attributtene, gruppe 2 innholdet."""
+    return re.search(r"<textarea([^>]*)>(.*?)</textarea>", html, flags=re.S)
+
+
+def innhold(html: str) -> str:
+    """Teksten i tekstfeltet slik nettleseren viser den (story 5.5).
+
+    Nettleseren tar bort ett linjeskift rett etter <textarea>, og &-tegnene
+    gjøres om til tegn.
+    """
+    rå = tekstfeltet(html).group(2)
+    return htmlmodul.unescape(rå[1:] if rå.startswith("\n") else rå)
 
 
 def lag_bruker(epost: str = "emma@eksempel.no") -> Bruker:
@@ -84,7 +101,7 @@ def test_adressen_heter_analyse_brev():
     assert reverse("analyse:brev") == URL
 
 
-def test_fullt_utkast_vises_som_avsnitt(client, emma, utkast):
+def test_fullt_utkast_vises_som_avsnitt_i_tekstfeltet(client, emma, utkast):
     respons = hent(client, emma)
     assert respons.status_code == 200
     html = main(respons.content.decode())
@@ -92,18 +109,11 @@ def test_fullt_utkast_vises_som_avsnitt(client, emma, utkast):
     assert "Utkastet er klart" in side
     assert "Les gjennom og tilpass det før du sender. Lykke til!" in side
     assert "Forslagene er klare" not in side
-    assert "Søknadsbrevet" in side
-
-    blokk = brevet(html)
-    assert 'lang="nb"' in blokk
-    assert re.findall(r"<p>(.*?)</p>", blokk) == [
-        "Jeg søker stillingen som junior utvikler.",
-        "Jeg har brukt Python og Git.",
-    ]
-    assert "<ul>" not in blokk
+    assert innhold(html) == "Jeg søker stillingen som junior utvikler.\n\nJeg har brukt Python og Git."
+    assert 'lang="nb"' in tekstfeltet(html).group(1)
 
 
-def test_kun_forslag_vises_som_punktliste(client, emma, forslag):
+def test_kun_forslag_vises_som_punkter_i_tekstfeltet(client, emma, forslag):
     respons = hent(client, emma)
     assert respons.status_code == 200
     html = main(respons.content.decode())
@@ -111,30 +121,70 @@ def test_kun_forslag_vises_som_punktliste(client, emma, forslag):
     assert "Forslagene er klare" in side
     assert "Bruk dem når du skriver brevet ditt. Lykke til!" in side
     assert "Utkastet er klart" not in side
-    assert "Brevforslagene" in side
+    assert innhold(html) == "– Mention your Python projects.\n– Say you are eager to learn SQL."
+    assert 'lang="en"' in tekstfeltet(html).group(1)
 
-    blokk = brevet(html)
-    assert 'lang="en"' in blokk
-    assert blokk.count("<ul>") == 1
-    assert re.findall(r"<li>(.*?)</li>", blokk) == [
-        "Mention your Python projects.",
-        "Say you are eager to learn SQL.",
-    ]
-    assert "<p>" not in blokk
+
+@pytest.mark.parametrize(
+    ("svarform", "etikett", "ikke"),
+    [(Svarform.FULLT_UTKAST, "Søknadsbrevet", "Brevforslagene"), (Svarform.KUN_FORSLAG, "Brevforslagene", "Søknadsbrevet")],
+)
+def test_tekstfeltet_har_synlig_etikett_etter_svarform(client, emma, svarform, etikett, ikke):
+    lag_brev(emma, svarform=svarform, avsnitt=["Avsnitt."], punkter=["Punkt."])
+    html = main(hent(client, emma).content.decode())
+    assert f'<label for="brevtekst">{etikett}</label>' in html
+    assert ikke not in html
+
+
+def test_tekstfeltet_har_fast_name_16_linjer_og_maxlength(client, emma, utkast):
+    attributter = tekstfeltet(main(hent(client, emma).content.decode())).group(1)
+    assert 'id="brevtekst"' in attributter
+    assert 'name="brevtekst"' in attributter
+    assert 'rows="16"' in attributter
+    assert f'maxlength="{BREV_MAKS}"' in attributter
+    assert 'class="felt brev"' in attributter
+
+
+def test_teksten_om_at_endringer_ikke_lagres_star_over_feltet(client, emma, utkast):
+    html = main(hent(client, emma).content.decode())
+    melding = "Endringene dine lagres ikke. Kopier eller last ned når du er ferdig."
+    assert melding in html
+    assert html.index(melding) < html.index("<textarea")
+    assert 'aria-describedby="brevtekst-hjelp"' in tekstfeltet(html).group(1)
+
+
+def test_tekstfeltet_sendes_ikke_med_noe_skjema(client, emma, utkast):
+    # Den redigerte teksten sendes ikke og lagres aldri (AD-10, AD-22). Eksporten kommer i
+    # Epic 7. Andre skjemaer på siden (5.6 og 5.7) skal ikke ta med tekstfeltet.
+    html = main(hent(client, emma).content.decode())
+    for skjema in re.findall(r"<form.*?</form>", html, flags=re.S):
+        assert "<textarea" not in skjema
+    assert " form=" not in tekstfeltet(html).group(1)
+
+
+def test_tekstfeltet_fylles_ikke_inn_igjen_av_nettleseren(client, emma, utkast):
+    # Firefox fyller ellers inn den redigerte teksten igjen når siden lastes på nytt.
+    attributter = tekstfeltet(main(hent(client, emma).content.decode())).group(1)
+    assert 'autocomplete="off"' in attributter
 
 
 def test_visningen_leser_svarform_og_ikke_hvilket_felt_som_har_innhold(client, emma):
     # Visningen følger Brev.svarform (AD-8), også om det andre feltet har tekst.
     lag_brev(emma, svarform=Svarform.KUN_FORSLAG, avsnitt=["Avsnitt."], punkter=["Punkt."])
-    blokk = brevet(main(hent(client, emma).content.decode()))
-    assert "<li>Punkt.</li>" in blokk
-    assert "Avsnitt." not in blokk
+    assert innhold(main(hent(client, emma).content.decode())) == "– Punkt."
 
 
 def test_tomme_avsnitt_vises_ikke(client, emma):
     lag_brev(emma, avsnitt=["Første.", "   ", "", "Andre."])
-    blokk = brevet(main(hent(client, emma).content.decode()))
-    assert re.findall(r"<p>(.*?)</p>", blokk) == ["Første.", "Andre."]
+    assert innhold(main(hent(client, emma).content.decode())) == "Første.\n\nAndre."
+
+
+def test_malen_har_linjeskift_rett_etter_textarea(client, emma):
+    # Nettleseren tar bort ett linjeskift rett etter <textarea>. Malen har derfor et ekstra,
+    # så et linjeskift først i teksten ikke forsvinner.
+    lag_brev(emma, avsnitt=["Hei."])
+    rå = tekstfeltet(main(hent(client, emma).content.decode())).group(2)
+    assert rå == "\nHei."
 
 
 def test_fremdriftslinjen_star_pa_steg_4(client, emma, utkast):
@@ -177,6 +227,13 @@ def test_html_i_punktene_vises_escapet(client, emma):
     html = hent(client, emma).content.decode()
     assert "<img src=x" not in html
     assert "&lt;img src=x onerror=alert(1)&gt;" in html
+
+
+def test_tekst_som_lukker_tekstfeltet_vises_escapet(client, emma):
+    lag_brev(emma, avsnitt=["</textarea><script>x</script>"])
+    html = hent(client, emma).content.decode()
+    assert "</textarea><script>" not in html
+    assert innhold(main(html)) == "</textarea><script>x</script>"
 
 
 def test_to_brukere_ser_bare_sitt_eget_brev(client, emma):
@@ -223,9 +280,12 @@ def test_ikke_innlogget_sendes_til_logg_inn(client, utkast):
     assert respons["Location"] == f"{reverse('kontoer:logg_inn')}?next={URL}"
 
 
-def test_post_gir_405(client, emma, utkast):
+def test_post_med_redigert_tekst_gir_405_og_endrer_ikke_brevet(client, emma, utkast):
     client.force_login(emma)
-    assert client.post(URL).status_code == 405
+    assert client.post(URL, {"brevtekst": "Endret tekst."}).status_code == 405
+    utkast.refresh_from_db()
+    assert "Endret tekst." not in " ".join(utkast.avsnitt)
+    assert "Endret tekst." not in str(dict(client.session))
 
 
 def test_head_godtas(client, emma, utkast):
@@ -268,6 +328,16 @@ def test_merket_star_stille_uten_nytt_brev(client, emma, utkast):
     html = hent(client, emma).content.decode()
     assert 'class="utkast-merke"' in html
     assert "utkast-merke--nytt" not in html
+
+
+def test_brev_i_databasen_er_uendret_etter_at_siden_er_vist(client, emma, utkast):
+    for _ in range(2):
+        hent(client, emma)
+    utkast.refresh_from_db()
+    assert utkast.avsnitt == [
+        "Jeg søker stillingen som junior utvikler.",
+        "Jeg har brukt Python og Git.",
+    ]
 
 
 def test_brevteksten_legges_ikke_i_okten(client, emma, utkast):
