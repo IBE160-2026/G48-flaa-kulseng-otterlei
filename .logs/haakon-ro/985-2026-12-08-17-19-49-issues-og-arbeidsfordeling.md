@@ -46,5 +46,7 @@ Haakon ba Claude lage en issue for rekkefølgen på #111 og #123, og så gå gje
   - Det eneste funnet er at PR-beskrivelsen er utdatert om testen mot fasiten.
   - Svarene på Oles tre spørsmål om AD-7 er Claudes forslag, og Haakon godtok dem: ingen endring av AD-7, og ønsket «C» føres som kjent begrensning.
 
+- **#109 (Henriks sesjonslogg) er godkjent.** Haakon ba Claude poste godkjenningen. Påstandene i loggen er sjekket mot GitHub og git, og Henrik fletter selv.
+
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
