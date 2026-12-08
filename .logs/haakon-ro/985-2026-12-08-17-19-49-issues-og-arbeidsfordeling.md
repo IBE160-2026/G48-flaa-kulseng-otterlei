@@ -89,3 +89,22 @@ Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haak
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
 - Issue #136: `slett_analyse` må slette med `.only("pk")`. Henrik er bedt om å rette det i #120.
+
+## 2026-12-08 kl. 20:30 — HaakonRO
+
+### Oppgave
+Ole ba i #87 og #96 om en ny sjekk for hånd etter at promptene ble rettet i PR #135. Haakon tar par B. Haakon ba Claude ta sjekken («ja ta sjekken av par B i #135») og godtok forslaget («vi tar ditt forslag»).
+
+### Plan
+- Lese de 8 brevene og de 12 CV-forslagene for par B mot CV-en og annonsen, og legge fram et forslag til svar.
+- Krysse av på Ole sin branch, som ved #86 og #95.
+
+### Resultat
+- **Commit `f19f9f0`** på `fix/prompter-brev-og-cv-forslag`: avkrysninger og merknad i `2026-12-08-3.md` og `2026-12-08-2.md`, rader i `docs/testplan.md` og KI-logginnlegget `2026-12-08-gjennomgang-135-par-b.md`.
+- **Brev:** 0 av 168 punkter er ikke ok.
+- **CV-forslag:** 1 av 26 er ikke ok. B nb, forslag 6, viser til feil del av CV-en.
+- **Kommentert** i #87, #96 og #135. Selve PR #135 er ikke gjennomgått.
+
+### Åpne punkter
+- Issue #125: #123 tilpasses når #111 er flettet.
+- Issue #136: `slett_analyse` må slette med `.only("pk")`. Henrik er bedt om å rette det i #120.
