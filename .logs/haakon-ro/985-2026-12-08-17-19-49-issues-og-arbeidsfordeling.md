@@ -88,4 +88,4 @@ Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haak
 
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
-- `slett_analyse` bruker ikke `.only("pk")`. Haakon retter det i 3.3.
+- Issue #136: `slett_analyse` må slette med `.only("pk")`. Haakon retter det i 3.3.
