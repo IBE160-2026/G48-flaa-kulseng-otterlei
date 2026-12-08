@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Open by saying you're applying for the part-time accounting assistant job (20 %) at Bjørk Regnskap AS, and mention that you're in the second year of a bachelor's in business administration and economics at Høgskolen i Fjordvik.",
+      "Link the requirement for accounting knowledge to your courses: you've taken accounting and tax, financial accounting and business economics as part of your degree.",
+      "Show your Excel skills with concrete examples from your CV: pivot tables, IF and VLOOKUP formulas (HVIS and FINN.RAD) and charts, plus the course Excel for economists. This matches the requirement for good knowledge of Excel.",
+      "Write about your role as treasurer in Økonomistudentenes forening, where you keep the association's accounts in Excel and present them at the annual meeting. This relates to the task of making simple overviews and reports for clients.",
+      "Mention that as treasurer you pay bills and keep track of membership fees, which connects to the tasks of handling vouchers and invoices.",
+      "Use your job at Nærbutikken Solsiden since 2023 to show that you're used to making numbers add up, for example through cash register reconciliation and counting cash at closing time. You can link this to the monthly bank reconciliation in the ad.",
+      "Mention that you already combine a 40 % part-time job with your studies, and that you train new part-time staff, which is relevant for a part-time position alongside studying.",
+      "If you want to address Tripletex, keep it honest: say you haven't used it yet but are motivated to learn it."
+    ]
+  }
+}

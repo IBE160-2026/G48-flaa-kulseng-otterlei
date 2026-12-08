@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Open by stating that you are applying for the summer position as a junior developer at Kystdata AS in Ålesund, and mention that you are a third-year student on the Bachelor in Informatics at Høgskolen i Fjordvik (ongoing).",
+      "Address the requirement for experience with Python by referring to your courses in Python programming and object-oriented programming, and to your bachelor project, where your group of three is building a weather forecast app in Python that retrieves data from an open API.",
+      "Link your own budget tool in Python from 2024, which reads bank statements from CSV files and creates charts with matplotlib, to the task of further developing internal tools written in Python and to working with compiling data.",
+      "Address the requirement for experience with Git by describing how you use Git and GitHub in your bachelor project, with your own branches and pull requests.",
+      "Connect your part-time job in customer service at Fjordlys Telekom AS to the task of taking part in customer visits, for example by mentioning that you answer phone and chat enquiries from private customers, around 40 per shift, and help customers troubleshoot routers and networks.",
+      "Mention that you train new colleagues in the customer system at Fjordlys Telekom AS as an example of experience that may be relevant when working together with the development team.",
+      "If you choose to mention SQL, you can write that you are motivated to learn it, as the advertisement asks for familiarity with SQL in connection with extracting data from customers' databases."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Open by stating that you are applying for the part-time Accounting Assistant position (20 %) at Bjørk Regnskap AS in Kristiansund, and that you are currently in the second year of a Bachelor in Business Administration and Economics at Høgskolen i Fjordvik.",
+      "Address the requirement for accounting knowledge, preferably from studies, by referring to the courses you have taken: accounting and tax, business economics, financial accounting, and Excel for economists.",
+      "Address the requirement for good knowledge of Excel by listing the specific functions in your CV: pivot tables, IF (HVIS), VLOOKUP (FINN.RAD) and charts, and link them to the task of preparing simple overviews and reports for clients.",
+      "Describe your role as treasurer of Økonomistudentenes forening since 2025, where you keep the association's accounts in Excel and present them at the annual meeting, as relevant to recording vouchers and preparing reports.",
+      "Mention that as treasurer you pay bills and keep track of membership fees, which relates to the tasks of recording invoices and keeping figures in order.",
+      "Explain that your part-time job at Nærbutikken Solsiden since 2023 includes cash register work, cash reconciliation and counting cash at closing, and connect this to the task of reconciling bank accounts each month.",
+      "Note that you also order goods, are responsible for the dairy counter and train new part-time staff at Nærbutikken Solsiden, to show that you have been given responsibility in an existing workplace.",
+      "If you choose to mention Tripletex, state only that you are motivated to learn the system, not that you have used it."
+    ]
+  }
+}

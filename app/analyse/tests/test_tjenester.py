@@ -1,10 +1,15 @@
-"""FR-1, FR-14, AD-8, AD-22: `siste_steg` i analyse/tjenester.py, og at en ny CV sletter analysen.
+"""AD-2, AD-8, AD-9, AD-10, AD-22: tjenestene i analyse (story 5.3).
 
-`siste_steg` gir 1 uten CV, 2 med CV, 3 med `Analyse` og 4 med `Brev`, bare
-for brukeren selv, og uten å lese de krypterte feltene. En ny opplasting med
-`dokumenter.tjenester.lagre_cv` sletter `Analyse`, `Brev` og `CVForbedring`
-(AD-8). Den testen står her, fordi `dokumenter` ikke importerer `analyse`
-(AD-2).
+- `siste_steg` gir 1 uten CV, 2 med CV, 3 med `Analyse` og 4 med `Brev`, og
+  `sti_til_siste_steg` gir stien fra `kjerne.fremdrift.STEG`.
+- `hent_brev` gir bare brevet til brukeren selv, eller `None`, og hopper over
+  avsnitt og punkter som er tomme etter `strip()` (beslutning 3A, issue #108),
+  uten å endre det som er lagret.
+- `avsnitt` og `punkter` ligger kryptert i databasen (AD-9).
+- Story 2.2: `siste_steg` leser ikke de krypterte feltene, og `CVForbedring`
+  alene gir ikke steg 4. En ny opplasting med `dokumenter.tjenester.lagre_cv`
+  sletter `Analyse`, `Brev` og `CVForbedring` (AD-8). Den testen står her,
+  fordi `dokumenter` ikke importerer `analyse` (AD-2).
 """
 
 from pathlib import Path
@@ -13,79 +18,191 @@ import pytest
 from django.conf import settings
 from django.db import connection
 
+from analyse import tjenester
 from analyse.models import Analyse, Brev, CVForbedring
-from analyse.tjenester import siste_steg
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
 from kjerne.feil import BrukerFeil
+from kjerne.kryptering import dekrypter
+from kjerne.valg import Sprak, Svarform, Tone
 from kontoer.models import Bruker
 
 pytestmark = pytest.mark.django_db
 
+
+def lag_bruker(epost: str = "emma@eksempel.no") -> Bruker:
+    return Bruker.objects.create_user(epost, password="hemmelig1")
+
+
+def lag_cv(bruker: Bruker) -> CV:
+    return CV.objects.create(bruker=bruker, filnavn="cv.txt", fil=b"CV", tekst="CV")
+
+
+def lag_analyse(bruker: Bruker) -> Analyse:
+    return Analyse.objects.create(cv=lag_cv(bruker))
+
+
+def lag_brev(bruker: Bruker, **felt) -> Brev:
+    return Brev.objects.create(analyse=lag_analyse(bruker), **felt)
+
+
+@pytest.mark.parametrize(
+    ("lag", "steg", "sti"),
+    [
+        (lambda bruker: None, 1, "/cv/"),
+        (lag_cv, 2, "/analyse/"),
+        (lag_analyse, 3, "/resultat/"),
+        (lag_brev, 4, "/resultat/brev/"),
+    ],
+)
+def test_siste_steg_leses_av_radene(lag, steg, sti):
+    bruker = lag_bruker()
+    lag(bruker)
+    assert tjenester.siste_steg(bruker) == steg
+    assert tjenester.sti_til_siste_steg(bruker) == sti
+
+
+def test_siste_steg_ser_bare_pa_brukerens_egne_rader():
+    lag_brev(lag_bruker("jonas@eksempel.no"))
+    assert tjenester.siste_steg(lag_bruker()) == 1
+
+
+def test_hent_brev_uten_brev_gir_none():
+    bruker = lag_bruker()
+    assert tjenester.hent_brev(bruker) is None
+    lag_analyse(bruker)
+    assert tjenester.hent_brev(bruker) is None
+
+
+def test_hent_brev_gir_bare_brukerens_eget_brev():
+    emma = lag_bruker()
+    jonas = lag_bruker("jonas@eksempel.no")
+    lag_brev(emma, avsnitt=["Emmas brev."])
+    lag_brev(jonas, avsnitt=["Jonas sitt brev."])
+    assert tjenester.hent_brev(emma).avsnitt == ["Emmas brev."]
+    assert tjenester.hent_brev(jonas).avsnitt == ["Jonas sitt brev."]
+
+
+def test_hent_brev_gir_feltene_og_spraket():
+    bruker = lag_bruker()
+    brev = Brev.objects.create(
+        analyse=Analyse.objects.create(cv=lag_cv(bruker), sprak=Sprak.ENGELSK),
+        svarform=Svarform.KUN_FORSLAG,
+        tone=Tone.UFORMELL,
+        punkter=["Nevn Python.", "Nevn Git."],
+    )
+    hentet = tjenester.hent_brev(bruker)
+    assert hentet.pk == brev.pk
+    assert hentet.svarform == Svarform.KUN_FORSLAG
+    assert hentet.tone == Tone.UFORMELL
+    assert hentet.punkter == ["Nevn Python.", "Nevn Git."]
+    assert hentet.avsnitt == []
+    assert hentet.analyse.sprak == Sprak.ENGELSK
+
+
+def test_hent_brev_hopper_over_tomme_avsnitt_og_punkter_uten_a_lagre():
+    bruker = lag_bruker()
+    brev = lag_brev(bruker, avsnitt=["Første.", "", "  \n ", "Andre."], punkter=["", " "])
+    hentet = tjenester.hent_brev(bruker)
+    assert hentet.avsnitt == ["Første.", "Andre."]
+    assert hentet.punkter == []
+    # Det som er lagret, er ikke endret.
+    brev.refresh_from_db()
+    assert brev.avsnitt == ["Første.", "", "  \n ", "Andre."]
+
+
+def test_standardverdiene():
+    bruker = lag_bruker()
+    brev = lag_brev(bruker)
+    brev.refresh_from_db()
+    assert brev.svarform == Svarform.FULLT_UTKAST
+    assert brev.tone == Tone.FORMELL
+    assert brev.avsnitt == []
+    assert brev.punkter == []
+    assert brev.analyse.sprak == Sprak.NORSK
+
+
+def test_avsnitt_og_punkter_er_kryptert_i_databasen():
+    lag_brev(lag_bruker(), avsnitt=["Hemmelig avsnitt."], punkter=["Hemmelig punkt."])
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT avsnitt, punkter FROM analyse_brev")
+        avsnitt, punkter = cursor.fetchone()
+    assert avsnitt.startswith("gAAAAA")
+    assert punkter.startswith("gAAAAA")
+    assert "Hemmelig" not in avsnitt + punkter
+    assert dekrypter(avsnitt).decode("utf-8") == '["Hemmelig avsnitt."]'
+    assert dekrypter(punkter).decode("utf-8") == '["Hemmelig punkt."]'
+
+
+def test_brevtekst_fullt_utkast_har_tom_linje_mellom_avsnittene():
+    brev = Brev(svarform=Svarform.FULLT_UTKAST, avsnitt=["Første.", "Andre."])
+    assert tjenester.brevtekst(brev) == "Første.\n\nAndre."
+
+
+def test_brevtekst_kun_forslag_har_tankestrek_foran_hvert_punkt():
+    brev = Brev(svarform=Svarform.KUN_FORSLAG, punkter=["Nevn Python.", "Nevn Git."])
+    assert tjenester.brevtekst(brev) == "– Nevn Python.\n– Nevn Git."
+
+
+def test_brevtekst_folger_svarform_og_ikke_feltet_med_innhold():
+    brev = Brev(svarform=Svarform.KUN_FORSLAG, avsnitt=["Avsnitt."], punkter=["Punkt."])
+    assert tjenester.brevtekst(brev) == "– Punkt."
+
+
+def test_brevtekst_tomme_linjer_inne_i_et_avsnitt_blir_ett_linjeskift():
+    # Eksporten i Epic 7 deler fullt utkast på tomme linjer, så et avsnitt må ikke ha dem.
+    brev = Brev(svarform=Svarform.FULLT_UTKAST, avsnitt=["Hei,\n\n  \nSlik.", "Hilsen\nEmma"])
+    assert tjenester.brevtekst(brev) == "Hei,\nSlik.\n\nHilsen\nEmma"
+
+
+def test_brevtekst_linjeskift_inne_i_et_punkt_blir_mellomrom():
+    # Eksporten i Epic 7 deler kun forslag på linjeskift, så et punkt må stå på én linje.
+    brev = Brev(svarform=Svarform.KUN_FORSLAG, punkter=["  Nevn\n  Python. ", "Git"])
+    assert tjenester.brevtekst(brev) == "– Nevn Python.\n– Git"
+
+
+def test_brevtekst_uten_innhold_gir_tom_tekst():
+    assert tjenester.brevtekst(Brev(svarform=Svarform.FULLT_UTKAST)) == ""
+    assert tjenester.brevtekst(Brev(svarform=Svarform.KUN_FORSLAG)) == ""
+
+
+# Story 2.2: siste_steg og en ny CV.
+
 B_TXT = (Path(settings.EKSEMPLER_DIR) / "B" / "cv.txt").read_bytes()
 
 
-@pytest.fixture
-def emma():
-    return Bruker.objects.create_user("emma@eksempel.no", "hemmelig1")
+def test_cv_forbedring_alene_gir_ikke_steg_4():
+    bruker = lag_bruker()
+    CVForbedring.objects.create(analyse=lag_analyse(bruker))
+    assert tjenester.siste_steg(bruker) == 3
 
 
-@pytest.fixture
-def jonas():
-    return Bruker.objects.create_user("jonas@eksempel.no", "hemmelig1")
-
-
-def lag_til(bruker, steg: int) -> None:
-    """Gir brukeren det som trengs for å nå `steg`."""
-    if steg >= 2:
-        cv = CV.objects.create(bruker=bruker, filnavn="cv.txt", fil=b"CV", tekst="CV")
-    if steg >= 3:
-        analyse = Analyse.objects.create(cv=cv)
-    if steg >= 4:
-        Brev.objects.create(analyse=analyse)
-
-
-@pytest.mark.parametrize("steg", [1, 2, 3, 4])
-def test_siste_steg(emma, steg):
-    lag_til(emma, steg)
-    assert siste_steg(emma) == steg
-
-
-def test_siste_steg_ser_bare_brukeren_selv(emma, jonas):
-    lag_til(jonas, 4)
-    assert siste_steg(emma) == 1
-    assert siste_steg(jonas) == 4
-
-
-def test_cv_forbedring_alene_gir_ikke_steg_4(emma):
-    lag_til(emma, 3)
-    CVForbedring.objects.create(analyse=Analyse.objects.get())
-    assert siste_steg(emma) == 3
-
-
-def test_siste_steg_leser_ikke_de_krypterte_feltene(emma, django_assert_max_num_queries):
+def test_siste_steg_leser_ikke_de_krypterte_feltene(django_assert_max_num_queries):
     # Uleselige verdier ville gitt Dekrypteringsfeil om feltene ble lest.
-    lag_til(emma, 4)
+    bruker = lag_bruker()
+    lag_brev(bruker)
     with connection.cursor() as cursor:
         cursor.execute("UPDATE dokumenter_cv SET filnavn = 'x', fil = 'x', tekst = 'x'")
     with django_assert_max_num_queries(3):
-        assert siste_steg(emma) == 4
+        assert tjenester.siste_steg(bruker) == 4
 
 
-def test_ny_opplasting_sletter_analysen_og_resten(emma):
-    lag_til(emma, 4)
-    CVForbedring.objects.create(analyse=Analyse.objects.get())
-    lagre_cv(emma, "cv.txt", B_TXT)
+def test_ny_opplasting_sletter_analysen_og_resten():
+    bruker = lag_bruker()
+    brev = lag_brev(bruker)
+    CVForbedring.objects.create(analyse=brev.analyse)
+    lagre_cv(bruker, "cv.txt", B_TXT)
     assert CV.objects.count() == 1
     assert not Analyse.objects.exists()
     assert not Brev.objects.exists()
     assert not CVForbedring.objects.exists()
-    assert siste_steg(emma) == 2
+    assert tjenester.siste_steg(bruker) == 2
 
 
-def test_mislykket_opplasting_beholder_analysen(emma):
-    lag_til(emma, 3)
+def test_mislykket_opplasting_beholder_analysen():
+    bruker = lag_bruker()
+    lag_analyse(bruker)
     with pytest.raises(BrukerFeil):
-        lagre_cv(emma, "cv.docx", b"PK\x03\x04")
+        lagre_cv(bruker, "cv.docx", b"PK\x03\x04")
     assert Analyse.objects.exists()
-    assert siste_steg(emma) == 3
+    assert tjenester.siste_steg(bruker) == 3

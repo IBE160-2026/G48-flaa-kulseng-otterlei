@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI'm applying for the part-time Accounting Assistant position (20 %) at Bjørk Regnskap AS in Kristiansund. I'm a second-year student on the Bachelor in Business Administration and Economics at Høgskolen i Fjordvik, and I'm looking for a job I can combine with my studies, just as your ad describes.",
+      "You ask for an understanding of accounting, ideally from studies. My courses so far include accounting and tax, business economics, financial accounting and Excel for economists. I also took the general studies track with economics subjects at Nordmøre videregående skole.",
+      "You also ask for good Excel skills. Since 2025 I've been treasurer of Økonomistudentenes forening. I keep the association's accounts in Excel and present them at the annual general meeting. I also pay the bills and keep track of membership fees. In Excel I work with pivot tables, IF, VLOOKUP and charts. I think this experience fits well with tasks like recording vouchers and invoices and putting together simple overviews and reports for your clients.",
+      "Since 2023 I've worked part-time (40 %) at Nærbutikken Solsiden. There I handle the till, do the cash reconciliation and count the cash at closing. I also order goods, am responsible for the dairy counter and train new part-time staff. Getting the cash to match at the end of the day is part of my routine, and that connects to the monthly bank reconciliations you mention. I haven't used Tripletex yet, but I'm motivated to learn it.",
+      "I'd be glad to tell you more in an interview. Thanks for reading my application.\nKind regards\nSofie Lunde"
+    ],
+    "punkter": []
+  }
+}

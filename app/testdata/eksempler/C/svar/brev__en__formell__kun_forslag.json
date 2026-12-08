@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Explain that you are a third-year student on the Bachelor in logistics at Høgskolen i Fjordvik (2024–2027, ongoing), and link this to the requirement of a bachelor's degree in logistics, economics or a related field.",
+      "Mention your courses in logistics management, procurement, operations analysis and business economics, and connect procurement to the programme's rotation in procurement and the task of taking part in supplier meetings and procurement projects.",
+      "Describe your bachelor's thesis on the placement of goods in the warehouse of a local wholesaler, and relate it to the task of analysing stock levels and suggesting improvements to warehouse flows.",
+      "Write about your part-time job as a warehouse worker at Nordlys Distribusjon AS since 2023, including picking and packing, and connect it to the warehousing rotation in the programme.",
+      "Refer to the skills listed in your CV in warehouse management and stock counting, and in Excel with pivot tables and charts, as relevant to analysing stock levels.",
+      "State that your English is fluent, as listed in your CV, which matches the requirement of fluent English, written and spoken.",
+      "If you choose to address SAP, you may say only that you are motivated to learn it, without suggesting that you have used it.",
+      "Mention your interest, as stated in your profile, in how goods travel from factory to customer and your wish to work with supply chains after your bachelor's degree, and connect this to Nordhavn Shipping Group moving goods for customers across Northern Europe."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Skriv at du er tredjeårsstudent på Bachelor i logistikk ved Høgskolen i Fjordvik (2024–2027, pågår), og at dette passer kravet om en bachelor i logistikk, økonomi eller lignende.",
+      "Fortell om jobben som lagermedarbeider på deltid hos Nordlys Distribusjon AS siden 2023, med plukk og pakk, og knytt den til rotasjonen i warehousing.",
+      "Nevn bacheloroppgaven om plassering av varer på lageret hos en lokal grossist, og koble den til oppgaven i annonsen om å analysere lagernivåer og foreslå forbedringer i lagerflyten.",
+      "Skriv at du har hatt emnet innkjøp, og at det passer til leverandørmøtene og innkjøpsprosjektene i programmet.",
+      "Vis til emnene logistikkstyring og operasjonsanalyse når du skriver om transportplanlegging sammen med planleggingsteamet.",
+      "Si at engelsken din er flytende, slik det står i CV-en, siden annonsen krever flytende engelsk muntlig og skriftlig.",
+      "Nevn at du kan lage pivottabeller og diagrammer i Excel, og at du har erfaring med lagerstyring og varetelling, som er nyttig når du skal analysere lagernivåer.",
+      "Skriv at du ikke har brukt SAP ennå, men at du er motivert for å lære det i løpet av programmet med en egen mentor."
+    ]
+  }
+}

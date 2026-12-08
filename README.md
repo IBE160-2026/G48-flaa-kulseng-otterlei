@@ -72,9 +72,11 @@ De lagrede svarene i testmodus lages av én kommando i KI-modus, kjørt fra `app
 ```sh
 python manage.py lag_lagrede_svar                          # alle operasjonene
 python manage.py lag_lagrede_svar --operasjon gap_analyse  # bare én operasjon
+python manage.py lag_lagrede_svar --operasjon brev         # bare brevene, med de lagrede gap-analysene
+python manage.py lag_lagrede_svar --operasjon cv_forbedring # bare CV-forslagene, med de lagrede gap-analysene
 ```
 
-Kommandoen spør Claude API for eksempelparene A, B og C og skriver svarene til `app/testdata/eksempler/<par>/svar/`. I samme kjøring skriver den en evalueringsrapport til [`docs/evaluering/`](docs/evaluering/), som måler svarene mot fasiten og viser tokenbruk og kostnad. Den nekter å kjøre i testmodus. Hvert kall koster penger: gap-analysen er 6 kall, rundt 0,10 USD. Sensor trenger ikke å kjøre den, fordi svarene er sjekket inn. Endres en prompt i `app/ki/prompter/`, feiler en test til kommandoen er kjørt på nytt.
+Kommandoen spør Claude API for eksempelparene A, B og C og skriver svarene til `app/testdata/eksempler/<par>/svar/`. I samme kjøring skriver den en evalueringsrapport til [`docs/evaluering/`](docs/evaluering/), som måler svarene mot fasiten og viser tokenbruk og kostnad. Den nekter å kjøre i testmodus. Hvert kall koster penger: gap-analysen er 6 kall, rundt 0,10 USD, brevene er 26 kall (24 lagrede brev og gap-analysen og brevet for par D, bare til rapporten), og CV-forslagene er 8 kall, rundt 0,20 USD (6 lagrede og gap-analysen og forslagene for par D). I hele kjøringen bruker CV-forslagene gap-analysen for D fra brevene, så de er 7 kall. Det som ikke kan måles i kode, som om et brev eller et CV-forslag påstår noe søkeren ikke kan, er merket 🔎 med avkrysninger i rapporten, og gruppa sjekker det for hånd. Sensor trenger ikke å kjøre den, fordi svarene er sjekket inn. Endres en prompt i `app/ki/prompter/`, feiler en test til kommandoen er kjørt på nytt.
 
 Kjør ikke `lag_env.py` på nytt for å «fikse» `.env`. Skriptet overskriver aldri en `.env` som finnes, fordi en ny krypteringsnøkkel gjør dokumentene i databasen uleselige. Vil du starte helt på nytt, sletter du både `app/.env` og `app/db.sqlite3` og kjører `lag_env.py` og `migrate` igjen. Mangler en av nøklene, stopper appen med en melding om å kjøre `python lag_env.py`.
 
@@ -117,15 +119,21 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil og utløpt økt og fremdriftslinjen (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11), registreringen og innloggingen (skjemaer.py), Logg inn og Logg ut, personvernsiden og Min konto
 │   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13), lagre_cv() (tjenester.py) og steg 1 på /cv/ med opplastingen
-│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8), siste_steg() (tjenester.py) og / som sender brukeren til steget sitt (AD-22)
+│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring (AD-8), tjenestene siste_steg(), sti_til_siste_steg(), hent_brev() (AD-22), steg4_kontekst() og slett_analyse(), steg 4 på /resultat/brev/ og bekreftelsen «Start ny søknad» på /ny-soknad/, og / som sender brukeren til steget sitt (story 2.2)
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app, for eksempel kontoer/personvern.html med personvernteksten (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
 │   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler
+│   ├── eksport/                   Nedlastingen av brevet fra steg 4 på /resultat/brev/eksport/: oppdelingen i avsnitt og punkter (tekst.py), Markdown (markdown.py), PDF med fpdf2 (pdf.py, AD-13), skjemaet og viewet (AD-2)
+│   │   └── fonter/                Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
+│   ├── ki/                        KI-grensesnittet: KIKlient og KI-feilene (port.py), svartypene (modeller.py) og hent_klient() (AD-3)
+│   │   └── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
+│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
+│   └── testdata/                  Eksempelpar A–D med fasit (PRD §10) og skriptet som lager CV-PDF-ene
 │   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
 │   ├── ki/                        KI-laget: KIKlient og KI-feilene (port.py), svartypene (modeller.py), hent_klient(), testmodus- og Claude-klienten, eksempelparene med fasit (eksempelpar.py) og evalueringen (evaluering.py) (AD-3 – AD-6)
 │   │   ├── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
 │   │   └── management/commands/   lag_lagrede_svar: lager de lagrede svarene og evalueringsrapporten (AD-6)
-│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
+│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py), finn_nokkelord og match (treff.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
 │   └── testdata/                  Eksempelpar A–D med fasit (PRD §10), de lagrede KI-svarene (svar/) og skriptet som lager CV-PDF-ene
 ├── docs/
 │   ├── arbeidsfordeling.md        Ansvarsområder og ukeplan fram til fristen
