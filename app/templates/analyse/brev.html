@@ -43,6 +43,10 @@
   ved ukjent format. «Last ned PDF» (story 7.3) står foran «Last ned
   Markdown» i samme kort, og knappen som trykkes, sender format=pdf eller
   format=markdown.
+
+  Start ny søknad (story 5.7, FR-16, UX-DR25): en sekundærknapp nederst,
+  etter eksportskjemaet og utenfor det, som går til bekreftelsen på
+  analyse:ny_soknad. Det er en lenke, så den redigerte teksten sendes ikke med.
 {% endcomment %}
 {% block tittel %}Søknad – Søknadshjelpen{% endblock %}
 {% block skript %}<script src="{% static 'js/kopier.js' %}" defer></script>{% endblock %}
@@ -84,4 +88,8 @@
     </div>
   </section>
 </form>
+
+<div class="knapperad">
+  <a class="knapp knapp--sekundaer" href="{% url 'analyse:ny_soknad' %}">Start ny søknad</a>
+</div>
 {% endblock %}

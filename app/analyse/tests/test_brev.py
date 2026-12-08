@@ -21,6 +21,10 @@ sender `format=markdown`. Selve eksporten testes i `eksport/tests/`.
 
 Story 7.3: «Last ned PDF» står foran «Last ned Markdown» i det samme kortet
 og sender `format=pdf`.
+
+Story 5.7: «Start ny søknad» står nederst, etter kortet «Last ned», som en
+lenke til `/ny-soknad/` utenfor alle skjemaer. Selve bekreftelsen og
+slettingen testes i `test_ny_soknad.py`.
 """
 
 import html as htmlmodul
@@ -480,3 +484,27 @@ def test_last_ned_pdf_star_foran_markdown_i_samme_skjema(client, emma, utkast):
         '<button type="submit" class="knapp knapp--sekundaer" name="format" value="pdf">Last ned PDF</button>',
         '<button type="submit" class="knapp knapp--sekundaer" name="format" value="markdown">Last ned Markdown</button>',
     ]
+
+
+# Story 5.7: Start ny søknad (FR-16, UX-DR25). Bekreftelsen og slettingen
+# testes i test_ny_soknad.py.
+
+def start_ny_lenke() -> str:
+    return f'<a class="knapp knapp--sekundaer" href="{reverse("analyse:ny_soknad")}">Start ny søknad</a>'
+
+
+def test_start_ny_soknad_star_nederst_etter_last_ned(client, emma, utkast):
+    html = main(hent(client, emma).content.decode())
+    lenke = start_ny_lenke()
+    assert reverse("analyse:ny_soknad") == "/ny-soknad/"
+    assert html.count(lenke) == 1
+    skjema = eksportskjemaet(html)
+    assert "Last ned</h3>" in skjema
+    assert html.index(skjema) + len(skjema) <= html.index(lenke)
+
+
+def test_start_ny_soknad_ligger_ikke_i_noe_skjema(client, emma, utkast):
+    html = main(hent(client, emma).content.decode())
+    for skjema in re.findall(r"<form\b.*?</form>", html, flags=re.S):
+        assert "Start ny søknad" not in skjema
+        assert "/ny-soknad/" not in skjema

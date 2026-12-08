@@ -1,4 +1,4 @@
-"""Tjenestene i analyse (FR-6, FR-7, FR-14, AD-2, AD-8, AD-10, AD-22).
+"""Tjenestene i analyse (FR-6, FR-7, FR-14, FR-16, AD-2, AD-8, AD-10, AD-22).
 
 Views i `analyse` kaller bare disse funksjonene (AD-2). Alt hentes med
 brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
@@ -23,6 +23,9 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   og eksporten i `eksport.views` bruker den, så siden bygges ett sted (story
   7.2). Uten `tekst` står teksten fra `brevtekst(brev)` i feltet. Ved feil
   i eksporten gir viewet teksten brukeren sendte og skjemaet med feilene.
+- `slett_analyse(bruker)`: sletter analysen til brukeren ved «Start ny søknad»
+  (story 5.7, FR-16). `CASCADE` tar `Brev` og `CVForbedring`, og `CV`
+  beholdes (AD-8). Uten analyse gjør den ingenting.
 """
 
 import re
@@ -53,6 +56,15 @@ def siste_steg(bruker) -> int:
 def sti_til_siste_steg(bruker) -> str:
     """Stien til steget `siste_steg` gir, for eksempel «/cv/»."""
     return STEG[siste_steg(bruker) - 1].sti
+
+
+def slett_analyse(bruker) -> None:
+    """Sletter analysen til brukeren med brevet og CV-forslagene, men ikke CV-en (AD-8).
+
+    `.only("pk")` gjør at feltene i analysen ikke leses før slettingen, så den
+    virker også når krypterte felt ikke kan dekrypteres (AD-9, issue #136).
+    """
+    Analyse.objects.filter(cv__bruker=bruker).only("pk").delete()
 
 
 def hent_brev(bruker) -> Brev | None:
