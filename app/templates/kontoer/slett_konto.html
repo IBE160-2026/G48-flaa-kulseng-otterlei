@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% comment %}
+  Slett konto (FR-17, UX-DR28, AD-10, AD-22). Egen bekreftelsesside, ikke
+  dialogvindu, laget med felles/bekreftelse.html, som er et vanlig skjema med
+  POST til samme adresse. GET sletter ingenting, og Avbryt går tilbake til
+  Min konto. Den røde knappen brukes bare her (beslutning 2A i spec-en for
+  story 1.4).
+{% endcomment %}
+{% block tittel %}Slett konto – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Slett konto</h1>
+{% url 'kontoer:min_konto' as min_konto_url %}
+{% include "felles/bekreftelse.html" with tekst="Er du sikker? Dette kan ikke angres. Kontoen din, CV-en og alt annet som er lagret, slettes." knapp="Slett konto" fare=True avbryt_url=min_konto_url %}
+{% endblock %}

@@ -7,7 +7,9 @@
     og feiloppsummeringen står øverst i <main> (UX-DR29).
   - aktivt_steg og siste_steg: gir fremdriftslinjen på stegsidene (UX-DR7),
     og data-steg på <main>, som static/js/skjema.js bruker for fokus til h1.
-  Variabel fra context processoren: testmodus (FR-9, AD-14).
+  Variabel fra context processoren: testmodus (FR-9, AD-14). Djangos
+  meldinger vises med felles/meldinger.html under feiloppsummeringen, og
+  topplinjen bruker user (FR-13).
 
   Blokker: tittel (hele <title>, uten «Feil: ») og innhold (med én h1).
 {% endcomment %}
@@ -34,6 +36,7 @@
   {% endif %}
   <main id="innhold" class="midtkolonne"{% if aktivt_steg %} data-steg="{{ aktivt_steg }}"{% endif %}>
     {% include "felles/feiloppsummering.html" %}
+    {% include "felles/meldinger.html" %}
     {% block innhold %}{% endblock %}
     <div id="statusmelding" class="skjult" aria-live="polite"></div>
   </main>

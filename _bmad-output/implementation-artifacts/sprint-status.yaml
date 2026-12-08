@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-07-2026 20:00
+last_updated: 12-08-2026 18:30
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -42,11 +42,11 @@ development_status:
   0-4-felles-kjerne-og-ki-grensesnitt: done
   epic-0-retrospective: optional
 
-  epic-1: backlog
-  1-1-registrere-konto: backlog
-  1-2-logge-inn-og-ut: backlog
-  1-3-min-konto-med-personverninformasjon: backlog
-  1-4-slette-konto: backlog
+  epic-1: in-progress
+  1-1-registrere-konto: done
+  1-2-logge-inn-og-ut: done
+  1-3-min-konto-med-personverninformasjon: done
+  1-4-slette-konto: review
   epic-1-retrospective: optional
 
   epic-2: in-progress
@@ -57,8 +57,8 @@ development_status:
   2-5-slette-dokumentene-mine: backlog
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-finne-og-matche-nøkkelord-i-kode: backlog
+  epic-3: in-progress
+  3-1-finne-og-matche-nøkkelord-i-kode: done
   3-2-lime-inn-annonsen-og-velge-språk-og-nøkkelord-steg-2: backlog
   3-3-kjøre-analyser-og-se-nøkkelordanalysen-steg-3: backlog
   epic-3-retrospective: optional
@@ -67,14 +67,14 @@ development_status:
   4-1-testmodus-klient-med-lagrede-svar: done
   4-2-gap-analyse-i-steg-3-med-lagrede-svar: backlog
   4-3-egen-cv-i-testmodus: backlog
-  4-4-claude-klient-og-prompt-for-gap-analysen: review
+  4-4-claude-klient-og-prompt-for-gap-analysen: done
   4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen: review
   4-6-ki-forklaring-av-nøkkelordanalysen: backlog
   epic-4-retrospective: optional
 
   epic-5: in-progress
-  5-1-brev-og-brevforslag-i-ki-laget: review
-  5-2-lagrede-brev-og-evaluering-av-brevene: review
+  5-1-brev-og-brevforslag-i-ki-laget: done
+  5-2-lagrede-brev-og-evaluering-av-brevene: done
   5-3-vise-søknaden-i-steg-4: backlog
   5-4-be-om-søknad-i-steg-3: backlog
   5-5-rette-brevet-i-steg-4: backlog
@@ -92,5 +92,5 @@ development_status:
   7-1-kopiere-teksten: backlog
   7-2-laste-ned-som-markdown: backlog
   7-3-laste-ned-som-pdf: backlog
-  7-4-brevoppsett-med-dato-og-avsender-i-pdf-en: backlog
+  7-4-brevoppsett-med-dato-og-avsender-i-pdf-en: backlog  # Kuttet 2026-12-02 (nødplanen, kutt 1), bygges ikke. Se docs/endringer/endringer-tidsplan-2026-12-02.md
   epic-7-retrospective: optional
