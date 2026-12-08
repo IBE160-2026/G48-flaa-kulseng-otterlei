@@ -184,7 +184,7 @@ def test_get_gir_405(client, emma, utkast):
     assert client.get(URL).status_code == 405
 
 
-@pytest.mark.parametrize("format_", ["pdf", "", None])
+@pytest.mark.parametrize("format_", ["docx", "", None])
 def test_ukjent_eller_manglende_format_gir_steg_4_med_feil(client, emma, utkast, format_):
     respons = send(client, emma, "Hei.", format_=format_)
     assert respons.status_code == 200
@@ -192,7 +192,7 @@ def test_ukjent_eller_manglende_format_gir_steg_4_med_feil(client, emma, utkast,
     html = respons.content.decode()
     oppsummering = feiloppsummering(html)
     assert f'<a href="#format">{meldinger.FORMAT_UKJENT}</a>' in oppsummering
-    assert "pdf" not in oppsummering
+    assert "docx" not in oppsummering
     assert 'id="format"' in html
     # Teksten er gyldig og står fortsatt i feltet, uten feil ved feltet.
     assert innhold(html) == "Hei."
