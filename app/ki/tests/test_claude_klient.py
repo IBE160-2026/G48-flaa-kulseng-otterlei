@@ -60,8 +60,12 @@ class FalskAnthropic:
         self.messages = FalskeMeldinger(svar=svar, feil=feil)
 
 
-def svar(parsed_output=GAP, stop_reason="end_turn"):
-    return SimpleNamespace(parsed_output=parsed_output, stop_reason=stop_reason)
+def svar(parsed_output=GAP, stop_reason="end_turn", inn=1200, ut=800):
+    return SimpleNamespace(
+        parsed_output=parsed_output,
+        stop_reason=stop_reason,
+        usage=SimpleNamespace(input_tokens=inn, output_tokens=ut),
+    )
 
 
 def statusfeil(klasse, status, melding="Noe gikk galt", error_code=None, feiltype="api_error"):
@@ -392,3 +396,27 @@ def test_nokkel_cv_og_annonse_havner_ikke_i_unntak_eller_logger(feil, caplog):
     tekster = [str(unntak), repr(unntak), caplog.text]
     for hemmelig in [NOKKEL, "Kari Testesen", "kari@example.com", "Sommerjobb som utvikler"]:
         assert not any(hemmelig in tekst for tekst in tekster)
+
+
+def test_tokenbruken_i_siste_kall_huskes():
+    klient, _ = kall_med(resultat=svar(inn=1500, ut=900))
+    assert klient.siste_bruk is None
+    klient.gap_analyse(CV, ANNONSE, "nb")
+    assert klient.siste_bruk == claude_klient.Tokenbruk(inn=1500, ut=900)
+
+
+def test_tokenbruken_settes_ogsa_nar_svaret_avvises():
+    klient, _ = kall_med(resultat=svar(stop_reason="refusal", inn=1500, ut=20))
+    with pytest.raises(KIUgyldigSvar):
+        klient.gap_analyse(CV, ANNONSE, "nb")
+    assert klient.siste_bruk == claude_klient.Tokenbruk(inn=1500, ut=20)
+
+
+def test_tokenbruken_nullstilles_nar_kallet_feiler():
+    falsk = FalskAnthropic(svar=svar())
+    klient = ClaudeKlient(klient=falsk)
+    klient.gap_analyse(CV, ANNONSE, "nb")
+    falsk.messages.feil = anthropic.APIConnectionError(request=FORESPORSEL)
+    with pytest.raises(KIUtilgjengelig):
+        klient.gap_analyse(CV, ANNONSE, "nb")
+    assert klient.siste_bruk is None

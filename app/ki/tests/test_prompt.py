@@ -1,5 +1,6 @@
 """NFR-3, AD-5: promptfilene leses, fylles ut og beskyttes mot datamerker i ki/prompt.py."""
 
+import hashlib
 from typing import get_args
 
 import pytest
@@ -87,6 +88,19 @@ def test_fyll_inn_sier_fra_om_manglende_verdier():
 
 def test_sprak_far_navnene_fra_readme():
     assert prompt.SPRAK_NAVN == {"nb": "norsk bokmål", "en": "engelsk"}
+
+
+def test_prompt_hash_er_sha256_av_promptfila():
+    tekst = (prompt.PROMPTMAPPE / "gap_analyse.md").read_text(encoding="utf-8")
+    assert prompt.prompt_hash("gap_analyse") == hashlib.sha256(tekst.encode("utf-8")).hexdigest()
+
+
+def test_prompt_hash_er_den_samme_med_windows_linjeskift(tmp_path, monkeypatch):
+    (tmp_path / "x.md").write_bytes(b"## System\nA\n## Melding\nB\n")
+    monkeypatch.setattr(prompt, "PROMPTMAPPE", tmp_path)
+    unix = prompt.prompt_hash("x")
+    (tmp_path / "x.md").write_bytes(b"## System\r\nA\r\n## Melding\r\nB\r\n")
+    assert prompt.prompt_hash("x") == unix
 
 
 def test_tone_og_svarform_far_navnene_fra_readme():
