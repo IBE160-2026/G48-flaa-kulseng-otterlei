@@ -107,3 +107,26 @@ Gå gjennom hvert punkt i `fakta_i_cv` i `testdata/eksempler/<par>/fasit.json`, 
 | Fakta i CV C | Kommandoen over med `C/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten, og venstre kolonne (ferdigheter, språk, interesser) står samlet, ikke blandet med høyre | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14. Venstre kolonne står samlet før høyre |
 
 Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon kontrollerte koblingene (sesjonsloggen `.logs/haakon-ro/990-2026-12-07-16-45-00-story-2-1.md`).
+
+## Story 4.4: Claude-klient og prompt for gap-analysen
+
+**Hva:** at `ClaudeKlient` gir riktig gap-analyse for eksempelpar A i KI-modus (FR-5, AD-17). Prøven koster penger på API-kontoen, omtrent 0,3–0,8 kr per kall (anslaget i AD-4).
+
+**Oppsett:** `app/.env` har en ekte `ANTHROPIC_API_KEY` og `TESTMODUS=false`. Steg 3 finnes ikke før story 4.2, så prøven kjøres fra kommandolinjen i `app/` med kommandoen under. CV-teksten leses fra `cv_kilde.txt`, fordi `les_cv` kommer i story 2.1. Par A har én kolonne, så teksten er den samme.
+
+```sh
+python manage.py shell -c "
+from pathlib import Path
+from ki.claude_klient import ClaudeKlient
+mappe = Path('testdata/eksempler/A')
+cv = (mappe / 'cv_kilde.txt').read_text(encoding='utf-8')
+annonse = (mappe / 'annonse.txt').read_text(encoding='utf-8')
+for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
+    print(krav.status, '|', krav.krav, '|', krav.begrunnelse)
+"
+```
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Gap-analyse for par A | Kjør kommandoen over | «SQL» og «Førerkort klasse B» har status `mangler`, og «Python» og «Git» har `matcher` med et sitat fra CV-en. Ingen feilmelding | 2026-12-07 | Ole | Bestått: «SQL» og «Førerkort klasse B» fikk `mangler`, og «Python» og «Git» fikk `matcher` med sitater fra CV-en |
+| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 4.2 |

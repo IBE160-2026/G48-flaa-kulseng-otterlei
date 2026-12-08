@@ -1,0 +1,150 @@
+"""KI-klienten i KI-modus: Claude API med strukturerte svar (FR-5, NFR-4, NFR-5, NFR-9, AD-4, AD-5, AD-10).
+
+`ClaudeKlient` bruker den offisielle `anthropic`-pakken. Svaret hentes med
+`messages.parse` og valideres mot returtypen i `ki/modeller.py`. Promptene
+leses fra `ki/prompter/` med `ki.prompt.bygg()`.
+
+Innstillingene følger AD-4:
+- modellen fra `settings.KI_MODELL`
+- `timeout=60` og `max_retries=0`, så ett kall aldri varer over 60 sekunder.
+  Brukeren prøver igjen selv.
+- `effort` og `max_tokens` er satt eksplisitt. `max_tokens=16000` er en
+  startverdi som justeres etter evalueringsrapporten (story 4.5).
+- `temperature`, `top_p` og `top_k` sendes ikke, fordi API-et avviser dem.
+- Ingen automatisk bytte til en annen modell når Claude avviser et svar.
+
+Svar og feil oversettes til `KIFeil` (AD-3, AD-4):
+
+| Fra API-et | Blir |
+|---|---|
+| `stop_reason` er `refusal` eller `max_tokens`, eller svaret validerer ikke | `KIUgyldigSvar` |
+| tidsavbrudd | `KITidsavbrudd` |
+| HTTP 401 | `KIUgyldigNokkel` |
+| forbruksgrensen i Claude Console | `KIForbruksgrense` |
+| alt annet | `KIUtilgjengelig` |
+
+Unntakene har faste tekster og kastes med `from None`. API-nøkkelen,
+CV-teksten og annonsen havner derfor aldri i unntakstekster, og klienten
+logger ingenting (AD-10).
+
+Bare CV-teksten, annonsen og språket sendes, aldri noe fra kontoen (NFR-4).
+"""
+
+import anthropic
+import pydantic
+from django.conf import settings
+
+from ki.modeller import (
+    Brev,
+    CVForbedringer,
+    Forklaring,
+    GapAnalyse,
+    Innstillinger,
+    SprakKode,
+)
+from ki.port import (
+    KIForbruksgrense,
+    KITidsavbrudd,
+    KIUgyldigNokkel,
+    KIUgyldigSvar,
+    KIUtilgjengelig,
+)
+from ki.prompt import SPRAK_NAVN, Prompt, bygg
+from nokkelord.modeller import Nokkelordresultat
+
+TIDSAVBRUDD_SEKUNDER = 60
+EFFORT = "low"
+MAKS_TOKENS = 16000
+
+# Forbruksgrensen gjenkjennes på feilkoden, eller på starten av feilmeldingen (AD-4).
+FORBRUKSGRENSE_KODE = "enforced_spend_limit_reached"
+FORBRUKSGRENSE_MELDING = "You have reached your specified"
+
+UGYLDIGE_STOPP = {"refusal", "max_tokens"}
+
+
+def lag_anthropic_klient() -> anthropic.Anthropic:
+    """Klienten mot Claude API, med innstillingene i AD-4."""
+    return anthropic.Anthropic(
+        api_key=settings.ANTHROPIC_API_KEY,
+        timeout=TIDSAVBRUDD_SEKUNDER,
+        max_retries=0,
+    )
+
+
+def _feilmelding(feil: anthropic.APIStatusError) -> str:
+    """`error.message` fra svaret, eller tom tekst."""
+    body = feil.body
+    if isinstance(body, dict) and isinstance(body.get("error"), dict):
+        melding = body["error"].get("message")
+        if isinstance(melding, str):
+            return melding
+    return ""
+
+
+def er_forbruksgrense(feil: anthropic.APIStatusError) -> bool:
+    """Sann når feilen er forbruksgrensen i Claude Console (AD-4, NFR-9)."""
+    return feil.error_code == FORBRUKSGRENSE_KODE or _feilmelding(feil).startswith(
+        FORBRUKSGRENSE_MELDING
+    )
+
+
+class ClaudeKlient:
+    """`KIKlient` som spør Claude API (AD-3, AD-4)."""
+
+    def __init__(self, klient: anthropic.Anthropic | None = None) -> None:
+        # Testene sender inn en falsk klient, så ingen test bruker nettverket (AD-17).
+        self._klient = klient if klient is not None else lag_anthropic_klient()
+
+    def gap_analyse(self, cv_tekst: str, annonse: str, sprak: SprakKode) -> GapAnalyse:
+        prompt = bygg("gap_analyse", cv_tekst=cv_tekst, annonse=annonse, sprak=SPRAK_NAVN[sprak])
+        return self._spor(prompt, GapAnalyse)
+
+    def brev(
+        self, cv_tekst: str, annonse: str, innstillinger: Innstillinger, mangler: list[str]
+    ) -> Brev:
+        raise NotImplementedError("Brevet mot Claude API kommer i story 5.1.")
+
+    def cv_forbedring(
+        self, cv_tekst: str, annonse: str, sprak: SprakKode, mangler: list[str]
+    ) -> CVForbedringer:
+        raise NotImplementedError("CV-forbedringen mot Claude API kommer i story 6.1.")
+
+    def nokkelord_forklaring(
+        self, cv_tekst: str, annonse: str, sprak: SprakKode, resultat: Nokkelordresultat
+    ) -> Forklaring:
+        raise NotImplementedError("Forklaringen mot Claude API kommer i story 4.6.")
+
+    def _spor[T: pydantic.BaseModel](self, prompt: Prompt, returtype: type[T]) -> T:
+        """Sender ett kall og gir svaret som returtypen, eller kaster en `KIFeil`."""
+        try:
+            svar = self._klient.messages.parse(
+                model=settings.KI_MODELL,
+                max_tokens=MAKS_TOKENS,
+                system=prompt.system,
+                messages=[{"role": "user", "content": prompt.melding}],
+                output_format=returtype,
+                output_config={"effort": EFFORT},
+            )
+        # APITimeoutError er en underklasse av APIConnectionError, og
+        # AuthenticationError av APIStatusError, så rekkefølgen betyr noe.
+        except anthropic.APITimeoutError:
+            raise KITidsavbrudd("Claude API svarte ikke innen 60 sekunder.") from None
+        except anthropic.AuthenticationError:
+            raise KIUgyldigNokkel("Claude API avviste API-nøkkelen (HTTP 401).") from None
+        except anthropic.APIStatusError as feil:
+            if er_forbruksgrense(feil):
+                raise KIForbruksgrense("Forbruksgrensen i Claude Console er nådd.") from None
+            raise KIUtilgjengelig(f"Claude API svarte med HTTP {feil.status_code}.") from None
+        except anthropic.APIError:
+            raise KIUtilgjengelig("Fikk ikke kontakt med Claude API.") from None
+        except pydantic.ValidationError:
+            # parse() validerer svaret mens det leses, så et avkortet svar kan
+            # feile her før stop_reason kan sjekkes.
+            raise KIUgyldigSvar("Svaret fra Claude passet ikke med formatet.") from None
+
+        if svar.stop_reason in UGYLDIGE_STOPP:
+            raise KIUgyldigSvar(f"Claude stoppet med stop_reason={svar.stop_reason}.")
+        if not isinstance(svar.parsed_output, returtype):
+            raise KIUgyldigSvar("Svaret fra Claude manglet strukturert innhold.")
+        return svar.parsed_output
