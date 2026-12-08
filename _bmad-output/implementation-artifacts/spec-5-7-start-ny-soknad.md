@@ -2,7 +2,8 @@
 title: 'Story 5.7: Start ny søknad'
 type: 'feature'
 created: '2026-12-08'
-status: 'draft'
+status: 'in-progress'
+baseline_commit: '2b32f4971f219d3b490a9fb9886e74b164d3b2e2'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -16,6 +17,8 @@ context:
 **Problem:** Brukeren kan ikke søke på en ny stilling. Analysen og brevet fra forrige søknad blir liggende, og steg 4 er det siste steget (FR-16, UX-DR25).
 
 **Approach:** Nederst i steg 4, utenfor eksportskjemaet, kommer lenken «Start ny søknad» (sekundærknapp) til `/ny-soknad/` (`analyse:ny_soknad`). `GET` viser bekreftelsen med `templates/felles/bekreftelse.html`. `POST` kaller den nye `analyse.tjenester.slett_analyse(bruker)`, som sletter `Analyse`. `CASCADE` tar `Brev` og `CVForbedring`, og `CV` beholdes (AD-8). Deretter sendes brukeren til `/cv/` (steg 1).
+
+**Beslutning (Henrik 2026-12-08):** Planen er godkjent uten endringer (omtrent 1 800 tokens): hovedknapp og ikke rød knapp, ingen melding etter slettingen, og 404 på `/cv/` til story 2.2 er flettet.
 
 ## Boundaries & Constraints
 
