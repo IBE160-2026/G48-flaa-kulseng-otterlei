@@ -1,4 +1,4 @@
-"""Tjenestene for CV-en (FR-1, FR-2, FR-14, FR-15, AD-2, AD-8, AD-9, AD-20).
+"""Tjenestene for CV-en (FR-1, FR-2, FR-14, FR-15, FR-16, AD-2, AD-8, AD-9, AD-20).
 
 Bare `dokumenter` skriver til og sletter `CV`, og bare gjennom denne modulen
 (AD-2, AD-8).
@@ -23,6 +23,12 @@ Bare `dokumenter` skriver til og sletter `CV`, og bare gjennom denne modulen
   «Dette erstatter analysen og utkastet du har nå.» i steg 1 (UX-DR11).
 - `hent_cv(bruker)`: CV-en til brukeren, eller `None`. Views henter alltid
   med `request.user` (AD-10).
+- `slett_cv(bruker)`: eneste sted som sletter dokumentene til brukeren
+  (story 2.5, FR-16). CV-raden slettes med `.only("pk")`, og `CASCADE`
+  tar `Analyse`, `Brev` og `CVForbedring` (AD-8). De krypterte feltene
+  leses aldri, så slettingen virker også når dataene ikke kan dekrypteres
+  (AD-9). Uten CV skjer ingenting, så en ny sletting gir ingen feil.
+  Kontoen beholdes.
 
 `dokumenter` ser analysen bare gjennom den omvendte relasjonen `cv.analyse`
 (`CV.analyse.related.related_model`) og leser aldri de krypterte feltene i
@@ -97,3 +103,8 @@ def lagre_cv_tekst(bruker, tekst: str) -> CV:
 def hent_cv(bruker) -> CV | None:
     """CV-en til brukeren, eller `None` når brukeren ikke har lastet opp noen."""
     return CV.objects.filter(bruker=bruker).first()
+
+
+def slett_cv(bruker) -> None:
+    """Sletter CV-en og alt som bygger på den. Kontoen beholdes (FR-16, AD-8, AD-9)."""
+    CV.objects.filter(bruker=bruker).only("pk").delete()

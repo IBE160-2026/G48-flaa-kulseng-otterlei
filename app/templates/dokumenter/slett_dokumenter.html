@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% comment %}
+  Slett mine dokumenter (FR-16, UX-DR28, AD-2, AD-9, AD-10, story 2.5).
+  Egen bekreftelsesside, ikke dialogvindu, laget med felles/bekreftelse.html
+  på samme måte som «Slett konto» (story 1.4). Skjemaet sender POST til samme
+  adresse. GET sletter ingenting, og «Avbryt» går tilbake til Min konto.
+  Teksten kommer fra kjerne/meldinger.py (DOKUMENTER_SLETT_BEKREFTELSE). Den
+  røde knappen heter det samme som lenken i Min konto (beslutning 3 i
+  spec-en for 2.5). Siden leser ikke CV-en, så den virker også når
+  dokumentene ikke kan dekrypteres.
+{% endcomment %}
+{% block tittel %}Slett mine dokumenter – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Slett mine dokumenter</h1>
+{% url 'kontoer:min_konto' as min_konto_url %}
+{% include "felles/bekreftelse.html" with tekst=tekst knapp="Slett mine dokumenter" fare=True avbryt_url=min_konto_url %}
+{% endblock %}

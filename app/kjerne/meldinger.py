@@ -96,3 +96,11 @@ FORMAT_UKJENT = "Velg et format å laste ned."
 # FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
 # økten (AD-20).
 KONTO_SLETTET = "Kontoen din er slettet."
+
+# Slette dokumentene (FR-16, UX-DR28, UX-DR34, beslutninger i spec-en for
+# story 2.5). Bekreftelsen står på `/min-konto/slett-dokumenter/`, og
+# DOKUMENTER_SLETTET vises over opplastingen i steg 1 etterpå.
+DOKUMENTER_SLETT_BEKREFTELSE = (
+    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+)
+DOKUMENTER_SLETTET = "Dokumentene dine er slettet."
