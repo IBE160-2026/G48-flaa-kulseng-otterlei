@@ -98,7 +98,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i `DESIGN.md` unde
 | **Utkastet er klart** | Steg 4, øverst | Et ✓-merke med «Utkastet er klart» og «Les gjennom og tilpass det før du sender. Lykke til!». Ved kun forslag står det «Forslagene er klare» og «Bruk dem når du skriver brevet ditt. Lykke til!». Merket skaleres inn én gang når et nytt utkast er laget, og står stille ellers. |
 | **Brev** | Steg 4 | Et redigerbart tekstfelt (`<textarea>`) med `lang` satt etter språket. Fullt utkast vises som avsnitt, kun forslag som en punktliste med «– ». Emma kan rette teksten. Endringene følger med kopiering og nedlasting, men **lagres ikke**. Over feltet står: «Endringene dine lagres ikke. Kopier eller last ned når du er ferdig.» |
 | **Kopier** | Steg 4 | «Kopier teksten» kopierer innholdet i tekstfeltet, med endringene. «Kopiert!» meldes i et `aria-live`-område som finnes på siden fra før, og vises i 3 sekunder (FR-22). Knappen legges inn av JavaScript. Uten JavaScript kan teksten markeres og kopieres som vanlig. |
-| **Last ned** | Steg 4 | Ved fullt utkast er det et lite skjema med Navn (påkrevd, `autocomplete="name"`), E-post (valgfri, `autocomplete="email"`) og Telefon (valgfri, `autocomplete="tel"`), teksten «Brukes bare i PDF-en og lagres ikke», og knappene «Last ned PDF» og «Last ned Markdown» (FR-23). Den redigerte teksten sendes med i samme `POST`. Ved kun forslag står bare knappene, og forslagene eksporteres som en punktliste. |
+| **Last ned** | Steg 4 | ~~Ved fullt utkast er det et lite skjema med Navn (påkrevd, `autocomplete="name"`), E-post (valgfri, `autocomplete="email"`) og Telefon (valgfri, `autocomplete="tel"`), teksten «Brukes bare i PDF-en og lagres ikke», og knappene «Last ned PDF» og «Last ned Markdown» (FR-23).~~ Knappene «Last ned PDF» og «Last ned Markdown» (FR-23). Den redigerte teksten sendes med i samme `POST`. ~~Ved kun forslag står bare knappene, og forslagene~~ Ved kun forslag eksporteres forslagene som en punktliste. **Kuttet 2026-12-02:** Brevoppsettet med avsender er kuttet (nødplanen, kutt 1), så skjemaet med Navn, E-post og Telefon faller bort, og fullt utkast har også bare knappene. Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md). |
 | **Lag nytt brev** | Steg 4, under nedlasting | Et sammenleggbart `<details>` med «Vil du ha et annet utkast?». Det inneholder Tone, Svarform og [Lag nytt brev]. Det nye brevet erstatter det gamle, og endringer i tekstfeltet går tapt. Det står rett over knappen. |
 | **Start ny søknad** | Steg 4, nederst | Går til en bekreftelse: «Analysen og utkastet slettes. CV-en beholdes.» med [Start ny søknad] og [Avbryt]. Deretter kommer steg 1 med «Vil du bruke cv.pdf?». |
 | **Slett-bekreftelse** | Min konto | «Slett mine dokumenter» og «Slett konto» går til en egen bekreftelsesside, «Er du sikker? Dette kan ikke angres», med en rød knapp og [Avbryt] (FR-16, FR-17). Bekreftelsen er en egen side i stedet for et dialogvindu, så den virker uten JavaScript. |
@@ -174,7 +174,7 @@ Testmodus er laget for sensor (UJ-3) og for de automatiske testene.
 
 - **Registrering:** en avkrysning, «Jeg har lest hvordan appen behandler CV-en min», med lenke til en kort forklaring. Kontoen kan ikke lages uten avkrysningen.
 - **Steg 2:** en påminnelse rett over «Analyser» (se Component Patterns).
-- **Steg 4:** «Brukes bare i PDF-en og lagres ikke» ved avsenderfeltene, og «Endringene dine lagres ikke» ved brevet.
+- **Steg 4:** ~~«Brukes bare i PDF-en og lagres ikke» ved avsenderfeltene, og~~ «Endringene dine lagres ikke» ved brevet. Avsenderfeltene er kuttet 2026-12-02.
 - **Min konto** forklarer med enkle ord:
   - hva som lagres: siste CV, CV-tekst, annonse og resultat, kryptert
   - hvor lenge det lagres: til du sletter det
@@ -214,7 +214,7 @@ _Jonas studerer logistikk og søker et graduate-program med engelsk annonse. Han
 1. Sensor starter appen etter README-en, uten nøkkel. Banneret sier at appen kjører i testmodus.
 2. Sensor registrerer en bruker. I **steg 1** trykker sensor på **C**, ser at teksten fra to-kolonne-CV-en er lest riktig, og trykker **Neste**.
 3. **Steg 2:** Annonsen er fylt inn. Påminnelsen sier at ingenting sendes i testmodus. Sensor trykker **Analyser**.
-4. Sensor går gjennom steg 3 og 4 med lagrede svar, og laster ned PDF-en med en avsender.
+4. Sensor går gjennom steg 3 og 4 med lagrede svar, og laster ned PDF-en~~ med en avsender~~ (avsenderen er kuttet 2026-12-02).
 5. **Klimaks:** Sensor er kommet til «Utkastet er klart» uten nøkkel, uten kostnad og uten feil (SM-10).
 6. Sensor starter en ny søknad og laster opp en egen CV, som erstatter eksempelet. Teksten vises og nøkkelordene telles. I steg 3 forklarer appen at KI-svar bare finnes for eksempelparene, og hvordan en API-nøkkel legges inn. Hovedknappen er nå «Prøv eksempel A» (FR-11).
 
@@ -230,7 +230,7 @@ _Jonas studerer logistikk og søker et graduate-program med engelsk annonse. Han
 
 Gruppas svar på faglærers punkt 4.2 er nødplanen i PRD-en (§8.1). Er ikke kjerneflyten P1–P5 ferdig og testet 2. desember, kuttes i denne rekkefølgen:
 
-1. brevoppsettet i PDF
+1. brevoppsettet i PDF (**kuttet 2026-12-02**, se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md))
 2. CV-forbedringsforslag (P6)
 3. KI-forklaringen i ATS-analysen
 

@@ -68,8 +68,8 @@ Hver person eier et område av appen, med både planlegging, kode og tester. Å 
 
 | Epic | Eier |
 |---|---|
-| 0 Appen kan startes og testes | Henrik og Haakon |
-| 1 Konto og innlogging | Haakon |
+| 0 Appen kan startes og testes | Henrik (0.1–0.3) og Haakon (0.4) |
+| 1 Konto og innlogging | ~~Henrik (byttet fra Haakon 2026-12-02, issue #59)~~ Haakon. Henrik og Haakon ble muntlig enige om at Haakon likevel bygger Epic 1. Haakon bygde story 1.1–1.4 7. desember (PR #100–#104). |
 | 2 CV-en (steg 1) | Haakon |
 | 3 Annonse og nøkkelordanalyse (steg 2 og 3) | Haakon |
 | 4 Gap-analyse med KI | Ole |
@@ -78,6 +78,21 @@ Hver person eier et område av appen, med både planlegging, kode og tester. Å 
 | 7 Ta med søknaden ut (P8) | Henrik |
 
 ## 3. Ukeplan
+
+### Ny plan fra 2. desember
+
+**Endret 2026-12-02** (issue #59, [endringer-tidsplan-2026-12-02.md](endringer/endringer-tidsplan-2026-12-02.md)): Sjekkpunktet 2. desember holdt ikke. Da var 1 av 36 stories bygget. Kutt 1 i nødplanen (brevoppsettet i PDF-en, story 7.4) er tatt, og Henrik tar Epic 1 fra Haakon. Henrik foreslo planen, Haakon godtok den, og Ole bekreftet den i pull request #66.
+
+**Endret 2026-12-07:** Sjekkpunktet er flyttet fra 8. til 10. desember (Ole foreslo 10. desember i issue #59, og Haakon hadde sagt seg enig i en ny dato). Det faller dermed sammen med fristen for nye funksjoner. Henrik og Haakon ble muntlig enige om at Haakon likevel bygger Epic 1. Haakon bygde story 1.1–1.4 7. desember (PR #100–#104).
+
+| Dager | Mål | Ferdig når |
+|---|---|---|
+| **2.–4. des** | Epic 0 ferdig: 0.1 (PR #57), 0.2 og 0.3 (Henrik), 0.4 (Haakon) | Hele Epic 0 er flettet inn i `main` (AD-21) |
+| **4.–8. des** | Epic 1–5 bygges samtidig: ~~Henrik Epic 1 og 5.3–5.8, Haakon Epic 2–3~~ Haakon Epic 1–3, Henrik 5.3–5.8, Ole Epic 4 og 5.1–5.2. Pull requests ses over samme dag | **Sjekkpunkt ~~8. des~~ 10. des:** SM-1 går i testmodus. Ellers kuttes (2) P6 og (3) KI-forklaringen |
+| **8.–9. des** | P6–P8 så langt tiden rekker, og evalueringskjøring i KI-modus | Alt som er med, er flettet |
+| **10.–15. des** | Ingen nye funksjoner fra 10. desember. Feilretting, prøvekjøring etter README på en ren maskin, oppdatering av planene og refleksjonsrapport | Repoet er klart til innlevering |
+
+### Opprinnelig ukeplan (12. november)
 
 | Uke | Mål | Ferdig når |
 |---|---|---|
