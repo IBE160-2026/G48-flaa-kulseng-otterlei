@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-08",
     "mangler": [
@@ -13,11 +13,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Dear Hiring Manager,\nI am writing to apply for the summer position as a junior developer at Kystdata AS in Ålesund. I am a third-year student in a Bachelor's programme in Informatics at Høgskolen i Fjordvik, and I am interested in the opportunity to work with your development team for eight weeks in the summer of 2027 on software for the fishing and aquaculture industry along the coast.",
-      "The advertisement asks for experience with Python, and Python is the language I have used most in both my studies and my projects. My courses include programming in Python, object-oriented programming, web development and systems development. In 2024, I built a budgeting tool in Python as a personal project. It reads bank statements from CSV files and creates charts with matplotlib. This work with reading and presenting data is related to your task of further developing internal tools written in Python.",
-      "You also require experience with Git. In my ongoing bachelor project, I am part of a team of three developing a weather forecast app in Python. The app retrieves weather data from an open API and displays the forecast in the terminal, and we use Git and GitHub with separate branches and pull requests. This has given me experience of collaborating on code in a team, which is relevant to working alongside your development team. I understand that the position also involves retrieving and compiling data from customer databases using SQL, which I am motivated to learn during the summer.",
-      "Since 2024, I have worked part-time as a customer service representative at Fjordlys Telekom AS. I answer phone calls and chats from private customers, around 40 enquiries per shift, help customers troubleshoot routers and networks, and train new colleagues in the customer system. I believe this experience of explaining technical issues to customers is relevant to taking part in customer visits at facilities along the coast. I also worked as a sales assistant at Romsdal Sport og Fritid in the summer of 2023, where my tasks included customer guidance.",
-      "I would welcome the opportunity to discuss how my experience with Python and Git could contribute to your team. Thank you for considering my application.\nKind regards\nEmma Haugen"
+      "Dear Hiring Manager,\nI am writing to apply for the summer position as a junior developer at Kystdata AS in Ålesund. Kystdata AS develops software for the fishing and aquaculture industry along the coast, and you are looking for two students or recent graduates to work with your development team for eight weeks in summer 2027. I am a third-year student in the Bachelor's programme in informatics at Høgskolen i Fjordvik, and I would like to contribute to this work.",
+      "The advertisement asks for experience with Python, and the main task is to further develop internal tools written in Python. Python has been part of my studies, where my relevant courses include programming in Python, object-oriented programming, web development and systems development. I have also used Python in two projects. In 2024, I built a budgeting tool on my own that reads bank statements from CSV files and creates charts with matplotlib. In my ongoing bachelor's project, I am part of a team of three developing a weather forecast application in Python that retrieves weather data from an open API and displays the forecast in the terminal.",
+      "You also require experience with Git. In the bachelor's project, we use Git and GitHub with separate branches and pull requests, which has given me experience working on shared code in a team. Git and GitHub are also listed among the tools I use, together with Visual Studio Code. The position involves retrieving and compiling data from customer databases, and SQL is one of your requirements. SQL is not yet part of my experience, but I am motivated to learn it.",
+      "The position also includes customer visits to facilities along the coast. Since 2024, I have worked part-time as a customer service representative at Fjordlys Telekom AS, where I answer phone calls and chats from private customers, around 40 enquiries per shift. I help customers troubleshoot routers and networks, and I train new colleagues in the customer system. Before that, I worked as a sales assistant at Romsdal Sport og Fritid in the summer of 2023, where I handled the till, received goods and advised customers.",
+      "Thank you for considering my application. I would welcome the opportunity to discuss how my experience with Python, Git and customer service could be of use to Kystdata AS this summer.\nKind regards\nEmma Haugen"
     ],
     "punkter": []
   }

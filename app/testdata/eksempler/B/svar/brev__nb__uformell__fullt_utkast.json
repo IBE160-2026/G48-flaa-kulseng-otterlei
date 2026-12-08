@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv.txt",
     "laget": "2026-12-08",
     "mangler": [
@@ -11,11 +11,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Hei,\nJeg vil gjerne søke på stillingen som regnskapsassistent i 20 % deltid hos Bjørk Regnskap AS i Kristiansund. Jeg studerer økonomi og administrasjon ved Høgskolen i Fjordvik og går nå andre året. Jeg bor i Kristiansund, og en deltidsjobb ved siden av studiene passer meg godt.",
-      "Dere ser etter regnskapsforståelse, gjerne fra studier. På bacheloren har jeg tatt emnene regnskap og skatt, bedriftsøkonomi og finansregnskap. Fra videregående har jeg også studiespesialisering med økonomifag. Det gir meg et grunnlag for oppgaver som å føre bilag og fakturaer for kundene deres.",
-      "Dere krever også god kjennskap til Excel. Jeg har tatt emnet Excel for økonomer, og jeg bruker pivottabeller, HVIS, FINN.RAD og diagrammer. Som kasserer i Økonomistudentenes forening fører jeg regnskapet i Excel og legger det fram på årsmøtet. Jeg betaler regninger og holder oversikt over medlemskontingenten. Det ligner på det dere skriver om å lage enkle oversikter og rapporter til kundene.",
-      "Siden 2023 har jeg jobbet 40 % som butikkmedarbeider på Nærbutikken Solsiden. Der har jeg kasseoppgjør og teller kontanter ved stenging. Jeg bestiller varer, har ansvar for meieridisken og lærer opp nye deltidsansatte. Kasseoppgjørene handler om å få tallene til å stemme, og det er også poenget når dere avstemmer bankkontoer hver måned. Tripletex har jeg ikke brukt, men jeg er motivert for å lære det.",
-      "Det hadde vært fint å jobbe i et lite regnskapskontor som fører regnskap for små bedrifter og lag på Nordmøre. Jeg tar gjerne en prat om hvordan jeg kan bidra hos dere.\nMed vennlig hilsen\nSofie Lunde"
+      "Hei,\nJeg søker på stillingen som regnskapsassistent i 20 % deltid hos Bjørk Regnskap AS i Kristiansund. Jeg bor i Kristiansund og går andre år på bachelor i økonomi og administrasjon ved Høgskolen i Fjordvik. En deltidsjobb ved siden av studiene, der jeg fører regnskap for små bedrifter og lag, passer godt med det jeg studerer.",
+      "Dere ser etter regnskapsforståelse, gjerne fra studier. Jeg har tatt emnene regnskap og skatt, finansregnskap og bedriftsøkonomi. Siden 2025 har jeg også vært kasserer i Økonomistudentenes forening. Der fører jeg regnskapet i Excel og legger det fram på årsmøtet. Jeg betaler regninger og holder oversikt over medlemskontingenten. Det ligner på det dere gjør for lagene dere fører regnskap for.",
+      "Dere krever god kjennskap til Excel. Jeg har tatt emnet Excel for økonomer og bruker pivottabeller, HVIS, FINN.RAD og diagrammer. Det kan jeg bruke når jeg lager enkle oversikter og rapporter til kundene deres. Fra jobben som butikkmedarbeider på Nærbutikken Solsiden, der jeg har jobbet deltid siden 2023, er jeg vant til kasseoppgjør og telling av kontanter ved stenging. Da må tallene stemme, og det er nyttig når bankkontoer skal avstemmes hver måned.",
+      "Tripletex har jeg ikke brukt, men jeg er motivert for å lære det. I butikken bestiller jeg varer, har ansvar for meieridisken og lærer opp nye deltidsansatte, så jeg er vant til å ta ansvar og sette meg inn i nye rutiner.",
+      "Jeg vil gjerne fortelle mer om meg selv i et intervju.\nMed vennlig hilsen\nSofie Lunde"
     ],
     "punkter": []
   }

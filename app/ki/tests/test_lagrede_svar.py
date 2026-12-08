@@ -175,7 +175,27 @@ def test_formuleringer_i_finner_hele_ord_uansett_store_og_sma_bokstaver():
     assert formuleringer_i("Annonsen nevner å lage oversikter.", CVFUNN) == []
 
 
-@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
+# Kjente avvik etter andre og siste runde (rapport 2026-12-08-3.md). Gruppa satte en grense på
+# to runder med innstramming, så disse godtas og fanges i sjekken for hånd (issue #89 og #94).
+# strict=True: forsvinner avviket ved en senere kjøring, feiler testen, og merket må fjernes.
+KJENTE_AVVIK = {
+    ("A", "en", "uformell", "fullt_utkast"): "«worked with most» (issue #89), kjent avvik etter to runder",
+    ("C", "en", "uformell", "kun_forslag"): "skrivefeilen «motivered» (issue #94), kjent avvik etter to runder",
+}
+
+
+def _med_kjente_avvik(filer):
+    return [
+        pytest.param(*f, marks=pytest.mark.xfail(strict=True, reason=KJENTE_AVVIK[f])) if f in KJENTE_AVVIK else f
+        for f in filer
+    ]
+
+
+def test_de_kjente_avvikene_gjelder_brev_som_finnes():
+    assert set(KJENTE_AVVIK) <= set(BREVFILER)
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), _med_kjente_avvik(BREVFILER))
 def test_brevet_har_ikke_formuleringene_fra_sjekkene_for_hand(par, sprak, tone, svarform):
     fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
     brev = Brev.model_validate(les(fil)["svar"])

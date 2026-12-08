@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-08",
     "mangler": [
@@ -11,11 +11,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Hei,\nJeg søker på stillingen som Graduate Trainee innen Supply Chain and Logistics hos Nordhavn Shipping Group i Bergen. Annonsen beskriver et graduateprogram på 18 måneder med tre rotasjoner innen lager, transportplanlegging og innkjøp, med en personlig mentor gjennom hele programmet. Jeg er tredjeårsstudent i logistikk og ønsker å jobbe med forsyningskjeder etter bacheloren.",
-      "Dere krever en bachelorgrad i logistikk, økonomi eller et beslektet fag. Jeg tar en bachelor i logistikk ved Høgskolen i Fjordvik, som etter planen avsluttes i 2027. Studiet har gitt meg emner i logistikkstyring, innkjøp, operasjonsanalyse og bedriftsøkonomi. Emnet i innkjøp er relevant for rotasjonen i innkjøp og for leverandørmøtene og innkjøpsprosjektene dere nevner i annonsen.",
-      "En av arbeidsoppgavene i stillingen er å analysere lagernivåer og foreslå forbedringer i vareflyten på lageret. Bacheloroppgaven min handler om plassering av varer på lageret hos en lokal grossist. Ved siden av studiene har jeg siden 2023 arbeidet deltid som lagermedarbeider hos Nordlys Distribusjon AS, der jeg blant annet har jobbet med plukk og pakk. CV-en min viser også erfaring med lagerstyring og varetelling, Excel med pivottabeller og diagrammer, og truckførerbevis for T1 og T4. Dette er erfaring jeg mener passer til rotasjonen i lager.",
-      "Dere krever også flytende engelsk, skriftlig og muntlig. Jeg har norsk som morsmål og snakker flytende engelsk, i tillegg til grunnleggende tysk. Jeg har ikke erfaring med SAP, men jeg er motivert for å lære systemet i løpet av programmet.",
-      "Jeg vil gjerne fortelle mer om utdanningen og lagererfaringen min i et intervju. Takk for at dere vurderer søknaden min.\nMed vennlig hilsen\nJonas Eide"
+      "Hei,\nJeg søker på stillingen som Graduate Trainee – Supply Chain and Logistics i Nordhavn Shipping Group i Bergen. Ifølge annonsen gir det 18 måneder lange traineeprogrammet tre rotasjoner innen lager, transportplanlegging og innkjøp, med en personlig mentor gjennom hele programmet. Jeg er tredjeårsstudent på bachelor i logistikk ved Høgskolen i Fjordvik, og jeg ønsker å arbeide med forsyningskjeder etter bacheloren.",
+      "Annonsen krever en bachelorgrad i logistikk, økonomi eller et beslektet fagfelt. Jeg tar en bachelor i logistikk ved Høgskolen i Fjordvik i perioden 2024–2027, og studiet pågår fortsatt. Jeg har hatt emner i logistikkstyring, innkjøp, operasjonsanalyse og bedriftsøkonomi. Emnet i innkjøp er relevant for rotasjonen i innkjøp og for arbeidsoppgaven om å delta i leverandørmøter og innkjøpsprosjekter.",
+      "En av arbeidsoppgavene er å analysere lagernivåer og foreslå forbedringer av vareflyten på lageret. Bacheloroppgaven min handler om plassering av varer på lageret hos en lokal grossist. I tillegg har jeg siden 2023 arbeidet som lagermedarbeider på deltid hos Nordlys Distribusjon AS, der jeg blant annet har hatt ansvar for plukk og pakk. Jeg har også ferdigheter i lagerstyring og varetelling, truckførerbevis (T1 og T4) og erfaring med Excel, blant annet pivottabeller og diagrammer.",
+      "Annonsen krever flytende engelsk, skriftlig og muntlig. Jeg snakker flytende engelsk, og norsk er morsmålet mitt. Annonsen nevner også erfaring med SAP. Dette er et system jeg ønsker å lære, og jeg er motivert for å sette meg inn i det gjennom traineeprogrammet.",
+      "Jeg vil gjerne fortelle mer om utdanningen min og erfaringen fra lagerarbeidet i et intervju. Takk for at De tar Dem tid til å lese søknaden min.\nMed vennlig hilsen\nJonas Eide"
     ],
     "punkter": []
   }

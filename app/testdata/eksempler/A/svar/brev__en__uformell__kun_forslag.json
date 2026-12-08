@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-08",
     "mangler": [
@@ -14,13 +14,13 @@
     "svarform": "kun_forslag",
     "avsnitt": [],
     "punkter": [
-      "Open by saying you're applying for the summer job as a junior developer at Kystdata AS in Ålesund, and that you're a third-year computer science student at Høgskolen i Fjordvik.",
-      "Connect the Python requirement and the task of further developing internal Python tools to your coursework in Python programming and object-oriented programming, and to your own budget tool that reads bank statements from CSV files and makes charts with matplotlib.",
-      "Write about your ongoing bachelor project, a weather app in Python built by a team of three, which fetches weather data from an open API, as an example of working with data in code.",
-      "Use the same bachelor project to show the Git requirement: mention that you use Git and GitHub with your own branches and pull requests, which fits well with working alongside their development team.",
-      "Link the customer visits along the coast to your part-time job in customer service at Fjordlys Telekom AS since 2024, where you answer phone and chat enquiries from private customers and help them troubleshoot routers and networks.",
-      "Mention that you train new colleagues in the customer system at Fjordlys Telekom, since it shows you can explain technical things to others.",
-      "If you want to mention SQL, which the ad asks for, keep it honest: say you're motivated to learn it, for example to get data out of customer databases, without claiming you already know it."
+      "Open by saying you're applying for the eight-week summer job as a junior developer at Kystdata AS in Ålesund, and that you're a third-year computer science student at Høgskolen i Fjordvik.",
+      "Link your Python experience to the requirement for Python and the task of developing internal tools written in Python: mention your courses in Python programming and object-oriented programming, and your ongoing bachelor project building a weather forecast app in Python.",
+      "Use your bachelor project to show the Git requirement: you work in a team of three and use Git and GitHub with your own branches and pull requests.",
+      "Mention your own budget tool from 2024, which reads bank statements from CSV files and makes charts with matplotlib, as an example of working with data in Python, which fits the task of extracting and compiling data.",
+      "Write about your part-time job in customer service at Fjordlys Telekom AS, where you help private customers troubleshoot routers and networks by phone and chat, and connect it to the task of joining customer visits along the coast.",
+      "Mention that you train new colleagues in the customer system at Fjordlys Telekom AS, as a concrete example of working with others, which fits working together with the development team.",
+      "If you want to mention SQL, say honestly that you're motivated to learn it during the summer, and that the ad offers a dedicated mentor to support you."
     ]
   }
 }

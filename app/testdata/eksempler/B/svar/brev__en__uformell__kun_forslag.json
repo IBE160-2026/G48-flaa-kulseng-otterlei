@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv.txt",
     "laget": "2026-12-08",
     "mangler": [
@@ -12,14 +12,14 @@
     "svarform": "kun_forslag",
     "avsnitt": [],
     "punkter": [
-      "Open by mentioning the part-time accounting assistant role (20 %) at Bjørk Regnskap AS in Kristiansund, and that you live in Kristiansund and are in your second year of a bachelor's in business administration and economics at Høgskolen i Fjordvik.",
-      "Link the requirement for accounting knowledge from studies to the courses you've taken: accounting and tax, business economics, financial accounting and Excel for economists.",
-      "Show your Excel skills by naming what you actually use: pivot tables, IF, VLOOKUP and charts, and connect this to the task of making simple overviews and reports for clients.",
-      "Write about your role as treasurer in Økonomistudentenes forening since 2025, where you keep the association's accounts in Excel and present them at the annual meeting. This fits the tasks of recording entries and making reports.",
-      "Mention that as treasurer you pay bills and keep track of membership fees, which relates to handling invoices for clients.",
-      "Use your part-time job at Nærbutikken Solsiden since 2023, where you handle the till, cash reconciliation and counting cash at closing, to show you're used to making numbers add up, which ties in with the monthly bank reconciliations.",
-      "Tripletex is listed as a requirement, and your CV doesn't mention it. If you bring it up, say only that you're keen to learn it.",
-      "Mention that you train new part-time staff and are responsible for the dairy counter and ordering goods, to show you can take on responsibility at a small workplace like theirs with six employees."
+      "Open by saying you're applying for the part-time accounting assistant job (20 %) at Bjørk Regnskap AS, and mention that you're in the second year of a bachelor's in business administration and economics at Høgskolen i Fjordvik.",
+      "Link the requirement for accounting knowledge to your courses: you've taken accounting and tax, financial accounting and business economics as part of your degree.",
+      "Show your Excel skills with concrete examples from your CV: pivot tables, IF and VLOOKUP formulas (HVIS and FINN.RAD) and charts, plus the course Excel for economists. This matches the requirement for good knowledge of Excel.",
+      "Write about your role as treasurer in Økonomistudentenes forening, where you keep the association's accounts in Excel and present them at the annual meeting. This relates to the task of making simple overviews and reports for clients.",
+      "Mention that as treasurer you pay bills and keep track of membership fees, which connects to the tasks of handling vouchers and invoices.",
+      "Use your job at Nærbutikken Solsiden since 2023 to show that you're used to making numbers add up, for example through cash register reconciliation and counting cash at closing time. You can link this to the monthly bank reconciliation in the ad.",
+      "Mention that you already combine a 40 % part-time job with your studies, and that you train new part-time staff, which is relevant for a part-time position alongside studying.",
+      "If you want to address Tripletex, keep it honest: say you haven't used it yet but are motivated to learn it."
     ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv_kilde.txt",
     "laget": "2026-12-08",
     "mangler": [
@@ -13,11 +13,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Dear Hiring Manager,\nI'm applying for the summer job as a junior developer at Kystdata AS in Ålesund. You make software for the fishing and aquaculture industry along the coast, and you're looking for two students or recent graduates to work with your development team for eight weeks in summer 2027. I'm a third-year computer science student at Høgskolen i Fjordvik, and I'd like to be one of them.",
-      "You ask for experience with Python, and Python is the language I use most in my studies and projects. I've taken courses in Python programming, object-oriented programming, web development and systems development. On my own, I built a budget tool in Python that reads bank statements from CSV files and makes charts with matplotlib. That's the kind of work I'd like to do when developing your internal Python tools further.",
-      "You also ask for experience with Git. In my bachelor project, three of us are building a weather forecast app in Python. It fetches weather data from an open API and shows the forecast in the terminal. We use Git and GitHub with our own branches and pull requests, so I'm used to working on shared code in a team. SQL is new to me, but I'm motivated to learn it so I can help with pulling out and combining data from your customers' databases.",
-      "Since 2024 I've worked part-time (30 %) in customer service at Fjordlys Telekom AS. I answer phone calls and chats from private customers, around 40 enquiries per shift, and help them troubleshoot routers and networks. I also train new colleagues in the customer system. I think this experience fits well with joining customer visits at sites along the coast, where it matters to listen and explain things clearly.",
-      "Thanks for reading my application. I'd be happy to tell you more about my projects in an interview.\nKind regards\nEmma Haugen"
+      "Dear Hiring Manager,\nI'm applying for the summer job as a junior developer at Kystdata AS in Ålesund. You make software for the fishing and aquaculture industry along the coast, and you're looking for students who want to work with your development team for eight weeks in summer 2027. I'm a third-year computer science student at Høgskolen i Fjordvik, and I'd like to be one of them.",
+      "You ask for experience with Python. Python is the language I've worked with most in my studies, with courses in Python programming, object-oriented programming, web development and systems development. In 2024 I built a budget tool in Python on my own. It reads bank statements from CSV files and makes charts with matplotlib. That's the kind of work I'd like to do when you mention developing your internal Python tools further.",
+      "You also ask for experience with Git. In my bachelor project, three of us are building a weather app in Python. It fetches weather data from an open API and shows the forecast in the terminal. We use Git and GitHub with our own branches and pull requests. So I'm used to working on shared code with others, which I hope helps when I join your team.",
+      "The job includes customer visits at sites along the coast. Since 2024 I've worked part-time in customer service at Fjordlys Telekom AS. I answer phone calls and chats from private customers, around 40 per shift, and help them troubleshoot routers and networks. I also train new colleagues in the customer system. Before that, I worked at Romsdal Sport og Fritid in summer 2023, with checkout, receiving goods and helping customers. I haven't worked with SQL yet, but I'm motivated to learn it, since getting data out of customer databases is part of the job.",
+      "Thanks for reading my application. I'd be happy to tell you more in an interview.\nKind regards\nEmma Haugen"
     ],
     "punkter": []
   }
