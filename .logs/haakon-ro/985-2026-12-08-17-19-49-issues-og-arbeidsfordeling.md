@@ -70,3 +70,22 @@ Haakon spurte om det var andre PR-er han kunne se over («er det andre pr eg kan
 
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
+
+## 2026-12-08 kl. 20:05 — HaakonRO
+
+### Oppgave
+Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haakon ba Claude legge ut godkjenningene («1»), og så «gløm 120».
+
+### Plan
+- Gå gjennom #126, #114, #115, #116, #118 og #120 i den rekkefølgen de skal flettes.
+- Kjøre alle testene på toppen av stabelen (branchen til #120, der `main` alt er flettet inn).
+
+### Resultat
+- **Testene på toppen av stabelen** (`c239970`): 970 bestått og 1 hoppet over. `makemigrations --check` fant ingen endringer.
+- **Godkjent:** #126, #114, #115, #116 og #118.
+- **#120 er ikke gjennomgått på GitHub,** etter Haakons beskjed. Claude fant at `slett_analyse` sletter uten `.only("pk")`. Haakon retter det selv i story 3.3.
+- **Issue #131 har fått en kommentar** om at eksporten i #116 løser problemet for sin egen `POST`-adresse med `redirect_to_login`.
+
+### Åpne punkter
+- Issue #125: #123 tilpasses når #111 er flettet.
+- `slett_analyse` bruker ikke `.only("pk")`. Haakon retter det i 3.3.
