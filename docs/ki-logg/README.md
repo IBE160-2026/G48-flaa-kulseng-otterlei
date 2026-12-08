@@ -42,6 +42,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-07 | [Story 1.3: Min konto med personverninformasjon](2026-12-07-story-1-3.md) | Haakon |
 | 2026-12-07 | [Story 1.4: Slette konto](2026-12-07-story-1-4.md) | Haakon |
 | 2026-12-08 | [Epic 1: rettinger etter gjennomgangen fra Ole](2026-12-08-epic-1-gjennomgang.md) | Haakon |
+| 2026-12-08 | [Manuelle sjekker for Epic 1](2026-12-08-manuelle-sjekker-epic-1.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
