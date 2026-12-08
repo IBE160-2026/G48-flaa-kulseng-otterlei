@@ -41,6 +41,23 @@ Funn fra bmad-build som hører til en senere story.
   summary: Testen for at sletting av konto virker med udekrypterbare data, dekker bare `CV`. Den må utvides når `Analyse`, `Brev` og `CVForbedring` får krypterte felt (story 3.1 og 4.x–6.x).
   evidence: Funn B3 i gjennomgangen av 1.4. `test_cv_som_ikke_kan_dekrypteres_slettes_likevel` i `app/tests/test_slett_konto_data.py` lager bare en udekrypterbar CV, fordi de andre modellene ennå ikke har krypterte felt.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-3-vise-soknaden-i-steg-4.md`
+  summary: Ingen test kjører migreringen analyse 0002 mot rader som fantes før (0001 → rad → 0002 → les uten Dekrypteringsfeil).
+  evidence: Testdatabasen bygges alltid på nytt. En prøve utenfor repoet viste at 0002 virker i dag, men ingenting låser det. Testen bør legges til når ekte data finnes, eller når neste migrering rører et kryptert felt.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-5-rette-brevet-i-steg-4.md`
+  summary: Eksporten i Epic 7 (7.2, 7.3) må gjøre `\r\n` om til `\n` før lengdesjekken mot `BREV_MAKS` og før teksten fra `brevtekst` deles i avsnitt eller punkter.
+  evidence: Nettlesere sender linjeskift i et tekstfelt som `\r\n`, men `maxlength` teller `\n` som ett tegn. Uten normalisering kan en tekst som er innenfor grensen i feltet, bli avvist, og punktene får `\r` på slutten. Tekstfeltet kom i story 5.5 (`name="brevtekst"`).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-2-laste-ned-som-markdown.md`
+  summary: Kopieringsknappen («Kopier teksten») ligger nå inne i eksportskjemaet. At den ikke sender skjemaet, er bare sjekket med en test av kildeteksten (`type = "button"`) og en manuell rad i testplanen.
+  evidence: Repoet har ingen nettleser- eller JavaScript-tester (ingen Playwright, Selenium eller package.json). Hvis knappen blir en submit-knapp, sendes skjemaet uten `format`, og brukeren får en feil i stedet for kopiert tekst. Den manuelle raden «Kopiering sender ikke skjemaet» må kjøres før fletting, eller det må lages en nettlesertest.
+
+<<<<<<< HEAD
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-3-laste-ned-som-pdf.md`
+  summary: UX-DR23 i `epics.md` (linje 182) beskriver fortsatt feltene Navn, E-post og Telefon, som ble kuttet med story 7.4 2026-12-02.
+  evidence: EXPERIENCE.md og AD-13 er strøket og oppdatert, men lista med UX-krav i `epics.md` er ikke det. Den som leser kravet alene, tror at avsenderfeltene skal finnes i steg 4.
+=======
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
   summary: Det siste akseptansekriteriet i story 4.5, at eksempelknappen A i steg 1 fulgt av «Analyser» i steg 2 viser den lagrede gap-analysen i steg 3, testes gjennom sidene når story 2.4 og 4.2 finnes.
   evidence: Sidene for steg 1–3 finnes ikke ennå. Ole godtok 2026-12-07 at kriteriet testes rett mot `TestmodusKlient` for par A (`ki/tests/test_lagrede_svar.py`), og raden står i `docs/testplan.md`.
@@ -70,3 +87,4 @@ Funn fra bmad-build som hører til en senere story.
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
   status: Løst 2026-12-08. `app/nokkelord/tests/test_fasit.py` kjører `finn_nokkelord` og `match` på A, B og C med `hent_eksempelpar()` og `les_cv()` og sammenligner med `nokkelord` i fasiten.
+>>>>>>> feature/story-7-2-markdown

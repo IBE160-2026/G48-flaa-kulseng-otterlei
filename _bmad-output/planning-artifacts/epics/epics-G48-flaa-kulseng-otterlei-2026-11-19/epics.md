@@ -645,6 +645,8 @@ slik at jeg kan sjekke at ingenting har falt ut.
 
 **Krav:** FR-1, FR-2, FR-12, FR-13, FR-14, FR-15, SM-8. **UX:** UX-DR3, UX-DR7, UX-DR8, UX-DR29, UX-DR33, UX-DR35. **Styres av:** AD-2, AD-8, AD-9, AD-10, AD-20, AD-22.
 
+**Endret 2026-12-08 (Henrik, issue #110):** `analyse.tjenester.siste_steg(bruker)` og `sti_til_siste_steg(bruker)` er laget i story 5.3, fordi steg 4 trengte dem før denne storyen. Storyen her bruker dem og lager dem ikke på nytt.
+
 **Akseptansekriterier:**
 
 **Gitt** at jeg er logget inn og ikke har noen CV
@@ -882,6 +884,7 @@ slik at jeg vet hvilke ord jeg bør vurdere å få med.
 **Gitt** modellen `Analyse` i `analyse/models.py`
 **Når** migreringen for storyen kjøres
 **Så** har `Analyse` feltene for annonse, språk, ønskede nøkkelord og nøkkelordresultat, og alt dokumentinnhold ligger i krypterte felt (FR-15, AD-8, AD-9)
+**Og** `Analyse.sprak` finnes allerede fra story 5.3 (migreringen `analyse/0002_brev_og_sprak.py`, valgene `Sprak`, standard `nb`), så migreringen her bygger på 0002 og lager ikke feltet på nytt (endret 2026-12-08, Henrik, issue #110)
 **Og** feltene for gap-analysen, forklaringen og `ki_status` kommer i Epic 4, fordi Epic 3 ikke kaller KI
 
 **Gitt** en gyldig annonse i steg 2

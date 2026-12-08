@@ -54,10 +54,17 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Epic 1: rettinger etter gjennomgangen fra Ole](2026-12-08-epic-1-gjennomgang.md) | Haakon |
 | 2026-12-08 | [Rettinger i tidsplanen og kuttet etter gjennomgangen av #66](2026-12-08-rettinger-tidsplan.md) | Henrik |
 | 2026-12-08 | [Gjennomgang av 5.2: brevene for par B](2026-12-08-gjennomgang-5-2-par-b.md) | Haakon |
+| 2026-12-08 | [Story 5.3: Vise søknaden i steg 4](2026-12-08-story-5-3.md) | Henrik |
+| 2026-12-08 | [Story 5.5: Rette brevet i steg 4](2026-12-08-story-5-5.md) | Henrik |
+| 2026-12-08 | [Story 7.1: Kopiere teksten](2026-12-08-story-7-1.md) | Henrik |
+| 2026-12-08 | [Story 7.2: Laste ned som Markdown](2026-12-08-story-7-2.md) | Henrik |
+| 2026-12-08 | [Story 7.3: Laste ned som PDF](2026-12-08-story-7-3.md) | Henrik |
+| 2026-12-08 | [Story 5.7: Start ny søknad](2026-12-08-story-5-7.md) | Henrik |
 | 2026-12-08 | [UX-DR23: avsenderfeltene som er kuttet](2026-12-08-ux-dr23-avsender.md) | Henrik |
 | 2026-12-08 | [Samlet retting av promptene for brev og CV-forslag (#89 og #94)](2026-12-08-prompter-brev-og-cv-forslag.md) | Ole |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par B](2026-12-08-gjennomgang-135-par-b.md) | Haakon |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par C](2026-12-08-gjennomgang-135-par-c.md) | Henrik |
+| 2026-12-08 | [Arbeidsfordeling: Ole tar story 3.1](2026-12-08-arbeidsfordeling-epic-3.md) | Haakon |
 
 ## Slik skriver du et innlegg
 

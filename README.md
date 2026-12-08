@@ -119,10 +119,16 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil og utløpt økt, fremdriftslinjen og startsiden (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11), registreringen og innloggingen (skjemaer.py), Logg inn og Logg ut, personvernsiden og Min konto
 │   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), og les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13)
-│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8)
+│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring (AD-8), tjenestene siste_steg(), sti_til_siste_steg(), hent_brev() (AD-22), steg4_kontekst() og slett_analyse(), steg 4 på /resultat/brev/ og bekreftelsen «Start ny søknad» på /ny-soknad/
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app, for eksempel kontoer/personvern.html med personvernteksten (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
 │   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler
+│   ├── eksport/                   Nedlastingen av brevet fra steg 4 på /resultat/brev/eksport/: oppdelingen i avsnitt og punkter (tekst.py), Markdown (markdown.py), PDF med fpdf2 (pdf.py, AD-13), skjemaet og viewet (AD-2)
+│   │   └── fonter/                Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
+│   ├── ki/                        KI-grensesnittet: KIKlient og KI-feilene (port.py), svartypene (modeller.py) og hent_klient() (AD-3)
+│   │   └── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
+│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
+│   └── testdata/                  Eksempelpar A–D med fasit (PRD §10) og skriptet som lager CV-PDF-ene
 │   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
 │   ├── ki/                        KI-laget: KIKlient og KI-feilene (port.py), svartypene (modeller.py), hent_klient(), testmodus- og Claude-klienten, eksempelparene med fasit (eksempelpar.py) og evalueringen (evaluering.py) (AD-3 – AD-6)
 │   │   ├── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
