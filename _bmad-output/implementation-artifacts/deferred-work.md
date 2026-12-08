@@ -13,6 +13,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-0-3-felles-sideramme-og-designtokens.md`
   summary: Story 2.2 bytter de hardkodede stiene i `kjerne/fremdrift.py` (`/cv/`, `/analyse/`, `/resultat/`, `/resultat/brev/`) til `reverse()` med navnerommene, når viewene finnes.
   evidence: I story 0.3 finnes ikke stegsidene ennå, så stiene fra AD-22 står som tekst (gjennomgang 1, funn B11). Lenkene vises bare på stegsider.
+  status: Delvis løst i story 2.2. Steg 1 bruker `reverse_lazy("dokumenter:cv")`. Steg 2–4 har faste stier til viewene finnes (se punktet fra spec-en for 2.2 under).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-0-4-felles-kjerne-og-ki-grensesnitt.md`
   summary: Story 2.1 må gi en tydelig melding når opplastingen er for stor, fordi Django da ikke legger noen fil i `request.FILES`, og skjemaet ellers bare sier at fila mangler.
@@ -26,6 +27,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-1-lese-cv-teksten-fra-pdf-og-txt.md`
   summary: Opplastingsviewet i story 2.2 sjekker `request.META["CONTENT_LENGTH"]` og viser «Filen er større enn 5 MB.» (`meldinger.FIL_FOR_STOR`) når forespørselen er for stor, med egen test (issue #74).
   evidence: Story 2.1 la meldingen i `kjerne/meldinger.py`, og `les_cv` gir `ForStorFil` når fila når fram. En forespørsel over `CV_FIL_MAKS_BYTE` pluss 1 MB blir ikke lest inn som fil, så `les_cv` ser den aldri (beslutning i spec-en for 2.1).
+  status: Løst i story 2.2. `dokumenter.views.cv` sjekker `CONTENT_LENGTH` mot `FILE_UPLOAD_MAX_MEMORY_SIZE` før skjemaet og viser bare «Filen er større enn 5 MB.» (`test_foresporsel_over_grensen_gir_for_stor_fil` i `dokumenter/tests/test_views.py`).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-registrere-konto.md`
   summary: Story 1.2 trekker ut feltmarkeringen (etikett, felt, hjelpetekst og feilblokken `<auto_id>_error`) til `templates/felles/felt.html` og bruker den både i innloggingen og i `kontoer/registrer.html`.
@@ -35,7 +37,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-registrere-konto.md`
   summary: Story 1.2 setter `LOGIN_URL`, som story 2.2 regner med (`/logg-inn/`). Til da gir `/min-konto/` uten innlogging 404 på Djangos standardadresse `/accounts/login/`.
   evidence: Funn E2/B11 i gjennomgang 1 av 1.1 ble avvist fordi `LOGIN_URL` hører til 1.2. KI-loggen for 1.1 sier at 2.2 bygges med `LOGIN_URL = "/logg-inn/"`.
-  status: Løst i story 1.2. `LOGIN_URL = "kontoer:logg_inn"` (som gir `/logg-inn/`), `LOGIN_REDIRECT_URL = "kontoer:min_konto"` og `LOGOUT_REDIRECT_URL = "kontoer:logg_inn"` står i `config/settings.py`. Story 2.2 endrer `LOGIN_REDIRECT_URL` til `/`.
+  status: Løst i story 1.2. `LOGIN_URL = "kontoer:logg_inn"` (som gir `/logg-inn/`), `LOGIN_REDIRECT_URL = "kontoer:min_konto"` og `LOGOUT_REDIRECT_URL = "kontoer:logg_inn"` står i `config/settings.py`. Story 2.2 endret `LOGIN_REDIRECT_URL` til `/`.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-slette-konto.md`
   summary: Testen for at sletting av konto virker med udekrypterbare data, dekker bare `CV`. Den må utvides når `Analyse`, `Brev` og `CVForbedring` får krypterte felt (story 3.1 og 4.x–6.x).
@@ -50,3 +52,19 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
   summary: Evalueringsrapporten bør også vise krav i svaret som ikke finnes i fasiten og er merket som matcher, og sjekke at sitatene i `begrunnelse` står i CV-teksten.
   evidence: Funn fra KI-gjennomgangen av story 4.5 (Edge Case Hunter og Blind Hunter). `sammenlign_gap` måler bare fasitkravene. Et oppdiktet krav eller sitat blir ikke fanget. Begge kan sjekkes uten API-kall mot `kildetekst()`. Det er en ny måling utover akseptansekriteriene i 4.5.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
+  summary: Når viewene for steg 2–4 finnes (Epic 3–5), byttes stiene i `kjerne/fremdrift.py` til `reverse_lazy()`, og `siste_steg` i viewet for `/cv/` settes fra `analyse.tjenester.siste_steg` i stedet for 1. Et steg som ikke kan nås, skal sende til det siste steget som kan nås (EXPERIENCE.md).
+  evidence: I story 2.2 finnes bare steg 1. `/` sender til `/resultat/` og `/resultat/brev/` fra `STEG` når brukeren har `Analyse` eller `Brev`, men de sidene gir 404 til viewene finnes (#63 B11).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
+  summary: Størrelsen på fila bør også sjekkes i nettleseren før opplastingen, så brukeren slipper å sende 5 MB for å få «Filen er større enn 5 MB.» (NFR-3, EXPERIENCE.md «Fil og størrelse sjekkes i nettleseren og på serveren»).
+  evidence: Story 2.2 sjekker bare på tjeneren (`les_cv` og `CONTENT_LENGTH` i viewet). `accept` på filfeltet styrer bare filvelgeren.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
+  summary: Story 2.3 og 2.4 legger flere skjemaer i steg 1 (rettet CV-tekst og eksempelknapper). Feiloppsummeringen i `base.html` leser bare context-variabelen `skjema`, så den må få vite hvilket skjema som har feil (#63 B8b).
+  evidence: I story 2.2 har steg 1 ett skjema, `CVOpplastingSkjema`, som views gir videre som `skjema`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
+  summary: Appnavnet i topplinjen er en lenke fra story 2.2 og får derfor vanlig lenkefarge og understreking. Gruppa bør se om det skal ha egen stil (UX-DR3).
+  evidence: Spec-en for 2.2 sier at det ikke trengs ny CSS. Lenken har klassene `topplinje-navn` og `topplinje-lenke`, så den er minst 44 px høy.

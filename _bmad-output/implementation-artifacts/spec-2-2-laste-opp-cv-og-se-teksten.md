@@ -2,7 +2,8 @@
 title: 'Story 2.2: Laste opp CV og se teksten'
 type: 'feature'
 created: '2026-12-07'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '24cddd258df5552acfa2238e3cd2e6b9dc468b15'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -80,16 +81,16 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/meldinger.py` -- `CV_FIL_MANGLER`, `CV_TEKST_TOM`, `CV_TEKST_FOR_LANG` -- AD-20
-- [ ] `app/dokumenter/pdf_innlesing.py` + `tests/test_pdf_innlesing.py` -- `.txt` med NUL-byte (UTF-16, binær fil) gir `FeilFiltype`, også med UTF-16-BOM -- issue #91, AD-13
-- [ ] `app/dokumenter/tjenester.py` -- `lagre_cv` og `hent_cv(bruker) -> CV | None` -- FR-1, AD-8, AD-20
-- [ ] `app/dokumenter/skjemaer.py` -- `CVOpplastingSkjema` med `fil` (`FileField`, `accept=".pdf,.txt,application/pdf,text/plain"`, `aria-describedby` til hjelpeteksten). Feilmeldingene `required`/`missing`/`invalid` er `CV_FIL_MANGLER`, og `empty` er `CV_TEKST_TOM` -- UX-DR8
-- [ ] `app/dokumenter/views.py` + `urls.py` (`app_name="dokumenter"`, `cv/` → `cv`) -- se Design Notes -- FR-1, FR-13, FR-14, #74
-- [ ] `app/templates/dokumenter/cv.html` -- steg 1, se Design Notes -- UX-DR8, UX-DR29
-- [ ] `app/analyse/tjenester.py` (`siste_steg`), `views.py` (`start`), `urls.py` (`app_name="analyse"`, `""` → `start`) -- AD-22, UX-DR35
-- [ ] `app/config/urls.py`, `config/settings.py` (`LOGIN_REDIRECT_URL = "/"`), `kontoer/views.py` (`registrer` sender til `/`), `kjerne/` (fjern `start`), `templates/felles/topplinje.html`, `kjerne/fremdrift.py` -- UX-DR3, UX-DR35, #63 B11
-- [ ] Tester: `dokumenter/tests/test_tjenester.py`, `test_views.py`, `analyse/tests/test_tjenester.py`, `test_views.py`, oppdaterte kjerne-tester -- hele matrisen, de omskrevne testene i `kjerne/` og `kontoer/`, `never_cache`-hodet, klartekstsjekken av SQLite (filnavn, tekst og filinnhold finnes ikke rått i `dokumenter_cv`), og at `dokumenter` ikke importerer `analyse` -- SM-8
-- [ ] `docs/testplan.md`, `deferred-work.md`, `README.md` -- se Design Notes
+- [x] `app/kjerne/meldinger.py` -- `CV_FIL_MANGLER`, `CV_TEKST_TOM`, `CV_TEKST_FOR_LANG` -- AD-20
+- [x] `app/dokumenter/pdf_innlesing.py` + `tests/test_pdf_innlesing.py` -- `.txt` med NUL-byte (UTF-16, binær fil) gir `FeilFiltype`, også med UTF-16-BOM -- issue #91, AD-13
+- [x] `app/dokumenter/tjenester.py` -- `lagre_cv` og `hent_cv(bruker) -> CV | None` -- FR-1, AD-8, AD-20
+- [x] `app/dokumenter/skjemaer.py` -- `CVOpplastingSkjema` med `fil` (`FileField`, `accept=".pdf,.txt,application/pdf,text/plain"`, `aria-describedby` til hjelpeteksten). Feilmeldingene `required`/`missing`/`invalid` er `CV_FIL_MANGLER`, og `empty` er `CV_TEKST_TOM` -- UX-DR8
+- [x] `app/dokumenter/views.py` + `urls.py` (`app_name="dokumenter"`, `cv/` → `cv`) -- se Design Notes -- FR-1, FR-13, FR-14, #74
+- [x] `app/templates/dokumenter/cv.html` -- steg 1, se Design Notes -- UX-DR8, UX-DR29
+- [x] `app/analyse/tjenester.py` (`siste_steg`), `views.py` (`start`), `urls.py` (`app_name="analyse"`, `""` → `start`) -- AD-22, UX-DR35
+- [x] `app/config/urls.py`, `config/settings.py` (`LOGIN_REDIRECT_URL = "/"`), `kontoer/views.py` (`registrer` sender til `/`), `kjerne/` (fjern `start`), `templates/felles/topplinje.html`, `kjerne/fremdrift.py` -- UX-DR3, UX-DR35, #63 B11
+- [x] Tester: `dokumenter/tests/test_tjenester.py`, `test_views.py`, `analyse/tests/test_tjenester.py`, `test_views.py`, oppdaterte kjerne-tester -- hele matrisen, de omskrevne testene i `kjerne/` og `kontoer/`, `never_cache`-hodet, klartekstsjekken av SQLite (filnavn, tekst og filinnhold finnes ikke rått i `dokumenter_cv`), og at `dokumenter` ikke importerer `analyse` -- SM-8
+- [x] `docs/testplan.md`, `deferred-work.md`, `README.md` -- se Design Notes
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` med `config.settings_test` gir ingen endringer.
@@ -130,6 +131,41 @@ Kontekst: `skjema`, `cv` (`hent_cv`), `aktivt_steg=1` og `siste_steg=1`. `siste_
 
 ## Implementation Notes
 
+- **For stor forespørsel (#74):** koden i Design Notes binder skjemaet før `add_error`, og da kjører Django valideringen og legger også `CV_FIL_MANGLER` på feltet. Viewet fjerner derfor feltfeilen (`skjema.errors.pop("fil", None)`), så bare «Filen er større enn 5 MB.» vises. Testen sjekker at «Velg en PDF- eller TXT-fil.» ikke står på siden.
+- **Logging (AD-9):** testen av at loggen ikke har med filnavn eller innhold viste at `pdfminer` (som `pdfplumber` bruker) logger biter av PDF-en på DEBUG-nivå, også tekst fra fila. `config/settings.py` har nå `LOGGING`, som sender loggerne `pdfminer` og `pdfplumber` til en `NullHandler` uten videresending. Ellers gjelder Djangos standard. Dette står ikke i spec-en, og gruppa bør godkjenne det.
+- **Testen av at `Analyse` slettes** ved ny opplasting står i `analyse/tests/test_tjenester.py`, fordi arkitekturtesten forbyr alle filer i `dokumenter/` (også testene) å importere `analyse` (AD-2).
+- **Testene i `kjerne/tests/test_dekrypteringsfeil.py`** bruker en egen URL-oppsett. Den tar nå med `analyse.urls`, fordi topplinjen lenker til `analyse:start`.
+- **Metodene:** `/cv/` godtar `GET`, `HEAD` og `POST` (Design Notes sa `GET` og `POST`, men de andre viewene godtar `HEAD`). `/` godtar `GET` og `HEAD` (`require_safe`). Begge sjekker metoden før `login_required`, så andre metoder gir 405 også for besøkende (funn i gjennomgangen).
+- **Mellomrom i CV-teksten:** `lagre_cv` lagrer teksten etter `strip()`, altså samme verdi som lengden sjekkes på. Ellers kunne 30 000 tegn med flere MB mellomrom rundt blitt lagret (funn i gjennomgangen).
+- **UTF-16 og UTF-32 med BOM:** en TXT med bare ikke-latinske tegn i UTF-16 har ingen NUL-byte. `les_cv` avviser derfor også filer som starter med BOM for UTF-16 eller UTF-32 (#91, funn i gjennomgangen).
+- **Topplinjen:** appnavnet har klassene `topplinje-navn` og `topplinje-lenke`, så lenken får 44 px høyde uten ny CSS. Den får vanlig lenkefarge og understreking (punkt i `deferred-work.md`).
+- **Tittelen** på steg 1 er «Steg 1 av 4: CV – Søknadshjelpen», etter mønsteret i EXPERIENCE.md. Tekstfeltet med CV-teksten har `aria-labelledby` til overskriften «Sjekk at teksten ble riktig».
+- **Testplanen:** radene «Vellykket registrering» (1.1) og «Vellykket innlogging» (1.2) var ikke kjørt og viste til startsiden og Min konto. De er rettet til å havne i steg 1.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-08): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). 23 funn, der noen gjelder det samme: 10 rettinger, resten avvist.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| B2/E1 | Lengden sjekkes etter `strip()`, men teksten lagres uten, så 30 000 tegn pluss megabyte med mellomrom slipper gjennom | medium | Stemmer. Teksten lagres nå uten mellomrom først og sist, og det er samme verdi som sjekkes (AD-15) | patch |
+| E3 | UTF-16 med BOM og bare ikke-latinske tegn har ingen NUL-byte, og blir lagret som rotete tegn | low | Stemmer. BOM for UTF-16/32 avvises som NUL-byte (#91) | patch |
+| B6 | Ingen test av `GET /cv/` når CV-en ikke kan dekrypteres | low | Billig test av at mellomvaren sender til forklaringssiden | patch |
+| V1 | Testen av at tekstfeltet viser teksten uendret, sjekker bare escaping | low | Forhåndsverifisert: å slå sammen linjeskiftet etter `<textarea>` gir grønn test. Sjekker nå hele innholdet | patch |
+| B9 | `required` på filfeltet er ikke testet | low | Billig. Testplanen bygger på det | patch |
+| B14/E2/V-a | `POST /` uten innlogging gir 302, ikke 405, og `HEAD /cv/` gir 405 selv om `/` sender dit | low | Samme feil som Ole fant i #104. Metoden sjekkes nå før innloggingen, og `/cv/` godtar `HEAD` | patch |
+| B8 | To tester sjekker ingenting av verdi | low | Fjernet | patch |
+| B11 | `Steg.sti` er annotert som `str`, men steg 1 er `reverse_lazy` | low | Annoteringen er rettet | patch |
+| B12/B13 | FR mangler i én docstring, og formateringen i `deferred-work.md` og én docstring er ujevn | low | Rettet | patch |
+| B10/E6 | Testplanen mangler rader for fil over 5 MB, UTF-16 og PDF uten tekst, og radene for 0.3 viser til startsiden | low | Rettet | patch |
+| B1 | KI-logg mangler | false | Lages i steg 5 | reject |
+| B3 | UTF-16 får meldingen «Bare PDF og TXT kan lastes opp.» | low | Meldingen er bestemt av Haakon (beslutningen om #91). Kan endres hvis gruppa vil | reject |
+| B4 | Endringer i tekstfeltet går tapt, fordi det ikke kan lagres | low | Intent sier «redigerbart felt», og lagring kommer i 2.3. `readonly` ville gå mot spec-en | reject |
+| B5 | Ingen bekreftelse etter vellykket opplasting | low | Ny tekst som spec-en ikke har. Teksten og overskriften «Sjekk at teksten ble riktig» viser at det gikk | reject |
+| B7 | Fiksturene er gjentatt i fire testfiler | low | Ren opprydding uten feil i dag | reject |
+| E4 | Opplasting uten `CONTENT_LENGTH` (chunked) | false | Nettlesere sender alltid `Content-Length` for skjemaer med fil | reject |
+| E5 | En tung PDF kan blokkere forespørselen lenge | low | Lokal app med én bruker. Ingen enkel retting | reject |
+| E7 | Besøkende får ikke lenger beskrivelsen av appen | low | UX-DR5 gjelder oppsettet, ikke en startside. `/` til Logg inn følger AD-22. Nevnes for gruppa | reject |
+| B (LOGGING) | Ny `LOGGING` som spec-en ikke ba om | — | Ikke et funn, men et avvik. V sjekket at begge loggtestene feiler uten den. Godtatt av Claude, nevnes for gruppa | — |
