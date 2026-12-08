@@ -6,7 +6,9 @@ type og størrelse (AD-13). Rekkefølgen er:
 1. Størrelsen: over `CV_FIL_MAKS_BYTE` gir `ForStorFil`. Nøyaktig 5 MB er lov.
 2. Typen: endelsen (`.pdf` eller `.txt`, uansett store og små bokstaver)
    avgjør typen. En PDF må starte med `%PDF-`, og en TXT får ikke gjøre det.
-   Alt annet gir `FeilFiltype`.
+   En TXT med NUL-byte (UTF-16, eller en binær fil med endelsen `.txt`) eller
+   med BOM for UTF-16 eller UTF-32 avvises også (issue #91). Alt annet gir
+   `FeilFiltype`.
 3. Teksten: TXT leses som UTF-8 med eller uten BOM, ellers cp1252, og
    returneres som den er. En PDF uten tekst, eller som `pdfplumber` ikke kan
    åpne, gir `TomPDF`.
@@ -46,6 +48,11 @@ from kjerne import meldinger
 from kjerne.grenser import CV_FIL_MAKS_BYTE
 
 PDF_START = b"%PDF-"
+# En tekstfil i UTF-8 eller cp1252 har aldri NUL-byte. UTF-16 og binære filer
+# har det nesten alltid (#91). UTF-16 med bare ikke-latinske tegn har ingen
+# NUL-byte, men starter med BOM. b"\xff\xfe" dekker også UTF-32 LE.
+NUL = b"\x00"
+UTF16_32_BOM = (b"\xff\xfe", b"\xfe\xff", b"\x00\x00\xfe\xff")
 
 # Kolonnestripen (AD-13, Design Notes i spec-en for story 2.1)
 STRIPE_FRA = 0.15  # andel av sidebredden
@@ -93,9 +100,14 @@ def les_cv(filnavn: str, innhold: bytes) -> str:
     er_pdf = innhold.startswith(PDF_START)
     if endelse == ".pdf" and er_pdf:
         return _les_pdf(innhold)
-    if endelse == ".txt" and not er_pdf:
+    if endelse == ".txt" and not er_pdf and _er_utf8_eller_cp1252(innhold):
         return _les_txt(innhold)
     raise FeilFiltype()
+
+
+def _er_utf8_eller_cp1252(innhold: bytes) -> bool:
+    """Usann for UTF-16, UTF-32 og binære filer (#91)."""
+    return NUL not in innhold and not innhold.startswith(UTF16_32_BOM)
 
 
 def _les_txt(innhold: bytes) -> str:
