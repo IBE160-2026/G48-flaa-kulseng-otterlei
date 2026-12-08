@@ -2,7 +2,7 @@
 title: 'Story 5.7: Start ny søknad'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '2b32f4971f219d3b490a9fb9886e74b164d3b2e2'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -80,9 +80,35 @@ context:
 
 ## Implementation Notes
 
+Valg som ikke står i spec-en (Claude, gruppa må bekrefte):
+
+- Dekoratorene står i samme rekkefølge som i `slett_konto`, med `require_http_methods` før `login_required`. Derfor gir `PUT` og `DELETE` 405 også når brukeren ikke er logget inn.
+- Steget leses én gang med `siste_steg` (etter gjennomgangen). Stien kommer fra `STEG`. Viewet sjekker om analysen finnes med `siste_steg < 3`, og spør ikke `Analyse` direkte (AD-2).
+- Er brukeren i steg 3 (analyse uten brev), går «Avbryt» til `/resultat/`. Den adressen gir 404 til Epic 3 er bygget.
+- Endringer i tekstfeltet går tapt når brukeren trykker «Start ny søknad», også ved «Avbryt». Det står i hjelpeteksten i steg 4 («Endringene dine lagres ikke»).
+- At steg 1 skal vise «Vil du bruke …?» etter «Start ny søknad», er skrevet inn i issue #110 for story 2.2.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Tre lag: Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V, ingen hull). Etter sammenslåing 13 funn: 5 rettet og 8 avvist.
+
+| # | Funn | Kilde | Vurdering | Begrunnelse | Rute |
+|---|------|-------|-----------|-------------|------|
+| 1 | Steget leses to ganger (`sti_til_siste_steg` og `siste_steg`), så det blir opptil 6 spørringer, og svarene kan sprike | B, E | low | Rettingen er direkte | patch: les `siste_steg` én gang |
+| 2 | Docstringen i `views.py` sier at views bare kaller tjenestene, men viewet importerer `STEG` | B | low | Rettingen er direkte | patch |
+| 3 | README nevner ikke `slett_analyse()` og `/ny-soknad/` | B | low | Mappeoversikten skal følge koden. Rettingen er direkte. | patch |
+| 4 | Testen for at lenken står nederst bruker den første `</form>` | B | low | Et skjema til (5.6) ville gjort testen meningsløs. Rettingen er direkte. | patch |
+| 5 | Testen for dobbelt trykk sjekker ikke at analysen er slettet etter første `POST` | B | low | Rettingen er direkte | patch |
+| 6 | «Vil du bruke …?» fra kriteriet i epics.md er ikke ført videre | B | low | Hører til story 2.2. Ført inn i issue #110. | avvist (issue #110) |
+| 7 | «Avbryt» fra steg 3 går til `/resultat/`, som gir 404 | E | false | Spec-en sier `sti_til_siste_steg` (AD-22). Siden nås bare fra steg 4 i appen, og alle videresendinger gir 404 til Epic 2 og 3 er bygget. | avvist |
+| 8 | En samtidig skriving av `Brev` kan feile når analysen slettes | E | false | Ingen kode skriver `Brev` eller `CVForbedring` ennå. `lag_brev` (5.4) skal kjøre KI-kallet i `ki_las`. | avvist |
+| 9 | KI-logg mangler | B | false | Skrives i PR-steget | avvist |
+| 10 | Beslutningen står i den låste delen av spec-en | B | false | Workflowen sier at svar fra mennesket skal skrives inn der som beslutninger | avvist |
+| 11 | Beslutningslinjen er vanskelig å lese | B | low | Rettingen er å endre den låste delen av spec-en | avvist |
+| 12 | Redigert tekst går tapt ved «Avbryt», uten advarsel | B | low | Hjelpeteksten i steg 4 sier at endringene ikke lagres. En `beforeunload`-advarsel ville kreve JavaScript utenfor storyen. Ført i Implementation Notes. | avvist |
+| 13 | Hjelperne i testene er kopiert fra `test_brev.py` | B | low | Virker. Å flytte dem til `conftest.py` er ikke nødvendig nå. | avvist |
 
 ## Verification
 
