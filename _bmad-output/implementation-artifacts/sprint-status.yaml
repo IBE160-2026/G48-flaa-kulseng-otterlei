@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-08-2026 14:10
+last_updated: 12-08-2026 18:30
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -58,7 +58,7 @@ development_status:
   epic-2-retrospective: optional
 
   epic-3: in-progress
-  3-1-finne-og-matche-nøkkelord-i-kode: review
+  3-1-finne-og-matche-nøkkelord-i-kode: done
   3-2-lime-inn-annonsen-og-velge-språk-og-nøkkelord-steg-2: backlog
   3-3-kjøre-analyser-og-se-nøkkelordanalysen-steg-3: backlog
   epic-3-retrospective: optional
@@ -74,7 +74,7 @@ development_status:
 
   epic-5: in-progress
   5-1-brev-og-brevforslag-i-ki-laget: done
-  5-2-lagrede-brev-og-evaluering-av-brevene: backlog
+  5-2-lagrede-brev-og-evaluering-av-brevene: done
   5-3-vise-søknaden-i-steg-4: backlog
   5-4-be-om-søknad-i-steg-3: backlog
   5-5-rette-brevet-i-steg-4: backlog

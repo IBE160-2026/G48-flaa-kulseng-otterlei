@@ -51,6 +51,13 @@ Funn fra bmad-build som hører til en senere story.
   summary: Evalueringsrapporten bør også vise krav i svaret som ikke finnes i fasiten og er merket som matcher, og sjekke at sitatene i `begrunnelse` står i CV-teksten.
   evidence: Funn fra KI-gjennomgangen av story 4.5 (Edge Case Hunter og Blind Hunter). `sammenlign_gap` måler bare fasitkravene. Et oppdiktet krav eller sitat blir ikke fanget. Begge kan sjekkes uten API-kall mot `kildetekst()`. Det er en ny måling utover akseptansekriteriene i 4.5.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
+  summary: Når `nokkelord.match` finnes (story 3.1), skal `lag_lagrede_svar` lage nøkkelordresultatet med den i stedet for `nokkelord` i fasiten, og brevene lages på nytt hvis `mangler` blir en annen.
+  evidence: Ole bestemte 2026-12-07 at `--operasjon brev` bruker `funnet`, `mangler` og `andel` fra fasiten til 3.1 finnes, så brevene kunne lages før sjekkpunktet 10. desember. Hvert brev har listen som ble sendt, i `meta.mangler`, så forskjellen kan sjekkes.
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
+  summary: `mangler` i engelske brev blander gap-analysens engelske kravnavn og de norske nøkkelordene, for eksempel «Driver's licence class B» og «førerkort klasse B» for par A. Story 3.1 og 5.4 bør avgjøre om listen skal slå sammen samme krav på tvers av språk.
+  evidence: Funn E2 i gjennomgangen av story 5.2. `samle_mangler` fjerner bare like skrivemåter. Brevene ble riktige, men prompten får samme krav to ganger.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-finne-og-matche-nokkelord-i-kode.md`
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.

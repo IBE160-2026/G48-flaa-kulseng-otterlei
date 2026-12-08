@@ -12,8 +12,18 @@ Svarene samles i minnet, og filene og rapporten skrives først når alle
 kallene har lyktes. En KI-feil midt i kjøringen etterlater derfor de gamle
 filene uendret.
 
-`OPERASJONER` er lista over operasjonene. Story 4.6, 5.2 og 6.1 legger til
-sine her, med en funksjon som gir svarfilene, kallene og rapportdelen.
+`OPERASJONER` er lista over operasjonene, i den rekkefølgen de kjøres. Story
+4.6 og 6.1 legger til sine her, med en funksjon som gir svarfilene, kallene og
+rapportdelen. Funksjonen får resultatene fra operasjonene før den, så `brev`
+kan bruke gap-analysene fra samme kjøring.
+
+`brev` (story 5.2) lager 24 brev for A, B og C: to språk, to toner og to
+svarformer. `mangler` lages med `samle_mangler()` av gap-analysen på brevets
+språk og nøkkelordresultatet. Gap-analysen kommer fra samme kjøring, eller fra
+den lagrede fila når bare `--operasjon brev` kjøres. Til `nokkelord.match`
+kommer i story 3.1, lages nøkkelordresultatet av `nokkelord` i fasiten (Ole
+2026-12-07). Par D får en gap-analyse og et brev (norsk, formelt, fullt
+utkast) bare til rapporten.
 
 Til `les_cv` kommer i story 2.1, leses CV-teksten fra `cv_kilde.txt` eller
 `cv.txt` med `eksempelpar.kildetekst()` (Ole 2026-12-07).
@@ -22,7 +32,8 @@ Til `les_cv` kommer i story 2.1, leses CV-teksten fra `cv_kilde.txt` eller
 import json
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from itertools import product
 from datetime import date
 from pathlib import Path
 
@@ -31,19 +42,30 @@ from django.core.management.base import BaseCommand, CommandError
 
 import ki
 from ki import eksempelpar, evaluering
+from ki.mangler import samle_mangler
+from ki.modeller import GapAnalyse, Innstillinger
 from ki.port import KIFeil, KIKlient
 from ki.prompt import prompt_hash
 from kjerne import testmodus
+from nokkelord.modeller import Nokkelordresultat
+
+SPRAK = ("nb", "en")
+TONER = ("formell", "uformell")
+SVARFORMER = ("fullt_utkast", "kun_forslag")
 
 
 @dataclass
 class Resultat:
-    """Det en operasjon gir: innholdet i svarfilene, kallene og rapportdelen."""
+    """Det en operasjon gir: innholdet i svarfilene, kallene og rapportdelen.
+
+    `gap` er gap-analysene per (par, språk), så `brev` kan bruke dem.
+    """
 
     filer: dict[Path, dict]
     kall: list[evaluering.Kall]
     rapportdel: str
     cv_kilder: dict[str, str]
+    gap: dict[tuple[str, str], GapAnalyse] = field(default_factory=dict)
 
 
 def _meta(operasjon: str, cv_kilde: str, dato: str) -> dict:
@@ -61,44 +83,144 @@ def _tokenbruk(klient: KIKlient) -> tuple[int | None, int | None]:
     return (bruk.inn, bruk.ut) if bruk is not None else (None, None)
 
 
-def lag_gap_analyse(klient: KIKlient, dato: str, tidligere: list[evaluering.Kall]) -> Resultat:
+def _ki_feil(feil: KIFeil, hva: str, betalt: list[evaluering.Kall]) -> CommandError:
+    """Feilmeldingen når et kall feiler: hva som feilet, og hva kjøringen har kostet (NFR-9)."""
+    return CommandError(
+        f"{type(feil).__name__} i {hva}: {feil} "
+        f"Ingen filer er skrevet. {evaluering.oppsummer_kostnad(betalt)}"
+    )
+
+
+def _kall(klient: KIKlient, operasjon: str, par: str, innstillinger: str, start: float) -> evaluering.Kall:
+    inn, ut = _tokenbruk(klient)
+    return evaluering.Kall(
+        operasjon, par, innstillinger, time.perf_counter() - start, inn, ut,
+        modell=settings.KI_MODELL,
+    )
+
+
+def lag_gap_analyse(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat:
     """Gap-analysen for A, B og C på norsk og engelsk: 6 kall (FR-5, SM-3).
 
-    `tidligere` er kallene fra operasjonene før denne, så feilmeldingen kan si
-    hva hele kjøringen har kostet så langt (NFR-9).
+    `tidligere` er resultatene fra operasjonene før denne, så feilmeldingen kan
+    si hva hele kjøringen har kostet så langt (NFR-9).
     """
     filer: dict[Path, dict] = {}
     rader = []
     cv_kilder = {}
+    gap_analyser = {}
     for par in eksempelpar.PAR_I_TESTMODUS:
         eksempel = eksempelpar.hent_eksempelpar(par)
         cv_tekst, cv_kilde = eksempelpar.kildetekst(par)
         cv_kilder[par] = cv_kilde
-        for sprak in ("nb", "en"):
+        for sprak in SPRAK:
             start = time.perf_counter()
             try:
                 gap = klient.gap_analyse(cv_tekst, eksempel.annonse, sprak)
             except KIFeil as feil:
-                betalt = [*tidligere, *(k for k, _, _ in rader)]
-                raise CommandError(
-                    f"{type(feil).__name__} i gap_analyse for par {par} ({sprak}): {feil} "
-                    f"Ingen filer er skrevet. {evaluering.oppsummer_kostnad(betalt)}"
-                ) from None
-            inn, ut = _tokenbruk(klient)
-            kall = evaluering.Kall(
-                "gap_analyse", par, sprak, time.perf_counter() - start, inn, ut,
-                modell=settings.KI_MODELL,
-            )
+                betalt = [*_alle_kall(tidligere), *(k for k, _, _ in rader)]
+                raise _ki_feil(feil, f"gap_analyse for par {par} ({sprak})", betalt) from None
+            kall = _kall(klient, "gap_analyse", par, sprak, start)
+            gap_analyser[(par, sprak)] = gap
             filer[eksempelpar.svarfil(par, "gap_analyse", sprak=sprak)] = {
                 "meta": _meta("gap_analyse", cv_kilde, dato),
                 "svar": gap.model_dump(mode="json"),
             }
             rader.append((kall, gap, evaluering.sammenlign_gap(eksempel.fasit, gap)))
-    return Resultat(filer, [k for k, _, _ in rader], evaluering.gap_del(rader), cv_kilder)
+    return Resultat(
+        filer, [k for k, _, _ in rader], evaluering.gap_del(rader), cv_kilder, gap_analyser
+    )
 
 
-OPERASJONER: dict[str, Callable[[KIKlient, str, list[evaluering.Kall]], Resultat]] = {
+def _alle_kall(resultater: list[Resultat]) -> list[evaluering.Kall]:
+    return [k for r in resultater for k in r.kall]
+
+
+def _hent_gap(par: str, sprak: str, tidligere: list[Resultat]) -> GapAnalyse:
+    """Gap-analysen fra samme kjøring, eller den lagrede fila fra `gap_analyse`."""
+    for resultat in tidligere:
+        if (par, sprak) in resultat.gap:
+            return resultat.gap[(par, sprak)]
+    fil = eksempelpar.svarfil(par, "gap_analyse", sprak=sprak)
+    if not fil.exists():
+        raise CommandError(
+            f"Fant ikke den lagrede gap-analysen for par {par} ({sprak}): {fil.name}. "
+            "Kjør `python manage.py lag_lagrede_svar --operasjon gap_analyse` først. "
+            "Ingen kall er sendt."
+        )
+    return GapAnalyse.model_validate(json.loads(fil.read_text(encoding="utf-8"))["svar"])
+
+
+def _nokkelordresultat(par: str) -> Nokkelordresultat:
+    """Fra `nokkelord` i fasiten, til `nokkelord.match` finnes (story 3.1, Ole 2026-12-07)."""
+    fasit = eksempelpar.hent_eksempelpar(par).fasit.nokkelord
+    return Nokkelordresultat(funnet=fasit.funnet, mangler=fasit.mangler, andel=fasit.andel)
+
+
+def lag_brev(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat:
+    """Brevene for A, B og C i alle åtte kombinasjonene, og par D til rapporten: 26 kall (FR-6 – FR-8).
+
+    Gap-analysene hentes før første kall, så en manglende fil ikke koster noe.
+    """
+    mangler = {
+        (par, sprak): samle_mangler(_hent_gap(par, sprak, tidligere), _nokkelordresultat(par))
+        for par in eksempelpar.PAR_I_TESTMODUS
+        for sprak in SPRAK
+    }
+    filer: dict[Path, dict] = {}
+    rader: list[evaluering.BrevRad] = []
+    cv_kilder = {}
+    kall: list[evaluering.Kall] = []
+
+    def spor_brev(par: str, sprak: str, tone: str, svarform: str, liste: list[str]) -> evaluering.BrevRad:
+        eksempel = eksempelpar.hent_eksempelpar(par)
+        cv_tekst, cv_kilde = eksempelpar.kildetekst(par)
+        cv_kilder[par] = cv_kilde
+        innstillinger = Innstillinger(
+            sprak=sprak, tone=tone, svarform=svarform, onskede_nokkelord=[]
+        )
+        start = time.perf_counter()
+        try:
+            brev = klient.brev(cv_tekst, eksempel.annonse, innstillinger, liste)
+        except KIFeil as feil:
+            raise _ki_feil(
+                feil, f"brev for par {par} ({sprak}, {tone}, {svarform})", [*_alle_kall(tidligere), *kall]
+            ) from None
+        kall.append(_kall(klient, "brev", par, f"{sprak}, {tone}, {svarform}", start))
+        return evaluering.BrevRad(
+            kall[-1], par, sprak, tone, svarform, brev, liste, eksempel.fasit
+        )
+
+    for par in eksempelpar.PAR_I_TESTMODUS:
+        for sprak, tone, svarform in product(SPRAK, TONER, SVARFORMER):
+            liste = mangler[(par, sprak)]
+            rad = spor_brev(par, sprak, tone, svarform, liste)
+            rader.append(rad)
+            filer[eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)] = {
+                "meta": {**_meta("brev", cv_kilder[par], dato), "mangler": liste},
+                "svar": rad.brev.model_dump(mode="json"),
+            }
+
+    # Par D: gap-analysen og brevet lages bare til rapporten, og ingen fil skrives (NFR-3).
+    cv_d, cv_kilde_d = eksempelpar.kildetekst("D")
+    cv_kilder["D"] = cv_kilde_d
+    start = time.perf_counter()
+    try:
+        gap_d = klient.gap_analyse(cv_d, eksempelpar.hent_eksempelpar("D").annonse, "nb")
+    except KIFeil as feil:
+        raise _ki_feil(feil, "gap_analyse for par D (nb)", [*_alle_kall(tidligere), *kall]) from None
+    gap_kall = _kall(klient, "gap_analyse", "D", "nb (bare til rapporten)", start)
+    kall.append(gap_kall)
+    brev_d = spor_brev(
+        "D", "nb", "formell", "fullt_utkast", samle_mangler(gap_d, _nokkelordresultat("D"))
+    )
+    par_d = evaluering.ParD(gap_kall, gap_d, brev_d)
+    return Resultat(filer, kall, evaluering.brev_del(rader, par_d), cv_kilder)
+
+
+OPERASJONER: dict[str, Callable[[KIKlient, str, list[Resultat]], Resultat]] = {
     "gap_analyse": lag_gap_analyse,
+    "brev": lag_brev,
 }
 
 
@@ -139,8 +261,7 @@ class Command(BaseCommand):
         resultater = []
         for navn in valgte:
             self.stdout.write(f"Lager {navn} …")
-            tidligere = [k for r in resultater for k in r.kall]
-            resultater.append(OPERASJONER[navn](klient, dato, tidligere))
+            resultater.append(OPERASJONER[navn](klient, dato, list(resultater)))
 
         for resultat in resultater:
             for fil, innhold in resultat.filer.items():
@@ -161,6 +282,7 @@ class Command(BaseCommand):
                 + " (kildefila uten kolonnemerkene, til `les_cv` finnes i story 2.1)",
                 [r.rapportdel for r in resultater],
                 kall,
+                operasjoner=valgte,
             ),
             encoding="utf-8",
         )
