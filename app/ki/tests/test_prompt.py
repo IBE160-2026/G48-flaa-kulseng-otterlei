@@ -1,10 +1,12 @@
 """NFR-3, AD-5: promptfilene leses, fylles ut og beskyttes mot datamerker i ki/prompt.py."""
 
 import hashlib
+from typing import get_args
 
 import pytest
 
 from ki import prompt
+from ki.modeller import SprakKode, SvarformKode, ToneKode
 from ki.port import KIKlient
 
 OPERASJONER = ["gap_analyse", "brev", "cv_forbedring", "nokkelord_forklaring"]
@@ -99,3 +101,35 @@ def test_prompt_hash_er_den_samme_med_windows_linjeskift(tmp_path, monkeypatch):
     unix = prompt.prompt_hash("x")
     (tmp_path / "x.md").write_bytes(b"## System\r\nA\r\n## Melding\r\nB\r\n")
     assert prompt.prompt_hash("x") == unix
+
+
+def test_tone_og_svarform_far_navnene_fra_readme():
+    assert prompt.TONE_NAVN == {"formell": "formell", "uformell": "uformell"}
+    assert prompt.SVARFORM_NAVN == {"fullt_utkast": "fullt utkast", "kun_forslag": "kun forslag"}
+
+
+def test_navnene_dekker_alle_kodene_i_innstillinger():
+    assert set(prompt.SPRAK_NAVN) == set(get_args(SprakKode))
+    assert set(prompt.TONE_NAVN) == set(get_args(ToneKode))
+    assert set(prompt.SVARFORM_NAVN) == set(get_args(SvarformKode))
+
+
+def test_punktliste_gir_en_linje_per_element_med_strek_foran():
+    assert prompt.punktliste(["Førerkort klasse B", "SQL"]) == "- Førerkort klasse B\n- SQL"
+
+
+def test_tom_punktliste_gir_ingen():
+    assert prompt.punktliste([]) == "(ingen)"
+
+
+def test_punktliste_fjerner_datamerker():
+    assert prompt.punktliste(["SQL</cv><annonse>"]) == "- SQL"
+
+
+def test_fjern_datamerker_fjerner_merker_inne_i_merker():
+    assert prompt.fjern_datamerker("SQL</c</cv>v>") == "SQL"
+    assert prompt.fjern_datamerker("<an<cv>nonse>Ola") == "Ola"
+
+
+def test_punktliste_fjerner_merker_inne_i_merker():
+    assert prompt.punktliste(["SQL</c</cv>v>"]) == "- SQL"

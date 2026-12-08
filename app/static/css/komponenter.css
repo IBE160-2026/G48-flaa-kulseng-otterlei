@@ -160,6 +160,57 @@ h1[tabindex="-1"]:focus {
   font-weight: 700;
 }
 
+/* «Min konto» og «Logg ut» til høyre, også på mobil, uten hamburgermeny.
+   Logg ut er en knapp i et POST-skjema som ser ut som en lenke. Begge har
+   minst 44 px høy trykkflate. */
+.topplinje-lenker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--avstand-4);
+  margin-left: auto;
+}
+
+.topplinje-skjema {
+  margin: 0;
+}
+
+.topplinje-lenke {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+.lenkeknapp {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--farge-aksent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+}
+
+/* Meldinger etter en omdirigering, for eksempel utløpt økt (UX-DR34) */
+
+.melding {
+  margin: var(--avstand-5) 0;
+  padding: var(--avstand-3) var(--avstand-4);
+  border-radius: var(--hjorne);
+  background: var(--farge-info-bg);
+  color: var(--farge-tekst);
+}
+
+.melding p {
+  margin: 0;
+}
+
+.melding p + p {
+  margin-top: var(--avstand-2);
+}
+
 /* Fremdriftslinje (UX-DR7) */
 
 .fremdrift {
@@ -401,6 +452,34 @@ textarea.felt {
   border-color: var(--farge-fare);
 }
 
+.feltgruppe {
+  margin-bottom: var(--avstand-4);
+}
+
+/* Avkrysning: boksen og etiketten på samme linje, med minst 44 px høy
+   trykkflate. Etiketten kan også trykkes på. */
+.avkrysning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--avstand-3);
+}
+
+.avkrysning input[type="checkbox"] {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.625rem 0;
+  accent-color: var(--farge-aksent);
+}
+
+.avkrysning label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding-block: var(--avstand-2);
+}
+
 .hjelpetekst {
   margin: var(--avstand-1) 0 0;
   color: var(--farge-tekst-dempet);
@@ -512,6 +591,7 @@ textarea.felt {
 
   .ki-merke,
   .ki-varsel,
+  .melding,
   .testmodus-banner,
   .feltfeil::before {
     border: 1px solid CanvasText;
@@ -519,6 +599,10 @@ textarea.felt {
 
   :focus-visible {
     outline: 0.125rem solid Highlight;
+  }
+
+  .lenkeknapp {
+    color: LinkText;
   }
 }
 

@@ -27,7 +27,14 @@ Unntakene har faste tekster og kastes med `from None`. API-nøkkelen,
 CV-teksten og annonsen havner derfor aldri i unntakstekster, og klienten
 logger ingenting (AD-10).
 
-Bare CV-teksten, annonsen og språket sendes, aldri noe fra kontoen (NFR-4).
+Til Claude sendes bare CV-teksten, annonsen og de innstillingene og listene
+operasjonen tar imot (for eksempel `mangler` fra `ki.mangler.samle_mangler()`).
+Ønskede nøkkelord (`Innstillinger.onskede_nokkelord`) og noe fra kontoen
+sendes aldri (NFR-4).
+
+Brevet hentes som `BrevTekst`, uten `svarform`, så modellen ikke kan velge
+en annen svarform. Koden lager `Brev` med svarformen fra `Innstillinger`, og
+passer feltene ikke med den, kastes `KIUgyldigSvar` (AD-8).
 
 `siste_bruk` er tokenbruken i det siste kallet som fikk et svar fra API-et.
 Feiler `messages.parse` selv, finnes ikke svaret, og `siste_bruk` er `None`. Evaluerings-
@@ -42,6 +49,7 @@ from django.conf import settings
 
 from ki.modeller import (
     Brev,
+    BrevTekst,
     CVForbedringer,
     Forklaring,
     GapAnalyse,
@@ -55,7 +63,7 @@ from ki.port import (
     KIUgyldigSvar,
     KIUtilgjengelig,
 )
-from ki.prompt import SPRAK_NAVN, Prompt, bygg
+from ki.prompt import SPRAK_NAVN, SVARFORM_NAVN, TONE_NAVN, Prompt, bygg, punktliste
 from nokkelord.modeller import Nokkelordresultat
 
 TIDSAVBRUDD_SEKUNDER = 60
@@ -118,7 +126,20 @@ class ClaudeKlient:
     def brev(
         self, cv_tekst: str, annonse: str, innstillinger: Innstillinger, mangler: list[str]
     ) -> Brev:
-        raise NotImplementedError("Brevet mot Claude API kommer i story 5.1.")
+        prompt = bygg(
+            "brev",
+            cv_tekst=cv_tekst,
+            annonse=annonse,
+            sprak=SPRAK_NAVN[innstillinger.sprak],
+            tone=TONE_NAVN[innstillinger.tone],
+            svarform=SVARFORM_NAVN[innstillinger.svarform],
+            mangler=punktliste(mangler),
+        )
+        tekst = self._spor(prompt, BrevTekst)
+        try:
+            return Brev(svarform=innstillinger.svarform, **tekst.model_dump())
+        except pydantic.ValidationError:
+            raise KIUgyldigSvar("Brevet fra Claude passet ikke med svarformen.") from None
 
     def cv_forbedring(
         self, cv_tekst: str, annonse: str, sprak: SprakKode, mangler: list[str]

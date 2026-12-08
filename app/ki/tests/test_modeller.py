@@ -1,4 +1,4 @@
-"""AD-3, AD-16: typene og feilene i KI-grensesnittet.
+"""AD-3, AD-8, AD-16: typene og feilene i KI-grensesnittet.
 
 Feltnavnene er de promptene i ki/prompter/ forutsetter (ki/prompter/README.md).
 """
@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from ki import port
 from ki.modeller import (
     Brev,
+    BrevTekst,
     CVForbedringer,
     CVForslag,
     Forklaring,
@@ -40,11 +41,73 @@ def test_feltnavnene_promptene_forutsetter():
     assert set(Krav.model_fields) == {"krav", "status", "begrunnelse"}
     assert set(get_args(Krav.model_fields["status"].annotation)) == {"matcher", "mangler"}
     assert set(GapAnalyse.model_fields) == {"krav"}
-    assert set(Brev.model_fields) == {"avsnitt", "punkter"}
+    assert set(Brev.model_fields) == {"svarform", "avsnitt", "punkter"}
+    assert set(BrevTekst.model_fields) == {"avsnitt", "punkter"}
     assert set(CVForslag.model_fields) == {"del_av_cv", "forslag"}
     assert set(CVForbedringer.model_fields) == {"forslag"}
     assert set(Omformulering.model_fields) == {"nokkelord", "forslag"}
     assert set(Forklaring.model_fields) == {"forklaring", "omformuleringer"}
+
+
+def test_brev_har_de_samme_svarformene_som_innstillinger():
+    assert set(get_args(Brev.model_fields["svarform"].annotation)) == set(Svarform.values)
+
+
+def test_fullt_utkast_har_avsnitt_og_ingen_punkter():
+    brev = Brev(svarform="fullt_utkast", avsnitt=["Hei,", "Med vennlig hilsen"], punkter=[])
+    assert brev.avsnitt == ["Hei,", "Med vennlig hilsen"]
+
+
+def test_kun_forslag_har_punkter_og_ingen_avsnitt():
+    brev = Brev(svarform="kun_forslag", avsnitt=[], punkter=["Skriv om Python-prosjektet."])
+    assert brev.punkter == ["Skriv om Python-prosjektet."]
+
+
+@pytest.mark.parametrize("svarform", ["fullt_utkast", "kun_forslag"])
+@pytest.mark.parametrize(
+    ("avsnitt", "punkter"),
+    [(["Avsnitt."], ["Punkt."]), ([], [])],
+    ids=["begge-fylt", "begge-tomme"],
+)
+def test_brev_med_begge_feltene_fylt_eller_tomme_avvises(svarform, avsnitt, punkter):
+    with pytest.raises(ValidationError):
+        Brev(svarform=svarform, avsnitt=avsnitt, punkter=punkter)
+
+
+@pytest.mark.parametrize(
+    ("svarform", "avsnitt", "punkter"),
+    [("fullt_utkast", [], ["Punkt."]), ("kun_forslag", ["Avsnitt."], [])],
+)
+def test_brev_med_feil_felt_for_svarformen_avvises(svarform, avsnitt, punkter):
+    with pytest.raises(ValidationError):
+        Brev(svarform=svarform, avsnitt=avsnitt, punkter=punkter)
+
+
+@pytest.mark.parametrize(
+    ("svarform", "avsnitt", "punkter"),
+    [
+        ("fullt_utkast", ["  "], []),
+        ("fullt_utkast", ["Hei,", ""], []),
+        ("fullt_utkast", ["Hei,", " \n\t"], []),
+        ("kun_forslag", [], ["   "]),
+        ("kun_forslag", [], ["Nevn sommerjobben.", ""]),
+    ],
+    ids=["bare-mellomrom", "tomt-avsnitt", "linjeskift-og-tab", "tomt-punkt", "ett-tomt-punkt"],
+)
+def test_brev_med_tomme_avsnitt_eller_punkter_avvises(svarform, avsnitt, punkter):
+    """Issue #108: et brev med tomme avsnitt eller punkter skal stoppes her, ikke i steg 4."""
+    with pytest.raises(ValidationError):
+        Brev(svarform=svarform, avsnitt=avsnitt, punkter=punkter)
+
+
+def test_brev_uten_svarform_avvises():
+    with pytest.raises(ValidationError):
+        Brev.model_validate({"avsnitt": ["Hei."], "punkter": []})
+
+
+def test_brevet_kan_lagres_som_json_og_leses_igjen():
+    brev = Brev(svarform="kun_forslag", avsnitt=[], punkter=["Nevn sommerjobben."])
+    assert Brev.model_validate(brev.model_dump(mode="json")) == brev
 
 
 def test_svarene_kan_lagres_som_json_og_leses_igjen():

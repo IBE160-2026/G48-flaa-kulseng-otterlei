@@ -28,7 +28,7 @@ def test_overstyringen_brukes_ogsa_i_ki_modus(falsk_ki):
 
 
 def test_falsk_ki_gir_svaret_og_husker_kallet(falsk_ki):
-    brev = Brev(avsnitt=["Hei."], punkter=[])
+    brev = Brev(svarform="fullt_utkast", avsnitt=["Hei."], punkter=[])
     klient = falsk_ki(svar={"brev": brev})
     innstillinger = Innstillinger(
         sprak="nb", tone="formell", svarform="fullt_utkast", onskede_nokkelord=[]

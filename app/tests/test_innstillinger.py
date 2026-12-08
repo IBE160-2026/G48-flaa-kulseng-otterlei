@@ -103,7 +103,7 @@ def test_brukermodell_og_passordregler_fra_ad11():
     assert settings.AUTH_USER_MODEL == "kontoer.Bruker"
     assert settings.AUTH_PASSWORD_VALIDATORS == [
         {
-            "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+            "NAME": "kontoer.validering.MinimumLengdeUtenMellomrom",
             "OPTIONS": {"min_length": 8},
         }
     ]

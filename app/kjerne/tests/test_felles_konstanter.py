@@ -44,6 +44,13 @@ def test_meldingene_star_ordrett():
         "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
     )
     assert meldinger.DOKUMENTER_ULESELIGE_TITTEL == "Dokumentene dine kan ikke leses"
+    assert meldinger.BRUKER_FINNES == "Denne e-posten er allerede registrert."
+    assert meldinger.PASSORD_FOR_KORT == "Passordet må ha minst 8 tegn."
+    assert meldinger.PERSONVERN_MANGLER == "Du må krysse av for at du har lest om personvern."
+    assert meldinger.INNLOGGING_FEILET == "Feil e-post eller passord."
+    assert meldinger.OKT_UTLOPT == (
+        "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
+    )
 
 
 def test_ki_varselet_i_malen_er_det_samme_som_i_meldinger():
@@ -58,6 +65,7 @@ def test_grensene_fra_ad15():
     assert grenser.CV_TEKST_MAKS == 30_000
     assert grenser.ONSKEDE_NOKKELORD_MAKS == 20
     assert grenser.BREV_MAKS == 30_000
+    assert grenser.PASSORD_MIN == 8
 
 
 def test_ingen_avsendergrense():

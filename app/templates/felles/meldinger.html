@@ -1,0 +1,12 @@
+{% comment %}
+  Bekreftelser og varsler etter en omdirigering, fra Djangos meldinger
+  (UX-DR34, AD-20). base.html tar den inn øverst i <main>, under
+  feiloppsummeringen. Story 1.2 bruker den for utløpt økt, og story 1.4 for
+  slettet konto. Meldingene vises én gang.
+{% endcomment %}{% if messages %}
+<div class="melding" role="status">
+  {% for melding in messages %}
+  <p>{{ melding }}</p>
+  {% endfor %}
+</div>
+{% endif %}

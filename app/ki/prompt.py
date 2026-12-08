@@ -23,8 +23,13 @@ from pathlib import Path
 
 PROMPTMAPPE = Path(__file__).resolve().parent / "prompter"
 
-# Verdien {{sprak}} får i promptene (ki/prompter/README.md).
+# Verdiene {{sprak}}, {{tone}} og {{svarform}} får i promptene (ki/prompter/README.md).
 SPRAK_NAVN = {"nb": "norsk bokmål", "en": "engelsk"}
+TONE_NAVN = {"formell": "formell", "uformell": "uformell"}
+SVARFORM_NAVN = {"fullt_utkast": "fullt utkast", "kun_forslag": "kun forslag"}
+
+# Verdien en tom liste får i promptene, for eksempel {{mangler}}.
+TOM_LISTE = "(ingen)"
 
 _OVERSKRIFT_SYSTEM = re.compile(r"^## System[ \t]*$", flags=re.MULTILINE)
 _OVERSKRIFT_MELDING = re.compile(r"^## Melding[ \t]*$", flags=re.MULTILINE)
@@ -64,8 +69,14 @@ def prompt_hash(operasjon: str) -> str:
 
 
 def fjern_datamerker(tekst: str) -> str:
-    """Fjerner `<cv>`, `</cv>`, `<annonse>` og `</annonse>` fra brukerens tekst (NFR-3, AD-5)."""
-    return _DATAMERKE.sub("", tekst)
+    """Fjerner `<cv>`, `</cv>`, `<annonse>` og `</annonse>` fra brukerens tekst (NFR-3, AD-5).
+
+    Erstatningen gjentas til teksten ikke endres, så et merke inne i et annet
+    (`</c</cv>v>`) ikke blir et nytt merke.
+    """
+    while (renset := _DATAMERKE.sub("", tekst)) != tekst:
+        tekst = renset
+    return tekst
 
 
 def fyll_inn(mal: str, verdier: dict[str, str]) -> str:
@@ -78,6 +89,18 @@ def fyll_inn(mal: str, verdier: dict[str, str]) -> str:
     if mangler:
         raise ValueError(f"Mangler verdier for plassholderne {mangler}.")
     return _PLASSHOLDER.sub(lambda treff: verdier[treff.group(1)], mal)
+
+
+def punktliste(elementer: list[str]) -> str:
+    """Elementene som linjer med «- » foran, eller `(ingen)` for en tom liste.
+
+    Brukes for `{{mangler}}` og de andre listene i promptene
+    (ki/prompter/README.md). Datamerkene fjernes, fordi kravene kommer fra
+    annonsen via gap-analysen (NFR-3).
+    """
+    if not elementer:
+        return TOM_LISTE
+    return "\n".join(f"- {fjern_datamerker(element)}" for element in elementer)
 
 
 def bygg(operasjon: str, *, cv_tekst: str, annonse: str, **verdier: str) -> Prompt:
