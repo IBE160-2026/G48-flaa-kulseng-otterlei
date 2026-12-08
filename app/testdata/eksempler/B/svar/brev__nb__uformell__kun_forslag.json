@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Fortell at du søker deltidsstillingen som regnskapsassistent hos Bjørk Regnskap AS, og at du bor i Kristiansund og studerer økonomi og administrasjon ved Høgskolen i Fjordvik, der du nå går andre år.",
+      "Vis regnskapsforståelsen annonsen ber om ved å nevne emnene du har tatt: regnskap og skatt, finansregnskap og bedriftsøkonomi.",
+      "Knytt kravet om god kjennskap til Excel til det du faktisk har gjort: du fører regnskapet for Økonomistudentenes forening i Excel og har tatt emnet Excel for økonomer.",
+      "Nevn konkrete Excel-ferdigheter fra CV-en, som pivottabeller, HVIS, FINN.RAD og diagrammer, og koble dem til arbeidsoppgaven med å lage enkle oversikter og rapporter til kundene.",
+      "Fortell at du som kasserer i Økonomistudentenes forening betaler regninger, holder oversikt over medlemskontingenten og legger fram regnskapet på årsmøtet. Det passer til oppgavene med å føre bilag og fakturaer og lage rapporter.",
+      "Skriv om kasseoppgjør og telling av kontanter ved stenging hos Nærbutikken Solsiden, og at du er vant til at tallene skal stemme. Det kan du knytte til avstemming av bankkontoer.",
+      "Du har ikke brukt Tripletex. Du kan si rett ut at du er motivert for å lære det, uten å antyde at du kan det fra før.",
+      "Nevn at du jobber 40 % deltid ved siden av studiene og har lært opp nye deltidsansatte i butikken. Det viser at du har kombinert jobb og studier, og at du kan dele kunnskap med andre."
+    ]
+  }
+}

@@ -32,6 +32,11 @@ operasjonen tar imot (for eksempel `mangler` fra `ki.mangler.samle_mangler()`).
 Ønskede nøkkelord (`Innstillinger.onskede_nokkelord`) og noe fra kontoen
 sendes aldri (NFR-4).
 
+CV-forslagene (story 6.1) hentes rett som `CVForbedringer`. Prompten sier at
+`del_av_cv` er et ordrett utdrag, og at krav i `mangler` bare kan stå som
+spørsmål. Om utdraget faktisk står i CV-en, måles i evalueringsrapporten
+(`ki.evaluering.cv_del`), ikke her.
+
 Brevet hentes som `BrevTekst`, uten `svarform`, så modellen ikke kan velge
 en annen svarform. Koden lager `Brev` med svarformen fra `Innstillinger`, og
 passer feltene ikke med den, kastes `KIUgyldigSvar` (AD-8).
@@ -144,7 +149,14 @@ class ClaudeKlient:
     def cv_forbedring(
         self, cv_tekst: str, annonse: str, sprak: SprakKode, mangler: list[str]
     ) -> CVForbedringer:
-        raise NotImplementedError("CV-forbedringen mot Claude API kommer i story 6.1.")
+        prompt = bygg(
+            "cv_forbedring",
+            cv_tekst=cv_tekst,
+            annonse=annonse,
+            sprak=SPRAK_NAVN[sprak],
+            mangler=punktliste(mangler),
+        )
+        return self._spor(prompt, CVForbedringer)
 
     def nokkelord_forklaring(
         self, cv_tekst: str, annonse: str, sprak: SprakKode, resultat: Nokkelordresultat

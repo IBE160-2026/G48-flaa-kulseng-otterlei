@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Skriv at du er tredjeårsstudent i informatikk ved Høgskolen i Fjordvik og søker sommerjobben som junior utvikler hos Kystdata AS, som lager programvare for fiskeri- og havbruksnæringen.",
+      "Vis at du oppfyller kravet om erfaring med Python: du har hatt emner i programmering i Python, laget et eget budsjettverktøy som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib, og jobber nå med en værvarsel-app i Python i bachelorprosjektet.",
+      "Knytt værvarsel-appen til arbeidsoppgaven om å hente ut og sammenstille data: appen henter værdata fra et åpent API og viser varselet i terminalen.",
+      "Svar på kravet om erfaring med Git ved å fortelle at dere i bachelorprosjektet bruker Git og GitHub med egne brancher og pull requests, i en gruppe på tre personer.",
+      "Fortell om jobben som kundeservicemedarbeider hos Fjordlys Telekom AS, der du hjelper kunder med å feilsøke ruter og nettverk. Det kan passe til oppgaven om å være med på kundebesøk på anlegg langs kysten.",
+      "Nevn at du lærer opp nye kolleger i kundesystemet hos Fjordlys Telekom AS, og koble det til at du skal jobbe sammen med utviklerteamet.",
+      "Hvis du vil ta med SQL, kan du skrive at du er motivert for å lære det, siden oppgaven er å hente data fra kundenes databaser. Ikke skriv at du kan det."
+    ]
+  }
+}

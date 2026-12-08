@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund. Dere lager programvare for fiskeri- og havbruksnæringen langs kysten og søker studenter eller nyutdannede som vil jobbe sammen med utviklerteamet i åtte uker sommeren 2027. Jeg er tredjeårsstudent i informatikk ved Høgskolen i Fjordvik, der jeg tar en bachelorgrad som etter planen går fra 2024 til 2027.",
+      "Annonsen krever erfaring med Python, og en av arbeidsoppgavene er å videreutvikle interne verktøy skrevet i Python. I studiet har jeg hatt emner i programmering i Python, objektorientert programmering, webutvikling og systemutvikling. I 2024 laget jeg på egen hånd et budsjettverktøy i Python som leser kontoutskrifter fra CSV-filer og lager diagrammer med matplotlib. Nå arbeider jeg sammen med to andre med bachelorprosjektet vårt, en værvarsel-app i Python som henter værdata fra et åpent API og viser varselet i terminalen.",
+      "Dere krever også erfaring med Git. I bachelorprosjektet bruker vi Git og GitHub med egne brancher og pull requests, og Git og GitHub står også blant verktøyene jeg har oppgitt i CV-en. Jeg har ikke erfaring med SQL, men jeg er motivert for å lære det, slik at jeg kan hente ut og sammenstille data fra kundenes databaser.",
+      "Stillingen innebærer også kundebesøk på anlegg langs kysten. Siden 2024 har jeg arbeidet deltid som kundeservicemedarbeider hos Fjordlys Telekom AS. Der svarer jeg på telefon og chat fra privatkunder, rundt 40 henvendelser per vakt, hjelper kunder med å feilsøke ruter og nettverk og lærer opp nye kolleger i kundesystemet. Sommeren 2023 arbeidet jeg som butikkmedarbeider hos Romsdal Sport og Fritid med kassearbeid, varemottak og kundeveiledning.",
+      "Jeg vil gjerne bruke det jeg har lært i studiet og i kundeservice, på ekte oppgaver sammen med utviklerteamet deres. Jeg stiller gjerne til et intervju for å fortelle mer om prosjektene mine.\nMed vennlig hilsen\nEmma Haugen"
+    ],
+    "punkter": []
+  }
+}

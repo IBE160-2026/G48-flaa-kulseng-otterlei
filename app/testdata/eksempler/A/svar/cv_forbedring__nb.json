@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "forslag": [
+      {
+        "del_av_cv": "Tredjeårsstudent i informatikk som liker å programmere i Python og å løse problemer for folk.",
+        "forslag": "Gjør profilen mer rettet mot sommerjobben som junior utvikler ved å nevne Python-prosjektene og Git direkte. Eksempel: «Informatikkstudent med erfaring fra Python-prosjekter, blant annet en værvarsel-app i team med Git og GitHub, og et budsjettverktøy som leser CSV-filer. Har to års erfaring fra kundeservice ved siden av studiene.» Det viser tidlig at du dekker kravene om Python og Git."
+      },
+      {
+        "del_av_cv": "Bruker Git og GitHub med egne brancher og pull requests",
+        "forslag": "Annonsen krever erfaring med Git, og dette punktet viser det godt. Vurder å løfte prosjektseksjonen over erfaringsseksjonen, slik at Python- og Git-erfaringen kommer lenger opp. Du kan også skrive «Samarbeider i et team på tre med Git og GitHub, med egne brancher og pull requests» for å få fram at du har jobbet sammen med andre utviklere."
+      },
+      {
+        "del_av_cv": "Leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib",
+        "forslag": "Stillingen handler blant annet om å hente ut og sammenstille data. Du kan bruke lignende ord her, for eksempel: «Leser inn og sammenstiller data fra kontoutskrifter i CSV-filer og viser dem i diagram med matplotlib.» Da kommer det tydeligere fram at du har jobbet med data i Python."
+      },
+      {
+        "del_av_cv": "Hjelper kunder med å feilsøke ruter og nettverk",
+        "forslag": "Stillingen innebærer kundebesøk, så kundeerfaringen din er relevant. Løft gjerne fram at du kombinerer teknisk feilsøking med kundekontakt, for eksempel: «Hjelper privatkunder med teknisk feilsøking av ruter og nettverk over telefon og chat.»"
+      },
+      {
+        "del_av_cv": "Programmering: Python, HTML, CSS",
+        "forslag": "Har du erfaring med SQL? I så fall bør det stå i CV-en, for eksempel her under ferdigheter eller i et relevant emne eller prosjekt."
+      },
+      {
+        "del_av_cv": "Språk: norsk (morsmål), engelsk (flytende)",
+        "forslag": "Har du førerkort klasse B? I så fall bør det stå i CV-en, for eksempel på en egen linje under ferdigheter."
+      }
+    ]
+  }
+}

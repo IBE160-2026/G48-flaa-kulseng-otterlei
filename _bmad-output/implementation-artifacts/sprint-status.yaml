@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-08-2026 19:04
+last_updated: 12-08-2026 20:27
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -57,8 +57,8 @@ development_status:
   2-5-slette-dokumentene-mine: backlog
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-finne-og-matche-nøkkelord-i-kode: backlog
+  epic-3: in-progress
+  3-1-finne-og-matche-nøkkelord-i-kode: done
   3-2-lime-inn-annonsen-og-velge-språk-og-nøkkelord-steg-2: backlog
   3-3-kjøre-analyser-og-se-nøkkelordanalysen-steg-3: backlog
   epic-3-retrospective: optional
@@ -74,23 +74,23 @@ development_status:
 
   epic-5: in-progress
   5-1-brev-og-brevforslag-i-ki-laget: done
-  5-2-lagrede-brev-og-evaluering-av-brevene: backlog
-  5-3-vise-søknaden-i-steg-4: backlog
+  5-2-lagrede-brev-og-evaluering-av-brevene: done
+  5-3-vise-søknaden-i-steg-4: done
   5-4-be-om-søknad-i-steg-3: backlog
-  5-5-rette-brevet-i-steg-4: backlog
+  5-5-rette-brevet-i-steg-4: done
   5-6-lage-nytt-brev-med-annen-tone-eller-svarform: backlog
-  5-7-start-ny-søknad: backlog
+  5-7-start-ny-søknad: done
   5-8-kjerneflyten-fra-start-til-slutt-i-testmodus: backlog
   epic-5-retrospective: optional
 
-  epic-6: backlog
-  6-1-ki-operasjonen-for-cv-forbedringsforslag-med-lagrede-svar: backlog
+  epic-6: in-progress
+  6-1-ki-operasjonen-for-cv-forbedringsforslag-med-lagrede-svar: done
   6-2-vise-cv-forslagene-i-steg-3: backlog
   epic-6-retrospective: optional
 
-  epic-7: backlog
-  7-1-kopiere-teksten: backlog
-  7-2-laste-ned-som-markdown: backlog
-  7-3-laste-ned-som-pdf: backlog
+  epic-7: in-progress
+  7-1-kopiere-teksten: done
+  7-2-laste-ned-som-markdown: done
+  7-3-laste-ned-som-pdf: done
   7-4-brevoppsett-med-dato-og-avsender-i-pdf-en: backlog  # Kuttet 2026-12-02 (nødplanen, kutt 1), bygges ikke. Se docs/endringer/endringer-tidsplan-2026-12-02.md
   epic-7-retrospective: optional

@@ -1,0 +1,95 @@
+{% extends "base.html" %}{% load static %}
+{% comment %}
+  Steg 4: søknaden (FR-6, FR-7, FR-22, FR-23, NFR-4, NFR-7, UX-DR7,
+  UX-DR15, UX-DR20, UX-DR21, UX-DR22, UX-DR29, UX-DR36, AD-8, AD-10, AD-15,
+  AD-20, AD-22, story 5.3, 5.5, 7.1 og 7.2).
+
+  Variabler fra analyse.tjenester.steg4_kontekst, som både analyse.views.brev
+  og eksport.views.brev bruker (story 7.2):
+  - brevtekst: brevet som én tekst fra analyse.tjenester.brevtekst, med
+    tomme linjer mellom avsnittene eller «– » foran hvert punkt (story 5.5).
+    Ved feil i eksporten er det teksten brukeren sendte.
+  - kun_forslag: sann når Brev.svarform er kun forslag. Det gir etiketten
+    «Brevforslagene», ellers «Søknadsbrevet» (AD-8).
+  - sprak: språket fra Analyse, som gir lang på tekstfeltet (UX-DR21, UX-DR36).
+  - brev_maks: kjerne.grenser.BREV_MAKS, som maxlength (AD-15).
+  - kopier: tekstene til kopieringsknappen fra kjerne.meldinger (knapp, ok og
+    markert), som kopier.js leser fra data-attributtene (story 7.1).
+  - nytt_brev: sann rett etter at et nytt brev er laget (story 5.4). Da
+    skaleres ✓-merket inn én gang (UX-DR20).
+  - skjema: EksportSkjema med feilene fra eksporten, ellers None. Feilene
+    gir «Feil: » i tittelen og feiloppsummeringen i base.html, og feilen
+    ved tekstfeltet med aria-invalid (UX-DR29, AD-20).
+  - aktivt_steg og siste_steg: 4, for fremdriftslinjen i base.html.
+
+  KI-varselet og «Laget av KI» kommer fra maldelene i felles/ (NFR-4,
+  UX-DR15). All tekst går gjennom Djangos escaping, aldri |safe (AD-15).
+  Brevet står i et tekstfelt med fast name="brevtekst", som kopieringen og
+  eksporten i Epic 7 bruker. Endringene lagres aldri (AD-10, AD-22).
+  autocomplete="off" hindrer at Firefox fyller inn den redigerte teksten
+  igjen når siden lastes på nytt, så det ikke ser ut som endringene ble
+  lagret. Malen har et linjeskift rett etter <textarea>, fordi nettleseren
+  tar bort det første. Ellers kunne et linjeskift først i teksten forsvinne.
+
+  Kopiering (story 7.1, UX-DR22): static/js/kopier.js legger inn
+  «Kopier teksten» under feltet, fordi feltet har data-kopier. Uten
+  JavaScript finnes ingen knapp. Statusområdet #kopier-status finnes fra
+  start, så skjermlesere leser «Kopiert!».
+
+  Last ned (story 7.2 og 7.3, FR-23): ett POST-skjema til eksport:brev omslutter
+  tekstfeltet, statusområdet og kortet «Last ned», så knappene sender
+  teksten med endringene. Kopieringsknappen har type="button" og sender ikke
+  skjemaet. Kortet har id="format", som lenken i feiloppsummeringen går til
+  ved ukjent format. «Last ned PDF» (story 7.3) står foran «Last ned
+  Markdown» i samme kort, og knappen som trykkes, sender format=pdf eller
+  format=markdown.
+
+  Start ny søknad (story 5.7, FR-16, UX-DR25): en sekundærknapp nederst,
+  etter eksportskjemaet og utenfor det, som går til bekreftelsen på
+  analyse:ny_soknad. Det er en lenke, så den redigerte teksten sendes ikke med.
+{% endcomment %}
+{% block tittel %}Søknad – Søknadshjelpen{% endblock %}
+{% block skript %}<script src="{% static 'js/kopier.js' %}" defer></script>{% endblock %}
+{% block innhold %}
+<div class="utkast-klart">
+  <div class="utkast-merke{% if nytt_brev %} utkast-merke--nytt{% endif %}" aria-hidden="true">✓</div>
+  {% if kun_forslag %}
+  <h1>Forslagene er klare</h1>
+  <p>Bruk dem når du skriver brevet ditt. Lykke til!</p>
+  {% else %}
+  <h1>Utkastet er klart</h1>
+  <p>Les gjennom og tilpass det før du sender. Lykke til!</p>
+  {% endif %}
+</div>
+
+{% include "felles/ki_varsel.html" %}
+
+<form method="post" action="{% url 'eksport:brev' %}">
+  {% csrf_token %}
+  <section class="kort" aria-labelledby="brev-tittel">
+    <div class="kort-topp">
+      <h2 id="brev-tittel"><label for="brevtekst">{% if kun_forslag %}Brevforslagene{% else %}Søknadsbrevet{% endif %}</label></h2>
+      {% include "felles/ki_merke.html" %}
+    </div>
+    <p class="hjelpetekst brev-hjelp" id="brevtekst-hjelp">Endringene dine lagres ikke. Kopier eller last ned når du er ferdig.</p>
+    {% with feil=skjema.brevtekst.errors %}
+    {% if feil %}<div id="brevtekst_error">{% for melding in feil %}<p class="feltfeil">{{ melding }}</p>{% endfor %}</div>{% endif %}
+    <textarea class="felt brev" id="brevtekst" name="brevtekst" lang="{{ sprak }}" rows="16" maxlength="{{ brev_maks }}" autocomplete="off" aria-describedby="brevtekst-hjelp{% if feil %} brevtekst_error{% endif %}"{% if feil %} aria-invalid="true"{% endif %} data-kopier="kopier-status" data-kopier-knapp="{{ kopier.knapp }}" data-kopier-ok="{{ kopier.ok }}" data-kopier-markert="{{ kopier.markert }}">
+{{ brevtekst }}</textarea>
+    {% endwith %}
+    <p class="kopier-status" id="kopier-status" aria-live="polite"></p>
+  </section>
+
+  <section class="kort last-ned" id="format" tabindex="-1" aria-labelledby="last-ned-tittel">
+    <h3 id="last-ned-tittel">Last ned</h3>
+    <div class="knapperad">
+      <button type="submit" class="knapp knapp--sekundaer" name="format" value="pdf">Last ned PDF</button>
+      <button type="submit" class="knapp knapp--sekundaer" name="format" value="markdown">Last ned Markdown</button>
+    </div>
+  </section>
+</form>
+
+<div class="knapperad">
+  <a class="knapp knapp--sekundaer" href="{% url 'analyse:ny_soknad' %}">Start ny søknad</a>
+</div>
+{% endblock %}

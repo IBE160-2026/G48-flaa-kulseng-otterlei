@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Du kan vise til at du tar en bachelor i logistikk ved Høgskolen i Fjordvik (2024–2027, pågår), og knytte dette til kravet om en bachelorgrad i logistikk, økonomi eller et beslektet fagfelt.",
+      "Du kan skrive om bacheloroppgaven din om plassering av varer på lageret hos en lokal grossist, og koble den til arbeidsoppgaven om å analysere lagernivåer og foreslå forbedringer i lagerflyten.",
+      "Du kan nevne deltidsjobben som lagermedarbeider hos Nordlys Distribusjon AS fra 2023, der du har jobbet med plukk og pakk, og knytte den til rotasjonen innen lager i traineeprogrammet.",
+      "Du kan vise til emnet innkjøp i studiet og forklare at det er relevant for arbeidsoppgaven om å delta i leverandørmøter og innkjøpsprosjekter.",
+      "Du kan nevne at du kan bruke Excel med pivottabeller og diagrammer, og knytte dette til arbeidsoppgaven om å analysere lagernivåer.",
+      "Du kan skrive at du har engelsk som flytende språk, slik det står i CV-en, og vise til kravet om flytende engelsk skriftlig og muntlig.",
+      "Du kan ta utgangspunkt i profilen din, der du skriver at du er interessert i hvordan varer kommer fra fabrikk til kunde og vil jobbe med forsyningskjeder etter bacheloren, og knytte det til at Nordhavn Shipping Group frakter varer for kunder i Nord-Europa.",
+      "Annonsen krever erfaring med SAP, som ikke står i CV-en din. Hvis du vil nevne det, kan du skrive at du er motivert for å lære SAP, men ikke at du har erfaring med det."
+    ]
+  }
+}

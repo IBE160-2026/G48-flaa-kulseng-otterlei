@@ -583,6 +583,110 @@ textarea.felt {
   white-space: nowrap;
 }
 
+/* Steg 4: ✓-merket «Utkastet er klart» (UX-DR20). Sirkel på 64 px i
+   aksentfargen. Skaleres inn én gang bare når et nytt brev er laget
+   (utkast-merke--nytt), og står stille ved prefers-reduced-motion. */
+
+.utkast-klart {
+  margin-bottom: var(--avstand-5);
+  text-align: center;
+}
+
+.utkast-klart h1 {
+  margin-bottom: var(--avstand-2);
+}
+
+.utkast-klart p {
+  margin: 0;
+}
+
+.utkast-merke {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--avstand-3);
+  border-radius: var(--hjorne-full);
+  background: var(--farge-aksent);
+  color: var(--farge-pa-aksent);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.utkast-merke--nytt {
+  animation: skaler-inn 300ms ease-out 1;
+}
+
+@keyframes skaler-inn {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Brevet i steg 4: tekstfeltet med letter-typografi (DESIGN.md, UX-DR21,
+   story 5.5). Minst 16 linjer: 16 × linjeavstanden 1,65 = 26,4em, pluss
+   polstringen og kanten. Feltet kan gjøres høyere, men ikke lavere. */
+
+textarea.felt.brev {
+  min-height: calc(26.4em + 2 * var(--avstand-2) + 2px);
+  font-size: var(--skrift-brev-storrelse);
+  font-weight: var(--skrift-brev-vekt);
+  line-height: var(--skrift-brev-linjehoyde);
+}
+
+.brev-hjelp {
+  margin: 0 0 var(--avstand-2);
+}
+
+/* Kopier teksten i steg 4 (UX-DR22, story 7.1). Knappen legges inn av
+   kopier.js og fyller bredden, som i mockupen. Statusområdet har fast høyde,
+   så siden ikke hopper når «Kopiert!» kommer og går. */
+
+.kopier-rad {
+  margin-top: var(--avstand-3);
+}
+
+.kopier-rad .knapp {
+  width: 100%;
+}
+
+.kopier-status {
+  min-height: calc(var(--skrift-liten-linjehoyde) * 1em);
+  margin: var(--avstand-2) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+  text-align: center;
+}
+
+/* Last ned i steg 4 (FR-23, story 7.2 og 7.3). Kortet ligger under
+   kopieringen, og «Last ned PDF» og «Last ned Markdown» står side om side
+   til venstre. */
+
+.last-ned h3 {
+  margin: 0;
+  font-size: var(--skrift-brodtekst-storrelse);
+  font-weight: var(--skrift-overskrift-liten-vekt);
+  line-height: var(--skrift-overskrift-liten-linjehoyde);
+}
+
+.last-ned .knapperad {
+  justify-content: flex-start;
+  margin-top: var(--avstand-3);
+}
+
+.last-ned .knapperad .knapp--sekundaer {
+  margin-right: 0;
+}
+
 /* Bekreftelse */
 
 .bekreftelse .knapperad {
@@ -605,6 +709,7 @@ textarea.felt {
 
   .ki-merke,
   .ki-varsel,
+  .utkast-merke,
   .melding,
   .testmodus-banner,
   .feltfeil::before {
@@ -629,5 +734,9 @@ textarea.felt {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .utkast-merke--nytt {
+    animation: none;
   }
 }
