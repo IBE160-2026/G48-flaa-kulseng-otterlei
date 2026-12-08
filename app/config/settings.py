@@ -101,6 +101,7 @@ INSTALLED_APPS = [
     "kontoer",
     "dokumenter",
     "analyse",
+    "eksport",
     "ki",
 ]
 

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% comment %}
+  Start ny søknad (FR-16, UX-DR25, UX-DR28, AD-8, AD-10, AD-22, story 5.7).
+  Egen bekreftelsesside laget med felles/bekreftelse.html, som er et vanlig
+  skjema med POST til samme adresse. GET sletter ingenting. Knappen er en
+  hovedknapp, ikke rød, fordi den røde knappen bare brukes for å slette
+  konto og dokumenter (UX-DR28).
+
+  Variabler:
+  - avbryt_url: stien til det siste steget brukeren kan nå, fra
+    analyse.tjenester.sti_til_siste_steg (AD-22). Den sendes fra viewet,
+    fordi taggen url ... as ... i malen ikke kan regne den ut.
+{% endcomment %}
+{% block tittel %}Start ny søknad – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Start ny søknad</h1>
+{% include "felles/bekreftelse.html" with tekst="Analysen og utkastet slettes. CV-en beholdes." knapp="Start ny søknad" avbryt_url=avbryt_url %}
+{% endblock %}

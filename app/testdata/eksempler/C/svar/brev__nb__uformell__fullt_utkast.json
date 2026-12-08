@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker på stillingen som Graduate Trainee innen Supply Chain and Logistics hos Nordhavn Shipping Group i Bergen. Dere skriver at dere flytter varer for kunder i hele Nord-Europa, og at programmet har tre rotasjoner innen lager, transportplanlegging og innkjøp. Jeg er interessert i hvordan varer kommer fra fabrikk til kunde, og derfor passer programmet godt med det jeg vil jobbe med etter bacheloren.",
+      "Dere ber om en bachelorgrad i logistikk, økonomi eller et beslektet fag. Jeg går tredje år på bachelor i logistikk ved Høgskolen i Fjordvik, og studiet varer fra 2024 til 2027. Der har jeg hatt emner som logistikkstyring, innkjøp, operasjonsanalyse og bedriftsøkonomi. Innkjøpsemnet henger sammen med rotasjonen der dere skriver at traineen skal delta i leverandørmøter og innkjøpsprosjekter.",
+      "En av arbeidsoppgavene i annonsen er å analysere lagernivåer og foreslå forbedringer i flyten på lageret. Bacheloroppgaven min handler om plassering av varer på lageret hos en lokal grossist. Siden 2023 har jeg også jobbet deltid som lagermedarbeider hos Nordlys Distribusjon AS, med blant annet plukk og pakk. I CV-en har jeg ført opp lagerstyring og varetelling, Excel med pivottabeller og diagrammer, og truckførerbevis for T1 og T4. Det er erfaring jeg kan ta med inn i lagerrotasjonen.",
+      "Dere krever flytende engelsk, både skriftlig og muntlig. Engelsk har jeg ført opp som flytende i CV-en. Dere nevner også SAP. Det har jeg ikke jobbet med, men jeg er motivert for å lære det, og mentoren i programmet blir en god hjelp der.",
+      "Jeg vil gjerne fortelle mer om bacheloroppgaven og lagerjobben i et intervju. Takk for at du leste søknaden min.\nMed vennlig hilsen\nJonas Eide"
+    ],
+    "punkter": []
+  }
+}
