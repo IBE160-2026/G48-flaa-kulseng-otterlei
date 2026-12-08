@@ -78,3 +78,20 @@ Henrik ba om hjelp med sjekken for hånd av par C i de nye rapportene i PR #135 
 
 ### Åpne punkter
 - Raden «Sjekk for hånd, par C» for CV-forslagene i `2026-12-07-5.md` i `docs/testplan.md` er tom, selv om Henrik skrev i issue #96 at par C ble sjekket i godkjenningen av #95. Den er ikke fylt ut, fordi vurderingen ikke er lest i denne økten.
+
+## 2026-12-08 kl. 20:45 — Henrik Kulseng
+
+### Oppgave
+Henrik ba Claude gå gjennom Haakons PR-er #132 (story 2.4) og #134 (story 2.5).
+
+### Plan
+- Lese beskrivelsen og diffen mot basen for hver PR, og kjøre testene i en worktree utenfor iCloud.
+- Skrive et forslag til kommentar og legge det inn som godkjenning når Henrik sier ja.
+
+### Resultat
+- #132 (`5d4717a`): 732 tester bestått. Godkjent. Kommentaren nevner at varselet ved «Last opp ny» svarer på spørsmål 1 fra gjennomgangen av #128.
+- #134 (`b2e8804`): 761 tester bestått. Godkjent, med en merknad om at meldingen bare vises én gang fordi koden setter `storage.used = False`.
+- Ingen funn som stopper fletting. Rekkefølgen er #123 → #128 → #132 → #134, og #123 må få konflikten løst først.
+
+### Åpne punkter
+- Issue #130 og #133: de manuelle sjekkene for 2.4 og 2.5 er ikke kjørt.
