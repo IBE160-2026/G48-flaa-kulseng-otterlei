@@ -390,6 +390,20 @@ a.fremdrift-celle {
   }
 }
 
+/* Eksempelknappene A, B og C i steg 1, bare i testmodus (UX-DR10) */
+
+.eksempler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--avstand-3);
+  margin-top: var(--avstand-5);
+}
+
+.eksempler p {
+  margin: 0;
+}
+
 /* Kort */
 
 .kort {

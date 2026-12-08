@@ -1,19 +1,29 @@
 {% extends "base.html" %}
 {% comment %}
-  Steg 1: CV (FR-1, FR-2, UX-DR8, UX-DR9, UX-DR11, UX-DR29, AD-20, story
-  2.2 og 2.3).
+  Steg 1: CV (FR-1, FR-2, FR-10, UX-DR8, UX-DR9, UX-DR10, UX-DR11, UX-DR29,
+  AD-20, story 2.2, 2.3 og 2.4).
 
-  To tilstander, med ett skjema hver. Skjemaet heter skjema, så
+  To tilstander, med ett skjema med felt hver. Skjemaet heter skjema, så
   feiloppsummeringen fra base.html virker for begge (#63 B8b).
+  Eksempelskjemaet i opplastingen har ingen felt.
 
   - Opplasting (tekst_tilstand er usann): uten CV, eller etter «Last opp
     ny» (?ny=1). Filfeltet fra felles/felt.html og hovedknappen «Last opp».
-    Har brukeren en CV, er «Tilbake» til /cv/ sekundærknappen.
+    Har brukeren en CV, er «Tilbake» til /cv/ sekundærknappen. Varselet om
+    at analysen erstattes står under innledningen, over både opplastingen
+    og eksempelknappene, når har_analyse er sann (UX-DR11).
+    I testmodus står «… eller prøv med et eksempel:» med knappene A, B og
+    C under, i et eget skjema uten felt, som er en gruppe med ledeteksten
+    som navn (role="group" og aria-labelledby). Hver knapp sender POST til
+    /eksempel/<par>/ med formaction (story 2.4). Parene skrives her, fordi
+    dokumenter ikke importerer ki (AD-2). En test i analyse/tests sjekker
+    at de er de samme som PAR_I_TESTMODUS. Skjemaet har ingen felt, så
+    feiloppsummeringen er uendret (#63 B8b).
   - Lagret CV (tekst_tilstand er sann): «Vil du bruke <filnavn>?» med
     CV-teksten i et redigerbart felt fra felles/felt.html, som sendes til
     /cv/tekst/. Varselet om at analysen erstattes står rett over knapperaden
     når har_analyse er sann. Hovedknappen er «Bruk denne og gå videre», og
-    «Last opp ny» lenker til ?ny=1. Eksempelknappene kommer i story 2.4.
+    «Last opp ny» lenker til ?ny=1.
 
   Djangos Textarea har et linjeskift rett etter <textarea>, som nettleseren
   fjerner, så en tekst som starter med et linjeskift, vises som den er.
@@ -32,6 +42,7 @@
 {% else %}
 <h1>Hvilken CV vil du bruke?</h1>
 <p>Last opp CV-en din, så henter vi ut teksten.</p>
+{% if har_analyse %}<p>{{ analysen_erstattes }}</p>{% endif %}
 <form method="post" action="{{ cv_url }}" enctype="multipart/form-data">
   {% csrf_token %}
   {% include "felles/felt.html" with felt=skjema.fil %}
@@ -41,5 +52,14 @@
   {% include "felles/knapperad.html" with hovedknapp="Last opp" %}
   {% endif %}
 </form>
+{% if testmodus %}
+<form method="post" class="eksempler" role="group" aria-labelledby="eksempler-tittel">
+  {% csrf_token %}
+  <p id="eksempler-tittel">… eller prøv med et eksempel:</p>
+  {% for par in "ABC" %}
+  <button type="submit" class="knapp knapp--sekundaer" formaction="{% url 'analyse:eksempel' par %}" aria-label="Prøv med eksempel {{ par }}">{{ par }}</button>
+  {% endfor %}
+</form>
+{% endif %}
 {% endif %}
 {% endblock %}

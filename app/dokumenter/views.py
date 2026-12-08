@@ -5,6 +5,9 @@
   feiloppsummeringen i `base.html` uendret (#63 B8b).
   - Opplasting: uten CV, eller med `?ny=1` («Last opp ny»). Viser
     `CVOpplastingSkjema`, og «Tilbake» til `/cv/` når brukeren har en CV.
+    Varselet «Dette erstatter analysen og utkastet du har nå.» står under
+    innledningen når en `Analyse` finnes (UX-DR11), fordi både opplastingen
+    og eksempelknappene (story 2.4) erstatter CV-en.
     Den lagrede CV-en slettes først når en ny fil er lastet opp.
   - Lagret CV: «Vil du bruke <filnavn>?» med CV-teksten i `CVTekstSkjema`,
     som sendes til `cv_tekst`. Varselet «Dette erstatter analysen og
@@ -65,7 +68,7 @@ def _vis_steg_1(request: HttpRequest, skjema, cv) -> HttpResponse:
             "skjema": skjema,
             "cv": cv,
             "tekst_tilstand": tekst_tilstand,
-            "har_analyse": tekst_tilstand and har_analyse(cv),
+            "har_analyse": cv is not None and har_analyse(cv),
             "analysen_erstattes": meldinger.ANALYSEN_ERSTATTES,
             # Steg 2 (`/analyse/`) finnes ikke før Epic 3. Til da er bare
             # steg 1 en del av fremdriftslinjen brukeren kan nå.
