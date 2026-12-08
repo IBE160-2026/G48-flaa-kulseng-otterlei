@@ -7,7 +7,8 @@ den alltid gjennom modulen (`ki.hent_klient()`), aldri med
 `_overstyring` settes bare av fiksturen `falsk_ki` i `app/conftest.py` (AD-17).
 """
 
-from ki.port import KIKlient, KIUgyldigNokkel
+from ki.claude_klient import ClaudeKlient
+from ki.port import KIKlient
 from ki.testmodus_klient import TestmodusKlient
 from kjerne import testmodus
 
@@ -19,11 +20,10 @@ def hent_klient() -> KIKlient:
 
     1. Har testene satt en overstyring, returneres den.
     2. I testmodus returneres `TestmodusKlient`.
-    3. Ellers skal `ClaudeKlient` returneres. Den kommer i story 4.4, og til
-       da kastes `KIUgyldigNokkel`.
+    3. Ellers returneres `ClaudeKlient`, som bruker Claude API.
     """
     if _overstyring is not None:
         return _overstyring
     if testmodus.er_testmodus():
         return TestmodusKlient()
-    raise KIUgyldigNokkel("ClaudeKlient finnes ikke ennå (story 4.4). Bruk testmodus.")
+    return ClaudeKlient()

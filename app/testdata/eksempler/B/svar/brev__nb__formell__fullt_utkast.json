@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Hei,\nJeg søker herved på stillingen som regnskapsassistent i 20 % stilling hos Bjørk Regnskap AS i Kristiansund. Jeg studerer andre år på bachelor i økonomi og administrasjon ved Høgskolen i Fjordvik og bor i Kristiansund. Stillingen gir meg mulighet til å bruke det jeg lærer i studiene, på faktiske regnskapsoppgaver ved siden av studiet.",
+      "Annonsen etterspør regnskapsforståelse, gjerne fra studier. I studiet har jeg tatt emnene regnskap og skatt, bedriftsøkonomi og finansregnskap. Fra videregående har jeg studiespesialisering med økonomifag fra Nordmøre videregående skole. Siden 2025 har jeg også vært kasserer i Økonomistudentenes forening, der jeg fører regnskapet for foreningen og legger det fram på årsmøtet. I dette vervet betaler jeg også regninger og holder oversikt over medlemskontingenten.",
+      "Dere krever god kjennskap til Excel. Jeg har tatt emnet Excel for økonomer, og jeg bruker pivottabeller, HVIS, FINN.RAD og diagrammer. Foreningsregnskapet fører jeg i Excel. Dette er relevant for arbeidsoppgaven med å lage enkle oversikter og rapporter til kundene. Jeg har ikke erfaring med Tripletex, men jeg er motivert for å lære systemet.",
+      "Siden 2023 har jeg arbeidet som butikkmedarbeider i 40 % stilling hos Nærbutikken Solsiden ved siden av skole og studier. Der har jeg ansvar for kasseoppgjør og telling av kontanter ved stenging, bestiller varer, har ansvar for meieridisken og lærer opp nye deltidsansatte. Gjennom kasseoppgjørene har jeg arbeidet med å få tall til å stemme, noe som har en side til avstemming av bankkontoer.",
+      "Jeg setter pris på muligheten til å fortelle mer om meg selv i et intervju, og kan starte i februar 2027 slik annonsen beskriver.\nMed vennlig hilsen\nSofie Lunde"
+    ],
+    "punkter": []
+  }
+}

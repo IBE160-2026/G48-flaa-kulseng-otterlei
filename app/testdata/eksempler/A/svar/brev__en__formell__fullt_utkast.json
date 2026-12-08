@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI am writing to apply for the summer position as a junior developer at Kystdata AS in Ålesund for the summer of 2027. I am a third-year student in the Bachelor's programme in informatics at Høgskolen i Fjordvik, and I would like to contribute to the development of internal tools for the fisheries and aquaculture industry alongside your development team.",
+      "Your advertisement asks for experience with Python. Through my studies I have taken courses in Python programming, object-oriented programming, web development and systems development. I am currently working on my bachelor's project, a weather forecast application in Python developed by a group of three, which retrieves weather data from an open API and displays the forecast in the terminal. In 2024 I also built a personal budgeting tool in Python that reads bank statements from CSV files and produces charts with matplotlib. This work has given me practical experience with reading and processing data, which I understand is relevant to the task of extracting and compiling data from your customers' databases. I do not yet have experience with SQL, but I am motivated to learn it.",
+      "The position also requires experience with Git. In my bachelor's project, our group uses Git and GitHub with separate branches and pull requests to coordinate our work. My other tools include Visual Studio Code, as well as HTML and CSS.",
+      "Since 2024 I have worked part-time (30 %) as a customer service representative at Fjordlys Telekom AS. I answer phone and chat enquiries from private customers, around 40 per shift, help customers troubleshoot routers and networks, and train new colleagues in the customer system. I believe this experience would be useful during customer visits to facilities along the coast, where explaining technical matters clearly is important.",
+      "Thank you for considering my application. I would welcome the opportunity to discuss how I could contribute to your team during the summer.\nKind regards\nEmma Haugen"
+    ],
+    "punkter": []
+  }
+}

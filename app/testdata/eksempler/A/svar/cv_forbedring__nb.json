@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "forslag": [
+      {
+        "del_av_cv": "Tredjeårsstudent i informatikk som liker å programmere i Python og å løse problemer for folk.",
+        "forslag": "Profilen kan knyttes tydeligere til stillingen som junior utvikler ved å nevne Python-prosjektene og Git direkte. For eksempel: «Informatikkstudent som programmerer i Python, blant annet i et bachelorprosjekt med Git og GitHub og et eget budsjettverktøy, og som har erfaring fra kundeservice ved siden av studiene.» Da ser arbeidsgiveren raskt at du dekker kravene om Python og Git."
+      },
+      {
+        "del_av_cv": "Bruker Git og GitHub med egne brancher og pull requests",
+        "forslag": "Dette viser erfaring med Git i et team, som passer til at stillingen innebærer å jobbe sammen med et utviklerteam. Vurder å flytte PROSJEKTER over ERFARING, slik at Python- og Git-erfaringen kommer høyere opp i CV-en."
+      },
+      {
+        "del_av_cv": "Leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib",
+        "forslag": "Stillingen handler blant annet om å hente ut og sammenstille data. Du kan løfte fram at prosjektet handler om å lese inn og sammenstille data, for eksempel: «Leser inn og sammenstiller data fra CSV-filer og visualiserer dem med matplotlib.» Legg gjerne også til matplotlib under FERDIGHETER, siden det allerede står i prosjektbeskrivelsen."
+      },
+      {
+        "del_av_cv": "Hjelper kunder med å feilsøke ruter og nettverk",
+        "forslag": "Stillingen innebærer kundebesøk, så kundeerfaringen din er relevant. Du kan beskrive den slik at den peker mot teknisk problemløsning med kunder, for eksempel: «Feilsøker ruter og nettverk sammen med privatkunder over telefon og chat.»"
+      },
+      {
+        "del_av_cv": "Programmering: Python, HTML, CSS",
+        "forslag": "Har du kjennskap til SQL? I så fall bør det stå i CV-en."
+      },
+      {
+        "del_av_cv": "Språk: norsk (morsmål), engelsk (flytende)",
+        "forslag": "Har du førerkort klasse B? I så fall bør det stå i CV-en."
+      }
+    ]
+  }
+}

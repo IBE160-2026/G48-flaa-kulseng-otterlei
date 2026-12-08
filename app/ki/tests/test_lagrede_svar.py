@@ -1,0 +1,199 @@
+"""FR-5, FR-10, AD-6, AD-17: de ekte lagrede svarene i testdata/eksempler/.
+
+Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
+
+- Alle seks gap-analysene finnes og kan leses som `GapAnalyse`.
+- De stemmer med fasiten: krav i `krav_mangler` står som «mangler», og ingen
+  krav i `krav_matcher` står som «mangler» (FR-5).
+- Hashen av promptfila stemmer med `meta` (AD-6). Feiler den, er en prompt
+  endret uten at svarene er laget på nytt.
+- Alle 24 brevene finnes, validerer mot `Brev` med svarformen fra filnavnet og
+  har `mangler` i `meta` (story 5.2).
+- Ingen brev har de nye faktaene Ole fant i sjekken for hånd (issue #89).
+- Alle 6 CV-forslagene finnes, validerer mot `CVForbedringer`, har `mangler` i
+  `meta`, siterer CV-teksten ordrett og gis av `TestmodusKlient` for alle par
+  og språk (story 6.1).
+- `TestmodusKlient` gir det lagrede svaret for par A, med «SQL» og
+  «Førerkort klasse B» som manglende (FR-10). Eksempelknappen og steg 3 finnes
+  ikke ennå (story 2.4 og 4.2), så testen går rett på klienten. Referanse-
+  teksten er `kildetekst()`, til `les_cv` kommer i story 2.1.
+"""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+from django.conf import settings
+
+from ki import eksempelpar
+from ki.evaluering import finn_krav, sammenlign_gap
+from ki.modeller import Brev, CVForbedringer, GapAnalyse, Innstillinger
+from ki.prompt import prompt_hash
+from ki.testmodus_klient import TestmodusKlient
+from kjerne.tekst import normaliser
+
+GAP_FILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
+
+
+def les(fil: Path) -> dict:
+    return json.loads(fil.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(("par", "sprak"), GAP_FILER)
+def test_gap_analysen_finnes_og_stemmer_med_fasiten(par, sprak):
+    fil = eksempelpar.svarfil(par, "gap_analyse", sprak=sprak)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar."
+    gap = GapAnalyse.model_validate(les(fil)["svar"])
+    fasit = eksempelpar.hent_eksempelpar(par).fasit
+
+    resultat = sammenlign_gap(fasit, gap)
+    assert resultat.mangler_merket_matcher == [], f"Merket som matcher for {par} ({sprak})."
+    assert resultat.matcher_merket_mangler == [], f"Merket som mangler for {par} ({sprak})."
+    assert resultat.ikke_funnet == [], (
+        f"Står ikke i gap-analysen for {par} ({sprak}). Mangler fasiten et alias?"
+    )
+
+
+def alle_svarfiler() -> list[Path]:
+    return sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/*.json"))
+
+
+def sjekk_prompt_hash(fil: Path) -> None:
+    operasjon = fil.name.split("__")[0]
+    assert les(fil)["meta"]["prompt_hash"] == prompt_hash(operasjon), (
+        f"ki/prompter/{operasjon}.md er endret etter at {fil.parent.parent.name}/{fil.name} ble "
+        f"laget. Kjør python manage.py lag_lagrede_svar --operasjon {operasjon} på nytt."
+    )
+
+
+@pytest.mark.parametrize("fil", alle_svarfiler(), ids=lambda f: f"{f.parent.parent.name}/{f.name}")
+def test_hashen_av_promptfila_stemmer_med_de_lagrede_svarene(fil):
+    """AD-6. Kan kuttes hvis tiden blir knapp («Mulig kutt»)."""
+    sjekk_prompt_hash(fil)
+
+
+def test_hash_sjekken_feiler_nar_prompten_er_endret(tmp_path):
+    fil = tmp_path / "A" / "svar" / "gap_analyse__nb.json"
+    fil.parent.mkdir(parents=True)
+    fil.write_text(json.dumps({"meta": {"prompt_hash": "gammel"}, "svar": {}}), encoding="utf-8")
+    with pytest.raises(AssertionError, match="lag_lagrede_svar --operasjon gap_analyse"):
+        sjekk_prompt_hash(fil)
+
+
+def test_testmodus_gir_den_lagrede_gap_analysen_for_par_a(monkeypatch):
+    def referansetekst(par):
+        return eksempelpar.kildetekst(par)[0], eksempelpar.hent_eksempelpar(par).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst("A")
+
+    gap = TestmodusKlient().gap_analyse(cv_tekst.replace("\n", "\r\n"), annonse, "nb")
+
+    status = {k.krav: k.status for k in gap.krav}
+    for krav in ("SQL", "Førerkort klasse B"):
+        treff = finn_krav(eksempelpar.FasitKrav(krav=krav), gap)
+        assert treff is not None and treff.status == "mangler", status
+
+
+BREVFILER = [
+    (par, sprak, tone, svarform)
+    for par in eksempelpar.PAR_I_TESTMODUS
+    for sprak in ("nb", "en")
+    for tone in ("formell", "uformell")
+    for svarform in ("fullt_utkast", "kun_forslag")
+]
+
+
+def test_det_finnes_24_brevfiler():
+    filer = sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/brev__*.json"))
+    assert len(filer) == len(BREVFILER) == 24
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
+def test_brevet_finnes_og_validerer_med_svarformen_fra_filnavnet(par, sprak, tone, svarform):
+    fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar --operasjon brev."
+    innhold = les(fil)
+    brev = Brev.model_validate(innhold["svar"])
+    assert brev.svarform == svarform
+    assert innhold["meta"]["mangler"], "meta.mangler er tom."
+
+
+def test_testmodus_gir_det_lagrede_brevet_for_par_a(monkeypatch):
+    def referansetekst(par):
+        return eksempelpar.kildetekst(par)[0], eksempelpar.hent_eksempelpar(par).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst("A")
+    innstillinger = Innstillinger(
+        sprak="nb", tone="uformell", svarform="kun_forslag", onskede_nokkelord=[]
+    )
+
+    brev = TestmodusKlient().brev(cv_tekst, annonse, innstillinger, ["SQL"])
+
+    fil = eksempelpar.svarfil("A", "brev", sprak="nb", tone="uformell", svarform="kun_forslag")
+    assert brev == Brev.model_validate(les(fil)["svar"])
+    assert brev.punkter and not brev.avsnitt
+
+
+# Formuleringer fra Oles sjekk for hånd 2026-12-07 som ikke står i CV-ene (issue #89).
+NYE_FAKTA = ["brukt mest", "jobbet mest", "used most", "use most", "hver dag", "every day", "much of"]
+
+
+def nye_fakta_i(tekst: str) -> list[str]:
+    """Formuleringene i `NYE_FAKTA` som står som hele ord i teksten, uansett store og små bokstaver."""
+    return [f for f in NYE_FAKTA if re.search(rf"(?<!\w){re.escape(f)}(?!\w)", tekst, re.IGNORECASE)]
+
+
+def test_nye_fakta_i_finner_hele_ord_uansett_store_og_sma_bokstaver():
+    assert nye_fakta_i("Python is what I USE MOST.") == ["use most"]
+    assert nye_fakta_i("Vi bruker Git hver dag, og jeg har jobbet mest med Python.") == ["jobbet mest", "hver dag"]
+    assert nye_fakta_i("I chose it because most tools use Python.") == []
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
+def test_brevet_har_ikke_de_nye_faktaene_fra_sjekken_for_hand(par, sprak, tone, svarform):
+    fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
+    brev = Brev.model_validate(les(fil)["svar"])
+    funnet = nye_fakta_i(" ".join(brev.avsnitt + brev.punkter))
+    assert funnet == [], f"{par}/{fil.name} har {funnet}, som ikke står i CV-en (issue #89)."
+
+
+# CV-forslagene (story 6.1)
+
+CV_FILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
+
+
+def test_det_finnes_6_filer_med_cv_forslag():
+    filer = sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/cv_forbedring__*.json"))
+    assert len(filer) == len(CV_FILER) == 6
+
+
+@pytest.mark.parametrize(("par", "sprak"), CV_FILER)
+def test_cv_forslagene_finnes_validerer_og_siterer_cv_en(par, sprak):
+    fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar --operasjon cv_forbedring."
+    innhold = les(fil)
+    forbedringer = CVForbedringer.model_validate(innhold["svar"])
+    assert forbedringer.forslag
+    assert innhold["meta"]["mangler"], "meta.mangler er tom."
+    assert innhold["meta"]["prompt_hash"] == prompt_hash("cv_forbedring")
+    cv_tekst = normaliser(eksempelpar.kildetekst(par)[0])
+    for forslag in forbedringer.forslag:
+        utdrag = normaliser(forslag.del_av_cv)
+        assert utdrag and utdrag in cv_tekst, f"{par}/{fil.name}: «{forslag.del_av_cv}»"
+
+
+@pytest.mark.parametrize(("par", "sprak"), CV_FILER)
+def test_testmodus_gir_de_lagrede_cv_forslagene(monkeypatch, par, sprak):
+    def referansetekst(p):
+        return eksempelpar.kildetekst(p)[0], eksempelpar.hent_eksempelpar(p).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst(par)
+
+    forbedringer = TestmodusKlient().cv_forbedring(cv_tekst, annonse, sprak, ["SQL"])
+
+    fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
+    assert forbedringer == CVForbedringer.model_validate(les(fil)["svar"])

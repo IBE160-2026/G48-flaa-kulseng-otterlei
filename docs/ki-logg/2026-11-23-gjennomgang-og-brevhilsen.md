@@ -33,4 +33,4 @@ Finne ut hva som er neste steg etter sprint-planleggingen, gå gjennom pull requ
 
 - PR #41 er flettet, og PR #44 kan flettes uten konflikt.
 - Valget av A er dokumentert i [innlegget om promptene](2026-11-20-prompt-utkast.md).
-- Gjenstår: Henrik og Haakon går gjennom PR #44 og #45.
+- Gjenstår: Ingenting. PR #44 og #45 er gjennomgått og flettet.
