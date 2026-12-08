@@ -36,11 +36,13 @@
   JavaScript finnes ingen knapp. Statusområdet #kopier-status finnes fra
   start, så skjermlesere leser «Kopiert!».
 
-  Last ned (story 7.2, FR-23): ett POST-skjema til eksport:brev omslutter
+  Last ned (story 7.2 og 7.3, FR-23): ett POST-skjema til eksport:brev omslutter
   tekstfeltet, statusområdet og kortet «Last ned», så knappene sender
   teksten med endringene. Kopieringsknappen har type="button" og sender ikke
   skjemaet. Kortet har id="format", som lenken i feiloppsummeringen går til
-  ved ukjent format. Story 7.3 legger «Last ned PDF» i samme kort.
+  ved ukjent format. «Last ned PDF» (story 7.3) står foran «Last ned
+  Markdown» i samme kort, og knappen som trykkes, sender format=pdf eller
+  format=markdown.
 {% endcomment %}
 {% block tittel %}Søknad – Søknadshjelpen{% endblock %}
 {% block skript %}<script src="{% static 'js/kopier.js' %}" defer></script>{% endblock %}
@@ -77,6 +79,7 @@
   <section class="kort last-ned" id="format" tabindex="-1" aria-labelledby="last-ned-tittel">
     <h3 id="last-ned-tittel">Last ned</h3>
     <div class="knapperad">
+      <button type="submit" class="knapp knapp--sekundaer" name="format" value="pdf">Last ned PDF</button>
       <button type="submit" class="knapp knapp--sekundaer" name="format" value="markdown">Last ned Markdown</button>
     </div>
   </section>
