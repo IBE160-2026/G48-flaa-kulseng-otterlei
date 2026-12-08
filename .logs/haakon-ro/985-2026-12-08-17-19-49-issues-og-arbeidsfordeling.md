@@ -93,7 +93,7 @@ Henrik ba Haakon gå over PR-ene hans og godkjenne dem, så de kan flettes. Haak
 ## 2026-12-08 kl. 20:30 — HaakonRO
 
 ### Oppgave
-Ole ba i #87 og #96 om en ny sjekk for hånd etter at promptene ble rettet i PR #135. Haakon tar par B. Haakon ba Claude ta sjekken («ja ta sjekken av par B i #135») og godtok forslaget («vi tar ditt forslag»).
+Ole ba i #87 og #96 om en ny sjekk for hånd etter at promptene ble rettet i PR #135. Haakon tar par B. Haakon ba Claude ta sjekken («ja ta sjekken av par B i #135») og godtok forslaget («vi tar ditt forslag»). Etterpå ba han Claude gå gjennom hele PR-en («ja gå gjennom #135»).
 
 ### Plan
 - Lese de 8 brevene og de 12 CV-forslagene for par B mot CV-en og annonsen, og legge fram et forslag til svar.
@@ -103,7 +103,8 @@ Ole ba i #87 og #96 om en ny sjekk for hånd etter at promptene ble rettet i PR 
 - **Commit `f19f9f0`** på `fix/prompter-brev-og-cv-forslag`: avkrysninger og merknad i `2026-12-08-3.md` og `2026-12-08-2.md`, rader i `docs/testplan.md` og KI-logginnlegget `2026-12-08-gjennomgang-135-par-b.md`.
 - **Brev:** 0 av 168 punkter er ikke ok.
 - **CV-forslag:** 1 av 26 er ikke ok. B nb, forslag 6, viser til feil del av CV-en.
-- **Kommentert** i #87, #96 og #135. Selve PR #135 er ikke gjennomgått.
+- **Kommentert** i #87, #96 og #135.
+- **#135 er godkjent** etter Haakons beskjed («post den som godkjenning»). Claude flettet `main` inn lokalt uten konflikter: 960 bestått, 1 hoppet over og 2 xfailed. Godkjenningen sier ja til de kjente avvikene og grensen på to runder. Det var Claudes forslag, og Haakon godtok det. Den foreslår også å nevne de to avvikene for sensor.
 
 ### Åpne punkter
 - Issue #125: #123 tilpasses når #111 er flettet.
