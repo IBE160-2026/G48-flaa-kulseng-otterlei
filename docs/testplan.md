@@ -36,7 +36,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 **Hva:** registreringen på `/registrer/` og personvernsiden `/personvern/` i nettleseren, også bare med tastatur (FR-12, NFR-4, UX-DR26, UX-DR29, UX-DR36). De automatiske testene står i `kontoer/tests/test_registrering.py`.
 
-**Oppsett:** start appen etter README og åpne <http://localhost:8000>. Bruk bare oppdiktede e-poster, for eksempel `emma@eksempel.no`. Vil du prøve på nytt med samme e-post, bruker du en ny adresse, fordi sletting av konto kommer i story 1.4.
+**Oppsett:** start appen etter README og åpne <http://localhost:8000>. Bruk bare oppdiktede e-poster, for eksempel `emma@eksempel.no`. Vil du prøve på nytt med samme e-post, sletter du kontoen i Min konto først (story 1.4) eller bruker en ny adresse.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
