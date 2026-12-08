@@ -107,6 +107,7 @@ Valg Claude tok, som Ole kan endre ved godkjenningen:
 - Etter gjennomgang 1: NFKC i stedet for NFC i `_rens`, og apostrofene byttes før NFKC, fordi NFKC gjør `´` om til mellomrom og aksent. Grunnformen til et ønsket nøkkelord får ett mellomrom mellom ordene. Nye og rettede tester (NFD med «å», ligaturer, fem apostrofer, tom grunnform og tomme synonymer, casefold i `funnet`, to synonymer for samme ønskede ord). `test_treff.py` har nå 42 tester med parametriseringen.
 - Den ferdige koden er kjørt mot A, B, C og D med `les_cv()` (et skript i økten, ikke sjekket inn): alle fire stemmer med `nokkelord` i fasiten.
 - `pytest` fra `app/` etter gjennomgangen: 330 består.
+- 2026-12-08, etter at #84 ble flettet: testen mot fasiten for A, B og C ligger i `nokkelord/tests/test_fasit.py`, med `hent_eksempelpar()` og `les_cv()` og uten ønskede nøkkelord. Den ligger i en egen fil fordi `hent_eksempelpar` trenger Django-innstillingene, så `test_treff.py` fortsatt er ren Python. `pytest` fra `app/`: 614 består.
 
 ## Spec Change Log
 

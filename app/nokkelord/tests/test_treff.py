@@ -1,7 +1,7 @@
 """FR-19, FR-20, SM-6: finne nøkkelordene i annonsen og matche dem mot CV-en (AD-7).
 
 Testene bruker ikke databasen og ikke nettverket (AD-17). Testen mot fasiten for
-eksempelpar A, B og C kommer når `hent_eksempelpar` finnes (story 4.5, issue #98).
+eksempelpar A, B og C ligger i `test_fasit.py`.
 """
 
 import unicodedata
