@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "476688bc5ef9556585c31d7591afdfdaa5fee5b438b8be5097fca9a9023bda1d",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07"
+  },
+  "svar": {
+    "krav": [
+      {
+        "krav": "Python",
+        "status": "matcher",
+        "begrunnelse": "The CV lists \"Programmering: Python\" under skills, and the project \"Budsjettverktøy i Python (eget prosjekt)\" plus the ongoing bachelor project \"værvarsel-app i Python\"."
+      },
+      {
+        "krav": "SQL",
+        "status": "mangler",
+        "begrunnelse": "The CV does not mention SQL or databases."
+      },
+      {
+        "krav": "Git",
+        "status": "matcher",
+        "begrunnelse": "Under the bachelor project (ongoing) the CV states \"Bruker Git og GitHub med egne brancher og pull requests\", and Git is listed under \"Verktøy\" in the skills section."
+      },
+      {
+        "krav": "Driver's licence class B",
+        "status": "mangler",
+        "begrunnelse": "The CV does not mention a driver's licence."
+      }
+    ]
+  }
+}

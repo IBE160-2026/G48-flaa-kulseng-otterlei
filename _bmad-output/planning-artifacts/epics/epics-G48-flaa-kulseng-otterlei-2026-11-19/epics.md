@@ -68,7 +68,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 **P8 Eksport og kopiering**
 
 - **FR-22 Kopiere til utklippstavlen:** Én knapp kopierer brevet eller brevforslagene, og brukeren får en bekreftelse.
-- **FR-23 Eksportere til Markdown og PDF:** Den eksporterte filen inneholder hele teksten, med riktige æ, ø og å i begge formatene. PDF-en av søknadsbrevet har brevoppsett med eksportdato på valgt språk og avsender (navn, eventuelt e-post og telefon), som brukeren skriver inn før eksporten og som verken lagres eller sendes til KI. Brevforslag eksporteres som punktliste uten brevoppsett. Utenfor: DOC/DOCX og eksport av gap-analysen.
+- **FR-23 Eksportere til Markdown og PDF:** Den eksporterte filen inneholder hele teksten, med riktige æ, ø og å i begge formatene. ~~PDF-en av søknadsbrevet har brevoppsett med eksportdato på valgt språk og avsender (navn, eventuelt e-post og telefon), som brukeren skriver inn før eksporten og som verken lagres eller sendes til KI.~~ Brevoppsettet er kuttet 2026-12-02 (nødplanen, kutt 1), så søknadsbrevet eksporteres som vanlig PDF. Brevforslag eksporteres som punktliste. Utenfor: DOC/DOCX og eksport av gap-analysen.
 
 ### Ikke-funksjonelle krav
 
@@ -103,7 +103,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 - **Venting (AD-12):** KI-kall utenfor databasetransaksjoner. `skjema.js` deaktiverer knappen og viser «Jobber …». Lås i minnet per bruker (`ki_las`).
 - **PDF (AD-13):** `les_cv` er eneste innlesing. `pdfplumber` må finne kolonnene selv og lese dem med `page.crop()` (prøvd mot CV C 2026-11-12). Eksport med `fpdf2` og DejaVu Sans.
 - **Konfigurasjon (AD-14):** Miljøvariabler leses bare i `config/settings.py`. `settings.TESTMODUS` leses bare av `kjerne.testmodus.er_testmodus()`. `lag_env.py` overskriver aldri en `.env` som finnes.
-- **Grensesnitt (AD-15):** Django-maler som arver fra `base.html`, automatisk escaping, vanlig JavaScript uten CDN. Alle grenser i `kjerne/grenser.py` (100, 15 000, 5 MB, 30 000, 20, 30 000, og `AVSENDER_MAKS` 100 fra story 7.4).
+- **Grensesnitt (AD-15):** Django-maler som arver fra `base.html`, automatisk escaping, vanlig JavaScript uten CDN. Alle grenser i `kjerne/grenser.py` (100, 15 000, 5 MB, 30 000, 20, 30 000~~, og `AVSENDER_MAKS` 100 fra story 7.4~~). `AVSENDER_MAKS` er kuttet 2026-12-02 sammen med story 7.4.
 - **Navn (AD-16):** Norske navn uten æ, ø og å. Innstillingene som `TextChoices` i `kjerne/valg.py`.
 - **Testing (AD-17):** `pytest` med `pytest-django` og `pytest-socket --disable-socket`. Fiksturen `falsk_ki` er eneste måte å bytte klient på. Fasiten leses bare gjennom `hent_eksempelpar()`.
 - **Kjøring (AD-18, AD-19):** Bare lokalt med `runserver`, `pip` og `venv`. SQLite i `app/db.sqlite3` med `PRAGMA secure_delete = ON`.
@@ -179,7 +179,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 - **UX-DR20 Steg 4, «Utkastet er klart»:** ✓-sirkel på 64 px i aksentfarge med «Utkastet er klart» og «Les gjennom og tilpass det før du sender. Lykke til!», eller «Forslagene er klare» ved kun forslag. Skaleres inn én gang (cirka 300 ms), står stille ved `prefers-reduced-motion`.
 - **UX-DR21 Steg 4, brevet:** `<textarea>` med `lang` etter språket, `letter`-typografi og minst 16 linjer. Avsnitt ved fullt utkast og «– » foran punktene ved kun forslag. Over feltet: «Endringene dine lagres ikke. Kopier eller last ned når du er ferdig.»
 - **UX-DR22 Steg 4, kopier:** «Kopier teksten» legges inn av JavaScript og kopierer innholdet i feltet. «Kopiert!» meldes i et `aria-live`-område i 3 sekunder. Uten JavaScript kan teksten markeres som vanlig.
-- **UX-DR23 Steg 4, last ned:** Ved fullt utkast: Navn (påkrevd), E-post og Telefon (valgfrie) med `autocomplete`, teksten «Brukes bare i PDF-en og lagres ikke», og «Last ned PDF» og «Last ned Markdown». Den redigerte teksten sendes med i samme `POST`. Ved kun forslag bare knappene.
+- **UX-DR23 Steg 4, last ned:** ~~Ved fullt utkast: Navn (påkrevd), E-post og Telefon (valgfrie) med `autocomplete`, teksten «Brukes bare i PDF-en og lagres ikke», og «Last ned PDF» og «Last ned Markdown».~~ «Last ned PDF» og «Last ned Markdown». Den redigerte teksten sendes med i samme `POST`. ~~Ved kun forslag bare knappene.~~ **Kuttet 2026-12-02:** Avsenderfeltene er kuttet sammen med brevoppsettet (story 7.4, nødplanen, kutt 1), så både fullt utkast og kun forslag har bare knappene. Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md).
 - **UX-DR24 Steg 4, lag nytt brev:** `<details>` «Vil du ha et annet utkast?» med tone, svarform og «Lag nytt brev», og en advarsel om at endringer i feltet går tapt.
 - **UX-DR25 «Start ny søknad»:** Egen bekreftelsesside: «Analysen og utkastet slettes. CV-en beholdes.» med [Start ny søknad] og [Avbryt]. Deretter steg 1 med «Vil du bruke …?».
 
@@ -247,7 +247,7 @@ Sensor kloner repoet, følger README og starter appen i testmodus uten nøkkel, 
 
 **Epic 1: Konto og innlogging**
 Brukeren kan registrere seg med avkrysning for personvern, logge inn og ut, lese i Min konto hva som lagres og sendes, og slette kontoen.
-**Krav:** FR-12, FR-13, FR-14 (innlogging kreves), FR-17, NFR-4 (Min konto), UX-DR26 – UX-DR28, UX-DR34. **Eier:** Haakon.
+**Krav:** FR-12, FR-13, FR-14 (innlogging kreves), FR-17, NFR-4 (Min konto), UX-DR26 – UX-DR28, UX-DR34. **Eier:** ~~Henrik (byttet fra Haakon 2026-12-02, issue #59)~~ Haakon. Henrik og Haakon ble muntlig enige om at Haakon likevel bygger Epic 1. Haakon bygde story 1.1–1.4 7. desember (PR #100–#104).
 
 **Epic 2: CV-en (steg 1)**
 Brukeren kan laste opp CV-en som PDF eller TXT, se og rette teksten, prøve eksempel A, B eller C i testmodus, og slette dokumentene sine.
@@ -270,7 +270,7 @@ Brukeren får forslag til CV-en som viser til CV-teksten, og krav som mangler, s
 **Krav:** FR-18, NFR-11 (CV-delen), UX-DR18. **Eier:** Ole.
 
 **Epic 7: Ta med søknaden ut (P8)**
-Brukeren kan kopiere brevet og laste det ned som Markdown eller PDF med brevoppsett.
+Brukeren kan kopiere brevet og laste det ned som Markdown eller PDF. Brevoppsettet med dato og avsender (story 7.4) er kuttet 2026-12-02 (nødplanen, kutt 1).
 **Krav:** FR-22, FR-23, UX-DR22, UX-DR23. **Eier:** Henrik.
 
 ## Slik bygges storyene
@@ -619,7 +619,7 @@ slik at analysen bygger på det som faktisk står i CV-en.
 
 **Gitt** `ki/eksempelpar.py`
 **Når** storyen er ferdig
-**Så** finnes `hent_eksempelpar(par)`, som gir CV-fil, annonse og `Fasit` for A, B, C og D
+**Så** finnes `hent_eksempelpar(par)`, som gir CV-fil, annonse og `Fasit` for A, B, C og D (**laget i story 4.5** 2026-12-07, fordi evalueringsrapporten trengte fasiten. Story 2.1 bruker dem og lager dem ikke på nytt)
 **Og** sammenligninger av tekst bruker `kjerne.tekst.normaliser()` fra story 0.4, og funksjonen lages ikke på nytt i `ki/` (AD-6)
 **Og** pydantic-modellen `Fasit` har feltene i AD-17, og fasiten leses bare gjennom `hent_eksempelpar()`
 
@@ -1578,6 +1578,8 @@ slik at jeg har en ferdig fil jeg kan lese gjennom eller skrive ut.
 **Så** er ingenting lagret, og ingenting er sendt til KI-tjenesten (AD-10, NFR-4)
 
 ### Story 7.4: Brevoppsett med dato og avsender i PDF-en
+
+> **Kuttet 2026-12-02** (nødplanen i PRD §8.1, kutt 1, issue #59). Storyen bygges ikke. Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md).
 
 Som student
 vil jeg at PDF-en av søknadsbrevet har dato og avsender øverst,

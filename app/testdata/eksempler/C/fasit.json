@@ -17,8 +17,8 @@
     "Interessert i friluftsliv"
   ],
   "krav_matcher": [
-    { "krav": "Bachelor i logistikk eller økonomi", "alias": ["bachelor's degree", "bachelor"], "merknad": "Graden er ikke fullført ennå (2024–2027, pågår), men blir fullført våren 2027, før programmet starter i august 2027. Kravet regnes derfor som matchet." },
-    { "krav": "Flytende engelsk", "alias": ["fluent English", "English"] }
+    { "krav": "Bachelor i logistikk eller økonomi", "alias": ["bachelor's degree", "bachelor", "bachelorgrad"], "merknad": "Graden er ikke fullført ennå (2024–2027, pågår), men blir fullført våren 2027, før programmet starter i august 2027. Kravet regnes derfor som matchet." },
+    { "krav": "Flytende engelsk", "alias": ["fluent English", "English", "engelsk"] }
   ],
   "krav_mangler": [
     { "krav": "SAP", "alias": ["ERP", "ERP system", "ERP-system"] }
