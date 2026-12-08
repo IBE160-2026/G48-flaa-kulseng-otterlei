@@ -15,9 +15,10 @@ Story 5.3 (migrering 0002) la til:
   brevet, leser `svarform` (AD-8).
 - `Brev.avsnitt` (fullt utkast) og `Brev.punkter` (kun forslag): lister av
   tekst i krypterte felt (AD-9). Det er meningen at akkurat én av dem har
-  innhold, ut fra `svarform`. Story 5.1 legger til den sjekken i
-  `ki.modeller.Brev`. Modellen sjekker det ikke selv, og visningen følger
-  alltid `svarform`.
+  innhold, ut fra `svarform`. Det sjekker `ki.modeller.Brev` (story 5.1,
+  issue #108) når KI-svaret valideres. Django-modellen sjekker det ikke selv,
+  og visningen følger alltid `svarform`. At feltene passer med
+  `ki.modeller.Brev`, testes i `analyse/tests/test_brev_felt.py`.
 """
 
 from django.db import models
