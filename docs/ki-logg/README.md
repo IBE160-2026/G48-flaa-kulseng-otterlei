@@ -42,6 +42,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-07 | [Issue #89: Brevene skal ikke legge til nye fakta om søkeren](2026-12-07-issue-89-brev-uten-nye-fakta.md) | Ole |
 | 2026-12-07 | [Fletting av #72 og #73, og Epic 0 ferdig i sprintstatusen](2026-12-07-fletting-epic-0.md) | Haakon |
 | 2026-12-07 | [Story 2.1: Lese CV-teksten fra PDF og TXT](2026-12-07-story-2-1.md) | Haakon |
+| 2026-12-08 | [Gjennomgang av story 5.1 og 5.2, og sjekk for hånd av par C](2026-12-08-gjennomgang-5-1-5-2-par-c.md) | Henrik |
 
 ## Slik skriver du et innlegg
 
