@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
     "cv_kilde": "cv_kilde.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "Driver's licence class B",
       "førerkort klasse B",
@@ -14,27 +14,27 @@
     "forslag": [
       {
         "del_av_cv": "Tredjeårsstudent i informatikk som liker å programmere i Python og å løse problemer for folk.",
-        "forslag": "Make the profile point more directly at a junior developer role working on Python tools. You could mention the Python projects and the Git/GitHub use that the CV already describes, e.g. \"Third-year computer science student who programs in Python, with project work using Git and GitHub, and part-time customer service experience.\" This matches the posting's requirements for Python and Git using only facts from your CV."
+        "forslag": "Make the profile point directly at a junior developer summer job. Mention the Python projects and Git use that are already in the CV, for example: \"Third-year computer science student with Python experience from coursework, a bachelor project and a personal project, using Git and GitHub for teamwork. Two years of customer service experience alongside my studies.\" This matches the posting's requirements for Python and Git."
       },
       {
         "del_av_cv": "Bruker Git og GitHub med egne brancher og pull requests",
-        "forslag": "The posting asks for experience with Git, and this line shows it. Consider moving the PROSJEKTER section above ERFARING so the Python and Git work appears earlier, and keep the wording that you work in a team of three with your own branches and pull requests, since the job involves working with a development team."
+        "forslag": "The posting asks for experience with Git, and this line already shows it. Consider moving the PROSJEKTER section above ERFARING so the Python and Git work appears earlier. You could also say clearly that this is team-based version control, for example: \"Collaborate in a three-person team using Git and GitHub with feature branches and pull requests.\""
       },
       {
         "del_av_cv": "Leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib",
-        "forslag": "One task in the posting is extracting and compiling data. This project shows that you read data from files and present it, so you could phrase it to highlight that, e.g. \"Reads and processes bank statement data from CSV files in Python and visualises it with matplotlib.\""
+        "forslag": "The job involves extracting and compiling data, so it helps to describe this project as data handling in Python. For example: \"Python tool that reads bank statement data from CSV files and presents it as charts using matplotlib.\" This keeps to what the project does and uses wording that fits the posting."
       },
       {
         "del_av_cv": "Hjelper kunder med å feilsøke ruter og nettverk",
-        "forslag": "The job includes customer visits, so your customer-facing technical support is relevant. Consider placing this bullet first under the Fjordlys Telekom role, since troubleshooting with customers is closer to the posting than call volume alone."
+        "forslag": "The role includes customer visits, so your customer-facing experience is relevant. You could put this troubleshooting point first and link it to problem-solving, for example: \"Help private customers troubleshoot routers and network issues by phone and chat.\""
       },
       {
         "del_av_cv": "Programmering: Python, HTML, CSS",
-        "forslag": "Do you have experience with SQL? If so, it should be in the CV, for example in this skills line or in a project description."
+        "forslag": "Have you worked with SQL? If so, it should be listed in the skills section and, if relevant, in the course list or projects."
       },
       {
         "del_av_cv": "Språk: norsk (morsmål), engelsk (flytende)",
-        "forslag": "Do you have a driver's licence class B (førerkort klasse B)? If so, it should be in the CV, for example as a separate line near your skills."
+        "forslag": "Do you have a class B driver's licence? If so, it should be in the CV, for example as its own line in the skills section."
       }
     ]
   }

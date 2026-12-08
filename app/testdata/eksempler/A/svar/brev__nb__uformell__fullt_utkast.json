@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv_kilde.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "Førerkort klasse B",
       "SQL"
@@ -12,11 +12,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Hei,\nJeg heter Emma og søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund. Jeg går tredje året på bachelor i informatikk ved Høgskolen i Fjordvik, og jeg vil gjerne bruke sommeren 2027 på ekte oppgaver sammen med utviklerteamet deres.",
-      "Dere ser etter erfaring med Python. Python er språket jeg har brukt i både studier og egne prosjekter. Jeg har hatt emner i programmering i Python, objektorientert programmering og systemutvikling. På egen hånd laget jeg i 2024 et budsjettverktøy som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib. Nå er jeg med på et bachelorprosjekt der vi tre lager en værvarsel-app i Python som henter værdata fra et åpent API og viser varselet i terminalen.",
-      "Dere krever også erfaring med Git. I bachelorprosjektet bruker vi Git og GitHub med egne brancher og pull requests, så jeg er vant til å jobbe i samme kodebase som andre. Å hente ut og sammenstille data fra kundenes databaser er noe jeg er motivert for å lære mer om. Der har jeg lyst til å lære SQL hos dere.",
-      "Kundebesøk på anlegg langs kysten høres spennende ut. Ved siden av studiene har jeg jobbet deltid i kundeservice hos Fjordlys Telekom AS siden 2024. Der svarer jeg på telefon og chat fra privatkunder, rundt 40 henvendelser per vakt, og hjelper folk med å feilsøke ruter og nettverk. Jeg lærer også opp nye kolleger i kundesystemet. Sommeren 2023 jobbet jeg i butikk hos Romsdal Sport og Fritid med kasse, varemottak og kundeveiledning.",
-      "Jeg vil gjerne fortelle mer om prosjektene mine i et intervju. Takk for at du leste søknaden.\nMed vennlig hilsen\nEmma Haugen"
+      "Hei,\nJeg heter Emma og søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund. Dere lager programvare for fiskeri- og havbruksnæringen, og søker studenter som vil jobbe med utviklerteamet i åtte uker sommeren 2027. Jeg går tredje år på bachelor i informatikk ved Høgskolen i Fjordvik, og den jobben vil jeg gjerne ha.",
+      "Dere krever erfaring med Python, og dere skal videreutvikle interne verktøy skrevet i Python. Python er det språket jeg har jobbet med i både studier og prosjekter. Jeg har hatt emner i programmering i Python, objektorientert programmering og systemutvikling. På egen hånd laget jeg et budsjettverktøy i Python i 2024. Det leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib.",
+      "Dere krever også erfaring med Git. Akkurat nå jobber vi tre personer med bachelorprosjektet vårt, en værvarsel-app i Python. Appen henter værdata fra et åpent API og viser varselet i terminalen. Vi bruker Git og GitHub med egne brancher og pull requests. Det har gitt meg erfaring med å skrive kode sammen med andre, slik jeg ville gjort i utviklerteamet deres.",
+      "Dere nevner kundebesøk på anlegg langs kysten. Siden 2024 har jeg jobbet deltid i kundeservice hos Fjordlys Telekom AS. Der svarer jeg på telefon og chat fra privatkunder, og hjelper dem med å feilsøke ruter og nettverk. Jeg lærer også opp nye kolleger i kundesystemet. Sommeren 2023 jobbet jeg i butikk hos Romsdal Sport og Fritid med kassearbeid, varemottak og kundeveiledning. SQL har jeg ikke jobbet med ennå, men jeg er motivert for å lære det.",
+      "Jeg vil gjerne prate mer om hvordan jeg kan bidra hos dere i sommer. Takk for at du leste søknaden min.\nMed vennlig hilsen\nEmma Haugen"
     ],
     "punkter": []
   }

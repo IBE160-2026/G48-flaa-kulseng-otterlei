@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "prompt_hash": "264092a981af503dd74fe8bf6bc3fec0023f7d77729c985dd35770a624d71af5",
     "cv_kilde": "cv_kilde.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "SAP"
     ]
@@ -12,14 +12,14 @@
     "svarform": "kun_forslag",
     "avsnitt": [],
     "punkter": [
-      "Du kan innlede med at du søker på stillingen som Graduate Trainee – Supply Chain and Logistics hos Nordhavn Shipping Group, og at du er tredjeårsstudent i logistikk med interesse for hvordan varer kommer fra fabrikk til kunde.",
-      "Du kan vise til kravet om bachelorgrad i logistikk ved å nevne at du tar en bachelor i logistikk ved Høgskolen i Fjordvik, som etter planen fullføres i 2027, før programmet starter i august 2027.",
-      "Du kan knytte emnene innkjøp, logistikkstyring og operasjonsanalyse til programmets rotasjoner i lager, transportplanlegging og innkjøp.",
-      "Du kan beskrive bacheloroppgaven om plassering av varer på lageret hos en lokal grossist som et eksempel på at du har arbeidet med lagerflyt, som annonsen nevner under oppgaven med å foreslå forbedringer i lagerflyten.",
-      "Du kan fortelle om deltidsjobben som lagermedarbeider hos Nordlys Distribusjon AS siden 2023, med plukk og pakk, og om ferdighetene dine i lagerstyring og varetelling.",
-      "Du kan nevne at du bruker Excel med pivottabeller og diagrammer, og knytte dette til oppgaven med å analysere lagernivåer.",
-      "Du kan vise til kravet om flytende engelsk ved å skrive at du behersker engelsk flytende, og at du også har grunnleggende kunnskaper i tysk.",
-      "Dersom du vil omtale kravet om SAP, kan du skrive at du er motivert for å lære systemet, for eksempel gjennom programmet og veiledningen fra en personlig mentor."
+      "Du kan vise til at du tar en bachelor i logistikk ved Høgskolen i Fjordvik (2024–2027, pågår), og knytte dette til kravet om en bachelorgrad i logistikk, økonomi eller et beslektet fagfelt.",
+      "Du kan skrive om bacheloroppgaven din om plassering av varer på lageret hos en lokal grossist, og koble den til arbeidsoppgaven om å analysere lagernivåer og foreslå forbedringer i lagerflyten.",
+      "Du kan nevne deltidsjobben som lagermedarbeider hos Nordlys Distribusjon AS fra 2023, der du har jobbet med plukk og pakk, og knytte den til rotasjonen innen lager i traineeprogrammet.",
+      "Du kan vise til emnet innkjøp i studiet og forklare at det er relevant for arbeidsoppgaven om å delta i leverandørmøter og innkjøpsprosjekter.",
+      "Du kan nevne at du kan bruke Excel med pivottabeller og diagrammer, og knytte dette til arbeidsoppgaven om å analysere lagernivåer.",
+      "Du kan skrive at du har engelsk som flytende språk, slik det står i CV-en, og vise til kravet om flytende engelsk skriftlig og muntlig.",
+      "Du kan ta utgangspunkt i profilen din, der du skriver at du er interessert i hvordan varer kommer fra fabrikk til kunde og vil jobbe med forsyningskjeder etter bacheloren, og knytte det til at Nordhavn Shipping Group frakter varer for kunder i Nord-Europa.",
+      "Annonsen krever erfaring med SAP, som ikke står i CV-en din. Hvis du vil nevne det, kan du skrive at du er motivert for å lære SAP, men ikke at du har erfaring med det."
     ]
   }
 }

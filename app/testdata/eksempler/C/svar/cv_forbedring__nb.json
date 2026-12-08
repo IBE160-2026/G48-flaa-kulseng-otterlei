@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
     "cv_kilde": "cv_kilde.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "SAP"
     ]
@@ -12,27 +12,27 @@
     "forslag": [
       {
         "del_av_cv": "- Jobbet på lager\n           - Plukk og pakk\n           - Diverse andre oppgaver",
-        "forslag": "Punktene under lagerjobben er svært generelle. Gjør dem mer konkrete med det CV-en allerede sier at du kan, for eksempel lagerstyring, varetelling og truck (T1 og T4), hvis dette var en del av jobben hos Nordlys Distribusjon AS. Stillingen handler om lagerflyt og lagernivåer, så konkrete oppgaver gjør erfaringen mer relevant. Fjern «Diverse andre oppgaver», eller bytt det ut med hva oppgavene faktisk var."
+        "forslag": "Punktene under lagerjobben er svært generelle. Gjør dem mer konkrete med det CV-en allerede nevner under ferdigheter, for eksempel lagerstyring, varetelling og truckkjøring (T1 og T4), hvis det var en del av denne jobben. Stillingen starter med en rotasjon i lager, så tydelig lagererfaring er relevant. Eksempel: «Plukk og pakking av ordre, varetelling og truckkjøring». Fjern «Diverse andre oppgaver», eller bytt det ut med konkrete oppgaver du faktisk har gjort."
       },
       {
         "del_av_cv": "Bacheloroppgave: plassering av varer på lageret hos en lokal grossist",
-        "forslag": "Bacheloroppgaven passer godt til oppgaven «suggest improvements to warehouse flows». Vurder å løfte den fram i profilen, for eksempel: «Skriver bacheloroppgave om plassering av varer på lageret hos en lokal grossist.»"
-      },
-      {
-        "del_av_cv": "PROFIL",
-        "forslag": "Flytt profilen, utdanningen og erfaringen øverst i CV-en, før ferdigheter, språk og interesser. Det som er mest relevant for et trainee-program i supply chain, blir da lettere å se."
+        "forslag": "Bacheloroppgaven passer godt til stillingen, som handler om å forbedre vareflyten på lager. Løft den fram i profilen eller øverst under utdanning. Eksempel i profilen: «Skriver bacheloroppgave om plassering av varer på lageret hos en lokal grossist.»"
       },
       {
         "del_av_cv": "Emner: logistikkstyring, innkjøp, operasjonsanalyse, bedriftsøkonomi",
-        "forslag": "Programmet har rotasjoner i lager, transportplanlegging og innkjøp. Du kan nevne i profilen at studiet ditt har emner i innkjøp og logistikkstyring, slik at koblingen til rotasjonene kommer tydelig fram."
+        "forslag": "Emnene dekker flere av områdene i traineeprogrammet, blant annet innkjøp og lager. Vurder å flytte UTDANNING og ERFARING over FERDIGHETER, SPRÅK og INTERESSER, slik at det viktigste for stillingen står først."
+      },
+      {
+        "del_av_cv": "Tredjeårsstudent i logistikk som er interessert i hvordan varer kommer fra fabrikk til kunde.",
+        "forslag": "Knytt profilen tydeligere til stillingen ved å bruke ord fra annonsen som CV-en dekker. Eksempel: «Tredjeårsstudent i logistikk med emner i innkjøp og operasjonsanalyse og deltidserfaring fra lager hos Nordlys Distribusjon AS. Vil jobbe med forsyningskjeder etter bacheloren.»"
       },
       {
         "del_av_cv": "Engelsk (flytende)",
-        "forslag": "Flytende engelsk er et krav i stillingen, og det står allerede i CV-en. Siden annonsen er på engelsk, er det lurt å la dette være godt synlig, gjerne ved å flytte språkdelen høyere opp."
+        "forslag": "Flytende engelsk er relevant for denne stillingen. Vurder å nevne engelsk i profilen også, slik at det blir lettere å se."
       },
       {
         "del_av_cv": "Excel (pivottabeller og diagrammer)",
-        "forslag": "Har du erfaring med SAP? I så fall bør det stå i CV-en. Behold også Excel med pivottabeller, siden det er relevant for å analysere lagernivåer."
+        "forslag": "Har du erfaring med SAP? I så fall bør det stå i CV-en, for eksempel under ferdigheter sammen med Excel."
       }
     ]
   }

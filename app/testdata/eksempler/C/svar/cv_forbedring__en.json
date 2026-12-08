@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
     "cv_kilde": "cv_kilde.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "SAP"
     ]
@@ -11,28 +11,28 @@
   "svar": {
     "forslag": [
       {
-        "del_av_cv": "- Jobbet på lager",
-        "forslag": "The bullet points under the Nordlys Distribusjon AS role are vague. Since the programme includes a warehousing rotation and analysing stock levels, describe the tasks already listed in your skills, such as stock management and stock counting (\"Lagerstyring og varetelling\"), under this job if you did them there. Replace \"Diverse andre oppgaver\" with the specific tasks you actually performed. Example: \"Picking and packing orders; stock counting\" (only if this reflects your work there)."
+        "del_av_cv": "- Diverse andre oppgaver",
+        "forslag": "The warehouse job is your most relevant experience, but the bullet points are vague. Replace general phrases with tasks the CV already supports elsewhere, for example: \"Picking and packing orders\" and \"Stock management and stock counting\" (from your skills list), if these were part of this job. This connects directly to the warehousing rotation and the task of analysing stock levels."
       },
       {
         "del_av_cv": "Bacheloroppgave: plassering av varer på lageret hos en lokal grossist",
-        "forslag": "Your thesis on product placement in a wholesaler's warehouse relates directly to the task of suggesting improvements to warehouse flows. Consider moving the education section above the skills section, and phrasing the thesis in terms that echo the advert, e.g. \"Bachelor's thesis: product placement in the warehouse of a local wholesaler (warehouse layout and flows)\", keeping it to what the thesis actually covers."
+        "forslag": "Your bachelor thesis on where goods are placed in a wholesaler's warehouse is closely related to improving warehouse flows. Consider mentioning it in your profile near the top, for example: \"Writing my bachelor thesis on the placement of goods in the warehouse of a local wholesaler.\""
+      },
+      {
+        "del_av_cv": "PROFIL",
+        "forslag": "Move the profile, education and experience sections above skills, languages and interests, so the most relevant information for a graduate logistics programme comes first. You could also adjust the profile to mention supply chain interest using the ad's wording, e.g. \"Third-year logistics student interested in supply chains, with part-time warehouse experience alongside my studies.\""
       },
       {
         "del_av_cv": "Emner: logistikkstyring, innkjøp, operasjonsanalyse, bedriftsøkonomi",
-        "forslag": "These courses match the three rotations (warehousing, transport planning, procurement). Consider listing them in English using the advert's terms, e.g. \"Courses: logistics management, procurement, operations analysis, business economics\", so the link to procurement projects and planning is clear."
-      },
-      {
-        "del_av_cv": "Tredjeårsstudent i logistikk som er interessert i hvordan varer kommer fra fabrikk til kunde.",
-        "forslag": "Since this is an English-language graduate programme, consider writing the CV in English and tailoring the profile to supply chain work, e.g. \"Third-year logistics student interested in how goods move from factory to customer. Part-time warehouse worker alongside my studies, aiming to work with supply chains after my bachelor's degree.\" Place the profile at the top, before skills."
+        "forslag": "These courses match the programme's rotations: procurement (innkjøp) and analysis (operasjonsanalyse). Make this line easy to spot, for example: \"Relevant courses: logistics management, procurement, operations analysis, business economics.\""
       },
       {
         "del_av_cv": "Engelsk (flytende)",
-        "forslag": "Fluent English is a stated requirement, so make it easy to spot, for example by placing languages near the top or mentioning it in the profile. Writing the CV itself in English also demonstrates written English."
+        "forslag": "Fluent English is a requirement, so make it visible, for example by also mentioning it in the profile. Since the ad is in English, consider writing the whole CV in English."
       },
       {
         "del_av_cv": "Excel (pivottabeller og diagrammer)",
-        "forslag": "Have you worked with SAP? If so, it should be in the CV, next to Excel under skills. Also, Excel with pivot tables and charts is relevant for analysing stock levels; you could connect it to that use if you have applied it in your coursework or job."
+        "forslag": "Have you worked with SAP? If so, it should be in the CV, for example in the skills list next to Excel."
       }
     ]
   }
