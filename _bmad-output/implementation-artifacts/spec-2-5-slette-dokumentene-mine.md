@@ -2,7 +2,8 @@
 title: 'Story 2.5: Slette dokumentene mine'
 type: 'feature'
 created: '2026-12-08'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '80d0932ed53eeca245f015e62c0d2ed741f2ca23'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -66,12 +67,12 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/meldinger.py` -- `DOKUMENTER_SLETTET`, `DOKUMENTER_SLETT_BEKREFTELSE` -- UX-DR28, UX-DR34
-- [ ] `app/dokumenter/tjenester.py` -- `slett_cv` -- FR-16, AD-8, AD-9
-- [ ] `app/dokumenter/views.py`, `urls.py`, `templates/dokumenter/slett_dokumenter.html` -- bekreftelsessiden og slettingen -- FR-16, UX-DR28
-- [ ] `app/templates/kontoer/min_konto.html`, `templates/kjerne/dokumenter_uleselige.html` -- lenkene -- AD-2, AD-9
-- [ ] Tester: `dokumenter/tests/` (tjenesten, viewet, uleselig CV, to brukere, metoder, innlogging, dobbel sletting) og `analyse/tests/` (`Analyse`, `Brev` og `CVForbedring` slettes, kontoen finnes) -- hele matrisen
-- [ ] `docs/testplan.md`, `README.md` (Min konto), `deferred-work.md` og issue #63 E12 -- dokumentasjon
+- [x] `app/kjerne/meldinger.py` -- `DOKUMENTER_SLETTET`, `DOKUMENTER_SLETT_BEKREFTELSE` -- UX-DR28, UX-DR34
+- [x] `app/dokumenter/tjenester.py` -- `slett_cv` -- FR-16, AD-8, AD-9
+- [x] `app/dokumenter/views.py`, `urls.py`, `templates/dokumenter/slett_dokumenter.html` -- bekreftelsessiden og slettingen -- FR-16, UX-DR28
+- [x] `app/templates/kontoer/min_konto.html`, `templates/kjerne/dokumenter_uleselige.html` -- lenkene -- AD-2, AD-9
+- [x] Tester: `dokumenter/tests/` (tjenesten, viewet, uleselig CV, to brukere, metoder, innlogging, dobbel sletting) og `analyse/tests/` (`Analyse`, `Brev` og `CVForbedring` slettes, kontoen finnes) -- hele matrisen
+- [x] `docs/testplan.md`, `README.md` (Min konto), `deferred-work.md` og issue #63 E12 -- dokumentasjon
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` gir ingen endringer.
@@ -85,6 +86,30 @@ context:
 
 ## Implementation Notes
 
+- `slett_cv` er én linje: `CV.objects.filter(bruker=bruker).only("pk").delete()`. Viewet `slett_dokumenter` leser ikke CV-en i `GET` eller `POST`, så siden virker når dataene ikke kan dekrypteres.
+- Teksten i Min konto under «Slett mine dokumenter» er Claudes forslag: «CV-en, annonsen og resultatet slettes, men kontoen beholdes.» Gruppa bør se over ordlyden.
+- Knappen på siden for dekrypteringsfeil er en grå lenkeknapp (`knapp--sekundaer`), som i Min konto. Rødt brukes bare på bekreftelsessiden.
+- Testene: `dokumenter/tests/test_slett_dokumenter.py` (viewet, Min konto, siden for dekrypteringsfeil, tilgang og metoder), nye tester for `slett_cv` i `dokumenter/tests/test_tjenester.py`, og `analyse/tests/test_slett_dokumenter.py` (kjeden og to brukere med analyse).
+- Etter gjennomgangen: to `POST` før neste `GET /cv/` (dobbeltklikk uten JavaScript, to faner) la meldingen inn to ganger. Viewet legger den nå bare inn når den ikke alt ligger i kø (`storage.used = False`, så ingenting brukes opp). SM-9-testen (`test_cv_en_finnes_ikke_som_bytes_i_databasen_etterpa` i `analyse/tests/test_slett_dokumenter.py`) gjenbruker `databasen_som_bytes` fra `tests/test_slett_konto_data.py`.
+- Issue #63 E12 er ikke kommentert eller lukket ennå. Det gjøres når PR-en lages.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-08, full rute: Blind Hunter, Edge Case Hunter og Verification Gap). 12 funn: 7 rettet, 1 utsatt og 4 avvist. Verification Gap fant ingen hull.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| B3/E1 | To `POST` før neste `GET /cv/` (dobbeltklikk uten JavaScript, to faner) gir «Dokumentene dine er slettet.» to ganger, og testen sjekker bare `in` | medium | Stemmer. Meldingen legges nå bare inn når den ikke alt står i køen, og testen leser siden mellom og etter de to sendingene | patch |
+| B2 | `ingenting_igjen()` spør gjennom kjeden og ville ikke sett rader som ble liggende hvis `CASCADE` ble byttet ut | low | Stemmer. Testen sjekker nå radene med primærnøkkel | patch |
+| B1 | SM-9 vises til, men ingen test søker etter bytes i databasefila etter slettingen, slik 1.4 gjør | low | Stemmer. Test lagt til etter mønsteret i `tests/test_slett_konto_data.py` | patch |
+| B7 | Testplanen har ingen rad for tilbakeknappen etter slettingen | low | Stemmer. Rad lagt til, som for 1.4 | patch |
+| B8 | Den manuelle sjekken med uleselige dokumenter kan etterlate nye uleselige data | low | Stemmer. Raden sier nå at `.env` legges tilbake før noe lastes opp | patch |
+| B9 | README sier fortsatt at den eneste utveien ved uleselige dokumenter er å slette `.env` og databasen | low | Stemmer. README nevner nå knappen på siden for dekrypteringsfeil | patch |
+| B5/E2 | Dokumentasjonsoppgaven er krysset av, men #63 E12 er ikke kommentert | low | Stemmer. Kommenteres i #63 når PR-en lages | patch |
+| B10 | Testen av at slettingen ikke leser krypterte felt, sjekker bare tabellen for CV | low | Står alt i `deferred-work.md`. Modellene i `analyse` har ingen krypterte felt ennå | defer |
+| B11 | «Avbryt» går til Min konto også når brukeren kom fra siden for dekrypteringsfeil | low | Spec-en bestemmer det, som for «Slett konto». Nevnes for gruppa | reject |
+| B4 | Spec-en er `in-review`, sprintstatus er `in-progress` | false | Settes til `review` i steg 5 | reject |
+| B6 | KI-logg mangler | false | Lages i steg 5 | reject |
+| V1 | Verification Gap: samme statusavvik som B4 | false | Som B4 | reject |

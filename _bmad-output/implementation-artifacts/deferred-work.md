@@ -77,3 +77,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-4-prove-med-eksempel-a-b-eller-c.md`
   summary: Utløper økten før brukeren trykker en knapp som bare godtar `POST` (`/eksempel/<par>/` fra 2.4, `/cv/tekst/` fra 2.3), sender `login_required` til Logg inn med `next` til den adressen. Etter innlogging gjør nettleseren `GET` dit og får 405.
   evidence: Funn E3 i gjennomgangen av 2.4. Kan løses ett sted, for eksempel ved at Logg inn ignorerer en `next` som ikke godtar `GET`, eller ved at disse viewene sender til Logg inn med `next=/cv/`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-slette-dokumentene-mine.md`
+  summary: Testene for at «Slett mine dokumenter» virker med data som ikke kan dekrypteres, dekker bare `CV`. De må utvides sammen med punktet fra 1.4 når `Analyse`, `Brev` og `CVForbedring` får krypterte felt (story 3.1 og 4.x–6.x).
+  evidence: `slett_cv` sletter med `.only("pk")`, og `CASCADE` tar resten. `test_slett_cv_virker_nar_cv_en_ikke_kan_dekrypteres` i `dokumenter/tests/test_tjenester.py` og `test_cv_som_ikke_kan_dekrypteres_kan_slettes` i `dokumenter/tests/test_slett_dokumenter.py` lager bare en udekrypterbar CV, fordi de andre modellene ennå ikke har krypterte felt.
