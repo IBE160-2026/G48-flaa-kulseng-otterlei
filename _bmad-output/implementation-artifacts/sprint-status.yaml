@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-08-2026 00:41
+last_updated: 12-08-2026 12:22
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -72,10 +72,10 @@ development_status:
   4-6-ki-forklaring-av-nøkkelordanalysen: backlog
   epic-4-retrospective: optional
 
-  epic-5: backlog
+  epic-5: in-progress
   5-1-brev-og-brevforslag-i-ki-laget: backlog
   5-2-lagrede-brev-og-evaluering-av-brevene: backlog
-  5-3-vise-søknaden-i-steg-4: backlog
+  5-3-vise-søknaden-i-steg-4: in-progress
   5-4-be-om-søknad-i-steg-3: backlog
   5-5-rette-brevet-i-steg-4: backlog
   5-6-lage-nytt-brev-med-annen-tone-eller-svarform: backlog
