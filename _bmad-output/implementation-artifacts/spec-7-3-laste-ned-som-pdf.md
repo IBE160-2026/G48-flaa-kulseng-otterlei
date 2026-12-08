@@ -2,7 +2,7 @@
 title: 'Story 7.3: Laste ned som PDF'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: 'bd81f848dd3273d66b3d14686b11a801031fed11'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -80,9 +80,38 @@ context:
 
 ## Implementation Notes
 
+Valg som ikke står i spec-en (Claude, gruppa må bekrefte):
+
+- **Hjelperne i testene:** `test_pdf_view.py` importerer hjelperne fra `test_markdown_view.py` i stedet for å kopiere dem.
+- **Layout:** marg 25 mm, skrift 11 pt, linjehøyde 5,5 mm, 4 mm luft mellom avsnitt og 6 mm innrykk for punktene.
+- **Demping av logging:** `fpdf.output` står på `ERROR`. Etter gjennomgangen står også `fontTools.subset` på `WARNING`, fordi den logger glyfnavnene i brevet på `INFO`.
+- **Tabulator, vertikal tabulator og sideskift** blir mellomrom i PDF-en. Ellers slås ordene sammen. Markdown beholder dem.
+- **Visning i PDF-leseren:** `DisplayDocTitle` er satt, så leseren viser tittelen i stedet for filnavnet.
+- **Ikke gjort:** PDF-en er ikke tagget for skjermlesere (`MarkInfo`), og ingenting hindrer at «Hilsen» og navnet havner på hver sin side.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Tre lag: Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). Etter sammenslåing 15 funn: 6 rettet, 1 utsatt og 8 avvist.
+
+| # | Funn | Kilde | Vurdering | Begrunnelse | Rute |
+|---|------|-------|-----------|-------------|------|
+| 1 | `fontTools.subset` logger glyfnavnene i brevet på `INFO` | B, E | medium | Bekreftet med en kjøring («Glyph names: ['H', 'd', 'e', …]»). Bryter AD-10 når logging står på `INFO`. | patch: demp `fontTools.subset` og test det |
+| 2 | Tabulator og vertikal tabulator forsvinner uten mellomrom («Hei\tdu» blir «Heidu») | E | medium | Bekreftet med `pdfplumber`. Innlimt tekst kan ha tabulatorer. | patch: mellomrom i `pdf.py` |
+| 3 | `will_page_break` i `_skriv_punkter` gjør ingenting, og kommentaren villeder | V, B | low | `cell` bryter siden selv. V prøvde 11 sider med og uten blokken, og resultatet var likt. | patch: slett |
+| 4 | Tittelen vises ikke i vinduet uten `DisplayDocTitle` | B | low | Katalogen mangler `ViewerPreferences`, og testplanen forventer tittelen. Rettingen er direkte. | patch |
+| 5 | Løs påstand (`or`) i testen for hengende innrykk | B | low | Rettingen er direkte | patch |
+| 6 | Testplanen mangler utskrift, flere sider og tegn som mangler | B | low | Storyen lover en fil man kan skrive ut. Rettingen er direkte. | patch |
+| 7 | UX-DR23 i `epics.md` viser fortsatt avsenderfeltene som ble kuttet | B | low | Fantes før denne storyen (kuttet 2026-12-02) | defer |
+| 8 | Dempingen ved import er skjør | B | false | `lag_pdf` kan ikke kjøres uten at modulen er importert. `dictConfig` endrer ikke nivået på loggere som ikke er barn av en konfigurert logger, og `fpdf.output` logger ingenting på `ERROR` i 2.9.0. | avvist |
+| 9 | KI-logg mangler | B | false | Skrives i PR-steget | avvist |
+| 10 | Implementation Notes og Review Triage Log er tomme | B | false | Rettingen er å endre spec-en, og den fylles ut i dette steget | avvist |
+| 11 | `else` i viewet gir Markdown for et nytt format | B | low | Skjemaet tillater bare `pdf` og `markdown`. Et nytt format ville blitt oppdaget i testene. | avvist |
+| 12 | `TITTEL[svarform]` gir `KeyError` for en ukjent svarform, og `sprak` sjekkes ikke | B, E | false | `svarform` og `sprak` settes bare av koden med `TextChoices`. Markdown-grenen har det samme oppslaget i `FILNAVN`. Ingen vei dit er vist. | avvist |
+| 13 | Et avsnitt kan deles over sideskift («Hilsen» og navnet) | B | low | Vanlig i tekstbehandlere. Rettingen krever en ny gren. | avvist |
+| 14 | Testene importerer hjelpere fra en annen testmodul | B | low | Virker og unngår kopiert kode. Å flytte dem til `conftest.py` er ikke nødvendig nå. | avvist |
+| 15 | Beslutningene om rekkefølgen og metadataene står ikke i `epics.md` | B | low | «Foran» er også «ved siden av», så kriteriet holder. Metadataene står i spec-en. | avvist |
 
 ## Verification
 
