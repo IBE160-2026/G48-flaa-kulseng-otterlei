@@ -2,7 +2,8 @@
 
 Matrisen i spec-en for story 5.7: bekreftelsen med `GET`, slettingen med
 `POST`, andre brukeres rader, uten analyse (`GET` og `POST`), ikke innlogget
-og `PUT`/`DELETE`. I tillegg `slett_analyse` alene, at siden bruker
+og `PUT`/`DELETE`. I tillegg `slett_analyse` alene (også at den ikke leser
+feltene i analysen og virker når brevet ikke kan dekrypteres, issue #136), at siden bruker
 `felles/bekreftelse.html` med hovedknapp og ikke fareknapp, at «Avbryt» går
 til steg 4 uten å slette noe, og at `no-store` står i `Cache-Control`.
 Testene lager radene selv og bruker ingen KI (AD-17).
@@ -12,7 +13,9 @@ import re
 
 import pytest
 from django.contrib.messages import get_messages
+from django.db import connection
 from django.test import Client
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from analyse import tjenester
@@ -97,6 +100,32 @@ def test_slett_analyse_uten_analyse_gir_ingen_feil(emma, med_cv):
         lag_cv(emma)
     tjenester.slett_analyse(emma)
     assert CV.objects.filter(bruker=emma).exists() is med_cv
+
+
+def test_slett_analyse_leser_ikke_feltene_i_analysen(emma):
+    """Issue #136: `.only("pk")`, så krypterte felt fra 3.3 ikke dekrypteres (AD-9)."""
+    lag_alt(emma)
+    with CaptureQueriesContext(connection) as sporringer:
+        tjenester.slett_analyse(emma)
+    utvalg = [
+        s["sql"]
+        for s in sporringer.captured_queries
+        if s["sql"].startswith("SELECT") and 'FROM "analyse_analyse"' in s["sql"]
+    ]
+    assert utvalg
+    assert all('"analyse_analyse"."sprak"' not in sql for sql in utvalg)
+
+
+def test_slett_analyse_virker_nar_brevet_ikke_kan_dekrypteres(emma):
+    """Issue #136: slettingen virker også etter at nøkkelen er byttet (AD-9)."""
+    lag_alt(emma)
+    with connection.cursor() as cursor:
+        cursor.execute("UPDATE analyse_brev SET avsnitt = %s, punkter = %s", ["uleselig", "uleselig"])
+
+    tjenester.slett_analyse(emma)
+
+    assert not Analyse.objects.filter(cv__bruker=emma).exists()
+    assert not Brev.objects.exists()
 
 
 # Bekreftelsen

@@ -59,8 +59,12 @@ def sti_til_siste_steg(bruker) -> str:
 
 
 def slett_analyse(bruker) -> None:
-    """Sletter analysen til brukeren med brevet og CV-forslagene, men ikke CV-en (AD-8)."""
-    Analyse.objects.filter(cv__bruker=bruker).delete()
+    """Sletter analysen til brukeren med brevet og CV-forslagene, men ikke CV-en (AD-8).
+
+    `.only("pk")` gjør at feltene i analysen ikke leses før slettingen, så den
+    virker også når krypterte felt ikke kan dekrypteres (AD-9, issue #136).
+    """
+    Analyse.objects.filter(cv__bruker=bruker).only("pk").delete()
 
 
 def hent_brev(bruker) -> Brev | None:
