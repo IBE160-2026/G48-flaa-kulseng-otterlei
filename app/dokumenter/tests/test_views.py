@@ -1,4 +1,4 @@
-"""FR-1, FR-2, FR-13, FR-14, FR-15, AD-9, AD-10, AD-20, UX-DR8, UX-DR29, UX-DR35: steg 1 på `/cv/`.
+"""FR-1, FR-2, FR-13, FR-14, FR-15, AD-9, AD-10, AD-20, UX-DR8, UX-DR9, UX-DR29, UX-DR35: steg 1 på `/cv/` og `/cv/tekst/`.
 
 Hele matrisen i spec-en for story 2.2 gjennom viewet: steg 1 uten CV,
 gyldig PDF og TXT med Post/Redirect/Get, ny opplasting, feil type, PDF uten
@@ -6,7 +6,16 @@ tekst, fil over 5 MB, forespørsel over grensen (#74), ingen fil, tom fil og
 tom tekst, for lang tekst, ikke innlogget, to brukere og adresser med ID,
 `never_cache`, metodene (`GET`, `HEAD`, `POST`), en CV som ikke kan
 dekrypteres, og at dokumentinnhold ikke havner i økten, adressen eller
-loggen (AD-9). Testene logger inn med `force_login`.
+loggen (AD-9).
+
+Matrisen i spec-en for story 2.3: steg 1 med lagret CV («Vil du bruke
+<filnavn>?», tekstfeltet, «Bruk denne og gå videre» og «Last opp ny»),
+«Last opp ny» (`?ny=1`), rettet tekst med Post/Redirect/Get og «CV-teksten
+er lagret.», tom og for lang tekst, `POST` uten CV, metodene, `never_cache`,
+to brukere, og at teksten ikke havner i meldingen, adressen eller økten.
+Varselet når en `Analyse` finnes, testes i `analyse/tests/test_views.py`,
+fordi `dokumenter` ikke importerer `analyse` (AD-2). Testene logger inn med
+`force_login`, utenom testen av ny innlogging.
 """
 
 import logging
@@ -33,6 +42,7 @@ EKSEMPLER = Path(settings.EKSEMPLER_DIR)
 A_PDF = (EKSEMPLER / "A" / "cv.pdf").read_bytes()
 B_TXT = (EKSEMPLER / "B" / "cv.txt").read_bytes()
 URL = "/cv/"
+TEKST_URL = "/cv/tekst/"
 
 
 @pytest.fixture
@@ -66,6 +76,10 @@ def oppsummering(html: str) -> str:
 
 def input_tag(html: str) -> str:
     return re.search(r'<input[^>]*name="fil"[^>]*>', html).group(0)
+
+
+def tekstfelt(html: str) -> re.Match:
+    return re.search(r"<textarea[^>]*>(.*?)</textarea>", html, flags=re.S)
 
 
 # Adressen og tilgang
@@ -115,6 +129,17 @@ def test_cv_som_ikke_kan_dekrypteres_gir_siden_for_dekrypteringsfeil(innlogget, 
     assert respons["Location"] == reverse("kjerne:dokumenter_uleselige")
 
 
+def test_opplasting_virker_nar_den_gamle_cv_en_ikke_kan_dekrypteres(innlogget, emma):
+    # Viewet leser ikke den gamle CV-en før opplastingen, og `lagre_cv`
+    # sletter den med `.only("pk")` (AD-8, AD-9).
+    with override_settings(KRYPTERINGSNOKKEL=Fernet.generate_key().decode("ascii")):
+        lagre_cv(emma, "gammel.txt", B_TXT)
+    respons = last_opp(innlogget, "cv.pdf", A_PDF)
+    assert respons.status_code == 302
+    assert respons["Location"] == URL
+    assert CV.objects.get(bruker=emma).filnavn == "cv.pdf"
+
+
 # Steg 1 uten CV
 
 
@@ -157,10 +182,12 @@ def test_steg_1_uten_cv(innlogget):
 
 
 def test_ingen_knapper_fra_senere_stories(innlogget):
+    # Eksempelknappene kommer i story 2.4 og sletting i story 2.5.
     lagre_cv(Bruker.objects.get(), "cv.txt", B_TXT)
-    html = main(innlogget.get(URL).content.decode())
-    for tekst in ("Bruk denne og gå videre", "Last opp ny", "Vil du bruke", "Eksempel A", "Slett"):
-        assert tekst not in html
+    for adresse in (URL, f"{URL}?ny=1"):
+        html = main(innlogget.get(adresse).content.decode())
+        for tekst in ("Eksempel A", "eksempel", "Slett"):
+            assert tekst not in html
 
 
 # Gyldige filer
@@ -183,15 +210,13 @@ def test_gyldig_fil_lagres_og_teksten_vises(innlogget, emma, filnavn, innhold, f
     assert (cv.filnavn, cv.fil) == (filnavn, innhold)
 
     html = innlogget.get(URL).content.decode()
-    assert '<h2 id="cv-tekst-tittel">Sjekk at teksten ble riktig</h2>' in html
-    assert f"<strong>{filnavn}</strong>" in html
-    tekstfelt = re.search(r"<textarea[^>]*>(.*?)</textarea>", html, flags=re.S)
-    assert 'class="felt"' in tekstfelt.group(0)
-    assert 'aria-labelledby="cv-tekst-tittel"' in tekstfelt.group(0)
-    assert fra_teksten in tekstfelt.group(1)
-    # Fortsatt bare steg 1 i fremdriftslinjen, og ingen lagreknapp (story 2.3)
+    assert f"<h1>Vil du bruke {filnavn}?</h1>" in html
+    assert '<label for="id_tekst">Sjekk at teksten ble riktig</label>' in html
+    felt = tekstfelt(html)
+    assert 'class="felt"' in felt.group(0)
+    assert fra_teksten in felt.group(1)
+    # Fortsatt bare steg 1 i fremdriftslinjen (steg 2 finnes ikke før Epic 3)
     assert "(fullført)" not in html
-    assert html.count("<button") == 2  # «Last opp» og «Logg ut»
 
 
 def test_teksten_i_tekstfeltet_er_lik_den_lagrede(innlogget, emma):
@@ -201,9 +226,8 @@ def test_teksten_i_tekstfeltet_er_lik_den_lagrede(innlogget, emma):
     assert lagret == "Kari <b>Nordmann</b> & co\n\nØkonomi <i>og</i> drift"
 
     html = innlogget.get(URL).content.decode()
-    tekstfelt = re.search(r"<textarea[^>]*>(.*?)</textarea>", html, flags=re.S)
     # Nettleseren fjerner linjeskiftet rett etter <textarea>, så det må stå der.
-    assert tekstfelt.group(1) == "\n" + escape(lagret)
+    assert tekstfelt(html).group(1) == "\n" + escape(lagret)
     assert "<b>Nordmann</b>" not in html
 
 
@@ -212,7 +236,7 @@ def test_ny_opplasting_erstatter_den_gamle(innlogget, emma):
     last_opp(innlogget, "cv.txt", B_TXT)
     assert CV.objects.count() == 1
     assert CV.objects.get(bruker=emma).filnavn == "cv.txt"
-    assert "<strong>cv.txt</strong>" in innlogget.get(URL).content.decode()
+    assert "<h1>Vil du bruke cv.txt?</h1>" in innlogget.get(URL).content.decode()
 
 
 # Feil
@@ -257,10 +281,14 @@ def test_feil_vises_i_oppsummeringen_og_ingenting_lagres(innlogget, filnavn, inn
 def test_feil_beholder_cv_en_som_finnes(innlogget, emma):
     last_opp(innlogget, "cv.txt", B_TXT)
     respons = last_opp(innlogget, "cv.docx", b"PK\x03\x04")
+    html = respons.content.decode()
     assert respons.status_code == 200
     assert CV.objects.get(bruker=emma).filnavn == "cv.txt"
-    # Teksten fra den lagrede CV-en vises fortsatt under feilen.
-    assert "Sofie Lunde" in respons.content.decode()
+    # Feilen vises i opplastingen, som har «Tilbake» til den lagrede CV-en.
+    assert f"<li>{meldinger.FIL_FEIL_TYPE}</li>" in oppsummering(html)
+    assert "<h1>Hvilken CV vil du bruke?</h1>" in html
+    assert f'<a class="knapp knapp--sekundaer" href="{URL}">Tilbake</a>' in html
+    assert "<textarea" not in html
 
 
 def test_foresporsel_over_grensen_gir_for_stor_fil(innlogget):
@@ -345,3 +373,221 @@ def test_odelagt_pdf_logger_ikke_filnavn_eller_innhold(innlogget, caplog):
     assert "kari_hemmelig" not in caplog.text
     assert "HEMMELIG-INNHOLD" not in caplog.text
     assert "kari_hemmelig" not in respons.content.decode()
+
+
+# Story 2.3: steg 1 med lagret CV (FR-2, UX-DR9)
+
+
+def rett(client, tekst, adresse=TEKST_URL):
+    return client.post(adresse, {"tekst": tekst})
+
+
+def test_adressen_for_rettet_tekst():
+    assert reverse("dokumenter:cv_tekst") == TEKST_URL
+
+
+def test_steg_1_med_lagret_cv(innlogget, emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    respons = innlogget.get(URL)
+    html = respons.content.decode()
+    assert respons.status_code == 200
+
+    assert html.count("<h1") == 1
+    assert "<h1>Vil du bruke cv.txt?</h1>" in html
+    # Bare ett skjema: tekstfeltet, ikke filfeltet (#63 B8b)
+    assert html.count("<form") == 2  # skjemaet og «Logg ut»
+    assert 'name="fil"' not in html
+    assert "Hvilken CV vil du bruke?" not in html
+
+    skjema = re.search(r'<form[^>]*action="/cv/tekst/"[^>]*>', html).group(0)
+    assert 'method="post"' in skjema
+    assert "enctype" not in skjema
+
+    assert '<label for="id_tekst">Sjekk at teksten ble riktig</label>' in html
+    felt = tekstfelt(html)
+    assert 'name="tekst"' in felt.group(0)
+    assert 'rows="20"' in felt.group(0)
+    assert 'class="felt"' in felt.group(0)
+    assert 'id="id_tekst"' in felt.group(0)
+    assert "maxlength" not in felt.group(0)
+    assert "aria-invalid" not in felt.group(0)
+    assert felt.group(1) == "\n" + escape(CV.objects.get().tekst)
+
+    assert '<button type="submit" class="knapp knapp--hoved">Bruk denne og gå videre</button>' in html
+    assert f'<a class="knapp knapp--sekundaer" href="{URL}?ny=1">Last opp ny</a>' in html
+    # Uten analyse står ikke varselet (det testes i analyse/tests/test_views.py).
+    assert meldinger.ANALYSEN_ERSTATTES not in html
+    assert "Noe må rettes" not in html
+
+
+def test_last_opp_ny_viser_filfeltet_og_tilbake(innlogget, emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    respons = innlogget.get(f"{URL}?ny=1")
+    html = respons.content.decode()
+    assert respons.status_code == 200
+    assert "<h1>Hvilken CV vil du bruke?</h1>" in html
+    assert 'name="fil"' in html
+    assert "<textarea" not in html
+    assert "Bruk denne og gå videre" not in html
+    assert f'<a class="knapp knapp--sekundaer" href="{URL}">Tilbake</a>' in html
+    assert '<button type="submit" class="knapp knapp--hoved">Last opp</button>' in html
+    # CV-en slettes ikke før en ny fil er lastet opp.
+    assert CV.objects.get(bruker=emma).filnavn == "cv.txt"
+
+
+def test_last_opp_ny_uten_cv_har_ikke_tilbake(innlogget):
+    html = innlogget.get(f"{URL}?ny=1").content.decode()
+    assert "<h1>Hvilken CV vil du bruke?</h1>" in html
+    assert "Tilbake" not in main(html)
+
+
+def test_last_opp_ny_erstatter_cv_en(innlogget, emma):
+    lagre_cv(emma, "cv.pdf", A_PDF)
+    respons = last_opp(innlogget, "cv.txt", B_TXT)
+    assert respons["Location"] == URL
+    assert "<h1>Vil du bruke cv.txt?</h1>" in innlogget.get(URL).content.decode()
+
+
+def test_rettet_tekst_lagres_med_post_redirect_get(innlogget, emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    respons = rett(innlogget, "  Emma Haugen\r\n\r\nRettet erfaring  ")
+    assert respons.status_code == 302
+    assert respons["Location"] == URL
+    assert CV.objects.get(bruker=emma).tekst == "Emma Haugen\n\nRettet erfaring"
+
+    html = innlogget.get(URL).content.decode()
+    melding = re.search(r'<div class="melding" role="status">.*?</div>', html, flags=re.S)
+    assert f"<p>{meldinger.CV_TEKST_LAGRET}</p>" in melding.group(0)
+    assert "<h1>Vil du bruke cv.txt?</h1>" in html
+    assert tekstfelt(html).group(1) == "\nEmma Haugen\n\nRettet erfaring"
+    # Meldingen vises bare én gang.
+    assert meldinger.CV_TEKST_LAGRET not in innlogget.get(URL).content.decode()
+
+
+def test_uendret_tekst_gir_samme_melding(innlogget, emma):
+    lagre_cv(emma, "cv.txt", b"Emma Haugen\n\nErfaring")
+    respons = rett(innlogget, "Emma Haugen  \r\n\r\n\r\nErfaring\r\n")
+    assert respons["Location"] == URL
+    assert CV.objects.get(bruker=emma).tekst == "Emma Haugen\n\nErfaring"
+    assert meldinger.CV_TEKST_LAGRET in innlogget.get(URL).content.decode()
+
+
+@pytest.mark.parametrize(
+    ("tekst", "melding", "lenke"),
+    [
+        pytest.param("", meldinger.CV_TEKST_TOM_RETTET, True, id="tom"),
+        pytest.param(" \r\n\t ", meldinger.CV_TEKST_TOM_RETTET, True, id="bare mellomrom"),
+        pytest.param(
+            "  " + "a" * (CV_TEKST_MAKS + 1) + "  ",
+            meldinger.CV_TEKST_FOR_LANG,
+            False,
+            id="30 001 tegn",
+        ),
+    ],
+)
+def test_feil_i_rettet_tekst_vises_og_ingenting_lagres(innlogget, emma, tekst, melding, lenke):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    for_ = CV.objects.get().tekst
+    respons = rett(innlogget, tekst)
+    html = respons.content.decode()
+    assert respons.status_code == 200
+    assert "<title>Feil: Steg 1 av 4: CV – Søknadshjelpen</title>" in html
+    assert '<h2 id="feiloppsummering-tittel">Noe må rettes</h2>' in html
+    if lenke:
+        # Feltfeil lenker til tekstfeltet.
+        assert f'<li><a href="#id_tekst">{melding}</a></li>' in oppsummering(html)
+        assert 'aria-invalid="true"' in tekstfelt(html).group(0)
+    else:
+        assert f"<li>{melding}</li>" in oppsummering(html)
+    # Fortsatt steg 1 med lagret CV, og brukerens tekst står i feltet.
+    assert "<h1>Vil du bruke cv.txt?</h1>" in html
+    assert tekstfelt(html).group(1) == "\n" + escape(tekst)
+    assert CV.objects.get().tekst == for_
+
+
+def test_akkurat_maks_tegn_lagres(innlogget, emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    rett(innlogget, "\r\n " + "a" * CV_TEKST_MAKS + " \r\n")
+    assert CV.objects.get().tekst == "a" * CV_TEKST_MAKS
+
+
+def test_rettet_tekst_uten_cv_sender_til_steg_1(innlogget):
+    respons = rett(innlogget, "Emma Haugen")
+    assert respons.status_code == 302
+    assert respons["Location"] == URL
+    assert not CV.objects.exists()
+
+
+def test_rettet_tekst_uten_innlogging_sender_til_logg_inn(client, emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    for_ = CV.objects.get().tekst
+    respons = rett(client, "Endret")
+    assert respons.status_code == 302
+    assert respons["Location"].startswith("/logg-inn/")
+    assert CV.objects.get().tekst == for_
+
+
+@pytest.mark.parametrize("metode", ["get", "head", "put", "delete"])
+def test_rettet_tekst_godtar_bare_post(innlogget, metode):
+    assert getattr(innlogget, metode)(TEKST_URL).status_code == 405
+
+
+@pytest.mark.parametrize("metode", ["get", "head", "put"])
+def test_rettet_tekst_godtar_bare_post_ogsa_uten_innlogging(client, metode):
+    # Metoden sjekkes før innloggingen.
+    assert getattr(client, metode)(TEKST_URL).status_code == 405
+
+
+def test_rettet_tekst_sendes_ikke_med_cache(innlogget, emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    assert "no-store" in rett(innlogget, "Rettet")["Cache-Control"]
+    assert "no-store" in rett(innlogget, "  ")["Cache-Control"]
+    assert "no-store" in innlogget.get(f"{URL}?ny=1")["Cache-Control"]
+
+
+def test_rettet_tekst_endrer_bare_brukerens_egen_cv(client, emma, jonas):
+    lagre_cv(emma, "emma.txt", "Emma sin CV".encode("utf-8"))
+    lagre_cv(jonas, "jonas.txt", "Jonas sin CV".encode("utf-8"))
+    client.force_login(jonas)
+    for adresse in (TEKST_URL, f"{TEKST_URL}?bruker={emma.pk}"):
+        assert rett(client, "Jonas rettet", adresse)["Location"] == URL
+    assert CV.objects.get(bruker=jonas).tekst == "Jonas rettet"
+    assert CV.objects.get(bruker=emma).tekst == "Emma sin CV"
+
+
+def test_adresse_med_id_for_rettet_tekst_gir_404(innlogget, jonas):
+    lagre_cv(jonas, "jonas.txt", "Jonas sin CV".encode("utf-8"))
+    for adresse in (f"/cv/tekst/{jonas.pk}/", "/cv/2/tekst/"):
+        assert rett(innlogget, "Endret", adresse).status_code == 404
+    assert CV.objects.get(bruker=jonas).tekst == "Jonas sin CV"
+
+
+def test_rettet_tekst_havner_ikke_i_adressen_meldingen_eller_okten(innlogget, emma, caplog):
+    caplog.set_level(logging.DEBUG)
+    lagre_cv(emma, "cv.txt", B_TXT)
+    respons = rett(innlogget, "HEMMELIG-RETTET Kari Nordmann")
+    assert "HEMMELIG" not in respons["Location"]
+    assert "HEMMELIG" not in str(dict(innlogget.session.items()))
+    assert "HEMMELIG" not in respons.cookies.output()
+    assert "HEMMELIG" not in caplog.text
+    html = innlogget.get(URL).content.decode()
+    melding = re.search(r'<div class="melding" role="status">.*?</div>', html, flags=re.S)
+    assert "HEMMELIG" not in melding.group(0)
+
+
+def test_rettet_tekst_vises_etter_ny_innlogging(client, emma):
+    # Akseptansekriteriet i spec-en for story 2.3
+    lagre_cv(emma, "cv.txt", B_TXT)
+    client.force_login(emma)
+    rett(client, "Emma Haugen\n\nRettet tekst")
+    client.post(reverse("kontoer:logg_ut"))
+
+    respons = client.post(
+        reverse("kontoer:logg_inn"),
+        {"username": "emma@eksempel.no", "password": "hemmelig1"},
+        follow=True,
+    )
+    html = respons.content.decode()
+    assert respons.redirect_chain[-1] == (URL, 302)
+    assert "<h1>Vil du bruke cv.txt?</h1>" in html
+    assert tekstfelt(html).group(1) == "\nEmma Haugen\n\nRettet tekst"
