@@ -61,6 +61,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Story 7.3: Laste ned som PDF](2026-12-08-story-7-3.md) | Henrik |
 | 2026-12-08 | [Story 5.7: Start ny søknad](2026-12-08-story-5-7.md) | Henrik |
 | 2026-12-08 | [UX-DR23: avsenderfeltene som er kuttet](2026-12-08-ux-dr23-avsender.md) | Henrik |
+| 2026-12-08 | [Arbeidsfordeling: Ole tar story 3.1](2026-12-08-arbeidsfordeling-epic-3.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
