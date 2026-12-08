@@ -422,7 +422,7 @@ NFR-1 – NFR-11 gjelder for alle funksjonene.
 
 Rekkefølgen kutter først det som tar mye tid og gir lite, og beholder det som er enkelt å teste. Et kutt begrunnes i `docs/endringer/`, og PRD-en oppdateres.
 
-**Status 2. desember 2026:** Sjekkpunktet holdt ikke. Kutt 1 (brevoppsettet i PDF-en) er tatt. Nytt sjekkpunkt er **8. desember**: SM-1 skal gå i testmodus, ellers kuttes også 2 og 3. Se [endringer-tidsplan-2026-12-02.md](../../../docs/endringer/endringer-tidsplan-2026-12-02.md) og issue #59.
+**Status 2. desember 2026:** Sjekkpunktet holdt ikke. Kutt 1 (brevoppsettet i PDF-en) er tatt. Nytt sjekkpunkt er ~~8. desember~~ **10. desember** (flyttet 2026-12-07: Ole foreslo 10. desember i issue #59, og Haakon hadde sagt seg enig i en ny dato): SM-1 skal gå i testmodus, ellers kuttes også 2 og 3. Se [endringer-tidsplan-2026-12-02.md](../../../docs/endringer/endringer-tidsplan-2026-12-02.md) og issue #59.
 
 ### 8.2 Utenfor v1
 

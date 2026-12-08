@@ -247,7 +247,7 @@ Sensor kloner repoet, følger README og starter appen i testmodus uten nøkkel, 
 
 **Epic 1: Konto og innlogging**
 Brukeren kan registrere seg med avkrysning for personvern, logge inn og ut, lese i Min konto hva som lagres og sendes, og slette kontoen.
-**Krav:** FR-12, FR-13, FR-14 (innlogging kreves), FR-17, NFR-4 (Min konto), UX-DR26 – UX-DR28, UX-DR34. **Eier:** Henrik (byttet fra Haakon 2026-12-02, issue #59).
+**Krav:** FR-12, FR-13, FR-14 (innlogging kreves), FR-17, NFR-4 (Min konto), UX-DR26 – UX-DR28, UX-DR34. **Eier:** ~~Henrik (byttet fra Haakon 2026-12-02, issue #59)~~ Haakon. Henrik og Haakon ble muntlig enige om at Haakon likevel bygger Epic 1. Haakon bygde story 1.1–1.4 7. desember (PR #100–#104).
 
 **Epic 2: CV-en (steg 1)**
 Brukeren kan laste opp CV-en som PDF eller TXT, se og rette teksten, prøve eksempel A, B eller C i testmodus, og slette dokumentene sine.
