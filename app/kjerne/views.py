@@ -1,10 +1,11 @@
-"""Sidene i kjerne (FR-9, UX-DR5, AD-9, AD-21, AD-22).
+"""Sidene i kjerne (AD-9, AD-21).
 
-- `start`: den enkle startsiden med siderammen og testmodus-banneret. Story 2.2
-  erstatter den med `/` i `analyse/`, som sender brukeren til riktig steg.
 - `dokumenter_uleselige`: siden mellomvaren sender brukeren til når dokumentene
   ikke kan dekrypteres (AD-9). Den leser ikke databasen selv. Knappen for å
   slette dokumentene kommer i story 2.5.
+
+Den enkle startsiden fra story 0.3 er erstattet av `/` i `analyse/`, som
+sender brukeren til riktig steg (story 2.2, AD-22).
 """
 
 from django.http import HttpRequest, HttpResponse
@@ -12,11 +13,6 @@ from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
 from kjerne import meldinger
-
-
-@require_safe
-def start(request: HttpRequest) -> HttpResponse:
-    return render(request, "kjerne/start.html")
 
 
 @require_safe
