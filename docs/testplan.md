@@ -40,13 +40,13 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Vellykket registrering | Åpne <http://localhost:8000> (du havner på Logg inn) og trykk «Har du ikke en konto? Registrer deg». Fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til steg 1 (før story 2.2: Min konto). Min konto i topplinjen viser e-posten med små bokstaver | | | ikke kjørt |
-| Bare tastatur | Last `/registrer/` og bruk bare Tab, Shift+Tab, mellomrom og Enter | Rekkefølgen er E-post, Passord, avkrysningen, lenken til personvern og «Registrer». Fokusringen synes på alt. Mellomrom krysser av, og Enter på «Registrer» sender skjemaet | | | ikke kjørt |
-| Feil vises og får fokus | Registrer med et passord på 7 tegn og uten avkrysning (fyll inn e-posten, så nettleseren ikke stopper skjemaet) | Tittelen starter med «Feil: ». «Noe må rettes» får fokus og viser begge feilene. Lenkene i boksen flytter fokus til feltet. Feilen står også under feltet, og passordfeltet er tomt | | | ikke kjørt |
-| Dobbel e-post | Registrer samme e-post på nytt med store bokstaver i et privat vindu (så du ikke er logget inn) | «Denne e-posten er allerede registrert.» ved feltet og i boksen | | | ikke kjørt |
-| Avkrysningen | Mål avkrysningen og etiketten med inspektøren, og trykk på etiketten | Boksen og etiketten er til sammen minst 44 px høye, og et trykk på etiketten krysser av | | | ikke kjørt |
-| Personvernsiden | Trykk «Les hvordan appen behandler CV-en din» uten å være logget inn | Siden åpnes og forklarer hva som lagres, hvor lenge, hva som sendes til KI, navn og kontaktinformasjon i CV-teksten, at KI-tjenesten er Claude fra Anthropic, og at alt kan slettes | | | ikke kjørt |
-| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Feltene, avkrysningen og feilene er lesbare | | | ikke kjørt |
+| Vellykket registrering | Åpne <http://localhost:8000> (du havner på Logg inn) og trykk «Har du ikke en konto? Registrer deg». Fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til steg 1 (før story 2.2: Min konto). Min konto i topplinjen viser e-posten med små bokstaver | 2026-12-08 | Haakon | ok |
+| Bare tastatur | Last `/registrer/` og bruk bare Tab, Shift+Tab, mellomrom og Enter | Rekkefølgen er E-post, Passord, avkrysningen, lenken til personvern og «Registrer». Fokusringen synes på alt. Mellomrom krysser av, og Enter på «Registrer» sender skjemaet | 2026-12-08 | Haakon | ok |
+| Feil vises og får fokus | Registrer med et passord på 7 tegn og uten avkrysning (fyll inn e-posten, så nettleseren ikke stopper skjemaet) | Tittelen starter med «Feil: ». «Noe må rettes» får fokus og viser begge feilene. Lenkene i boksen flytter fokus til feltet. Feilen står også under feltet, og passordfeltet er tomt | 2026-12-08 | Haakon | ok |
+| Dobbel e-post | Registrer samme e-post på nytt med store bokstaver i et privat vindu (så du ikke er logget inn) | «Denne e-posten er allerede registrert.» ved feltet og i boksen | 2026-12-08 | Haakon | ok |
+| Avkrysningen | Mål avkrysningen og etiketten med inspektøren, og trykk på etiketten | Boksen og etiketten er til sammen minst 44 px høye, og et trykk på etiketten krysser av | 2026-12-08 | Haakon | ok |
+| Personvernsiden | Trykk «Les hvordan appen behandler CV-en din» uten å være logget inn | Siden åpnes og forklarer hva som lagres, hvor lenge, hva som sendes til KI, navn og kontaktinformasjon i CV-teksten, at KI-tjenesten er Claude fra Anthropic, og at alt kan slettes | 2026-12-08 | Haakon | ok |
+| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Feltene, avkrysningen og feilene er lesbare | 2026-12-08 | Haakon | ok |
 
 ## Story 1.2: Logge inn og ut
 
@@ -56,14 +56,14 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Vellykket innlogging | Åpne <http://localhost:8000> (du havner på Logg inn), skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til steg 1 (før story 2.2: Min konto). Topplinjen viser «Min konto» og «Logg ut» til høyre | | | ikke kjørt |
-| Feil passord og ukjent e-post | Logg inn med feil passord, og så med en e-post som ikke finnes | Begge gangene: tittelen starter med «Feil: », og «Noe må rettes» viser «Feil e-post eller passord.». Passordfeltet er tomt | | | ikke kjørt |
-| Bare tastatur | Last `/logg-inn/` og bruk bare Tab, Shift+Tab og Enter. Logg inn, og gå så med Tab til «Logg ut» og trykk Enter | Rekkefølgen starter med «Hopp til innhold», og i skjemaet er den E-post, Passord, «Logg inn» og lenken til registreringen. Fokusringen synes på alt. Enter på «Logg ut» logger ut og sender til Logg inn | | | ikke kjørt |
-| Tilbakeknappen etter utlogging | Logg inn, åpne Min konto, trykk «Logg ut», og trykk så tilbakeknappen i nettleseren | Nettleseren viser ikke Min konto fra hurtigbufferen. Du sendes til Logg inn, og e-posten din vises ikke | | | ikke kjørt |
-| Utløpt økt | Logg inn, og slett kaka `sessionid` i nettleseren og erstatt den med en tilfeldig verdi (Utviklerverktøy → Application → Cookies), eller slett økten i databasen. Last Min konto på nytt | Du kommer til Logg inn med «Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret.». Last siden på nytt: meldingen er borte | | | ikke kjørt |
-| Uten økt | Åpne `/min-konto/` i et privat vindu | Du kommer til Logg inn uten melding | | | ikke kjørt |
-| Topplinjen, 320 px og 44 px | Logg inn, sett bredden til 320 px og mål «Min konto» og «Logg ut» med inspektøren | Begge står til høyre (eller på egen linje) uten hamburgermeny og uten vannrett rulling. Hver er minst 44 px høy. «Logg ut» ser ut som en lenke | | | ikke kjørt |
-| Mørk modus | Slå på mørk modus og se på Logg inn, topplinjen og meldingen om utløpt økt | Teksten og lenkene er lesbare | | | ikke kjørt |
+| Vellykket innlogging | Åpne <http://localhost:8000> (du havner på Logg inn), skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til steg 1 (før story 2.2: Min konto). Topplinjen viser «Min konto» og «Logg ut» til høyre | 2026-12-08 | Haakon | ok |
+| Feil passord og ukjent e-post | Logg inn med feil passord, og så med en e-post som ikke finnes | Begge gangene: tittelen starter med «Feil: », og «Noe må rettes» viser «Feil e-post eller passord.». Passordfeltet er tomt | 2026-12-08 | Haakon | ok |
+| Bare tastatur | Last `/logg-inn/` og bruk bare Tab, Shift+Tab og Enter. Logg inn, og gå så med Tab til «Logg ut» og trykk Enter | Rekkefølgen starter med «Hopp til innhold», og i skjemaet er den E-post, Passord, «Logg inn» og lenken til registreringen. Fokusringen synes på alt. Enter på «Logg ut» logger ut og sender til Logg inn | 2026-12-08 | Haakon | ok |
+| Tilbakeknappen etter utlogging | Logg inn, åpne Min konto, trykk «Logg ut», og trykk så tilbakeknappen i nettleseren | Nettleseren viser ikke Min konto fra hurtigbufferen. Du sendes til Logg inn, og e-posten din vises ikke | 2026-12-08 | Haakon | ok |
+| Utløpt økt | Logg inn, og slett kaka `sessionid` i nettleseren og erstatt den med en tilfeldig verdi (Utviklerverktøy → Application → Cookies), eller slett økten i databasen. Last Min konto på nytt | Du kommer til Logg inn med «Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret.». Last siden på nytt: meldingen er borte | 2026-12-08 | Haakon | ok |
+| Uten økt | Åpne `/min-konto/` i et privat vindu | Du kommer til Logg inn uten melding | 2026-12-08 | Haakon | ok |
+| Topplinjen, 320 px og 44 px | Logg inn, sett bredden til 320 px og mål «Min konto» og «Logg ut» med inspektøren | Begge står til høyre (eller på egen linje) uten hamburgermeny og uten vannrett rulling. Hver er minst 44 px høy. «Logg ut» ser ut som en lenke | 2026-12-08 | Haakon | ok |
+| Mørk modus | Slå på mørk modus og se på Logg inn, topplinjen og meldingen om utløpt økt | Teksten og lenkene er lesbare | 2026-12-08 | Haakon | ok |
 
 ## Story 1.3: Min konto med personverninformasjon
 
@@ -71,7 +71,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette alt». Avsnittet «Slette alt» lover sletting i Min konto, som først kommer med story 1.4 og 2.5. Det er ikke en feil i 1.3 | | | ikke kjørt |
+| Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette alt». Avsnittet «Slette alt» lover sletting i Min konto, som først kommer med story 1.4 og 2.5. Det er ikke en feil i 1.3 | 2026-12-08 | Haakon | ok |
 
 ## Story 1.4: Slette konto
 
@@ -81,12 +81,12 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Hele flyten | Logg inn, åpne Min konto og trykk den grå knappen «Slett konto» nederst. Trykk den røde knappen «Slett konto» på neste side | Bekreftelsessiden har overskriften «Slett konto» og teksten «Er du sikker? Dette kan ikke angres. …». Etter slettingen kommer du til Logg inn med «Kontoen din er slettet.». Innlogging med samme e-post og passord gir «Feil e-post eller passord.», og e-posten kan registreres på nytt | | | ikke kjørt |
-| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto, fortsatt innlogget. Ingenting er slettet | | | ikke kjørt |
-| Bare tastatur | Fra Min konto: gå med Tab til «Slett konto» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på «Avbryt» går til Min konto, og Enter på den røde knappen sletter kontoen | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px og se på seksjonen «Slett konto» i Min konto og på bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
-| Mørk modus | Slå på mørk modus og se på Min konto, bekreftelsessiden og meldingen på Logg inn | Teksten, den grå og den røde knappen og meldingen er lesbare | | | ikke kjørt |
-| Tilbakeknappen etter sletting | Slett kontoen, og trykk tilbakeknappen i nettleseren én eller flere ganger, til Min konto og bekreftelsessiden | Nettleseren viser ikke sidene fra hurtigbufferen. Du sendes til Logg inn, og e-posten vises ikke | | | ikke kjørt |
+| Hele flyten | Logg inn, åpne Min konto og trykk den grå knappen «Slett konto» nederst. Trykk den røde knappen «Slett konto» på neste side | Bekreftelsessiden har overskriften «Slett konto» og teksten «Er du sikker? Dette kan ikke angres. …». Etter slettingen kommer du til Logg inn med «Kontoen din er slettet.». Innlogging med samme e-post og passord gir «Feil e-post eller passord.», og e-posten kan registreres på nytt | 2026-12-08 | Haakon | ok |
+| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto, fortsatt innlogget. Ingenting er slettet | 2026-12-08 | Haakon | ok |
+| Bare tastatur | Fra Min konto: gå med Tab til «Slett konto» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på «Avbryt» går til Min konto, og Enter på den røde knappen sletter kontoen | 2026-12-08 | Haakon | ok |
+| 320 px | Sett bredden til 320 px og se på seksjonen «Slett konto» i Min konto og på bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | 2026-12-08 | Haakon | ok |
+| Mørk modus | Slå på mørk modus og se på Min konto, bekreftelsessiden og meldingen på Logg inn | Teksten, den grå og den røde knappen og meldingen er lesbare | 2026-12-08 | Haakon | ok |
+| Tilbakeknappen etter sletting | Slett kontoen, og trykk tilbakeknappen i nettleseren én eller flere ganger, til Min konto og bekreftelsessiden | Nettleseren viser ikke sidene fra hurtigbufferen. Du sendes til Logg inn, og e-posten vises ikke | 2026-12-08 | Haakon | ok |
 
 ## Story 2.1: Lese CV-teksten fra PDF og TXT
 
