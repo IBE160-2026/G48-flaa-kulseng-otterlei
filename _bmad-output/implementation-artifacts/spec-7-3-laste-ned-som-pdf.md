@@ -2,7 +2,7 @@
 title: 'Story 7.3: Laste ned som PDF'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'bd81f848dd3273d66b3d14686b11a801031fed11'
 route: 'dispatch'
 review_loop_iteration: 0
