@@ -1,8 +1,9 @@
-"""URL-ene i analyse (AD-10, AD-21, AD-22).
+"""URL-ene i analyse (FR-13, FR-14, AD-10, AD-21, AD-22).
 
 Navnerommet er `analyse`. Story 5.3 la til steg 4 (`analyse:brev`), og story
-5.7 «Start ny søknad» (`analyse:ny_soknad`). Story 2.2 legger til `/`, og
-Epic 3 steg 2 og 3. Ingen adresse har en ID (AD-10).
+5.7 «Start ny søknad» (`analyse:ny_soknad`). Story 2.2 la til `/`
+(`analyse:start`), som sender brukeren til steget sitt. Epic 3 legger til
+steg 2 og 3. Ingen adresse har en ID (AD-10).
 """
 
 from django.urls import path
@@ -12,6 +13,7 @@ from analyse import views
 app_name = "analyse"
 
 urlpatterns = [
+    path("", views.start, name="start"),
     path("resultat/brev/", views.brev, name="brev"),
     path("ny-soknad/", views.ny_soknad, name="ny_soknad"),
 ]

@@ -66,6 +66,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par C](2026-12-08-gjennomgang-135-par-c.md) | Henrik |
 | 2026-12-08 | [Arbeidsfordeling: Ole tar story 3.1](2026-12-08-arbeidsfordeling-epic-3.md) | Haakon |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par A og D](2026-12-08-gjennomgang-135-par-a-og-d.md) | Ole |
+| 2026-12-08 | [Story 2.2: Laste opp CV og se teksten](2026-12-08-story-2-2.md) | Haakon |
 
 ## Slik skriver du et innlegg
 

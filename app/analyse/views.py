@@ -1,5 +1,10 @@
-"""Sidene i analyse (FR-6, FR-7, FR-14, FR-16, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22).
+"""Sidene i analyse (FR-6, FR-7, FR-13, FR-14, FR-16, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22, UX-DR35).
 
+- `start`: `/` (story 2.2). Besøkende sendes til Logg inn med `next`
+  (`login_required`). Innloggede sendes til steget sitt: steg 1 (`/cv/`) når
+  `siste_steg` er 1 eller 2, ellers stien for steget i
+  `kjerne.fremdrift.STEG`. Viewet viser ingen side selv, og erstatter den
+  enkle startsiden fra story 0.3.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -35,6 +40,18 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from analyse import tjenester
 from kjerne.fremdrift import STEG
+
+
+@never_cache
+@require_safe
+@login_required
+def start(request: HttpRequest) -> HttpResponse:
+    steg = tjenester.siste_steg(request.user)
+    if steg <= 2:
+        # Steg 2 finnes ikke før Epic 3. Med CV står brukeren i steg 1 med
+        # teksten synlig (EXPERIENCE.md).
+        return redirect("dokumenter:cv")
+    return redirect(STEG[steg - 1].sti)
 
 
 @never_cache

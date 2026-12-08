@@ -50,7 +50,7 @@ python manage.py runserver
 
 Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. I ledeteksten (cmd) aktiveres miljøet med `.venv\Scripts\activate.bat`.
 
-Åpne så <http://localhost:8000>. Inntil veiviseren er laget (Epic 2), viser adressen en enkel startside med testmodus-banneret og lenkene «Registrer deg», der du kan lage en konto med en oppdiktet e-post, og «Logg inn». Når du er logget inn, står «Min konto» og «Logg ut» øverst til høyre. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
+Åpne så <http://localhost:8000>. Adressen sender deg til Logg inn. Har du ikke en konto, trykker du «Registrer deg» og lager en med en oppdiktet e-post. Etter registrering og innlogging kommer du til steg 1, der du laster opp en CV som PDF eller TXT og ser teksten appen har hentet ut. Eksempel-CV-er ligger i `app/testdata/eksempler/` (A og C er PDF, B er TXT). «Min konto» og «Logg ut» står øverst til høyre. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
 
 Hva stegene gjør:
 
@@ -116,10 +116,10 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── pytest.ini                 Oppsett for testene (AD-17)
 │   ├── conftest.py                Testfiksturen falsk_ki, eneste måte å bytte KI-klient på i testene (AD-17)
 │   ├── config/                    Innstillinger, testinnstillinger og URL-er
-│   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil og utløpt økt, fremdriftslinjen og startsiden (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
+│   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil og utløpt økt og fremdriftslinjen (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11), registreringen og innloggingen (skjemaer.py), Logg inn og Logg ut, personvernsiden og Min konto
-│   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), og les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13)
-│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring (AD-8), tjenestene siste_steg(), sti_til_siste_steg(), hent_brev() (AD-22), steg4_kontekst() og slett_analyse(), steg 4 på /resultat/brev/ og bekreftelsen «Start ny søknad» på /ny-soknad/
+│   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13), lagre_cv() (tjenester.py) og steg 1 på /cv/ med opplastingen
+│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring (AD-8), tjenestene siste_steg(), sti_til_siste_steg(), hent_brev() (AD-22), steg4_kontekst() og slett_analyse(), steg 4 på /resultat/brev/ og bekreftelsen «Start ny søknad» på /ny-soknad/, og / som sender brukeren til steget sitt (story 2.2)
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app, for eksempel kontoer/personvern.html med personvernteksten (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
 │   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler

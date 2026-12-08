@@ -44,6 +44,14 @@ PDF_UTEN_TEKST = (
     "tekstprogram, eller en TXT-fil."
 )
 
+# Opplasting av CV-en (FR-1, FR-2, beslutning i spec-en for story 2.2)
+CV_FIL_MANGLER = "Velg en PDF- eller TXT-fil."
+CV_TEKST_TOM = "Vi fant ingen tekst i fila."
+# Grensen er CV_TEKST_MAKS i kjerne/grenser.py. En test sjekker at tallet stemmer.
+CV_TEKST_FOR_LANG = (
+    "CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen."
+)
+
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
 DOKUMENTER_ULESELIGE_ARSAK = (

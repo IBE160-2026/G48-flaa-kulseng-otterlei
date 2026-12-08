@@ -6,14 +6,23 @@
   avsnitt og punkter som er tomme etter `strip()` (beslutning 3A, issue #108),
   uten å endre det som er lagret.
 - `avsnitt` og `punkter` ligger kryptert i databasen (AD-9).
+- Story 2.2: `siste_steg` leser ikke de krypterte feltene, og `CVForbedring`
+  alene gir ikke steg 4. En ny opplasting med `dokumenter.tjenester.lagre_cv`
+  sletter `Analyse`, `Brev` og `CVForbedring` (AD-8). Den testen står her,
+  fordi `dokumenter` ikke importerer `analyse` (AD-2).
 """
 
+from pathlib import Path
+
 import pytest
+from django.conf import settings
 from django.db import connection
 
 from analyse import tjenester
-from analyse.models import Analyse, Brev
+from analyse.models import Analyse, Brev, CVForbedring
 from dokumenter.models import CV
+from dokumenter.tjenester import lagre_cv
+from kjerne.feil import BrukerFeil
 from kjerne.kryptering import dekrypter
 from kjerne.valg import Sprak, Svarform, Tone
 from kontoer.models import Bruker
@@ -156,3 +165,44 @@ def test_brevtekst_uten_innhold_gir_tom_tekst():
     assert tjenester.brevtekst(Brev(svarform=Svarform.FULLT_UTKAST)) == ""
     assert tjenester.brevtekst(Brev(svarform=Svarform.KUN_FORSLAG)) == ""
 
+
+# Story 2.2: siste_steg og en ny CV.
+
+B_TXT = (Path(settings.EKSEMPLER_DIR) / "B" / "cv.txt").read_bytes()
+
+
+def test_cv_forbedring_alene_gir_ikke_steg_4():
+    bruker = lag_bruker()
+    CVForbedring.objects.create(analyse=lag_analyse(bruker))
+    assert tjenester.siste_steg(bruker) == 3
+
+
+def test_siste_steg_leser_ikke_de_krypterte_feltene(django_assert_max_num_queries):
+    # Uleselige verdier ville gitt Dekrypteringsfeil om feltene ble lest.
+    bruker = lag_bruker()
+    lag_brev(bruker)
+    with connection.cursor() as cursor:
+        cursor.execute("UPDATE dokumenter_cv SET filnavn = 'x', fil = 'x', tekst = 'x'")
+    with django_assert_max_num_queries(3):
+        assert tjenester.siste_steg(bruker) == 4
+
+
+def test_ny_opplasting_sletter_analysen_og_resten():
+    bruker = lag_bruker()
+    brev = lag_brev(bruker)
+    CVForbedring.objects.create(analyse=brev.analyse)
+    lagre_cv(bruker, "cv.txt", B_TXT)
+    assert CV.objects.count() == 1
+    assert not Analyse.objects.exists()
+    assert not Brev.objects.exists()
+    assert not CVForbedring.objects.exists()
+    assert tjenester.siste_steg(bruker) == 2
+
+
+def test_mislykket_opplasting_beholder_analysen():
+    bruker = lag_bruker()
+    lag_analyse(bruker)
+    with pytest.raises(BrukerFeil):
+        lagre_cv(bruker, "cv.docx", b"PK\x03\x04")
+    assert Analyse.objects.exists()
+    assert tjenester.siste_steg(bruker) == 3

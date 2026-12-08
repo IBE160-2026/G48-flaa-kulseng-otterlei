@@ -6,7 +6,7 @@ Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som
 
 ## Story 0.3: Felles sideramme og designtokens
 
-**Hva:** startsiden på `/` (NFR-7, UX-DR5, UX-DR6, UX-DR36).
+**Hva:** startsiden på `/` (NFR-7, UX-DR5, UX-DR6, UX-DR36). Fra story 2.2 finnes ikke startsiden lenger: `/` sender til Logg inn når du ikke er logget inn, og til steg 1 (`/cv/`) når du er det. Resultatene under er fra startsiden før 2.2. Skal sjekkene kjøres på nytt, brukes Logg inn eller `/cv/`.
 
 **Oppsett:** start appen etter README (`python manage.py runserver` fra `app/`, uten API-nøkkel, så testmodus er på), og åpne <http://localhost:8000> i Chrome, Firefox eller Safari. Bredden settes med utviklerverktøyene (enhetsmodus), og zoom med Ctrl/Cmd og +.
 
@@ -23,14 +23,14 @@ Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som
 
 Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke sjekket.
 
-**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden har verken skjema eller KI-knapp, så disse sjekkene kan ikke kjøres ennå. Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
+**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden hadde verken skjema eller KI-knapp. Fra story 2.2 er `/cv/` (steg 1) den første stegsiden med skjema, så fokus til feiloppsummeringen kan sjekkes der. Sjekkene av KI-knappen venter på steg 2 (Epic 3–4). Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Venteknappen | Trykk en knapp med `data-ki` (for eksempel «Analyser») | Knappen viser «Jobber …» med en indikator, beholder fargene og har `aria-disabled="true"` | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
-| Fokus til feiloppsummeringen | Send et skjema med feil | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+| Fokus til feiloppsummeringen | Logg inn, åpne `/cv/` og last opp en `.docx` (endre «Filtype» i filvelgeren til alle filer) | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | ikke kjørt (kan kjøres på `/cv/` fra story 2.2) |
 
 ## Story 1.1: Registrere konto
 
@@ -40,7 +40,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Vellykket registrering | Trykk «Registrer deg» på startsiden, fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til Min konto, som viser e-posten med små bokstaver | | | ikke kjørt |
+| Vellykket registrering | Åpne <http://localhost:8000> (du havner på Logg inn) og trykk «Har du ikke en konto? Registrer deg». Fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til steg 1 (før story 2.2: Min konto). Min konto i topplinjen viser e-posten med små bokstaver | | | ikke kjørt |
 | Bare tastatur | Last `/registrer/` og bruk bare Tab, Shift+Tab, mellomrom og Enter | Rekkefølgen er E-post, Passord, avkrysningen, lenken til personvern og «Registrer». Fokusringen synes på alt. Mellomrom krysser av, og Enter på «Registrer» sender skjemaet | | | ikke kjørt |
 | Feil vises og får fokus | Registrer med et passord på 7 tegn og uten avkrysning (fyll inn e-posten, så nettleseren ikke stopper skjemaet) | Tittelen starter med «Feil: ». «Noe må rettes» får fokus og viser begge feilene. Lenkene i boksen flytter fokus til feltet. Feilen står også under feltet, og passordfeltet er tomt | | | ikke kjørt |
 | Dobbel e-post | Registrer samme e-post på nytt med store bokstaver i et privat vindu (så du ikke er logget inn) | «Denne e-posten er allerede registrert.» ved feltet og i boksen | | | ikke kjørt |
@@ -56,7 +56,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Vellykket innlogging | Trykk «Logg inn» på startsiden, skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til Min konto. Topplinjen viser «Min konto» og «Logg ut» til høyre | | | ikke kjørt |
+| Vellykket innlogging | Åpne <http://localhost:8000> (du havner på Logg inn), skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til steg 1 (før story 2.2: Min konto). Topplinjen viser «Min konto» og «Logg ut» til høyre | | | ikke kjørt |
 | Feil passord og ukjent e-post | Logg inn med feil passord, og så med en e-post som ikke finnes | Begge gangene: tittelen starter med «Feil: », og «Noe må rettes» viser «Feil e-post eller passord.». Passordfeltet er tomt | | | ikke kjørt |
 | Bare tastatur | Last `/logg-inn/` og bruk bare Tab, Shift+Tab og Enter. Logg inn, og gå så med Tab til «Logg ut» og trykk Enter | Rekkefølgen starter med «Hopp til innhold», og i skjemaet er den E-post, Passord, «Logg inn» og lenken til registreringen. Fokusringen synes på alt. Enter på «Logg ut» logger ut og sender til Logg inn | | | ikke kjørt |
 | Tilbakeknappen etter utlogging | Logg inn, åpne Min konto, trykk «Logg ut», og trykk så tilbakeknappen i nettleseren | Nettleseren viser ikke Min konto fra hurtigbufferen. Du sendes til Logg inn, og e-posten din vises ikke | | | ikke kjørt |
@@ -107,6 +107,30 @@ Gå gjennom hvert punkt i `fakta_i_cv` i `testdata/eksempler/<par>/fasit.json`, 
 | Fakta i CV C | Kommandoen over med `C/cv.pdf` | Alle 14 punktene i `fakta_i_cv` finnes i teksten, og venstre kolonne (ferdigheter, språk, interesser) står samlet, ikke blandet med høyre | 2026-12-07 | Haakon (Windows 11, utskrift fra `les_cv`) | ok, alle 14. Venstre kolonne står samlet før høyre |
 
 Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon kontrollerte koblingene (sesjonsloggen `.logs/haakon-ro/990-2026-12-07-16-45-00-story-2-1.md`).
+
+## Story 2.2: Laste opp CV og se teksten
+
+**Hva:** opplasting av CV A, B og C i steg 1 på `/cv/` i nettleseren, og at `/`, innlogging og registrering havner i steg 1 (FR-1, FR-2, FR-13, UX-DR8, UX-DR29, UX-DR35). De automatiske testene står i `dokumenter/tests/test_views.py`, `dokumenter/tests/test_tjenester.py`, `analyse/tests/test_views.py` og `analyse/tests/test_tjenester.py`.
+
+**Oppsett:** start appen etter README og lag en konto med en oppdiktet e-post, for eksempel `emma@eksempel.no`. CV-filene ligger i `app/testdata/eksempler/A/cv.pdf`, `B/cv.txt` og `C/cv.pdf`.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| `/` uten innlogging | Åpne <http://localhost:8000> i et privat vindu | Du kommer til Logg inn, som lenker til registreringen | | | ikke kjørt |
+| Registrering havner i steg 1 | Registrer en ny konto | Du kommer til «Hvilken CV vil du bruke?» på `/cv/`. Fremdriftslinjen viser steg 1 som aktivt og resten som låst | | | ikke kjørt |
+| Innlogging havner i steg 1 | Logg ut og logg inn igjen | Du kommer til `/cv/` | | | ikke kjørt |
+| Last opp A | Velg `A/cv.pdf` og trykk «Last opp» | Siden lastes på nytt. Under «Sjekk at teksten ble riktig» står «cv.pdf» og CV-teksten til Emma Haugen i et tekstfelt du kan skrive i | | | ikke kjørt |
+| Last opp B | Velg `B/cv.txt` og trykk «Last opp» | Teksten til Sofie Lunde erstatter den forrige, med æ, ø og å riktig | | | ikke kjørt |
+| Last opp C | Velg `C/cv.pdf` og trykk «Last opp» | Teksten vises, og venstre kolonne står samlet før høyre | | | ikke kjørt |
+| Oppdater etter opplasting | Trykk F5 etter en opplasting | Nettleseren spør ikke om å sende skjemaet på nytt (Post/Redirect/Get) | | | ikke kjørt |
+| Feil filtype | Velg en `.docx` eller et bilde (endre «Filtype» i filvelgeren til alle filer) | «Noe må rettes» får fokus og viser «Bare PDF og TXT kan lastes opp.». Tittelen starter med «Feil: » | | | ikke kjørt |
+| Fil over 5 MB | Lag en TXT eller PDF over 5 MB (for eksempel en lang tekstfil) og last den opp | «Noe må rettes» med «Filen er større enn 5 MB.». Ikke en feilside med 400, og forbindelsen brytes ikke | | | ikke kjørt |
+| TXT lagret som UTF-16 | Lagre en tekstfil i Notisblokk med koding «UTF-16 LE» (eldre versjoner: «Unicode») og last den opp | «Bare PDF og TXT kan lastes opp.» | | | ikke kjørt |
+| PDF uten tekst | Last opp en skannet PDF, eller en PDF med bare et bilde | «Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et tekstprogram, eller en TXT-fil.» | | | ikke kjørt |
+| Ingen fil | Trykk «Last opp» uten å velge fil | Nettleseren stopper skjemaet, fordi feltet har `required`. Meldingen «Velg en PDF- eller TXT-fil.» fra tjeneren testes automatisk (`test_ingen_fil_gir_feil_som_lenker_til_feltet`) | | | ikke kjørt |
+| Bare tastatur | Last `/cv/` og bruk Tab, mellomrom og Enter | Rekkefølgen er filfeltet, «Last opp» og tekstfeltet med CV-teksten. Mellomrom åpner filvelgeren. Fokusringen synes på alt | | | ikke kjørt |
+| Appnavnet | Trykk «Søknadshjelpen» i topplinjen | Du kommer til `/cv/` | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Filfeltet, knappen og tekstfeltet er lesbare | | | ikke kjørt |
 
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
