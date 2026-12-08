@@ -60,3 +60,21 @@ Henrik ba Claude sette 5.3 til `done` og flette resten av kjeden (#114 → #115 
 ### Åpne punkter
 - Issue #112: de manuelle sjekkene for steg 4 i nettleseren.
 - Issue #125: #123 (2.2) kan nå tilpasses `main` med 5.3 inne. Det er Haakons jobb.
+
+## 2026-12-08 kl. 20:38 — Henrik Kulseng
+
+### Oppgave
+Henrik ba om hjelp med sjekken for hånd av par C i de nye rapportene i PR #135 (issue #87 og #96).
+
+### Plan
+- Lese de 8 brevene og de 12 CV-forslagene for C mot CV-en og annonsen, i en worktree utenfor iCloud.
+- Legge fram et forslag til svar og la Henrik avgjøre de usikre stedene.
+- Krysse av, skrive merknader og fylle ut testplanen på branchen til #135, som Haakon gjorde for par B.
+
+### Resultat
+- Henrik avgjorde fire spørsmål: «har hatt ansvar for plukk og pakk» og «emnene dekker … lager» er ikke ok, fire småting er ok med merknad, og koblingen mellom lagerjobben og arbeidsoppgaven i tre fullt utkast er ok. Det siste spørsmålet stilte Claude etter at det hadde krysset av uten å spørre, fordi Henrik vurderte det strengere sist.
+- Brev: 1 av 161 punkter er ikke ok (8 i forrige sjekk). CV-forslag: 1 av 26 er ikke ok. 0 påstander om SAP.
+- Commit `f9ba45a` på `fix/prompter-brev-og-cv-forslag` (#135), med KI-logg. Kommentarer på issue #87 og #96.
+
+### Åpne punkter
+- Raden «Sjekk for hånd, par C» for CV-forslagene i `2026-12-07-5.md` i `docs/testplan.md` er tom, selv om Henrik skrev i issue #96 at par C ble sjekket i godkjenningen av #95. Den er ikke fylt ut, fordi vurderingen ikke er lest i denne økten.
