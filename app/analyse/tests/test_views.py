@@ -6,7 +6,9 @@ når `siste_steg` er 1 eller 2, og ellers til stien for steget i
 derfor i steg 1. `/` har `never_cache` og godtar bare `GET` og `HEAD`.
 Story 2.3: steg 1 viser «Dette erstatter analysen og utkastet du har nå.»
 rett over knapperaden når en `Analyse` finnes, også når den rettede teksten
-har feil, men ikke ved «Last opp ny». Endret tekst sletter analysen, og
+har feil. Fra story 2.4 står varselet også ved «Last opp ny», over
+opplastingen og eksempelknappene (testet i `test_eksempel.py`). Endret
+tekst sletter analysen, og
 uendret tekst beholder den. Testene står her, fordi `dokumenter` ikke
 importerer `analyse` (AD-2). Testene logger inn med `force_login`.
 """
@@ -124,12 +126,6 @@ def test_varselet_star_over_knapperaden_nar_analysen_finnes(innlogget, emma):
 def test_ingen_varsel_uten_analyse(innlogget, emma):
     CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst="CV")
     assert meldinger.ANALYSEN_ERSTATTES not in innlogget.get("/cv/").content.decode()
-
-
-def test_ingen_varsel_ved_last_opp_ny(innlogget, emma):
-    cv = CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst="CV")
-    Analyse.objects.create(cv=cv)
-    assert meldinger.ANALYSEN_ERSTATTES not in innlogget.get("/cv/?ny=1").content.decode()
 
 
 def test_varselet_star_ogsa_ved_feil_i_rettet_tekst(innlogget, emma):

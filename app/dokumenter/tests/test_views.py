@@ -182,12 +182,11 @@ def test_steg_1_uten_cv(innlogget):
 
 
 def test_ingen_knapper_fra_senere_stories(innlogget):
-    # Eksempelknappene kommer i story 2.4 og sletting i story 2.5.
+    # Sletting kommer i story 2.5. Eksempelknappene (story 2.4) testes i
+    # analyse/tests/test_eksempel.py, fordi de bruker `ki` (AD-2).
     lagre_cv(Bruker.objects.get(), "cv.txt", B_TXT)
     for adresse in (URL, f"{URL}?ny=1"):
-        html = main(innlogget.get(adresse).content.decode())
-        for tekst in ("Eksempel A", "eksempel", "Slett"):
-            assert tekst not in html
+        assert "Slett" not in main(innlogget.get(adresse).content.decode())
 
 
 # Gyldige filer
