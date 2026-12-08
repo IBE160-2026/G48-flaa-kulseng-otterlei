@@ -44,3 +44,12 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-3-vise-soknaden-i-steg-4.md`
   summary: Ingen test kjører migreringen analyse 0002 mot rader som fantes før (0001 → rad → 0002 → les uten Dekrypteringsfeil).
   evidence: Testdatabasen bygges alltid på nytt. En prøve utenfor repoet viste at 0002 virker i dag, men ingenting låser det. Testen bør legges til når ekte data finnes, eller når neste migrering rører et kryptert felt.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
+  summary: Det siste akseptansekriteriet i story 4.5, at eksempelknappen A i steg 1 fulgt av «Analyser» i steg 2 viser den lagrede gap-analysen i steg 3, testes gjennom sidene når story 2.4 og 4.2 finnes.
+  evidence: Sidene for steg 1–3 finnes ikke ennå. Ole godtok 2026-12-07 at kriteriet testes rett mot `TestmodusKlient` for par A (`ki/tests/test_lagrede_svar.py`), og raden står i `docs/testplan.md`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
+  summary: Når `les_cv` finnes (story 2.1), skal `lag_lagrede_svar` lese CV-teksten med den i stedet for `eksempelpar.kildetekst()`, og testen for par A i `test_lagrede_svar.py` skal bruke den ekte referanseteksten. Sjekk at `les_cv` på `cv.pdf` gir samme tekst som `kildetekst()` etter `normaliser()`, ellers kjøres kommandoen på nytt.
+  evidence: Ole bestemte 2026-12-07 at kommandoen bruker `cv_kilde.txt` og `cv.txt` til 2.1 finnes, så svarene kunne lages før sjekkpunktet 10. desember. Svarfilene har `cv_kilde` i `meta`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
+  summary: Evalueringsrapporten bør også vise krav i svaret som ikke finnes i fasiten og er merket som matcher, og sjekke at sitatene i `begrunnelse` står i CV-teksten.
+  evidence: Funn fra KI-gjennomgangen av story 4.5 (Edge Case Hunter og Blind Hunter). `sammenlign_gap` måler bare fasitkravene. Et oppdiktet krav eller sitat blir ikke fanget. Begge kan sjekkes uten API-kall mot `kildetekst()`. Det er en ny måling utover akseptansekriteriene i 4.5.

@@ -36,6 +36,9 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-02 | [Ny tidsplan og kutt av brevoppsettet etter sjekkpunktet](2026-12-02-tidsplan-og-kutt.md) | Henrik |
 | 2026-12-04 | [Story 0.4: Felles kjerne og KI-grensesnitt](2026-12-04-story-0-4.md) | Haakon |
 | 2026-12-07 | [Story 4.1: Testmodus-klient med lagrede svar](2026-12-07-story-4-1.md) | Ole |
+| 2026-12-07 | [Story 4.4: Claude-klient og prompt for gap-analysen](2026-12-07-story-4-4.md) | Ole |
+| 2026-12-07 | [Story 4.5: Lagrede svar og evalueringsrapport for gap-analysen](2026-12-07-story-4-5.md) | Ole |
+| 2026-12-07 | [Story 5.1: Brev og brevforslag i KI-laget](2026-12-07-story-5-1.md) | Ole |
 | 2026-12-07 | [Fletting av #72 og #73, og Epic 0 ferdig i sprintstatusen](2026-12-07-fletting-epic-0.md) | Haakon |
 | 2026-12-07 | [Story 2.1: Lese CV-teksten fra PDF og TXT](2026-12-07-story-2-1.md) | Haakon |
 | 2026-12-07 | [Story 1.1: Registrere konto](2026-12-07-story-1-1.md) | Haakon |
@@ -45,6 +48,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Epic 1: rettinger etter gjennomgangen fra Ole](2026-12-08-epic-1-gjennomgang.md) | Haakon |
 | 2026-12-08 | [Rettinger i tidsplanen og kuttet etter gjennomgangen av #66](2026-12-08-rettinger-tidsplan.md) | Henrik |
 | 2026-12-08 | [Story 5.3: Vise søknaden i steg 4](2026-12-08-story-5-3.md) | Henrik |
+| 2026-12-08 | [UX-DR23: avsenderfeltene som er kuttet](2026-12-08-ux-dr23-avsender.md) | Henrik |
 
 ## Slik skriver du et innlegg
 

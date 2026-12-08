@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "476688bc5ef9556585c31d7591afdfdaa5fee5b438b8be5097fca9a9023bda1d",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07"
+  },
+  "svar": {
+    "krav": [
+      {
+        "krav": "Excel",
+        "status": "matcher",
+        "begrunnelse": "Under Ferdigheter står det «Excel: pivottabeller, HVIS, FINN.RAD og diagrammer», og under vervet som kasserer står det «Fører regnskapet for foreningen i Excel». Utdanningen nevner også emnet «Excel for økonomer»."
+      },
+      {
+        "krav": "Regnskapsforståelse",
+        "status": "matcher",
+        "begrunnelse": "Under utdanningen står emnene «regnskap og skatt» og «finansregnskap» i bachelorgraden, som pågår. Under vervet som kasserer står det «Fører regnskapet for foreningen i Excel og legger det fram på årsmøtet»."
+      },
+      {
+        "krav": "Tripletex",
+        "status": "mangler",
+        "begrunnelse": "CV-en nevner ikke Tripletex. Erfaring med regnskap i Excel er ikke det samme som erfaring med Tripletex."
+      }
+    ]
+  }
+}
