@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% comment %}
+  Steg 1: CV (FR-1, FR-2, UX-DR8, UX-DR29, AD-20, story 2.2).
+
+  Skjemaet har filfeltet fra felles/felt.html (etikett, hjelpetekst,
+  aria-invalid og feltfeil) og hovedknappen «Last opp». Feiloppsummeringen
+  kommer fra base.html, fordi skjemaet heter skjema. Har brukeren en CV,
+  vises filnavnet og CV-teksten i et redigerbart felt under «Sjekk at
+  teksten ble riktig». Feltet har ingen lagreknapp ennå: lagring av rettet
+  tekst, «Bruk denne og gå videre» og «Last opp ny» kommer i story 2.3, og
+  eksempelknappene i story 2.4.
+
+  Linjeskiftet rett etter <textarea> fjernes av nettleseren, så en tekst som
+  starter med et linjeskift, vises som den er.
+{% endcomment %}
+{% block tittel %}Steg 1 av 4: CV – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>Hvilken CV vil du bruke?</h1>
+<p>Last opp CV-en din, så henter vi ut teksten.</p>
+<form method="post" action="{% url 'dokumenter:cv' %}" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% include "felles/felt.html" with felt=skjema.fil %}
+  {% include "felles/knapperad.html" with hovedknapp="Last opp" %}
+</form>
+{% if cv %}
+<h2 id="cv-tekst-tittel">Sjekk at teksten ble riktig</h2>
+<p>Teksten er hentet fra <strong>{{ cv.filnavn }}</strong>.</p>
+<textarea id="cv-tekst" class="felt" rows="20" aria-labelledby="cv-tekst-tittel">
+{{ cv.tekst }}</textarea>
+{% endif %}
+{% endblock %}
