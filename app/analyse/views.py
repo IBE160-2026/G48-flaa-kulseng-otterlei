@@ -5,6 +5,13 @@
   `siste_steg` er 1 eller 2, ellers stien for steget i
   `kjerne.fremdrift.STEG`. Viewet viser ingen side selv, og erstatter den
   enkle startsiden fra story 0.3.
+- `eksempel`: `POST /eksempel/<par>/` (story 2.4, FR-10). Eksempelknappene
+  A, B og C i steg 1. Lagrer CV-en til paret med
+  `tjenester.bruk_eksempelpar` og sender til `/cv/` (Post/Redirect/Get,
+  UX-DR35), der teksten vises. Et par som ikke er i
+  `tjenester.eksempelpar_i_testmodus()` (KI-modus, D eller ukjent), gir 404,
+  og ingenting lagres (AD-14). Metoden sjekkes før innloggingen, så andre
+  metoder gir 405 også for besøkende.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -33,10 +40,10 @@ ikke henter data.
 """
 
 from django.contrib.auth.decorators import login_required
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from analyse import tjenester
 from kjerne.fremdrift import STEG
@@ -52,6 +59,16 @@ def start(request: HttpRequest) -> HttpResponse:
         # teksten synlig (EXPERIENCE.md).
         return redirect("dokumenter:cv")
     return redirect(STEG[steg - 1].sti)
+
+
+@never_cache
+@require_POST
+@login_required
+def eksempel(request: HttpRequest, par: str) -> HttpResponse:
+    if par not in tjenester.eksempelpar_i_testmodus():
+        raise Http404
+    tjenester.bruk_eksempelpar(request.user, par)
+    return redirect("dokumenter:cv")
 
 
 @never_cache

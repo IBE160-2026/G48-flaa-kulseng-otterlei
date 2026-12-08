@@ -80,7 +80,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Story 2.3 og 2.4 legger flere skjemaer i steg 1 (rettet CV-tekst og eksempelknapper). Feiloppsummeringen i `base.html` leser bare context-variabelen `skjema`, så den må få vite hvilket skjema som har feil (#63 B8b).
   evidence: I story 2.2 har steg 1 ett skjema, `CVOpplastingSkjema`, som views gir videre som `skjema`.
-  status: Løst for 2.3 med én synlig form per tilstand. Steg 1 viser enten opplastingen (`CVOpplastingSkjema`, uten CV eller med `?ny=1`) eller den lagrede CV-en (`CVTekstSkjema`), og skjemaet heter alltid `skjema`, så `base.html` er uendret. Eksempelknappene i story 2.4 må passe inn i samme regel (for eksempel som egne `POST`-knapper uten felt i opplastingen).
+  status: Løst for 2.3 med én synlig form per tilstand. Steg 1 viser enten opplastingen (`CVOpplastingSkjema`, uten CV eller med `?ny=1`) eller den lagrede CV-en (`CVTekstSkjema`), og skjemaet heter alltid `skjema`, så `base.html` er uendret. Løst for 2.4 på samme måte: eksempelknappene A, B og C står i opplastingen i et eget skjema uten felt, der hver knapp sender `POST` til `/eksempel/<par>/` med `formaction`. Skjemaet har ingen feil å vise, så `base.html` er fortsatt uendret.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Appnavnet i topplinjen er en lenke fra story 2.2 og får derfor vanlig lenkefarge og understreking. Gruppa bør se om det skal ha egen stil (UX-DR3).
@@ -89,6 +89,10 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-rette-cv-teksten-og-bruke-en-lagret-cv.md`
   summary: Test av at `lagre_cv_tekst` sletter analysen og kjeden også når `Analyse`, `Brev` eller `CVForbedring` har krypterte felt som ikke kan dekrypteres.
   evidence: Funn B5 i gjennomgangen av 2.3. Slettingen bruker `.only("pk")`, men modellene har ingen krypterte felt på branchen ennå, så testen kan ikke vise noe før Epic 3–6 legger dem til.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-prove-med-eksempel-a-b-eller-c.md`
+  summary: Utløper økten før brukeren trykker en knapp som bare godtar `POST` (`/eksempel/<par>/` fra 2.4, `/cv/tekst/` fra 2.3), sender `login_required` til Logg inn med `next` til den adressen. Etter innlogging gjør nettleseren `GET` dit og får 405.
+  evidence: Funn E3 i gjennomgangen av 2.4. Kan løses ett sted, for eksempel ved at Logg inn ignorerer en `next` som ikke godtar `GET`, eller ved at disse viewene sender til Logg inn med `next=/cv/`.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
   summary: Når `nokkelord.match` finnes (story 3.1), skal `lag_lagrede_svar` lage nøkkelordresultatet med den i stedet for `nokkelord` i fasiten, og brevene lages på nytt hvis `mangler` blir en annen.

@@ -152,6 +152,25 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 | Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | | | ikke kjørt |
 | Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | | | ikke kjørt |
 
+## Story 2.4: Prøve med eksempel A, B eller C
+
+**Hva:** eksempelknappene A, B og C i steg 1 i testmodus, og at teksten fra to-kolonne-CV-en C vises riktig (FR-9, FR-10, UX-DR10, UX-DR35). De automatiske testene står i `analyse/tests/test_eksempel.py`.
+
+**Oppsett:** start appen i testmodus etter README (tom `ANTHROPIC_API_KEY`) og lag en ny konto med en oppdiktet e-post.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Knappene | Åpne `/cv/` uten CV | Under «Last opp» står «… eller prøv med et eksempel:» med knappene A, B og C | | | ikke kjørt |
+| Velg C | Trykk C | «Vil du bruke cv.pdf?» med teksten til Jonas Eide. Venstre kolonne (FERDIGHETER, SPRÅK, INTERESSER) står samlet før PROFIL. Ingen egen melding. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
+| Velg A | Trykk «Last opp ny», så A | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
+| Velg B | Trykk «Last opp ny», så B | «Vil du bruke cv.txt?» med teksten til Sofie Lunde, med æ, ø og å riktig | | | ikke kjørt |
+| Lagret CV | Åpne `/cv/` med en CV | Ingen eksempelknapper, bare «Vil du bruke …?» | | | ikke kjørt |
+| KI-modus | Sett `TESTMODUS=false` og en oppdiktet API-nøkkel (for eksempel `sk-ant-oppdiktet`) i `app/.env`, start på nytt og åpne `/cv/?ny=1`. En oppdiktet nøkkel holder, fordi siden ikke kaller Claude | Ingen eksempelknapper og ikke noe testmodus-banner | | | ikke kjørt |
+| Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | | | ikke kjørt |
+| Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | | | ikke kjørt |
+| Varsel ved «Last opp ny» | Krever en CV med analyse, som ikke kan lages for hånd før Epic 3 | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | | | Venter på Epic 3 |
+| 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | | | ikke kjørt |
+
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
 **Hva:** at `ClaudeKlient` gir riktig gap-analyse for eksempelpar A i KI-modus (FR-5, AD-17). Prøven koster penger på API-kontoen, omtrent 0,3–0,8 kr per kall (anslaget i AD-4).
