@@ -151,3 +151,19 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 | Ny nedlasting etter feil | Etter feilen over: skriv inn tekst i feltet og trykk «Last ned Markdown» igjen | Filen lastes ned med den nye teksten | | | ikke kjørt |
 | Kopiering sender ikke skjemaet | Trykk «Kopier teksten» | Teksten kopieres som i 7.1. Ingen fil lastes ned, og siden lastes ikke på nytt | | | ikke kjørt |
 | Tastatur og 320 px | Gå til «Last ned Markdown» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned filen. Kortet «Last ned» står under kopieringen, uten vannrett rulling, og knappen er minst 44 px høy | | | ikke kjørt |
+
+## Story 7.3: Laste ned som PDF
+
+**Hva:** knappen «Last ned PDF» i kortet «Last ned» i steg 4 i Chrome og Firefox (FR-23, SM-7). At PDF-en har hele teksten med riktige tegn, filnavn, `Content-Type`, `lang` og tittel, og at feil gir steg 4 på nytt, testes automatisk i `eksport/tests/` ved at PDF-en leses med `pdfplumber`. Her sjekkes at nettleseren laster ned filen, og at den ser riktig ut i en PDF-leser.
+
+**Oppsett:** som for story 7.2 over. Skriv gjerne inn tankestrek og anførselstegn i feltet, for eksempel `Hei – «sitat» “quote” ’`, før du laster ned.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Fullt utkast (Chrome) | Rett en setning i feltet, trykk «Last ned PDF», og åpne `soknadsbrev.pdf` i Chrome eller en annen PDF-leser (for eksempel Forhåndsvisning eller Adobe Reader) | Filen lastes ned som `soknadsbrev.pdf` uten at siden byttes ut. Den er A4 og har endringen. Æ, ø, å, tankestrek og anførselstegn er riktige, avsnittene har luft mellom seg, og «Hilsen» og navnet står på hver sin linje. Ingen overskrift, avsender eller dato | | | ikke kjørt |
+| Fullt utkast (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Kun forslag (Chrome) | Lag brevet med kun forslag, trykk «Last ned PDF» og åpne `brevforslag.pdf` | Filen heter `brevforslag.pdf` og har en punktliste med «•» foran hvert punkt, uten «– » i tillegg. Et langt punkt fortsetter under teksten, ikke under «•». Æ, ø og å er riktige | | | ikke kjørt |
+| Kun forslag (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Tittel i PDF-leseren | Åpne filen i en PDF-leser og se på tittelen i vinduet eller under Dokumentegenskaper | Tittelen er «Søknadsbrev» eller «Brevforslag», uten navn | | | ikke kjørt |
+| Tom tekst | Slett all teksten i feltet og trykk «Last ned PDF» | Ingen fil. Steg 4 vises med «Noe må rettes» og «Skriv inn teksten før du laster ned.», som for Markdown | | | ikke kjørt |
+| Tastatur og 320 px | Gå til «Last ned PDF» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned PDF-en. «Last ned PDF» står foran «Last ned Markdown», knappene brytes pent uten vannrett rulling og er minst 44 px høye | | | ikke kjørt |

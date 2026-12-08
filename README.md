@@ -110,7 +110,7 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app, for eksempel kontoer/personvern.html med personvernteksten (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
 │   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler
-│   ├── eksport/                   Nedlastingen av brevet fra steg 4 på /resultat/brev/eksport/: oppdelingen i avsnitt og punkter (tekst.py), Markdown (markdown.py), skjemaet og viewet (AD-2)
+│   ├── eksport/                   Nedlastingen av brevet fra steg 4 på /resultat/brev/eksport/: oppdelingen i avsnitt og punkter (tekst.py), Markdown (markdown.py), PDF med fpdf2 (pdf.py, AD-13), skjemaet og viewet (AD-2)
 │   │   └── fonter/                Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
 │   ├── ki/                        KI-grensesnittet: KIKlient og KI-feilene (port.py), svartypene (modeller.py) og hent_klient() (AD-3)
 │   │   └── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)

@@ -65,14 +65,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/eksport/pdf.py` -- `lag_pdf(deler, svarform, sprak) -> bytes` og `FILNAVN`, demping av `fpdf.output` -- AD-13, AD-10
-- [ ] `app/eksport/skjemaer.py` -- valget `pdf`
-- [ ] `app/eksport/views.py` -- grenen for PDF, med `Content-Type` og filnavn. Docstringen oppdateres.
-- [ ] `app/templates/analyse/brev.html` -- «Last ned PDF» foran «Last ned Markdown», og kommentaren
-- [ ] `app/eksport/tests/test_pdf.py` -- `lag_pdf` lest med `pdfplumber`: tegnene i matrisen, avsnitt, punkter, flere sider nær `BREV_MAKS`, manglende tegn og `lang`
-- [ ] `app/eksport/tests/test_pdf_view.py` -- matrisen gjennom viewet, at ingenting havner i `Brev`, økten eller loggene (`caplog` på `DEBUG`, med et tegn som mangler i fonten), og at ingen KI kalles
-- [ ] `app/eksport/tests/test_markdown_view.py`, `app/analyse/tests/test_brev.py` -- `"docx"` som ukjent format, og PDF-knappen i skjemaet
-- [ ] `docs/testplan.md`, `README.md`, `sprint-status.yaml` -- manuell PDF-nedlasting i Chrome og Firefox, og 7.3 til `review`
+- [x] `app/eksport/pdf.py` -- `lag_pdf(deler, svarform, sprak) -> bytes` og `FILNAVN`, demping av `fpdf.output` -- AD-13, AD-10
+- [x] `app/eksport/skjemaer.py` -- valget `pdf`
+- [x] `app/eksport/views.py` -- grenen for PDF, med `Content-Type` og filnavn. Docstringen oppdateres.
+- [x] `app/templates/analyse/brev.html` -- «Last ned PDF» foran «Last ned Markdown», og kommentaren
+- [x] `app/eksport/tests/test_pdf.py` -- `lag_pdf` lest med `pdfplumber`: tegnene i matrisen, avsnitt, punkter, flere sider nær `BREV_MAKS`, manglende tegn og `lang`
+- [x] `app/eksport/tests/test_pdf_view.py` -- matrisen gjennom viewet, at ingenting havner i `Brev`, økten eller loggene (`caplog` på `DEBUG`, med et tegn som mangler i fonten), og at ingen KI kalles
+- [x] `app/eksport/tests/test_markdown_view.py`, `app/analyse/tests/test_brev.py` -- `"docx"` som ukjent format, og PDF-knappen i skjemaet
+- [x] `docs/testplan.md`, `README.md`, `sprint-status.yaml` -- manuell PDF-nedlasting i Chrome og Firefox, og 7.3 til `review`
 
 **Acceptance Criteria:**
 - Gitt steg 4, når siden vises, så står «Last ned PDF» ved siden av «Last ned Markdown» i det samme `POST`-skjemaet, begge med `type="submit"` og `name="format"`.
