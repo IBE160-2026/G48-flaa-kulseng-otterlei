@@ -1,4 +1,4 @@
-"""Skjemaet for eksporten i steg 4 (FR-23, AD-15, AD-20, story 7.2).
+"""Skjemaet for eksporten i steg 4 (FR-23, AD-15, AD-20, story 7.2 og 7.3).
 
 `EksportSkjema` tar imot tekstfeltet (`brevtekst`) og knappen som ble trykket
 (`format`). Teksten får `\\r\\n` og `\\r` gjort om til `\\n` før mellomrom først
@@ -7,8 +7,9 @@ innenfor `maxlength` i nettleseren, også godtas her (utsatt fra story 5.5).
 Tom tekst gir `BREV_TOMT`, og for lang tekst `BREV_FOR_LANGT`. Begge står i
 `kjerne/meldinger.py` (AD-20).
 
-`format` har bare valget `markdown`. Story 7.3 legger til `pdf`. Ukjent eller
-manglende format gir `FORMAT_UKJENT`, så den innsendte verdien aldri vises.
+`format` har valgene `pdf` (story 7.3) og `markdown` (story 7.2). Ukjent
+eller manglende format gir `FORMAT_UKJENT`, så den innsendte verdien aldri
+vises.
 
 Skjemaet lages med `auto_id="%s"`, så id-en til feltet er `brevtekst`, som
 tekstfeltet i steg 4, og lenken i feiloppsummeringen går til feltet.
@@ -35,7 +36,7 @@ class EksportSkjema(forms.Form):
         error_messages={"required": meldinger.BREV_TOMT},
     )
     format = forms.ChoiceField(
-        choices=[("markdown", "Markdown")],
+        choices=[("pdf", "PDF"), ("markdown", "Markdown")],
         error_messages={
             "required": meldinger.FORMAT_UKJENT,
             "invalid_choice": meldinger.FORMAT_UKJENT,
