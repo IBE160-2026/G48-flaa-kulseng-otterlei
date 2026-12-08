@@ -55,6 +55,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Rettinger i tidsplanen og kuttet etter gjennomgangen av #66](2026-12-08-rettinger-tidsplan.md) | Henrik |
 | 2026-12-08 | [Gjennomgang av 5.2: brevene for par B](2026-12-08-gjennomgang-5-2-par-b.md) | Haakon |
 | 2026-12-08 | [UX-DR23: avsenderfeltene som er kuttet](2026-12-08-ux-dr23-avsender.md) | Henrik |
+| 2026-12-08 | [Samlet retting av promptene for brev og CV-forslag (#89 og #94)](2026-12-08-prompter-brev-og-cv-forslag.md) | Ole |
 
 ## Slik skriver du et innlegg
 
