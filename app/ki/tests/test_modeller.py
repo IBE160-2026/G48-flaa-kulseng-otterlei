@@ -83,6 +83,23 @@ def test_brev_med_feil_felt_for_svarformen_avvises(svarform, avsnitt, punkter):
         Brev(svarform=svarform, avsnitt=avsnitt, punkter=punkter)
 
 
+@pytest.mark.parametrize(
+    ("svarform", "avsnitt", "punkter"),
+    [
+        ("fullt_utkast", ["  "], []),
+        ("fullt_utkast", ["Hei,", ""], []),
+        ("fullt_utkast", ["Hei,", " \n\t"], []),
+        ("kun_forslag", [], ["   "]),
+        ("kun_forslag", [], ["Nevn sommerjobben.", ""]),
+    ],
+    ids=["bare-mellomrom", "tomt-avsnitt", "linjeskift-og-tab", "tomt-punkt", "ett-tomt-punkt"],
+)
+def test_brev_med_tomme_avsnitt_eller_punkter_avvises(svarform, avsnitt, punkter):
+    """Issue #108: et brev med tomme avsnitt eller punkter skal stoppes her, ikke i steg 4."""
+    with pytest.raises(ValidationError):
+        Brev(svarform=svarform, avsnitt=avsnitt, punkter=punkter)
+
+
 def test_brev_uten_svarform_avvises():
     with pytest.raises(ValidationError):
         Brev.model_validate({"avsnitt": ["Hei."], "punkter": []})
