@@ -66,13 +66,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/analyse/tjenester.py` -- `slett_analyse(bruker) -> None` -- FR-16, AD-8
-- [ ] `app/analyse/views.py`, `app/analyse/urls.py` -- `ny_soknad` etter matrisen -- AD-10, AD-22
-- [ ] `app/templates/analyse/ny_soknad.html` -- bekreftelsessiden med `felles/bekreftelse.html` -- UX-DR25
-- [ ] `app/templates/analyse/brev.html` -- «Start ny søknad» nederst, utenfor eksportskjemaet
-- [ ] `app/analyse/tests/test_ny_soknad.py` -- matrisen, `slett_analyse` alene, at siden bruker `felles/bekreftelse.html`, og at `no-store` står i `Cache-Control`
-- [ ] `app/analyse/tests/test_brev.py` -- lenken finnes i steg 4, går til `/ny-soknad/` og ligger ikke i noe skjema
-- [ ] `docs/testplan.md`, `sprint-status.yaml` -- manuelle sjekker (tastatur, Avbryt, dobbeltklikk) og 5.7 til `review`
+- [x] `app/analyse/tjenester.py` -- `slett_analyse(bruker) -> None` -- FR-16, AD-8
+- [x] `app/analyse/views.py`, `app/analyse/urls.py` -- `ny_soknad` etter matrisen -- AD-10, AD-22
+- [x] `app/templates/analyse/ny_soknad.html` -- bekreftelsessiden med `felles/bekreftelse.html` -- UX-DR25
+- [x] `app/templates/analyse/brev.html` -- «Start ny søknad» nederst, utenfor eksportskjemaet
+- [x] `app/analyse/tests/test_ny_soknad.py` -- matrisen, `slett_analyse` alene, at siden bruker `felles/bekreftelse.html`, og at `no-store` står i `Cache-Control`
+- [x] `app/analyse/tests/test_brev.py` -- lenken finnes i steg 4, går til `/ny-soknad/` og ligger ikke i noe skjema
+- [x] `docs/testplan.md`, `sprint-status.yaml` -- manuelle sjekker (tastatur, Avbryt, dobbeltklikk) og 5.7 til `review`
 
 **Acceptance Criteria:**
 - Gitt steg 4, når siden vises, så står «Start ny søknad» nederst, etter kortet «Last ned», som en lenke til `/ny-soknad/` utenfor alle skjemaer.
