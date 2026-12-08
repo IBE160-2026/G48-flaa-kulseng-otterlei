@@ -206,6 +206,7 @@ def test_dobbelt_trykk_gir_ingen_feil(client, emma):
         respons = client.post(URL)
         assert respons.status_code == 302
         assert respons["Location"] == "/cv/"
+        assert not Analyse.objects.filter(cv__bruker=emma).exists()
     assert CV.objects.filter(bruker=emma).exists()
 
 

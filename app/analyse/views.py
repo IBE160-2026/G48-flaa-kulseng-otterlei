@@ -22,7 +22,9 @@
   et dobbelt trykk ikke gir feil. Ingen melding etterpå. Metoden sjekkes før
   innloggingen, som i `kontoer.views.slett_konto`.
 
-Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2).
+Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2). I tillegg
+bruker de stiene til stegene i `kjerne.fremdrift.STEG`, som er konstanter og
+ikke henter data.
 """
 
 from django.contrib.auth.decorators import login_required
@@ -58,7 +60,8 @@ def ny_soknad(request: HttpRequest) -> HttpResponse:
         tjenester.slett_analyse(request.user)
         return redirect(STEG[0].sti)
     # Steg 3 og 4 betyr at `Analyse` finnes (AD-22).
-    sti = tjenester.sti_til_siste_steg(request.user)
-    if tjenester.siste_steg(request.user) < 3:
+    steg = tjenester.siste_steg(request.user)
+    sti = STEG[steg - 1].sti
+    if steg < 3:
         return redirect(sti)
     return render(request, "analyse/ny_soknad.html", {"avbryt_url": sti})

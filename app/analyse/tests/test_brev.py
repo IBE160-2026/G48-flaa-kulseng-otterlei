@@ -498,7 +498,9 @@ def test_start_ny_soknad_star_nederst_etter_last_ned(client, emma, utkast):
     lenke = start_ny_lenke()
     assert reverse("analyse:ny_soknad") == "/ny-soknad/"
     assert html.count(lenke) == 1
-    assert html.index("Last ned</h3>") < html.index("</form>") < html.index(lenke)
+    skjema = eksportskjemaet(html)
+    assert "Last ned</h3>" in skjema
+    assert html.index(skjema) + len(skjema) <= html.index(lenke)
 
 
 def test_start_ny_soknad_ligger_ikke_i_noe_skjema(client, emma, utkast):
