@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
     "cv_kilde": "cv_kilde.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "Førerkort klasse B",
       "SQL"
@@ -12,11 +12,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Hei,\nJeg søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund sommeren 2027. Jeg er tredjeårsstudent i informatikk ved Høgskolen i Fjordvik, og stillingen passer godt med det jeg har jobbet med i studiene og i egne prosjekter, særlig programmering i Python.",
-      "Dere ber om erfaring med Python. Jeg har hatt emner i programmering i Python, objektorientert programmering, webutvikling og systemutvikling. I 2024 lagde jeg et eget budsjettverktøy i Python som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib. Nå arbeider jeg sammen med to medstudenter på bachelorprosjektet vårt, en værvarsel-app i Python som henter værdata fra et åpent API og viser varselet i terminalen.",
-      "Dere ber også om erfaring med Git. I bachelorprosjektet bruker vi Git og GitHub med egne brancher og pull requests, slik at vi kan jobbe parallelt og gå gjennom hverandres endringer. Arbeidsoppgaven med å hente ut og sammenstille data fra kundenes databaser vil kreve SQL, og det er noe jeg er motivert for å lære i løpet av sommeren med hjelp fra veilederen og utviklerteamet.",
-      "Siden 2024 har jeg jobbet deltid i kundeservice hos Fjordlys Telekom AS. Der svarer jeg på telefon og chat fra privatkunder, rundt 40 henvendelser per vakt, hjelper kunder med å feilsøke ruter og nettverk og lærer opp nye kolleger i kundesystemet. Denne erfaringen tar jeg med meg inn i møter med kunder, også når dere er på kundebesøk på anlegg langs kysten.",
-      "Jeg ser gjerne nærmere på hvordan jeg kan bidra i utviklerteamet deres, og stiller gjerne til en samtale.\nMed vennlig hilsen\nEmma Haugen"
+      "Hei,\nJeg søker herved på sommerjobben som junior utvikler hos Kystdata AS i Ålesund. Dere lager programvare for fiskeri- og havbruksnæringen langs kysten og søker to studenter eller nyutdannede som vil jobbe sammen med utviklerteamet i åtte uker sommeren 2027. Jeg er tredjeårsstudent på bachelorstudiet i informatikk ved Høgskolen i Fjordvik, og stillingen er en god mulighet til å bruke det jeg har lært, på ekte oppgaver.",
+      "Dere krever erfaring med Python, og en av arbeidsoppgavene er å videreutvikle interne verktøy skrevet i Python. Gjennom studiet har jeg hatt emner i programmering i Python, objektorientert programmering, webutvikling og systemutvikling. I 2024 laget jeg et eget budsjettverktøy i Python som leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib. Nå arbeider jeg sammen med to andre på bachelorprosjektet vårt, en værvarsel-app i Python som henter værdata fra et åpent API og viser varselet i terminalen.",
+      "Dere krever også erfaring med Git. I bachelorprosjektet bruker vi Git og GitHub med egne brancher og pull requests, slik at vi kan arbeide på koden samtidig. Arbeidsoppgaven med å hente ut og sammenstille data fra kundenes databaser innebærer SQL, som jeg ikke har brukt ennå. Jeg er motivert for å lære SQL, og jeg har arbeidet med å lese inn og bearbeide data fra CSV-filer og fra et API i prosjektene mine.",
+      "Stillingen innebærer også kundebesøk på anlegg langs kysten. Siden 2024 har jeg arbeidet deltid som kundeservicemedarbeider hos Fjordlys Telekom AS, der jeg svarer på telefon og chat fra privatkunder, rundt 40 henvendelser per vakt, og hjelper kunder med å feilsøke ruter og nettverk. Jeg lærer også opp nye kolleger i kundesystemet. Sommeren 2023 arbeidet jeg som butikkmedarbeider hos Romsdal Sport og Fritid med kassearbeid, varemottak og kundeveiledning.",
+      "Jeg vil gjerne fortelle mer om prosjektene og erfaringen min i et intervju. Takk for at dere vurderer søknaden min.\nMed vennlig hilsen\nEmma Haugen"
     ],
     "punkter": []
   }

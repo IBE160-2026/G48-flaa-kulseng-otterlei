@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "prompt_hash": "cf744c567db5c6fe830ca3d1f4ed494c68ed94f020222e0736ba1b367e1b42c4",
     "cv_kilde": "cv.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "Tripletex"
     ]
@@ -11,11 +11,11 @@
   "svar": {
     "svarform": "fullt_utkast",
     "avsnitt": [
-      "Dear Hiring Manager,\nI'd like to apply for the part-time accounting assistant position (20 %) at Bjørk Regnskap AS in Kristiansund. I'm in my second year of a bachelor's degree in business administration and economics at Høgskolen i Fjordvik, and I like making numbers add up. A part-time role next to my studies, starting in February 2027, fits my plans well.",
-      "You're looking for someone with an understanding of accounting. My courses so far include accounting and tax, business economics, financial accounting and Excel for economists. Since 2025 I've also been treasurer of Økonomistudentenes forening. I keep the association's accounts, pay the bills and keep track of membership fees. I also present the accounts at the annual meeting.",
-      "You also ask for good Excel skills. I use Excel for the association's accounts. I'm familiar with pivot tables, IF, VLOOKUP (FINN.RAD) and charts. I think that will be useful when making simple overviews and reports for your clients.",
-      "Since 2023 I've worked part-time (40 %) at Nærbutikken Solsiden. I handle the till, do the cash reconciliation and count the cash at closing. I also order goods, look after the dairy counter and train new part-time staff. So I'm used to customers, busy days and getting the totals right at the end of the day. I know you use Tripletex, and I'm motivated to learn it.",
-      "Thanks for reading my application. I'd be happy to talk more about how I can help with bookkeeping and bank reconciliations for your clients.\nKind regards\nSofie Lunde"
+      "Dear Hiring Manager,\nI'd like to apply for the part-time accounting assistant position (20%) at Bjørk Regnskap AS in Kristiansund. I'm in my second year of a bachelor's degree in business administration and economics at Høgskolen i Fjordvik, and I live in Kristiansund. I like making the numbers add up, so a job keeping accounts for small businesses and organisations in Nordmøre sounds like a good fit alongside my studies.",
+      "You're looking for an understanding of accounting, ideally from studies. My courses so far include accounting and tax, business economics, financial accounting, and Excel for economists. Since 2025 I've also been treasurer of Økonomistudentenes forening. I keep the association's accounts in Excel, pay the bills, keep track of membership fees, and present the accounts at the annual meeting. This is the kind of work I'd like to do more of, like recording vouchers and invoices for your clients.",
+      "You also ask for good knowledge of Excel. I use pivot tables, IF, VLOOKUP and charts, and I took a course in Excel for economists. I'd like to use these skills when making simple overviews and reports for your clients. Your ad also mentions Tripletex. I haven't used it yet, but I'm motivated to learn it.",
+      "Since 2023 I've worked part-time (40%) at Nærbutikken Solsiden. I handle the till, do the cash reconciliation and count the cash at closing time. I order stock, I'm responsible for the dairy counter, and I train new part-time staff. Balancing the till at the end of the day has made me used to checking that figures match, which relates to the monthly bank reconciliations in your ad. The job has also taught me to combine work with my studies.",
+      "I'd be happy to tell you more in an interview. Thanks for reading my application.\nKind regards\nSofie Lunde"
     ],
     "punkter": []
   }

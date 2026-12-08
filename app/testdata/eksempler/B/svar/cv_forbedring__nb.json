@@ -1,9 +1,9 @@
 {
   "meta": {
     "modell": "claude-opus-5-5",
-    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
     "cv_kilde": "cv.txt",
-    "laget": "2026-12-07",
+    "laget": "2026-12-08",
     "mangler": [
       "Tripletex"
     ]
@@ -11,28 +11,28 @@
   "svar": {
     "forslag": [
       {
-        "del_av_cv": "2025–nå: Kasserer i Økonomistudentenes forening",
-        "forslag": "Vervet er den erfaringen som ligner mest på arbeidsoppgavene i stillingen. Vurder å flytte det over butikkjobben, eller gi det overskriften «Relevant erfaring». Da ser arbeidsgiveren regnskapsføringen først."
-      },
-      {
         "del_av_cv": "Fører regnskapet for foreningen i Excel og legger det fram på årsmøtet",
-        "forslag": "Bruk gjerne ord fra annonsen der CV-en dekker dem. Et eksempel: «Fører regnskapet for foreningen i Excel og lager oversikter som legges fram på årsmøtet.» Det viser at du har ført regnskap og laget oversikter, som er to av oppgavene i stillingen."
-      },
-      {
-        "del_av_cv": "Emner jeg har tatt: regnskap og skatt, bedriftsøkonomi, finansregnskap, Excel for økonomer",
-        "forslag": "Annonsen ber om regnskapsforståelse, gjerne fra studier. Du kan løfte frem regnskapsemnene, for eksempel slik: «Relevante emner: regnskap og skatt, finansregnskap, Excel for økonomer». Da ser leseren raskt at studiene dekker dette."
+        "forslag": "Dette er den mest relevante erfaringen for en regnskapsassistent. Vurder å flytte vervet over jobben i butikken, eller nevne det allerede i «Om meg». Eksempel på formulering i «Om meg»: «Som kasserer i Økonomistudentenes forening fører jeg regnskapet i Excel og legger det fram på årsmøtet.»"
       },
       {
         "del_av_cv": "Jeg studerer økonomi og administrasjon og liker å få tall til å stemme.",
-        "forslag": "Tilpass «Om meg» til stillingen ved å nevne vervet som kasserer og regnskapsføringen i Excel. Et eksempel: «Jeg studerer økonomi og administrasjon og fører regnskapet for Økonomistudentenes forening i Excel.» Du kan også skrive at du ser etter en deltidsjobb ved siden av studiene, siden stillingen er en studentstilling."
+        "forslag": "Gjør innledningen mer rettet mot regnskap, siden stillingen krever regnskapsforståelse. Du kan vise til emnene du har tatt. Eksempel: «Jeg studerer økonomi og administrasjon og har tatt emner i regnskap og skatt og finansregnskap. Jeg ønsker å jobbe deltid med regnskap ved siden av studiene.»"
+      },
+      {
+        "del_av_cv": "Emner jeg har tatt: regnskap og skatt, bedriftsøkonomi, finansregnskap, Excel for økonomer",
+        "forslag": "Annonsen nevner regnskapsforståelse fra studier. Sett regnskapsemnene først i listen, slik at de er lette å se: «Emner jeg har tatt: finansregnskap, regnskap og skatt, Excel for økonomer, bedriftsøkonomi»."
       },
       {
         "del_av_cv": "Excel: pivottabeller, HVIS, FINN.RAD og diagrammer",
-        "forslag": "God kjennskap til Excel er et krav i stillingen. Vurder å flytte Excel-ferdighetene høyere opp, eller å vise til at du bruker Excel i regnskapsføringen for foreningen. Da henger ferdighetene sammen med konkret bruk."
+        "forslag": "God kjennskap til Excel er et krav. Du kan knytte ferdighetene til det du har brukt dem til i CV-en, for eksempel ved å legge til en egen linje i ferdighetene: «Fører foreningsregnskap i Excel». Vurder også å sette Excel øverst under «Ferdigheter» hvis den ikke allerede står der, slik den gjør nå."
       },
       {
-        "del_av_cv": "Ferdigheter",
-        "forslag": "Har du erfaring med Tripletex? I så fall bør det stå i CV-en."
+        "del_av_cv": "Kasse, kasseoppgjør og telling av kontanter ved stenging",
+        "forslag": "Kasseoppgjør handler om å få tall til å stemme, noe som er nyttig i regnskapsarbeid. Formuler punktet slik at dette kommer tydelig fram, for eksempel: «Kasseoppgjør og telling av kontanter ved stenging, slik at kassen stemmer»."
+      },
+      {
+        "del_av_cv": "Betaler regninger og holder oversikt over medlemskontingenten",
+        "forslag": "Har du erfaring med Tripletex? I så fall bør det stå i CV-en, for eksempel under «Ferdigheter» eller ved vervet der du har brukt det."
       }
     ]
   }
