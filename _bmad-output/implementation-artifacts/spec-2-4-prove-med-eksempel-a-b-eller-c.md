@@ -2,7 +2,8 @@
 title: 'Story 2.4: Prøve med eksempel A, B eller C'
 type: 'feature'
 created: '2026-12-08'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '962edcbb6a84dc58b5b8f64c9fbc04b0402c3fd2'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -68,11 +69,11 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/analyse/tjenester.py` -- `eksempelpar_i_testmodus`, `bruk_eksempelpar` -- FR-10, AD-2, AD-6
-- [ ] `app/analyse/views.py`, `urls.py` -- `eksempel`: 404 når `par` ikke er i `eksempelpar_i_testmodus()`, ellers lagre og 302 til `/cv/` -- FR-10, AD-14
-- [ ] `app/templates/dokumenter/cv.html` -- knappene i opplastingstilstanden, bare når `testmodus` er sann -- UX-DR10
-- [ ] Tester: `analyse/tests/test_tjenester.py`, `analyse/tests/test_views.py` (eller en ny `test_eksempel.py`) -- hele matrisen med `override_settings(TESTMODUS=…)`, at parene i malen er `PAR_I_TESTMODUS`, og to brukere
-- [ ] `docs/testplan.md` (manuell prøve av A, B og C i nettleseren, også teksten fra C), `README.md` hvis den beskriver testmodus i steg 1, `deferred-work.md` (eksempelknappene er bygget, #63 B8b) -- dokumentasjon
+- [x] `app/analyse/tjenester.py` -- `eksempelpar_i_testmodus`, `bruk_eksempelpar` -- FR-10, AD-2, AD-6
+- [x] `app/analyse/views.py`, `urls.py` -- `eksempel`: 404 når `par` ikke er i `eksempelpar_i_testmodus()`, ellers lagre og 302 til `/cv/` -- FR-10, AD-14
+- [x] `app/templates/dokumenter/cv.html` -- knappene i opplastingstilstanden, bare når `testmodus` er sann -- UX-DR10
+- [x] Tester: `analyse/tests/test_tjenester.py`, `analyse/tests/test_views.py` (eller en ny `test_eksempel.py`) -- hele matrisen med `override_settings(TESTMODUS=…)`, at parene i malen er `PAR_I_TESTMODUS`, og to brukere
+- [x] `docs/testplan.md` (manuell prøve av A, B og C i nettleseren, også teksten fra C), `README.md` hvis den beskriver testmodus i steg 1, `deferred-work.md` (eksempelknappene er bygget, #63 B8b) -- dokumentasjon
 
 **Acceptance Criteria:**
 - Given `pytest` fra `app/`, when testene kjøres, then er alle grønne, og `makemigrations --check` gir ingen endringer.
@@ -86,6 +87,32 @@ context:
 
 ## Implementation Notes
 
+- Testene ligger i en ny `app/analyse/tests/test_eksempel.py`, som spec-en åpner for.
+- `.eksempler` i `komponenter.css` trengs, fordi `.knapperad` skyver den første sekundærknappen til venstre (`margin-right: auto`) og ville skilt A fra B og C.
+- Parene sjekkes både i viewet (404) og i `bruk_eksempelpar` (`ValueError`). Begge bruker `eksempelpar_i_testmodus()`, så de kan ikke komme i utakt. Sjekken i tjenesten er et ekstra vern hvis noen kaller den fra et annet sted.
+- Etter funn B7 står varselet om analysen også i opplastingstilstanden (`?ny=1`). UX-DR11 nevner bare «Bruk denne og gå videre», men både opplastingen og eksempelknappene erstatter CV-en og sletter analysen. Testen `test_ingen_varsel_ved_last_opp_ny` fra 2.3 sjekket det motsatte og er erstattet av to tester i `test_eksempel.py`.
+- `test_ingen_knapper_fra_senere_stories` i `dokumenter/tests/test_views.py` sjekker ikke lenger «eksempel», fordi knappene nå finnes i testmodus. `test_eksempel.py` sjekker når de skal og ikke skal vises.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-08, full rute: Blind Hunter, Edge Case Hunter og Verification Gap). 15 funn: 7 rettet, 1 utsatt og 7 avvist. Verification Gap fant ingen hull.
+
+| Funn | Påstand | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| B7 | `?ny=1` med analyse viser A, B og C, og ett trykk sletter analysen uten varselet fra UX-DR11 | medium | Stemmer, og det gjelder også vanlig opplasting fra 2.3. `har_analyse` regnes nå ut når brukeren har en CV, og varselet står også i opplastingstilstanden | patch |
+| B4 | Malkommentaren sier «ett skjema hver», men opplastingen har nå to `<form>` | low | Stemmer. Kommentaren sier nå ett skjema med felt per tilstand | patch |
+| B3 | «Implementation Notes» er tom, selv om koden avviker litt fra Code Map | low | Stemmer. Skrevet | patch |
+| B9 | README sier ikke hvor annonsene til parene ligger | low | Stemmer. Én setning lagt til | patch |
+| B10 | Ledeteksten er ikke koblet til knappene | low | Stemmer. `role="group"` og `aria-labelledby` lagt til | patch |
+| B11 | Ingen test av at `POST /eksempel/<par>/` uten CSRF-nøkkel avvises | low | Stemmer. Test med `enforce_csrf_checks=True` lagt til, som for Logg ut i 1.2 | patch |
+| B12 | Testplanen dekker ikke Tab-rekkefølgen med `?ny=1`, og KI-modus ser ut til å kreve en ekte nøkkel | low | Stemmer. Raden for `?ny=1` er lagt til, og en oppdiktet nøkkel holder, fordi siden ikke kaller Claude | patch |
+| E3 | Utløper økten og brukeren trykker A, går `next` til `/eksempel/A/`, og etter innlogging gir `GET` 405 | low | Gjelder også `/cv/tekst/` fra 2.3. Bør løses ett sted for alle POST-adresser | defer |
+| B5/E1 | Feil fra `lagre_cv` (`BrukerFeil`, manglende fil) gir 500 | low | Eksempelfilene er faste data i repoet, og testene lagrer alle tre. En manglende fil er en ødelagt installasjon, og da er 500 riktig | reject |
+| E2 | `hent_eksempelpar` leser også fasiten, så en ødelagt fasit stopper knappen | low | Fasiten valideres av egne tester fra Epic 0. Å bruke `_cv_fil` krever en privat funksjon fra `ki` | reject |
+| E4 | Skjemaet har ingen `action` og er avhengig av `formaction` | low | `formaction` virker i alle nettlesere appen støtter (HTML5) | reject |
+| B6 | Parene sjekkes to steder | low | Begge bruker `eksempelpar_i_testmodus()`. Se Implementation Notes | reject |
+| B8 | A og C heter begge `cv.pdf`, så brukeren ser ikke hvilket eksempel som ble valgt | low | Haakon valgte ingen egen melding (beslutning 2). Nevnes for gruppa | reject |
+| B1 | Sprintstatus er `in-progress`, mens spec-en er `in-review` | false | Settes til `review` i steg 5 | reject |
+| B2 | KI-logg mangler | false | Lages i steg 5 | reject |

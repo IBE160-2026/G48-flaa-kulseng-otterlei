@@ -50,7 +50,7 @@ python manage.py runserver
 
 Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. I ledeteksten (cmd) aktiveres miljøet med `.venv\Scripts\activate.bat`.
 
-Åpne så <http://localhost:8000>. Adressen sender deg til Logg inn. Har du ikke en konto, trykker du «Registrer deg» og lager en med en oppdiktet e-post. Etter registrering og innlogging kommer du til steg 1, der du laster opp en CV som PDF eller TXT, ser teksten appen har hentet ut, og kan rette den og trykke «Bruk denne og gå videre» (til steg 2 finnes, blir du stående i steg 1 med «CV-teksten er lagret.»). Neste gang du logger inn, spør appen «Vil du bruke cv.pdf?», og «Last opp ny» lar deg bytte fil. Eksempel-CV-er ligger i `app/testdata/eksempler/` (A og C er PDF, B er TXT). «Min konto» og «Logg ut» står øverst til høyre. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
+Åpne så <http://localhost:8000>. Adressen sender deg til Logg inn. Har du ikke en konto, trykker du «Registrer deg» og lager en med en oppdiktet e-post. Etter registrering og innlogging kommer du til steg 1, der du laster opp en CV som PDF eller TXT, ser teksten appen har hentet ut, og kan rette den og trykke «Bruk denne og gå videre» (til steg 2 finnes, blir du stående i steg 1 med «CV-teksten er lagret.»). Neste gang du logger inn, spør appen «Vil du bruke cv.pdf?», og «Last opp ny» lar deg bytte fil. I testmodus trenger du ingen egen fil: trykk A, B eller C under «… eller prøv med et eksempel:», så brukes CV-en fra eksempelparet, og teksten vises i steg 1. Stillingsannonsen til hvert par ligger i `app/testdata/eksempler/<par>/annonse.txt`, og steg 2, der annonsen brukes, kommer i Epic 3. Eksempel-CV-er ligger i `app/testdata/eksempler/` (A og C er PDF, B er TXT). «Min konto» og «Logg ut» står øverst til høyre. Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
 
 Hva stegene gjør:
 
@@ -61,7 +61,7 @@ Hva stegene gjør:
 
 ### Testmodus og KI-modus
 
-- **Testmodus** (standard): `ANTHROPIC_API_KEY` i `app/.env` er tom. Appen sender ingenting til Claude og bruker lagrede svar til eksempelparene A, B og C.
+- **Testmodus** (standard): `ANTHROPIC_API_KEY` i `app/.env` er tom. Appen sender ingenting til Claude og bruker lagrede svar til eksempelparene A, B og C. Steg 1 har knappene A, B og C, som fyller inn CV-en fra eksempelparet.
 - **KI-modus:** Lim inn en egen nøkkel fra [Claude Console](https://console.anthropic.com/) etter `ANTHROPIC_API_KEY=` i `app/.env`, og start serveren på nytt. Kallene koster penger på kontoen nøkkelen hører til.
 - `TESTMODUS=true` i `app/.env` tvinger testmodus selv om en nøkkel er lagt inn.
 
@@ -117,7 +117,7 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── kjerne/                    Felles kode: testmodus, database, kryptering og krypterte felt, feil, meldinger, grenser, valg, normaliser, låsen rundt KI-kallene, mellomvaren for dekrypteringsfeil og utløpt økt og fremdriftslinjen (AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19, AD-20, AD-22)
 │   ├── kontoer/                   Brukermodellen med e-post som brukernavn (AD-11), registreringen og innloggingen (skjemaer.py), Logg inn og Logg ut, personvernsiden og Min konto
 │   ├── dokumenter/                CV-modellen med kryptert filnavn, fil og tekst (AD-8, AD-9), les_cv() som leser CV-teksten fra PDF og TXT, også i to kolonner (pdf_innlesing.py, AD-13), lagre_cv() og lagre_cv_tekst() (tjenester.py) og steg 1 på /cv/ med opplastingen og den rettede teksten
-│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8), siste_steg() (tjenester.py) og / som sender brukeren til steget sitt (AD-22)
+│   ├── analyse/                   Modellene Analyse, Brev og CVForbedring, foreløpig bare koblingene (AD-8), siste_steg() (tjenester.py), / som sender brukeren til steget sitt (AD-22), og eksempelknappene A, B og C i steg 1 (/eksempel/<par>/, AD-6)
 │   ├── templates/                 Django-maler: base.html (sideramme), felles/ (maldeler som deles) og én mappe per app, for eksempel kontoer/personvern.html med personvernteksten (AD-15)
 │   ├── static/                    css/ (tokens.css med designtokens, komponenter.css) og js/skjema.js, uten byggesteg (AD-15)
 │   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler
