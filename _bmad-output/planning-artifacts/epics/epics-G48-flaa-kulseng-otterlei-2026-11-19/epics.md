@@ -179,7 +179,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 - **UX-DR20 Steg 4, «Utkastet er klart»:** ✓-sirkel på 64 px i aksentfarge med «Utkastet er klart» og «Les gjennom og tilpass det før du sender. Lykke til!», eller «Forslagene er klare» ved kun forslag. Skaleres inn én gang (cirka 300 ms), står stille ved `prefers-reduced-motion`.
 - **UX-DR21 Steg 4, brevet:** `<textarea>` med `lang` etter språket, `letter`-typografi og minst 16 linjer. Avsnitt ved fullt utkast og «– » foran punktene ved kun forslag. Over feltet: «Endringene dine lagres ikke. Kopier eller last ned når du er ferdig.»
 - **UX-DR22 Steg 4, kopier:** «Kopier teksten» legges inn av JavaScript og kopierer innholdet i feltet. «Kopiert!» meldes i et `aria-live`-område i 3 sekunder. Uten JavaScript kan teksten markeres som vanlig.
-- **UX-DR23 Steg 4, last ned:** Ved fullt utkast: Navn (påkrevd), E-post og Telefon (valgfrie) med `autocomplete`, teksten «Brukes bare i PDF-en og lagres ikke», og «Last ned PDF» og «Last ned Markdown». Den redigerte teksten sendes med i samme `POST`. Ved kun forslag bare knappene.
+- **UX-DR23 Steg 4, last ned:** ~~Ved fullt utkast: Navn (påkrevd), E-post og Telefon (valgfrie) med `autocomplete`, teksten «Brukes bare i PDF-en og lagres ikke», og «Last ned PDF» og «Last ned Markdown».~~ «Last ned PDF» og «Last ned Markdown». Den redigerte teksten sendes med i samme `POST`. ~~Ved kun forslag bare knappene.~~ **Kuttet 2026-12-02:** Avsenderfeltene er kuttet sammen med brevoppsettet (story 7.4, nødplanen, kutt 1), så både fullt utkast og kun forslag har bare knappene. Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md).
 - **UX-DR24 Steg 4, lag nytt brev:** `<details>` «Vil du ha et annet utkast?» med tone, svarform og «Lag nytt brev», og en advarsel om at endringer i feltet går tapt.
 - **UX-DR25 «Start ny søknad»:** Egen bekreftelsesside: «Analysen og utkastet slettes. CV-en beholdes.» med [Start ny søknad] og [Avbryt]. Deretter steg 1 med «Vil du bruke …?».
 
@@ -619,7 +619,7 @@ slik at analysen bygger på det som faktisk står i CV-en.
 
 **Gitt** `ki/eksempelpar.py`
 **Når** storyen er ferdig
-**Så** finnes `hent_eksempelpar(par)`, som gir CV-fil, annonse og `Fasit` for A, B, C og D
+**Så** finnes `hent_eksempelpar(par)`, som gir CV-fil, annonse og `Fasit` for A, B, C og D (**laget i story 4.5** 2026-12-07, fordi evalueringsrapporten trengte fasiten. Story 2.1 bruker dem og lager dem ikke på nytt)
 **Og** sammenligninger av tekst bruker `kjerne.tekst.normaliser()` fra story 0.4, og funksjonen lages ikke på nytt i `ki/` (AD-6)
 **Og** pydantic-modellen `Fasit` har feltene i AD-17, og fasiten leses bare gjennom `hent_eksempelpar()`
 
@@ -1408,10 +1408,7 @@ slik at jeg får råd jeg faktisk kan bruke uten å dikte opp erfaring.
 **Når** KI-tjenesten svarer
 **Så** hentes svaret som strukturert utdata validert mot `CVForbedringer`, og feil oversettes til `KIFeil` på samme måte som for de andre operasjonene (AD-4)
 
-**Gitt** `analyse/models.py`
-**Når** migreringen for storyen kjøres
-**Så** har `CVForbedring` et `KryptertJSONFelt` med forslagene, og raden peker på `Analyse` med `OneToOne` og `CASCADE` (AD-8, AD-9)
-**Og** `analyse.tjenester.lag_cv_forbedring(bruker)` kjører kallet inne i `ki_las`, utenfor en databasetransaksjon, og overskriver bare `CVForbedring`, ikke analysen eller brevet (AD-8, AD-12)
+*Migreringen for `CVForbedring` og tjenesten `analyse.tjenester.lag_cv_forbedring(bruker)` er flyttet til story 6.2 (Ole 2026-12-07). `CV` og `Analyse` har ikke feltene tjenesten trenger før story 2.1, 3.3 og 4.2 er ferdige.*
 
 **Gitt** `python manage.py lag_lagrede_svar`
 **Når** kommandoen kjøres i KI-modus
@@ -1426,7 +1423,8 @@ slik at jeg får råd jeg faktisk kan bruke uten å dikte opp erfaring.
 
 **Gitt** testene for storyen
 **Når** de kjøres uten nettverk
-**Så** sjekker de at `TestmodusKlient` gir gyldige `CVForbedringer` for hvert par og begge språk, at hashen av promptfilen stemmer med `meta` i de lagrede svarene (AD-6), og at `lag_cv_forbedring` med `falsk_ki(feil=KITidsavbrudd())` ikke lagrer noe (AD-17)
+**Så** sjekker de at `TestmodusKlient` gir gyldige `CVForbedringer` for hvert par og begge språk, og at hashen av promptfilen stemmer med `meta` i de lagrede svarene (AD-6)
+**Og** testen av `lag_cv_forbedring` med `falsk_ki(feil=KITidsavbrudd())` hører til story 6.2, sammen med tjenesten
 
 ### Story 6.2: Vise CV-forslagene i steg 3
 
@@ -1470,6 +1468,17 @@ slik at jeg kan tilpasse CV-en til stillingen før jeg søker.
 **Gitt** to testbrukere
 **Når** bruker 1 åpner `/resultat/`
 **Så** ser bruker 1 aldri forslagene til bruker 2, og URL-en har ingen ID (FR-14, AD-10)
+
+*De to kriteriene under er flyttet hit fra story 6.1 (Ole 2026-12-07), fordi `CV` og `Analyse` ikke har feltene tjenesten trenger før story 2.1, 3.3 og 4.2 er ferdige.*
+
+**Gitt** `analyse/models.py`
+**Når** migreringen for storyen kjøres
+**Så** har `CVForbedring` et `KryptertJSONFelt` med forslagene, og raden peker på `Analyse` med `OneToOne` og `CASCADE` (AD-8, AD-9)
+**Og** `analyse.tjenester.lag_cv_forbedring(bruker)` kjører kallet inne i `ki_las`, utenfor en databasetransaksjon, og overskriver bare `CVForbedring`, ikke analysen eller brevet (AD-8, AD-12)
+
+**Gitt** `lag_cv_forbedring`
+**Når** den kjøres med `falsk_ki(feil=KITidsavbrudd())` uten nettverk
+**Så** lagres ingenting (AD-17)
 
 ## Epic 7: Ta med søknaden ut (P8)
 

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "kun_forslag",
+    "avsnitt": [],
+    "punkter": [
+      "Open by saying you're applying for the Graduate Trainee role in Supply Chain and Logistics at Nordhavn Shipping Group, and that you're a third-year logistics student who wants to work with supply chains after your bachelor's.",
+      "Mention your Bachelor in logistics at Høgskolen i Fjordvik (2024–2027, ongoing), which matches the degree requirement, and name relevant courses like logistics management, procurement, operations analysis and business economics.",
+      "Link your bachelor thesis on product placement in the warehouse of a local wholesaler to the task of analysing stock levels and suggesting improvements to warehouse flows.",
+      "Write about your part-time job as a warehouse worker at Nordlys Distribusjon AS since 2023, where you do picking and packing, and connect it to the warehousing rotation.",
+      "Bring up your skills in inventory management and stock counting, plus Excel with pivot tables and charts, as tools you can use when looking at stock levels.",
+      "Point out that your English is fluent, which the ad asks for, and that you also have basic German, which may be handy for a company working across Northern Europe.",
+      "If you want to address SAP, keep it honest: say you're motivated to learn SAP during the programme, without claiming any experience with it.",
+      "Show why the procurement rotation interests you by referring to your procurement course, and say you look forward to taking part in supplier meetings and procurement projects."
+    ]
+  }
+}

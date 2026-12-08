@@ -65,6 +65,19 @@ Hva stegene gjør:
 - **KI-modus:** Lim inn en egen nøkkel fra [Claude Console](https://console.anthropic.com/) etter `ANTHROPIC_API_KEY=` i `app/.env`, og start serveren på nytt. Kallene koster penger på kontoen nøkkelen hører til.
 - `TESTMODUS=true` i `app/.env` tvinger testmodus selv om en nøkkel er lagt inn.
 
+### Lage de lagrede svarene
+
+De lagrede svarene i testmodus lages av én kommando i KI-modus, kjørt fra `app/` (AD-6, NFR-11):
+
+```sh
+python manage.py lag_lagrede_svar                          # alle operasjonene
+python manage.py lag_lagrede_svar --operasjon gap_analyse  # bare én operasjon
+python manage.py lag_lagrede_svar --operasjon brev         # bare brevene, med de lagrede gap-analysene
+python manage.py lag_lagrede_svar --operasjon cv_forbedring # bare CV-forslagene, med de lagrede gap-analysene
+```
+
+Kommandoen spør Claude API for eksempelparene A, B og C og skriver svarene til `app/testdata/eksempler/<par>/svar/`. I samme kjøring skriver den en evalueringsrapport til [`docs/evaluering/`](docs/evaluering/), som måler svarene mot fasiten og viser tokenbruk og kostnad. Den nekter å kjøre i testmodus. Hvert kall koster penger: gap-analysen er 6 kall, rundt 0,10 USD, brevene er 26 kall (24 lagrede brev og gap-analysen og brevet for par D, bare til rapporten), og CV-forslagene er 8 kall, rundt 0,20 USD (6 lagrede og gap-analysen og forslagene for par D). I hele kjøringen bruker CV-forslagene gap-analysen for D fra brevene, så de er 7 kall. Det som ikke kan måles i kode, som om et brev eller et CV-forslag påstår noe søkeren ikke kan, er merket 🔎 med avkrysninger i rapporten, og gruppa sjekker det for hånd. Sensor trenger ikke å kjøre den, fordi svarene er sjekket inn. Endres en prompt i `app/ki/prompter/`, feiler en test til kommandoen er kjørt på nytt.
+
 Kjør ikke `lag_env.py` på nytt for å «fikse» `.env`. Skriptet overskriver aldri en `.env` som finnes, fordi en ny krypteringsnøkkel gjør dokumentene i databasen uleselige. Vil du starte helt på nytt, sletter du både `app/.env` og `app/db.sqlite3` og kjører `lag_env.py` og `migrate` igjen. Mangler en av nøklene, stopper appen med en melding om å kjøre `python lag_env.py`.
 
 ### Kjøre testene
@@ -116,9 +129,16 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   │   └── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
 │   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
 │   └── testdata/                  Eksempelpar A–D med fasit (PRD §10) og skriptet som lager CV-PDF-ene
+│   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
+│   ├── ki/                        KI-laget: KIKlient og KI-feilene (port.py), svartypene (modeller.py), hent_klient(), testmodus- og Claude-klienten, eksempelparene med fasit (eksempelpar.py) og evalueringen (evaluering.py) (AD-3 – AD-6)
+│   │   ├── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
+│   │   └── management/commands/   lag_lagrede_svar: lager de lagrede svarene og evalueringsrapporten (AD-6)
+│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py), finn_nokkelord og match (treff.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
+│   └── testdata/                  Eksempelpar A–D med fasit (PRD §10), de lagrede KI-svarene (svar/) og skriptet som lager CV-PDF-ene
 ├── docs/
 │   ├── arbeidsfordeling.md        Ansvarsområder og ukeplan fram til fristen
 │   ├── endringer/                 Forklaring av endringer i planleggingsdokumentene
+│   ├── evaluering/                Evalueringsrapportene fra lag_lagrede_svar: KI-svarene målt mot fasiten (NFR-11)
 │   ├── ki-logg/                   Logg over KI-økter: prompts, vurderinger og korrigeringer
 │   ├── testplan.md                Manuelle sjekker som pytest ikke kan måle, med dato, hvem og resultat (AD-17)
 │   └── tilbakemeldinger/          Tilbakemeldinger fra faglærer

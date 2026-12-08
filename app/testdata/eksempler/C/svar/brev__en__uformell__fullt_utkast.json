@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "8499bc1a88f1bba851b9dcc86f4d2fc409134c846cea8f19f88ab859f63cb6f4",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "SAP"
+    ]
+  },
+  "svar": {
+    "svarform": "fullt_utkast",
+    "avsnitt": [
+      "Dear Hiring Manager,\nI'm applying for the Graduate Trainee position in Supply Chain and Logistics at Nordhavn Shipping Group. I'm a third-year logistics student at Høgskolen i Fjordvik, and I'll finish my bachelor's degree in 2027. I'm interested in how goods get from factory to customer, and your programme with rotations in warehousing, transport planning and procurement fits that well.",
+      "You ask for a bachelor's degree in logistics or a related field. My degree covers logistics management, procurement, operations analysis and business economics. For my bachelor's thesis, I'm looking at how goods are placed in the warehouse of a local wholesaler. That connects directly to analysing stock levels and suggesting improvements to warehouse flows.",
+      "I also know warehouse work from the floor. Since 2023, I've worked part-time as a warehouse worker at Nordlys Distribusjon AS, where I do picking and packing alongside my studies. I have forklift licences (T1 and T4), and my skills include inventory management and stock counting. In Excel, I use pivot tables and charts, which I'd like to put to use when working with stock data.",
+      "You also ask for fluent English, written and spoken. English is one of my fluent languages, along with Norwegian as my native language. I also have basic German. I know SAP is part of the job, and I'm motivated to learn it during the programme.",
+      "I'd be glad to tell you more about my thesis and my warehouse experience. Thanks for reading my application.\nKind regards\nJonas Eide"
+    ],
+    "punkter": []
+  }
+}

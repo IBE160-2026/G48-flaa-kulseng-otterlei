@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "476688bc5ef9556585c31d7591afdfdaa5fee5b438b8be5097fca9a9023bda1d",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07"
+  },
+  "svar": {
+    "krav": [
+      {
+        "krav": "Bachelor's degree in logistics, economics or a related field",
+        "status": "matcher",
+        "begrunnelse": "Under education the CV lists \"2024–2027 Bachelor i logistikk, Høgskolen i Fjordvik (pågår)\". The degree is in progress and is set to finish in 2027, before the programme starts in August 2027."
+      },
+      {
+        "krav": "SAP",
+        "status": "mangler",
+        "begrunnelse": "The CV does not mention SAP."
+      },
+      {
+        "krav": "English, written and spoken",
+        "status": "matcher",
+        "begrunnelse": "Under languages the CV lists \"Engelsk (flytende)\"."
+      }
+    ]
+  }
+}
