@@ -1,0 +1,88 @@
+"""FR-5, FR-10, AD-6, AD-17: de ekte lagrede svarene i testdata/eksempler/.
+
+Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
+
+- Alle seks gap-analysene finnes og kan leses som `GapAnalyse`.
+- De stemmer med fasiten: krav i `krav_mangler` står som «mangler», og ingen
+  krav i `krav_matcher` står som «mangler» (FR-5).
+- Hashen av promptfila stemmer med `meta` (AD-6). Feiler den, er en prompt
+  endret uten at svarene er laget på nytt.
+- `TestmodusKlient` gir det lagrede svaret for par A, med «SQL» og
+  «Førerkort klasse B» som manglende (FR-10). Eksempelknappen og steg 3 finnes
+  ikke ennå (story 2.4 og 4.2), så testen går rett på klienten. Referanse-
+  teksten er `kildetekst()`, til `les_cv` kommer i story 2.1.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+from django.conf import settings
+
+from ki import eksempelpar
+from ki.evaluering import finn_krav, sammenlign_gap
+from ki.modeller import GapAnalyse
+from ki.prompt import prompt_hash
+from ki.testmodus_klient import TestmodusKlient
+
+GAP_FILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
+
+
+def les(fil: Path) -> dict:
+    return json.loads(fil.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(("par", "sprak"), GAP_FILER)
+def test_gap_analysen_finnes_og_stemmer_med_fasiten(par, sprak):
+    fil = eksempelpar.svarfil(par, "gap_analyse", sprak=sprak)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar."
+    gap = GapAnalyse.model_validate(les(fil)["svar"])
+    fasit = eksempelpar.hent_eksempelpar(par).fasit
+
+    resultat = sammenlign_gap(fasit, gap)
+    assert resultat.mangler_merket_matcher == [], f"Merket som matcher for {par} ({sprak})."
+    assert resultat.matcher_merket_mangler == [], f"Merket som mangler for {par} ({sprak})."
+    assert resultat.ikke_funnet == [], (
+        f"Står ikke i gap-analysen for {par} ({sprak}). Mangler fasiten et alias?"
+    )
+
+
+def alle_svarfiler() -> list[Path]:
+    return sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/*.json"))
+
+
+def sjekk_prompt_hash(fil: Path) -> None:
+    operasjon = fil.name.split("__")[0]
+    assert les(fil)["meta"]["prompt_hash"] == prompt_hash(operasjon), (
+        f"ki/prompter/{operasjon}.md er endret etter at {fil.parent.parent.name}/{fil.name} ble "
+        f"laget. Kjør python manage.py lag_lagrede_svar --operasjon {operasjon} på nytt."
+    )
+
+
+@pytest.mark.parametrize("fil", alle_svarfiler(), ids=lambda f: f"{f.parent.parent.name}/{f.name}")
+def test_hashen_av_promptfila_stemmer_med_de_lagrede_svarene(fil):
+    """AD-6. Kan kuttes hvis tiden blir knapp («Mulig kutt»)."""
+    sjekk_prompt_hash(fil)
+
+
+def test_hash_sjekken_feiler_nar_prompten_er_endret(tmp_path):
+    fil = tmp_path / "A" / "svar" / "gap_analyse__nb.json"
+    fil.parent.mkdir(parents=True)
+    fil.write_text(json.dumps({"meta": {"prompt_hash": "gammel"}, "svar": {}}), encoding="utf-8")
+    with pytest.raises(AssertionError, match="lag_lagrede_svar --operasjon gap_analyse"):
+        sjekk_prompt_hash(fil)
+
+
+def test_testmodus_gir_den_lagrede_gap_analysen_for_par_a(monkeypatch):
+    def referansetekst(par):
+        return eksempelpar.kildetekst(par)[0], eksempelpar.hent_eksempelpar(par).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst("A")
+
+    gap = TestmodusKlient().gap_analyse(cv_tekst.replace("\n", "\r\n"), annonse, "nb")
+
+    status = {k.krav: k.status for k in gap.krav}
+    for krav in ("SQL", "Førerkort klasse B"):
+        treff = finn_krav(eksempelpar.FasitKrav(krav=krav), gap)
+        assert treff is not None and treff.status == "mangler", status

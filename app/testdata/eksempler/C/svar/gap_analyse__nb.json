@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "476688bc5ef9556585c31d7591afdfdaa5fee5b438b8be5097fca9a9023bda1d",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-07"
+  },
+  "svar": {
+    "krav": [
+      {
+        "krav": "Bachelorgrad i logistikk, økonomi eller lignende fagfelt",
+        "status": "matcher",
+        "begrunnelse": "Under utdanning står «2024–2027 Bachelor i logistikk, Høgskolen i Fjordvik (pågår)». Graden pågår, men etter CV-en skal den være ferdig i 2027, før programmet starter i august 2027."
+      },
+      {
+        "krav": "SAP",
+        "status": "mangler",
+        "begrunnelse": "CV-en nevner ikke SAP."
+      },
+      {
+        "krav": "Engelsk, skriftlig og muntlig",
+        "status": "matcher",
+        "begrunnelse": "Under språk står «Engelsk (flytende)»."
+      }
+    ]
+  }
+}

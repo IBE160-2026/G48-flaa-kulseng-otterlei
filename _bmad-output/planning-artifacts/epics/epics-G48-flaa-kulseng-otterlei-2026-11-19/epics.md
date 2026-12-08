@@ -619,7 +619,7 @@ slik at analysen bygger på det som faktisk står i CV-en.
 
 **Gitt** `ki/eksempelpar.py`
 **Når** storyen er ferdig
-**Så** finnes `hent_eksempelpar(par)`, som gir CV-fil, annonse og `Fasit` for A, B, C og D
+**Så** finnes `hent_eksempelpar(par)`, som gir CV-fil, annonse og `Fasit` for A, B, C og D (**laget i story 4.5** 2026-12-07, fordi evalueringsrapporten trengte fasiten. Story 2.1 bruker dem og lager dem ikke på nytt)
 **Og** sammenligninger av tekst bruker `kjerne.tekst.normaliser()` fra story 0.4, og funksjonen lages ikke på nytt i `ki/` (AD-6)
 **Og** pydantic-modellen `Fasit` har feltene i AD-17, og fasiten leses bare gjennom `hent_eksempelpar()`
 

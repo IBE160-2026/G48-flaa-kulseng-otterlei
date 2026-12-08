@@ -16,6 +16,7 @@ systemprompten, og teksten under `## Melding` er brukermeldingen. Teksten over
   datablokken og legge inn egne instruksjoner (NFR-3).
 """
 
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -55,6 +56,16 @@ def les_prompt(operasjon: str) -> Prompt:
         system=tekst[system.end() : melding.start()].strip(),
         melding=tekst[melding.end() :].strip(),
     )
+
+
+def prompt_hash(operasjon: str) -> str:
+    """sha256 av hele promptfila, også forklaringen øverst (AD-6).
+
+    `read_text` gjør `\\r\\n` om til `\\n`, så hashen blir den samme på Windows,
+    der git kan sjekke ut fila med `\\r\\n`.
+    """
+    tekst = (PROMPTMAPPE / f"{operasjon}.md").read_text(encoding="utf-8")
+    return hashlib.sha256(tekst.encode("utf-8")).hexdigest()
 
 
 def fjern_datamerker(tekst: str) -> str:
