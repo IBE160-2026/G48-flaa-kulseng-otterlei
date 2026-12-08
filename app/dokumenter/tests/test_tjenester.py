@@ -1,4 +1,4 @@
-"""FR-1, FR-2, FR-14, FR-15, SM-8, AD-8, AD-9, AD-20: `lagre_cv`, `lagre_cv_tekst`, `har_analyse` og `hent_cv` i dokumenter/tjenester.py.
+"""FR-1, FR-2, FR-14, FR-15, FR-16, SM-8, AD-8, AD-9, AD-20: `lagre_cv`, `lagre_cv_tekst`, `har_analyse`, `hent_cv` og `slett_cv` i dokumenter/tjenester.py.
 
 Dekker tjenestedelen av matrisen i spec-en for story 2.2: gyldig PDF og TXT,
 ny opplasting, feil type (også TXT med NUL-byte, #91), PDF uten tekst, for
@@ -15,22 +15,30 @@ skriver ingenting. Tom tekst og over `CV_TEKST_MAKS` tegn gir `BrukerFeil`, og
 ingenting lagres. Bare brukerens egen CV endres. At endret tekst sletter
 analysen, og at uendret tekst beholder den, testes også i
 `analyse/tests/test_tjenester.py`.
+
+Story 2.5: `slett_cv` sletter CV-en og beholder kontoen, tåler at brukeren
+ikke har noen CV og å bli kalt to ganger (#63 E12), sletter bare brukerens
+egen CV, og leser aldri de krypterte feltene, så en CV som ikke kan
+dekrypteres, slettes likevel (AD-9). At `Analyse`, `Brev` og `CVForbedring`
+slettes med, testes i `analyse/tests/test_slett_dokumenter.py` (AD-2).
 """
 
 import logging
 from pathlib import Path
 
 import pytest
+from cryptography.fernet import Fernet
 from django.conf import settings
 from django.db import connection
+from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 from fpdf import FPDF
 
 from dokumenter.models import CV
 from dokumenter.pdf_innlesing import les_cv
-from dokumenter.tjenester import har_analyse, hent_cv, lagre_cv, lagre_cv_tekst
+from dokumenter.tjenester import har_analyse, hent_cv, lagre_cv, lagre_cv_tekst, slett_cv
 from kjerne import meldinger
-from kjerne.feil import BrukerFeil
+from kjerne.feil import BrukerFeil, Dekrypteringsfeil
 from kjerne.grenser import CV_FIL_MAKS_BYTE, CV_TEKST_MAKS
 from kontoer.models import Bruker
 
@@ -272,3 +280,57 @@ def test_meldingene_for_rettet_tekst_har_ordlyden_fra_spec_en():
     assert meldinger.CV_TEKST_TOM_RETTET == "Skriv inn CV-teksten, eller last opp en ny fil."
     assert meldinger.CV_TEKST_LAGRET == "CV-teksten er lagret."
     assert meldinger.ANALYSEN_ERSTATTES == "Dette erstatter analysen og utkastet du har nå."
+
+
+# Story 2.5: `slett_cv` (FR-16, AD-8, AD-9)
+
+
+def test_slett_cv_sletter_cv_en_og_beholder_kontoen(emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    assert slett_cv(emma) is None
+    assert not CV.objects.filter(bruker=emma).exists()
+    assert Bruker.objects.filter(pk=emma.pk).exists()
+
+
+def test_slett_cv_uten_cv_og_to_ganger_gir_ingen_feil(emma):
+    # #63 E12: en ny sletting når dokumentene alt er borte.
+    slett_cv(emma)
+    lagre_cv(emma, "cv.txt", B_TXT)
+    slett_cv(emma)
+    slett_cv(emma)
+    assert not CV.objects.exists()
+
+
+def test_slett_cv_sletter_bare_brukerens_egen_cv(emma, jonas):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    jonas_cv = lagre_cv(jonas, "cv.pdf", A_PDF)
+    slett_cv(emma)
+    assert list(CV.objects.values_list("pk", flat=True)) == [jonas_cv.pk]
+    assert CV.objects.get(bruker=jonas).filnavn == "cv.pdf"
+
+
+def test_slett_cv_leser_ikke_de_krypterte_feltene(emma):
+    lagre_cv(emma, "cv.txt", B_TXT)
+    with CaptureQueriesContext(connection) as sporringer:
+        slett_cv(emma)
+    sql = " ".join(sporring["sql"] for sporring in sporringer.captured_queries)
+    for kolonne in ("filnavn", "fil", "tekst"):
+        assert f'"dokumenter_cv"."{kolonne}"' not in sql
+    assert not CV.objects.exists()
+
+
+def test_slett_cv_virker_nar_cv_en_ikke_kan_dekrypteres(emma):
+    with override_settings(KRYPTERINGSNOKKEL=Fernet.generate_key().decode("ascii")):
+        lagre_cv(emma, "cv.txt", B_TXT)
+    with pytest.raises(Dekrypteringsfeil):
+        CV.objects.get(bruker=emma)
+    slett_cv(emma)
+    assert not CV.objects.exists()
+    assert Bruker.objects.filter(pk=emma.pk).exists()
+
+
+def test_meldingene_for_sletting_har_ordlyden_fra_spec_en():
+    assert meldinger.DOKUMENTER_SLETTET == "Dokumentene dine er slettet."
+    assert meldinger.DOKUMENTER_SLETT_BEKREFTELSE == (
+        "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+    )
