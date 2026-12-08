@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "forslag": [
+      {
+        "del_av_cv": "Fører regnskapet for foreningen i Excel og legger det fram på årsmøtet",
+        "forslag": "This is your most relevant experience for an accounting assistant role. Consider moving the 'Verv' section above 'Jobb', or mentioning it in 'Om meg', so it is seen early. You could also make the wording closer to the ad, for example: 'Keep the accounts for the student association in Excel and present them at the annual meeting.'"
+      },
+      {
+        "del_av_cv": "Jeg studerer økonomi og administrasjon og liker å få tall til å stemme.",
+        "forslag": "Make the summary point more directly to this part-time accounting role by naming what the CV already shows: your accounting courses, the association accounts, and your Excel skills. Example: 'Second-year business administration student with courses in accounting and tax and financial accounting. I keep the accounts for a student association in Excel and am looking for a part-time job alongside my studies.'"
+      },
+      {
+        "del_av_cv": "Emner jeg har tatt: regnskap og skatt, bedriftsøkonomi, finansregnskap, Excel for økonomer",
+        "forslag": "The ad asks for accounting understanding, preferably from studies. Make these courses stand out, for example by listing them as 'Relevant courses: accounting and tax, financial accounting, business economics, Excel for economists'. Putting the accounting courses first shows clearly how your studies match the requirement."
+      },
+      {
+        "del_av_cv": "Excel: pivottabeller, HVIS, FINN.RAD og diagrammer",
+        "forslag": "The ad asks for good knowledge of Excel and for making simple overviews and reports. Consider moving the skills list higher up, and link the Excel skills to the association accounts you keep in Excel, so it is clear you have used them in practice and not only in a course."
+      },
+      {
+        "del_av_cv": "Betaler regninger og holder oversikt over medlemskontingenten",
+        "forslag": "This shows experience with paying bills and keeping track of payments, which relates to the work the ad describes. Keep it close to the association accounting point, and consider wording it clearly, for example: 'Pay bills and keep track of membership fee payments.'"
+      },
+      {
+        "del_av_cv": "Ferdigheter",
+        "forslag": "Do you have experience with Tripletex? If so, it should be in the CV, for example in the skills section."
+      }
+    ]
+  }
+}

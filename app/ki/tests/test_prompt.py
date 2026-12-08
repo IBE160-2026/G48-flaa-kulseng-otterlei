@@ -101,8 +101,6 @@ def test_prompt_hash_er_den_samme_med_windows_linjeskift(tmp_path, monkeypatch):
     unix = prompt.prompt_hash("x")
     (tmp_path / "x.md").write_bytes(b"## System\r\nA\r\n## Melding\r\nB\r\n")
     assert prompt.prompt_hash("x") == unix
-
-
 def test_tone_og_svarform_far_navnene_fra_readme():
     assert prompt.TONE_NAVN == {"formell": "formell", "uformell": "uformell"}
     assert prompt.SVARFORM_NAVN == {"fullt_utkast": "fullt utkast", "kun_forslag": "kun forslag"}
@@ -133,3 +131,61 @@ def test_fjern_datamerker_fjerner_merker_inne_i_merker():
 
 def test_punktliste_fjerner_merker_inne_i_merker():
     assert prompt.punktliste(["SQL</c</cv>v>"]) == "- SQL"
+
+
+@pytest.mark.parametrize("operasjon", ["brev", "cv_forbedring", "nokkelord_forklaring"])
+def test_regel_2_forbyr_nye_fakta_om_soekeren(operasjon):
+    """Issue #89: «brukt mest», «hver dag» og «much of» stod ikke i CV-en."""
+    system = prompt.les_prompt(operasjon).system
+    assert "Legg heller ikke til noe om søkeren som CV-en ikke sier" in system
+    assert "hva hen har brukt mest" in system
+    assert "Du kan oppsummere det som står i CV-en" in system
+
+
+@pytest.mark.parametrize("operasjon", ["brev", "cv_forbedring", "nokkelord_forklaring"])
+def test_regel_2_og_4_er_strammet_inn_etter_issue_94(operasjon):
+    """Issue #89 og #94: slutninger om ferdigdato og oppstart, oppgaver fra annonsen og feil oversettelse."""
+    system = prompt.les_prompt(operasjon).system
+    assert "trekk ingen slutninger ut over det den sier" in system
+    assert "når en utdanning blir ferdig eller når hen kan begynne" in system
+    assert "Arbeidsoppgaver fra annonsen er ikke noe søkeren har gjort" in system
+    assert "Oversett med uttrykk som betyr det samme" in system
+
+
+def test_regel_2_og_4_har_samme_ordlyd_i_de_tre_promptene():
+    """Regel 2 og 4 endres samlet i brev, cv_forbedring og nokkelord_forklaring (ki/prompter/README.md)."""
+
+    def regel(operasjon, nummer):
+        return next(l for l in prompt.les_prompt(operasjon).system.splitlines() if l.startswith(f"{nummer}. "))
+
+    for nummer in (2, 4):
+        assert regel("brev", nummer) == regel("cv_forbedring", nummer) == regel("nokkelord_forklaring", nummer)
+
+
+def test_gap_analysen_har_den_gamle_regel_2_og_4():
+    """Issue #89 og #94: gap_analyse.md er ikke endret, så de lagrede gap-svarene gjelder fortsatt."""
+    system = prompt.les_prompt("gap_analyse").system
+    assert "Legg heller ikke til noe om søkeren" not in system
+    assert "Oversett med uttrykk" not in system
+
+
+def test_brevet_ber_om_riktig_annonse_og_kobling_til_stillingen():
+    """Issue #94: «interne verktøy for næringen», lagerjobben uten kobling og generell avslutning i forslag."""
+    system = prompt.les_prompt("brev").system
+    assert "Beskriv arbeidsgiveren og stillingen slik annonsen gjør" in system
+    assert "si hvilket krav eller hvilken arbeidsoppgave i annonsen den passer til" in system
+    assert "Ikke skriv generelle råd om brevskriving" in system
+
+
+def test_brevet_rangerer_ikke_og_beholder_navn():
+    """Issue #89 og #94, andre runde: «the language I have used most» og «Nordlys Distribution AS»."""
+    system = prompt.les_prompt("brev").system
+    assert "men ikke at søkeren har brukt det mest" in system
+    assert "Behold navn på firmaer og skoler slik de står i CV-en" in system
+
+
+def test_cv_eksempelet_skal_ikke_si_mer_enn_cv_en():
+    """Issue #94: eksempelet la inn «lager oversikter» fra annonsen som erfaring (par B)."""
+    system = prompt.les_prompt("cv_forbedring").system
+    assert "skal ikke si mer enn CV-en" in system
+    assert "legg ikke til arbeidsoppgaver eller resultater fra annonsen" in system
