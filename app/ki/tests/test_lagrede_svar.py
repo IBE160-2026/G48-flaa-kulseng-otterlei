@@ -7,6 +7,13 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
   krav i `krav_matcher` står som «mangler» (FR-5).
 - Hashen av promptfila stemmer med `meta` (AD-6). Feiler den, er en prompt
   endret uten at svarene er laget på nytt.
+- Alle 24 brevene finnes, validerer mot `Brev` med svarformen fra filnavnet og
+  har `mangler` i `meta` (story 5.2).
+- Ingen brev eller CV-forslag har formuleringene som ble funnet i sjekkene
+  for hånd (issue #89 og #94).
+- Alle 6 CV-forslagene finnes, validerer mot `CVForbedringer`, har `mangler` i
+  `meta`, siterer CV-teksten ordrett og gis av `TestmodusKlient` for alle par
+  og språk (story 6.1).
 - `TestmodusKlient` gir det lagrede svaret for par A, med «SQL» og
   «Førerkort klasse B» som manglende (FR-10). Eksempelknappen og steg 3 finnes
   ikke ennå (story 2.4 og 4.2), så testen går rett på klienten. Referanse-
@@ -14,6 +21,7 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
 """
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -21,9 +29,10 @@ from django.conf import settings
 
 from ki import eksempelpar
 from ki.evaluering import finn_krav, sammenlign_gap
-from ki.modeller import GapAnalyse
+from ki.modeller import Brev, CVForbedringer, GapAnalyse, Innstillinger
 from ki.prompt import prompt_hash
 from ki.testmodus_klient import TestmodusKlient
+from kjerne.tekst import normaliser
 
 GAP_FILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
 
@@ -86,3 +95,156 @@ def test_testmodus_gir_den_lagrede_gap_analysen_for_par_a(monkeypatch):
     for krav in ("SQL", "Førerkort klasse B"):
         treff = finn_krav(eksempelpar.FasitKrav(krav=krav), gap)
         assert treff is not None and treff.status == "mangler", status
+
+
+BREVFILER = [
+    (par, sprak, tone, svarform)
+    for par in eksempelpar.PAR_I_TESTMODUS
+    for sprak in ("nb", "en")
+    for tone in ("formell", "uformell")
+    for svarform in ("fullt_utkast", "kun_forslag")
+]
+
+
+def test_det_finnes_24_brevfiler():
+    filer = sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/brev__*.json"))
+    assert len(filer) == len(BREVFILER) == 24
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
+def test_brevet_finnes_og_validerer_med_svarformen_fra_filnavnet(par, sprak, tone, svarform):
+    fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar --operasjon brev."
+    innhold = les(fil)
+    brev = Brev.model_validate(innhold["svar"])
+    assert brev.svarform == svarform
+    assert innhold["meta"]["mangler"], "meta.mangler er tom."
+
+
+def test_testmodus_gir_det_lagrede_brevet_for_par_a(monkeypatch):
+    def referansetekst(par):
+        return eksempelpar.kildetekst(par)[0], eksempelpar.hent_eksempelpar(par).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst("A")
+    innstillinger = Innstillinger(
+        sprak="nb", tone="uformell", svarform="kun_forslag", onskede_nokkelord=[]
+    )
+
+    brev = TestmodusKlient().brev(cv_tekst, annonse, innstillinger, ["SQL"])
+
+    fil = eksempelpar.svarfil("A", "brev", sprak="nb", tone="uformell", svarform="kun_forslag")
+    assert brev == Brev.model_validate(les(fil)["svar"])
+    assert brev.punkter and not brev.avsnitt
+
+
+# Formuleringer fra sjekkene for hånd som ikke står i CV-ene eller annonsene. Testene fanger
+# bare de nøyaktige ordene, så sjekken for hånd er fortsatt det som måler rettingen.
+# Issue #89: Oles sjekk av par A og D i 2026-12-07-2.md.
+NYE_FAKTA = ["brukt mest", "jobbet mest", "used most", "use most", "hver dag", "every day", "much of"]
+# Issue #89 og #94: sjekken av alle par i 2026-12-07-3.md.
+BREVFUNN = [
+    "worked with most",
+    "worked most with",
+    "i det daglige",
+    "kan starte i februar",
+    "end of each day",
+    "product placement",
+    "motivered",
+    "verktøy for fiskeri",
+    "tools for the fisheries",
+    "Nordlys Distribution",  # andre runde: oversatt firmanavn
+]
+# Issue #94: sjekken av par B i 2026-12-07-5.md.
+CVFUNN = ["lager oversikt", "lager oversikter"]
+
+
+def formuleringer_i(tekst: str, formuleringer: list[str]) -> list[str]:
+    """Formuleringene som står som hele ord i teksten, uansett store og små bokstaver."""
+    return [f for f in formuleringer if re.search(rf"(?<!\w){re.escape(f)}(?!\w)", tekst, re.IGNORECASE)]
+
+
+def test_formuleringer_i_finner_hele_ord_uansett_store_og_sma_bokstaver():
+    assert formuleringer_i("Python is what I USE MOST.", NYE_FAKTA) == ["use most"]
+    assert formuleringer_i("Vi bruker Git hver dag, og jeg har jobbet mest med Python.", NYE_FAKTA) == [
+        "jobbet mest",
+        "hver dag",
+    ]
+    assert formuleringer_i("I chose it because most tools use Python.", NYE_FAKTA) == []
+    assert formuleringer_i("Fører regnskapet og lager oversikter.", CVFUNN) == ["lager oversikter"]
+    assert formuleringer_i("Annonsen nevner å lage oversikter.", CVFUNN) == []
+
+
+# Kjente avvik etter andre og siste runde (rapport 2026-12-08-3.md). Gruppa satte en grense på
+# to runder med innstramming, så disse godtas og fanges i sjekken for hånd (issue #89 og #94).
+# strict=True: forsvinner avviket ved en senere kjøring, feiler testen, og merket må fjernes.
+KJENTE_AVVIK = {
+    ("A", "en", "uformell", "fullt_utkast"): "«worked with most» (issue #89), kjent avvik etter to runder",
+    ("C", "en", "uformell", "kun_forslag"): "skrivefeilen «motivered» (issue #94), kjent avvik etter to runder",
+}
+
+
+def _med_kjente_avvik(filer):
+    return [
+        pytest.param(*f, marks=pytest.mark.xfail(strict=True, reason=KJENTE_AVVIK[f])) if f in KJENTE_AVVIK else f
+        for f in filer
+    ]
+
+
+def test_de_kjente_avvikene_gjelder_brev_som_finnes():
+    assert set(KJENTE_AVVIK) <= set(BREVFILER)
+
+
+@pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), _med_kjente_avvik(BREVFILER))
+def test_brevet_har_ikke_formuleringene_fra_sjekkene_for_hand(par, sprak, tone, svarform):
+    fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
+    brev = Brev.model_validate(les(fil)["svar"])
+    funnet = formuleringer_i(" ".join(brev.avsnitt + brev.punkter), NYE_FAKTA + BREVFUNN)
+    assert funnet == [], f"{par}/{fil.name} har {funnet} fra sjekkene for hånd (issue #89 og #94)."
+
+
+# CV-forslagene (story 6.1)
+
+CV_FILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
+
+
+def test_det_finnes_6_filer_med_cv_forslag():
+    filer = sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/cv_forbedring__*.json"))
+    assert len(filer) == len(CV_FILER) == 6
+
+
+@pytest.mark.parametrize(("par", "sprak"), CV_FILER)
+def test_cv_forslagene_finnes_validerer_og_siterer_cv_en(par, sprak):
+    fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
+    assert fil.exists(), f"{fil} mangler. Kjør python manage.py lag_lagrede_svar --operasjon cv_forbedring."
+    innhold = les(fil)
+    forbedringer = CVForbedringer.model_validate(innhold["svar"])
+    assert forbedringer.forslag
+    assert innhold["meta"]["mangler"], "meta.mangler er tom."
+    assert innhold["meta"]["prompt_hash"] == prompt_hash("cv_forbedring")
+    cv_tekst = normaliser(eksempelpar.kildetekst(par)[0])
+    for forslag in forbedringer.forslag:
+        utdrag = normaliser(forslag.del_av_cv)
+        assert utdrag and utdrag in cv_tekst, f"{par}/{fil.name}: «{forslag.del_av_cv}»"
+
+
+@pytest.mark.parametrize(("par", "sprak"), CV_FILER)
+def test_testmodus_gir_de_lagrede_cv_forslagene(monkeypatch, par, sprak):
+    def referansetekst(p):
+        return eksempelpar.kildetekst(p)[0], eksempelpar.hent_eksempelpar(p).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst(par)
+
+    forbedringer = TestmodusKlient().cv_forbedring(cv_tekst, annonse, sprak, ["SQL"])
+
+    fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
+    assert forbedringer == CVForbedringer.model_validate(les(fil)["svar"])
+
+
+@pytest.mark.parametrize(("par", "sprak"), CV_FILER)
+def test_cv_forslagene_har_ikke_formuleringene_fra_sjekken_for_hand(par, sprak):
+    fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
+    forbedringer = CVForbedringer.model_validate(les(fil)["svar"])
+    funnet = formuleringer_i(" ".join(f.forslag for f in forbedringer.forslag), NYE_FAKTA + CVFUNN)
+    assert funnet == [], f"{par}/{fil.name} har {funnet} fra sjekken for hånd (issue #94)."

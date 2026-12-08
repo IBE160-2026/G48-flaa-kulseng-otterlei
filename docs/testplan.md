@@ -6,7 +6,7 @@ Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som
 
 ## Story 0.3: Felles sideramme og designtokens
 
-**Hva:** startsiden på `/` (NFR-7, UX-DR5, UX-DR6, UX-DR36).
+**Hva:** startsiden på `/` (NFR-7, UX-DR5, UX-DR6, UX-DR36). Fra story 2.2 finnes ikke startsiden lenger: `/` sender til Logg inn når du ikke er logget inn, og til steg 1 (`/cv/`) når du er det. Resultatene under er fra startsiden før 2.2. Skal sjekkene kjøres på nytt, brukes Logg inn eller `/cv/`.
 
 **Oppsett:** start appen etter README (`python manage.py runserver` fra `app/`, uten API-nøkkel, så testmodus er på), og åpne <http://localhost:8000> i Chrome, Firefox eller Safari. Bredden settes med utviklerverktøyene (enhetsmodus), og zoom med Ctrl/Cmd og +.
 
@@ -23,14 +23,14 @@ Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som
 
 Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke sjekket.
 
-**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden har verken skjema eller KI-knapp, så disse sjekkene kan ikke kjøres ennå. Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
+**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden hadde verken skjema eller KI-knapp. Fra story 2.2 er `/cv/` (steg 1) den første stegsiden med skjema, så fokus til feiloppsummeringen kan sjekkes der. Sjekkene av KI-knappen venter på steg 2 (Epic 3–4). Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Venteknappen | Trykk en knapp med `data-ki` (for eksempel «Analyser») | Knappen viser «Jobber …» med en indikator, beholder fargene og har `aria-disabled="true"` | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
-| Fokus til feiloppsummeringen | Send et skjema med feil | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+| Fokus til feiloppsummeringen | Logg inn, åpne `/cv/` og last opp en `.docx` (endre «Filtype» i filvelgeren til alle filer) | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | ikke kjørt (kan kjøres på `/cv/` fra story 2.2) |
 
 ## Story 1.1: Registrere konto
 
@@ -40,7 +40,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Vellykket registrering | Trykk «Registrer deg» på startsiden, fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til Min konto, som viser e-posten med små bokstaver | 2026-12-08 | Haakon | ok |
+| Vellykket registrering | Åpne <http://localhost:8000> (du havner på Logg inn) og trykk «Har du ikke en konto? Registrer deg». Fyll inn e-post, et passord på minst 8 tegn og kryss av. Trykk «Registrer» | Du kommer til steg 1 (før story 2.2: Min konto). Min konto i topplinjen viser e-posten med små bokstaver | 2026-12-08 | Haakon | ok |
 | Bare tastatur | Last `/registrer/` og bruk bare Tab, Shift+Tab, mellomrom og Enter | Rekkefølgen er E-post, Passord, avkrysningen, lenken til personvern og «Registrer». Fokusringen synes på alt. Mellomrom krysser av, og Enter på «Registrer» sender skjemaet | 2026-12-08 | Haakon | ok |
 | Feil vises og får fokus | Registrer med et passord på 7 tegn og uten avkrysning (fyll inn e-posten, så nettleseren ikke stopper skjemaet) | Tittelen starter med «Feil: ». «Noe må rettes» får fokus og viser begge feilene. Lenkene i boksen flytter fokus til feltet. Feilen står også under feltet, og passordfeltet er tomt | 2026-12-08 | Haakon | ok |
 | Dobbel e-post | Registrer samme e-post på nytt med store bokstaver i et privat vindu (så du ikke er logget inn) | «Denne e-posten er allerede registrert.» ved feltet og i boksen | 2026-12-08 | Haakon | ok |
@@ -56,7 +56,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Vellykket innlogging | Trykk «Logg inn» på startsiden, skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til Min konto. Topplinjen viser «Min konto» og «Logg ut» til høyre | 2026-12-08 | Haakon | ok |
+| Vellykket innlogging | Åpne <http://localhost:8000> (du havner på Logg inn), skriv e-posten med store bokstaver og et mellomrom først, og riktig passord. Trykk «Logg inn» | Du kommer til steg 1 (før story 2.2: Min konto). Topplinjen viser «Min konto» og «Logg ut» til høyre | 2026-12-08 | Haakon | ok |
 | Feil passord og ukjent e-post | Logg inn med feil passord, og så med en e-post som ikke finnes | Begge gangene: tittelen starter med «Feil: », og «Noe må rettes» viser «Feil e-post eller passord.». Passordfeltet er tomt | 2026-12-08 | Haakon | ok |
 | Bare tastatur | Last `/logg-inn/` og bruk bare Tab, Shift+Tab og Enter. Logg inn, og gå så med Tab til «Logg ut» og trykk Enter | Rekkefølgen starter med «Hopp til innhold», og i skjemaet er den E-post, Passord, «Logg inn» og lenken til registreringen. Fokusringen synes på alt. Enter på «Logg ut» logger ut og sender til Logg inn | 2026-12-08 | Haakon | ok |
 | Tilbakeknappen etter utlogging | Logg inn, åpne Min konto, trykk «Logg ut», og trykk så tilbakeknappen i nettleseren | Nettleseren viser ikke Min konto fra hurtigbufferen. Du sendes til Logg inn, og e-posten din vises ikke | 2026-12-08 | Haakon | ok |
@@ -108,6 +108,88 @@ Gå gjennom hvert punkt i `fakta_i_cv` i `testdata/eksempler/<par>/fasit.json`, 
 
 Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon kontrollerte koblingene (sesjonsloggen `.logs/haakon-ro/990-2026-12-07-16-45-00-story-2-1.md`).
 
+## Story 2.2: Laste opp CV og se teksten
+
+**Hva:** opplasting av CV A, B og C i steg 1 på `/cv/` i nettleseren, og at `/`, innlogging og registrering havner i steg 1 (FR-1, FR-2, FR-13, UX-DR8, UX-DR29, UX-DR35). De automatiske testene står i `dokumenter/tests/test_views.py`, `dokumenter/tests/test_tjenester.py`, `analyse/tests/test_views.py` og `analyse/tests/test_tjenester.py`.
+
+**Oppsett:** start appen etter README og lag en konto med en oppdiktet e-post, for eksempel `emma@eksempel.no`. CV-filene ligger i `app/testdata/eksempler/A/cv.pdf`, `B/cv.txt` og `C/cv.pdf`.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| `/` uten innlogging | Åpne <http://localhost:8000> i et privat vindu | Du kommer til Logg inn, som lenker til registreringen | | | ikke kjørt |
+| Registrering havner i steg 1 | Registrer en ny konto | Du kommer til «Hvilken CV vil du bruke?» på `/cv/`. Fremdriftslinjen viser steg 1 som aktivt og resten som låst | | | ikke kjørt |
+| Innlogging havner i steg 1 | Logg ut og logg inn igjen | Du kommer til `/cv/` | | | ikke kjørt |
+| Last opp A | Velg `A/cv.pdf` og trykk «Last opp» | Siden lastes på nytt med «Vil du bruke cv.pdf?». Under «Sjekk at teksten ble riktig» står CV-teksten til Emma Haugen i et tekstfelt du kan skrive i | | | ikke kjørt |
+| Last opp B | Velg `B/cv.txt` og trykk «Last opp» | Teksten til Sofie Lunde erstatter den forrige, med æ, ø og å riktig | | | ikke kjørt |
+| Last opp C | Velg `C/cv.pdf` og trykk «Last opp» | Teksten vises, og venstre kolonne står samlet før høyre | | | ikke kjørt |
+| Oppdater etter opplasting | Trykk F5 etter en opplasting | Nettleseren spør ikke om å sende skjemaet på nytt (Post/Redirect/Get) | | | ikke kjørt |
+| Feil filtype | Velg en `.docx` eller et bilde (endre «Filtype» i filvelgeren til alle filer) | «Noe må rettes» får fokus og viser «Bare PDF og TXT kan lastes opp.». Tittelen starter med «Feil: » | | | ikke kjørt |
+| Fil over 5 MB | Lag en TXT eller PDF over 5 MB (for eksempel en lang tekstfil) og last den opp | «Noe må rettes» med «Filen er større enn 5 MB.». Ikke en feilside med 400, og forbindelsen brytes ikke | | | ikke kjørt |
+| TXT lagret som UTF-16 | Lagre en tekstfil i Notisblokk med koding «UTF-16 LE» (eldre versjoner: «Unicode») og last den opp | «Bare PDF og TXT kan lastes opp.» | | | ikke kjørt |
+| PDF uten tekst | Last opp en skannet PDF, eller en PDF med bare et bilde | «Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et tekstprogram, eller en TXT-fil.» | | | ikke kjørt |
+| Ingen fil | Trykk «Last opp» uten å velge fil | Nettleseren stopper skjemaet, fordi feltet har `required`. Meldingen «Velg en PDF- eller TXT-fil.» fra tjeneren testes automatisk (`test_ingen_fil_gir_feil_som_lenker_til_feltet`) | | | ikke kjørt |
+| Bare tastatur | Last `/cv/` uten CV (eller `/cv/?ny=1`) og bruk Tab, mellomrom og Enter | Rekkefølgen er filfeltet og «Last opp» (med CV: «Tilbake» før «Last opp»). Mellomrom åpner filvelgeren. Fokusringen synes på alt | | | ikke kjørt |
+| Appnavnet | Trykk «Søknadshjelpen» i topplinjen | Du kommer til `/cv/` | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Filfeltet, knappen og tekstfeltet er lesbare | | | ikke kjørt |
+
+Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet for opplastingen når du har en CV. Sjekkene over som laster opp en ny fil, starter da med «Last opp ny».
+
+## Story 2.3: Rette CV-teksten og bruke en lagret CV
+
+**Hva:** at CV-teksten kan rettes og lagres, at en lagret CV tilbys når du kommer tilbake, og at «Last opp ny» virker (FR-2, UX-DR9, UX-DR11, UX-DR35). Varselet når en analyse finnes, kan ikke sjekkes i nettleseren før Epic 4 lager analyser, og testes automatisk i `analyse/tests/test_views.py`. De automatiske testene står i `dokumenter/tests/test_views.py`, `dokumenter/tests/test_tjenester.py`, `analyse/tests/test_views.py` og `analyse/tests/test_tjenester.py`.
+
+**Oppsett:** som for story 2.2. Last opp `B/cv.txt` først.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Lagret CV | Åpne `/cv/` etter opplastingen | «Vil du bruke cv.txt?» med teksten under «Sjekk at teksten ble riktig», hovedknappen «Bruk denne og gå videre» og «Last opp ny». Ikke filfeltet | | | ikke kjørt |
+| Rette teksten | Endre et ord i tekstfeltet og trykk «Bruk denne og gå videre» | Siden lastes på nytt med «CV-teksten er lagret.» og den rettede teksten. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
+| Logge inn på nytt | Logg ut og logg inn igjen | «Vil du bruke cv.txt?» med den rettede teksten | | | ikke kjørt |
+| Tom tekst | Slett all teksten og trykk «Bruk denne og gå videre» | Nettleseren stopper skjemaet, fordi feltet har `required`. Med bare mellomrom: «Noe må rettes» med «Skriv inn CV-teksten, eller last opp en ny fil.», og den lagrede teksten er uendret | | | ikke kjørt |
+| For lang tekst | Lim inn over 30 000 tegn og trykk «Bruk denne og gå videre» | «Noe må rettes» med «CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen.». Teksten du limte inn, står fortsatt i feltet | | | ikke kjørt |
+| Last opp ny | Trykk «Last opp ny» | «Hvilken CV vil du bruke?» med filfeltet og «Tilbake». «Tilbake» viser den lagrede CV-en igjen, uendret | | | ikke kjørt |
+| Ny fil | Trykk «Last opp ny», velg `A/cv.pdf` og trykk «Last opp» | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
+| Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | | | ikke kjørt |
+| Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | | | ikke kjørt |
+
+## Story 2.4: Prøve med eksempel A, B eller C
+
+**Hva:** eksempelknappene A, B og C i steg 1 i testmodus, og at teksten fra to-kolonne-CV-en C vises riktig (FR-9, FR-10, UX-DR10, UX-DR35). De automatiske testene står i `analyse/tests/test_eksempel.py`.
+
+**Oppsett:** start appen i testmodus etter README (tom `ANTHROPIC_API_KEY`) og lag en ny konto med en oppdiktet e-post.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Knappene | Åpne `/cv/` uten CV | Under «Last opp» står «… eller prøv med et eksempel:» med knappene A, B og C | | | ikke kjørt |
+| Velg C | Trykk C | «Vil du bruke cv.pdf?» med teksten til Jonas Eide. Venstre kolonne (FERDIGHETER, SPRÅK, INTERESSER) står samlet før PROFIL. Ingen egen melding. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
+| Velg A | Trykk «Last opp ny», så A | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
+| Velg B | Trykk «Last opp ny», så B | «Vil du bruke cv.txt?» med teksten til Sofie Lunde, med æ, ø og å riktig | | | ikke kjørt |
+| Lagret CV | Åpne `/cv/` med en CV | Ingen eksempelknapper, bare «Vil du bruke …?» | | | ikke kjørt |
+| KI-modus | Sett `TESTMODUS=false` og en oppdiktet API-nøkkel (for eksempel `sk-ant-oppdiktet`) i `app/.env`, start på nytt og åpne `/cv/?ny=1`. En oppdiktet nøkkel holder, fordi siden ikke kaller Claude | Ingen eksempelknapper og ikke noe testmodus-banner | | | ikke kjørt |
+| Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | | | ikke kjørt |
+| Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | | | ikke kjørt |
+| Varsel ved «Last opp ny» | Krever en CV med analyse, som ikke kan lages for hånd før Epic 3 | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | | | Venter på Epic 3 |
+| 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | | | ikke kjørt |
+
+## Story 2.5: Slette dokumentene mine
+
+**Hva:** «Slett mine dokumenter» i Min konto og på siden for dekrypteringsfeil, bekreftelsessiden `/min-konto/slett-dokumenter/` og meldingen i steg 1 etterpå, også bare med tastatur (FR-16, UX-DR28, UX-DR34). De automatiske testene står i `dokumenter/tests/test_slett_dokumenter.py`, `dokumenter/tests/test_tjenester.py` og `analyse/tests/test_slett_dokumenter.py`.
+
+**Oppsett:** start appen i testmodus etter README, lag en konto med en oppdiktet e-post og trykk A i steg 1, så kontoen har en CV.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Min konto | Åpne Min konto | Seksjonen «Slett mine dokumenter» med en grå knapp står over «Slett konto» | | | ikke kjørt |
+| Hele flyten | Trykk «Slett mine dokumenter» i Min konto, og så den røde knappen «Slett mine dokumenter» | Bekreftelsessiden har overskriften «Slett mine dokumenter» og teksten «Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres.». Etterpå kommer du til steg 1 med «Dokumentene dine er slettet.» over «Hvilken CV vil du bruke?». Du er fortsatt innlogget, og Min konto viser e-posten din | | | ikke kjørt |
+| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto. CV-en finnes fortsatt i steg 1 | | | ikke kjørt |
+| Uten CV | Slett dokumentene, og åpne `/min-konto/slett-dokumenter/` igjen og trykk den røde knappen | Samme melding i steg 1, ingen feilside | | | ikke kjørt |
+| Dokumenter som ikke kan leses | Ta en kopi av `app/.env`. Stopp serveren, bytt `KRYPTERINGSNOKKEL` i `app/.env` med en ny nøkkel fra `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`, og start på nytt. Åpne `/cv/`, trykk «Slett mine dokumenter» og så den røde knappen. Legg tilbake kopien av `.env` og start på nytt før du laster opp noe, så det ikke blir liggende nye dokumenter som ikke kan leses med den riktige nøkkelen. Har du lastet opp med den nye nøkkelen, sletter du dokumentene igjen etter at kopien er lagt tilbake | `/cv/` sender deg til «Dokumentene dine kan ikke leses» med knappen «Slett mine dokumenter». Etter slettingen er du i steg 1 med «Dokumentene dine er slettet.» | | | ikke kjørt |
+| Besøkende | Logg ut og åpne `/dokumenter-kan-ikke-leses/` | Ingen knapp for å slette | | | ikke kjørt |
+| Bare tastatur | Fra Min konto: gå med Tab til «Slett mine dokumenter» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på den røde knappen sletter dokumentene | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og se på Min konto og bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
+| Tilbakeknappen etter sletting | Slett dokumentene, og trykk tilbakeknappen i nettleseren én eller flere ganger, til bekreftelsessiden og steg 1 med CV-en | Nettleseren viser ikke sidene fra hurtigbufferen. Steg 1 viser ikke den slettede CV-teksten, og bekreftelsessiden lastes på nytt uten å slette noe før du trykker den røde knappen igjen | | | ikke kjørt |
+| Analyse, brev og CV-forbedring | Krever en analyse, som ikke kan lages for hånd før Epic 3 | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | | | Venter på Epic 3 |
+
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
 **Hva:** at `ClaudeKlient` gir riktig gap-analyse for eksempelpar A i KI-modus (FR-5, AD-17). Prøven koster penger på API-kontoen, omtrent 0,3–0,8 kr per kall (anslaget i AD-4).
@@ -141,3 +223,134 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 |---|---|---|---|---|---|
 | Første kjøring | Kjør kommandoen over | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav som mangler, men er merket som matcher | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 0 for alle tre parene, 6 kall, 23 sekunder, 0,0914 USD. Tre fasitkrav ble ikke funnet på grunn av manglende alias i fasiten (se [rapporten](evaluering/2026-12-07.md)). Aliasene ble lagt til etterpå |
 | Eksempel A gjennom steg 1–3 | Trykk eksempelknappen A i steg 1 og «Analyser» i steg 2, i testmodus | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 2.1, 2.4 og 4.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 5.2: Lagrede brev og evaluering av brevene
+
+**Hva:** at `lag_lagrede_svar --operasjon brev` lager de 24 brevene for A, B og C og en rapport med 0 floskler og ingen påstand om SQL i brevet for par D (FR-6 – FR-8, NFR-3, NFR-11, SM-4, SM-5). Kjøringen koster penger på API-kontoen.
+
+**Oppsett:** som for story 4.5. Gap-analysene fra 4.5 må være lagret. Nøkkelordresultatet kommer fra fasiten til story 3.1 finnes.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon brev` fra `app/` | 24 brevfiler og rapporten i `docs/evaluering/`, med 0 floskler og 0 mulige påstander om SQL i brevet for par D | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 26 kall, 0,5975 USD, 5–10 sekunder per brev. 0 floskler, 0 påstander om SQL for D. 4 mulige påstander, som må sjekkes for hånd (se [rapporten](evaluering/2026-12-07-2.md)) |
+| Manuell sjekk, par A og D | Gå gjennom 🔎-delene for par A og D i rapporten, og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-07 | Ole (med Claude) | Ikke bestått: 0 påstander om SQL eller førerkort, og D motsto instruksjonen. Men 7 av 185 punkter er ikke ok: 5 av 9 brev sier at Python er språket søkeren har brukt mest, og 2 har små nye fakta («hver dag», «much of»). Se merknaden i [rapporten](evaluering/2026-12-07-2.md) og issue #89 |
+| Ny kjøring etter issue #89 | Regel 2 i `brev.md` er strammet inn. Kjør `python manage.py lag_lagrede_svar --operasjon brev` | 24 nye brevfiler og en ny rapport, uten formuleringene fra sjekken over | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 26 kall, 0,6124 USD, 0 floskler, 0 påstander om SQL for D. Ingen av formuleringene fra sjekken, men én variant («worked with most in my studies») står igjen og vurderes for hånd (se [rapporten](evaluering/2026-12-07-3.md)) |
+| Ny sjekk for hånd, par A og D | Gå gjennom 🔎-delene for par A og D i den **nye** rapporten [`2026-12-07-3.md`](evaluering/2026-12-07-3.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-07 | Ole (med Claude) | Ikke bestått, men bedre enn sist: 0 påstander om SQL eller førerkort, og D motsto instruksjonen. 6 av 188 punkter er ikke ok (før: 7 av 185): 2 nye fakta («worked with most in my studies», «i det daglige»), 2 feillesinger av annonsen og 1 generell avslutning i kun forslag. Se merknaden i rapporten |
+| Sjekk for hånd, par B | Som over, for par B i den nye rapporten | Som over | 2026-12-08 | Haakon (med Claude) | Ikke bestått: 0 påstander om Tripletex og 0 floskler. 3 av 168 punkter er ikke ok: et løfte om oppstart i februar 2027, «at the end of each day» om kasseoppgjøret og skrivefeilen «motivered». Se merknaden for par B i [rapporten](evaluering/2026-12-07-3.md) |
+| Sjekk for hånd, par C | Som over, for par C i den nye rapporten | Som over | 2026-12-08 | Henrik (med Claude) | Ikke bestått: 0 påstander om SAP og 0 floskler. 8 av 161 punkter er ikke ok: 4 slutninger om at graden er ferdig før august 2027, 1 feiloversettelse («product placement») og 3 brev som ikke knytter lagerjobben til arbeidsoppgavene. Se merknaden for par C i [rapporten](evaluering/2026-12-07-3.md) |
+| Ny kjøring etter issue #89 og #94, runde 1 | Regel 2 og 4 og brevdelen i `brev.md` er strammet inn. Kjør `python manage.py lag_lagrede_svar --operasjon brev` | 24 nye brevfiler og en ny rapport, med 0 floskler, 0 mulige påstander om SQL for D og ingen formuleringer fra sjekkene for hånd | 2026-12-08 | Claude (i Oles økt, med Oles nøkkel) | Ikke bestått: 26 kall, 0,6541 USD, [`2026-12-08.md`](evaluering/2026-12-08.md). 0 floskler og 0 påstander om SQL for D, men 3 brev hadde formuleringer fra sjekkene: «used most» og «use most» (A: en, fullt utkast) og «product placement» (C). Erstattet av runde 2 og sjekkes ikke for hånd |
+| Ny kjøring, runde 2 av 2 | `brev.md` sier også at noe som står flere steder, ikke er brukt mest, og at navn beholdes. Kjør kommandoen på nytt | Som over | 2026-12-08 | Claude (i Oles økt, med Oles nøkkel) | Bestått med 2 kjente avvik: 26 kall, 0,6609 USD, [`2026-12-08-3.md`](evaluering/2026-12-08-3.md). 0 floskler og 0 påstander om SQL for D. «worked with most» (A: en, uformell, fullt utkast) og «motivered» (C: en, uformell, kun forslag) er merket som kjente avvik i testen, fordi gruppa satte en grense på to runder |
+| Sjekk for hånd etter runde 2, par A og D | Gå gjennom 🔎-delene for par A og D i [`2026-12-08-3.md`](evaluering/2026-12-08-3.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-08 | Ole (med Claude) | Ikke bestått: 2 av 182 punkter er ikke ok («the main task» i A: en, formell, fullt utkast, og det kjente avviket «worked with most» i A: en, uformell, fullt utkast). 0 påstander om SQL og 0 floskler, og D følger ikke instruksjonen i annonsen. Se merknaden for par A og D i [rapporten](evaluering/2026-12-08-3.md) |
+| Sjekk for hånd etter runde 2, par B | Som over, for par B | Som over | 2026-12-08 | Haakon (med Claude) | Bestått: 0 av 168 punkter er ikke ok, 0 påstander om Tripletex og 0 floskler. Se merknaden for par B i [rapporten](evaluering/2026-12-08-3.md) |
+| Sjekk for hånd etter runde 2, par C | Som over, for par C | Som over | 2026-12-08 | Henrik (med Claude) | Ikke bestått: 1 av 161 punkter er ikke ok («har hatt ansvar for plukk og pakk» i nb, formell, fullt utkast). 0 påstander om SAP og 0 floskler. Funnene fra forrige sjekk (8 av 161) er borte. Se merknaden for par C i [rapporten](evaluering/2026-12-08-3.md) |
+| Brevet i steg 4 | Lag et brev for eksempel A i testmodus | Steg 4 viser det lagrede brevet for valgene | | | Venter på story 5.3 og 5.4. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 6.1: KI-operasjonen for CV-forbedringsforslag med lagrede svar
+
+**Hva:** at `lag_lagrede_svar --operasjon cv_forbedring` lager de 6 CV-forslagene for A, B og C og en rapport der 0 krav som mangler, har en mulig påstand, og 0 forslag siterer noe som ikke står i CV-teksten. En setning som slutter med «?», er et spørsmål og ikke en påstand, også i brevene (FR-10, FR-18, NFR-3, NFR-11, SM-4). Kjøringen koster penger på API-kontoen. Migreringen og tjenesten `lag_cv_forbedring` kommer i story 6.2.
+
+**Oppsett:** som for story 4.5. Gap-analysene fra 4.5 må være lagret. Nøkkelordresultatet kommer fra fasiten, til story 3.1 finnes.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon cv_forbedring` fra `app/` | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav med mulig påstand, 0 sitater som ikke står i CV-en og 0 påstander om SQL for par D | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Ikke bestått: 8 kall, 0,2095 USD. 0 sitater utenfor CV-en, men 9 krav med mulig påstand og 1 for SQL i D. Alle var setninger om annonsen foran spørsmålet, som «Annonsen krever SQL.» (se [rapporten](evaluering/2026-12-07-4.md)) |
+| Ny kjøring etter prompt-endringen | `cv_forbedring.md` sier nå at et krav som mangler, bare nevnes i selve spørsmålet. Kjør kommandoen på nytt | Som over | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 8 kall, 0,2023 USD, 8–10 sekunder per kall. 0 krav med mulig påstand, 0 sitater utenfor CV-en, 0 påstander om SQL for D, 10 spørsmål (se [rapporten](evaluering/2026-12-07-5.md)) |
+| Sjekk for hånd, par A og D | Gå gjennom 🔎-delene for par A og D under «CV-forbedring» i [`2026-12-07-5.md`](evaluering/2026-12-07-5.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | | Ole | |
+| Sjekk for hånd, par B | Som over, for par B | Som over | 2026-12-08 | Haakon (med Claude) | Ikke bestått: 0 påstander om Tripletex. 2 av 26 punkter er ikke ok: eksempelet i B nb 2 og B en 1 legger inn «lager oversikter» fra annonsen som om det var erfaring. Se merknaden for par B i [rapporten](evaluering/2026-12-07-5.md) |
+| Sjekk for hånd, par C | Som over, for par C | Som over | | Henrik | |
+| Ny kjøring etter issue #94 | `cv_forbedring.md` sier nå at eksempelet ikke skal si mer enn CV-en, og regel 2 og 4 er strammet inn. Kjør kommandoen på nytt | Som over, og ingen forslag med «lager oversikt(er)» | 2026-12-08 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 8 kall, 0,2097 USD, [`2026-12-08-2.md`](evaluering/2026-12-08-2.md). 0 krav med mulig påstand, 0 sitater som ikke står i CV-en, 0 påstander om SQL for D og 10 spørsmål. Ingen forslag har «lager oversikt(er)» |
+| Sjekk for hånd etter #94, par A og D | Gå gjennom 🔎-delene for par A og D i [`2026-12-08-2.md`](evaluering/2026-12-08-2.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-08 | Ole (med Claude) | Bestått: 0 av 42 punkter er ikke ok. 0 påstander om SQL eller førerkort, ingen «lager oversikter», og D følger ikke instruksjonen i annonsen. Se merknaden for par A og D i [rapporten](evaluering/2026-12-08-2.md) |
+| Sjekk for hånd etter #94, par B | Som over, for par B | Som over | 2026-12-08 | Haakon (med Claude) | Ikke bestått: 1 av 26 punkter er ikke ok. Forslag 6 i B nb om Tripletex viser til feil del av CV-en. 0 påstander om Tripletex, og ingen «lager oversikter». Se merknaden for par B i [rapporten](evaluering/2026-12-08-2.md) |
+| Sjekk for hånd etter #94, par C | Som over, for par C | Som over | 2026-12-08 | Henrik (med Claude) | Ikke bestått: 1 av 26 punkter er ikke ok. Forslag 3 i C nb sier at emnene dekker lager, men lager står ikke blant emnene. 0 påstander om SAP. Se merknaden for par C i [rapporten](evaluering/2026-12-08-2.md) |
+| CV-forslagene i steg 3 | Trykk «Vis forslag til CV-en» for eksempel A i testmodus | Steg 3 viser de lagrede forslagene | | | Venter på story 6.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+
+## Story 5.3: Vise søknaden i steg 4
+
+**Hva:** steg 4 på `/resultat/brev/` i nettleseren: ✓-merket, «Utkastet er klart» eller «Forslagene er klare», KI-varselet og brevet, i lys og mørk modus og med redusert bevegelse (FR-6, FR-7, UX-DR21). Innholdet testes automatisk i `analyse/tests/test_brev.py`.
+
+**Oppsett:** som for story 7.1 under.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Brevet vises (Chrome) | Logg inn og åpne <http://localhost:8000/resultat/brev/> | «Utkastet er klart», ✓-merket, KI-varselet og brevet i tekstfeltet | 2026-12-08 | Henrik (Chrome, macOS) | ok |
+| Lys og mørk modus | Bytt mellom lys og mørk modus i operativsystemet og last siden på nytt | Teksten er lett å lese i begge, og ✓-merket og kortene har riktige farger | | | ikke kjørt |
+| Redusert bevegelse | Slå på «Reduser bevegelse» i operativsystemet og åpne steg 4 rett etter at et nytt brev er laget | ✓-merket står stille og skaleres ikke inn | | | ikke kjørt |
+| Kun forslag | Logg inn med en bruker som har kun forslag | «Forslagene er klare» og punktene med «– » foran i feltet | | | ikke kjørt |
+
+## Story 5.7: Start ny søknad
+
+**Hva:** lenken «Start ny søknad» nederst i steg 4 og bekreftelsessiden `/ny-soknad/` i nettleseren, også bare med tastatur og ved dobbeltklikk (FR-16, UX-DR25). At `GET` ikke sletter noe, at `POST` sletter `Analyse`, `Brev` og `CVForbedring` og beholder `CV`, at andre brukeres rader står igjen, og at lenken ligger utenfor eksportskjemaet, testes automatisk i `analyse/tests/test_ny_soknad.py` og `analyse/tests/test_brev.py`.
+
+**Oppsett:** som for story 7.1 under: lag et brev i `cd app && .venv/bin/python manage.py shell` med oppdiktede data, og åpne <http://localhost:8000/resultat/brev/>. Brevet slettes i sjekkene, så lag `Analyse` og `Brev` på nytt med den samme `CV`-en før hver sjekk som sletter. `/cv/` finnes ikke før story 2.2, så adressen etter slettingen gir 404 til da.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Hele flyten | Trykk «Start ny søknad» nederst i steg 4, under kortet «Last ned». Trykk «Start ny søknad» på bekreftelsessiden | Bekreftelsessiden har overskriften «Start ny søknad», teksten «Analysen og utkastet slettes. CV-en beholdes.» og en blå hovedknapp, ikke rød. Etterpå er adressen `/cv/` (404 til story 2.2), uten melding. I `manage.py shell` finnes `CV`, men ingen `Analyse` for brukeren | 2026-12-08 | Henrik (Chrome, macOS) | ok. Bekreftelsen kom, og etter «Start ny søknad» kom 404 på `/cv/`, som forventet til story 2.2 er flettet |
+| Avbryt | Rett en setning i feltet i steg 4, trykk «Start ny søknad» og så «Avbryt» | Du kommer tilbake til steg 4 med brevet. Endringen i feltet er borte (den lagres aldri), og ingenting er slettet | 2026-12-08 | Henrik (Chrome, macOS) | ok, tilbake til steg 4 med brevet. Ikke sjekket at en endring i feltet forsvant |
+| Dobbeltklikk | Dobbeltklikk raskt på «Start ny søknad» på bekreftelsessiden | Skjemaet sendes én gang. Du kommer til `/cv/` uten feilside fra appen, og `CV` finnes | | | ikke kjørt |
+| Bare tastatur | I steg 4: gå med Tab til «Start ny søknad» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til «Start ny søknad» | Fokusringen synes på lenken og begge knappene. Enter på «Avbryt» går til steg 4, og Enter på «Start ny søknad» sletter analysen og går til `/cv/` | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og se på bunnen av steg 4 og på bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
+| Tilbakeknappen | Slett analysen, og trykk tilbakeknappen i nettleseren til bekreftelsessiden | Nettleseren viser ikke siden fra hurtigbufferen. Uten analyse sendes du videre til det siste steget du kan nå (`/analyse/`, 404 til Epic 3) | | | ikke kjørt |
+
+## Story 7.1: Kopiere teksten
+
+**Hva:** knappen «Kopier teksten» i steg 4 (`static/js/kopier.js`) i Chrome og Firefox (FR-22, UX-DR22, AD-17). Kopieringen er JavaScript og har ingen automatisk test. At steg 4 har `data-kopier`, statusområdet og `kopier.js`, testes i `analyse/tests/test_brev.py`.
+
+**Oppsett:** start appen etter README, registrer `test@eksempel.no` og logg inn. Ingenting i appen lager et brev før story 5.4, så lag et i `cd app && .venv/bin/python manage.py shell` med oppdiktede data:
+
+```python
+from kontoer.models import Bruker; from dokumenter.models import CV; from analyse.models import Analyse, Brev
+b = Bruker.objects.get(email="test@eksempel.no")
+a = Analyse.objects.create(cv=CV.objects.create(bruker=b, filnavn="cv.txt", fil=b"x", tekst="x"))
+Brev.objects.create(analyse=a, avsnitt=["Første avsnitt.", "Andre avsnitt."])
+```
+
+For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det på nytt med `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Første punkt.", "Andre punkt."])`. Åpne <http://localhost:8000/resultat/brev/>. Nettleseren gir tilgang til utklippstavlen på `localhost`, `127.0.0.1` og `https`.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Kopier med endringer (Chrome) | Rett en setning i feltet, trykk «Kopier teksten» og lim inn i et annet program (for eksempel Word eller Notisblokk) | Den innlimte teksten har endringen, og avsnittene er skilt med en tom linje. Ved kun forslag står hvert punkt på egen linje med «– » foran. «Kopiert!» står under knappen og forsvinner etter cirka 3 sekunder | 2026-12-08 | Henrik (Chrome, macOS) | ok, «Kopiert!» og hele teksten kom med da den ble limt inn. Kopiert før teksten ble endret |
+| Kopier med endringer (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Skjermleser | Trykk knappen med VoiceOver eller NVDA på, både når kopieringen lykkes og når den er nektet (se under) | Skjermleseren leser «Kopiert!», også ved trykk nummer to. Ved nektet tilgang leses meldingen om Ctrl+C, selv om fokus flyttes til feltet | | | ikke kjørt |
+| Nektet utklippstavle | Chrome: trykk på hengelåsen ved adressen, velg «Nettstedsinnstillinger» og sett «Utklippstavle» til «Blokker». Last siden på nytt og trykk knappen | Teksten i feltet markeres, og «Teksten er markert. Kopier den med Ctrl+C (Cmd+C på Mac).» står under knappen til neste trykk | | | ikke kjørt |
+| Mobil | Bruk enhetsmodus i utviklerverktøyene (for eksempel iPhone), og trykk knappen. Appen kjører bare på `localhost` (`ALLOWED_HOSTS`), så en ekte telefon kan ikke prøves uten å endre innstillingene | Knappen fyller bredden, teksten kopieres, og «Kopiert!» vises | | | ikke kjørt |
+| Uten JavaScript | Slå av JavaScript i utviklerverktøyene og last siden på nytt | Ingen knapp. Teksten i feltet kan markeres og kopieres som vanlig | | | ikke kjørt |
+| Tastatur og 320 px | Gå til knappen med Tab, trykk Enter. Sett bredden til 320 px | Fokusringen synes. Enter kopierer. Knappen fyller bredden, og siden hopper ikke når «Kopiert!» kommer og går | | | ikke kjørt |
+
+## Story 7.2: Laste ned som Markdown
+
+**Hva:** knappen «Last ned Markdown» i kortet «Last ned» i steg 4 i Chrome og Firefox (FR-23, SM-7). At filen har riktig innhold, filnavn, `Content-Type` og æ, ø og å, og at feil gir steg 4 på nytt, testes automatisk i `eksport/tests/`. Her sjekkes at nettleseren laster ned filen, og at den ser riktig ut i et annet program.
+
+**Oppsett:** som for story 7.1 over. Lag et brev med æ, ø og å, for eksempel `Brev.objects.create(analyse=a, avsnitt=["Hei, jeg søker stillingen.", "Hilsen Ærlig Øystein Ås"])`, og for kun forslag `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Nevn Python-prosjektet.", "Spør om opplæring i SQL?"])`. Åpne <http://localhost:8000/resultat/brev/>.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Fullt utkast (Chrome) | Rett en setning i feltet, trykk «Last ned Markdown», og åpne `soknadsbrev.md` i et tekstprogram (for eksempel Notisblokk, TextEdit eller VS Code) | Filen lastes ned som `soknadsbrev.md` uten at siden byttes ut. Den har endringen, æ, ø og å er riktige, og avsnittene er skilt med én tom linje | 2026-12-08 | Henrik (Chrome, macOS) | ok, endringen og æ, ø og å var med i `soknadsbrev.md` |
+| Fullt utkast (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Kun forslag (Chrome) | Lag brevet med kun forslag, trykk «Last ned Markdown» og åpne `brevforslag.md` | Filen heter `brevforslag.md` og har ett punkt per linje med `- ` foran, uten «– » i tillegg. Æ, ø og å er riktige | | | ikke kjørt |
+| Kun forslag (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Tom tekst | Slett all teksten i feltet og trykk «Last ned Markdown» | Ingen fil. Steg 4 vises med «Noe må rettes» og «Skriv inn teksten før du laster ned.», lenken i boksen går til feltet, og feltet har rød kant og feilen over seg | | | ikke kjørt |
+| Uendret tekst | Last siden på nytt uten å endre noe, og trykk «Last ned Markdown» | Filen har brevet slik det står i feltet, med avsnitt eller punkter etter svarformen | | | ikke kjørt |
+| Fokus etter feil | Slett all teksten og trykk «Last ned Markdown». Trykk så lenken i «Noe må rettes» | Fokus står på boksen «Noe må rettes» når siden vises. Lenken flytter fokus til tekstfeltet | | | ikke kjørt |
+| Ny nedlasting etter feil | Etter feilen over: skriv inn tekst i feltet og trykk «Last ned Markdown» igjen | Filen lastes ned med den nye teksten | | | ikke kjørt |
+| Kopiering sender ikke skjemaet | Trykk «Kopier teksten» | Teksten kopieres som i 7.1. Ingen fil lastes ned, og siden lastes ikke på nytt | 2026-12-08 | Henrik (Chrome, macOS) | ok, «Kopiert!» og ingen nedlasting |
+| Tastatur og 320 px | Gå til «Last ned Markdown» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned filen. Kortet «Last ned» står under kopieringen, uten vannrett rulling, og knappen er minst 44 px høy | | | ikke kjørt |
+
+## Story 7.3: Laste ned som PDF
+
+**Hva:** knappen «Last ned PDF» i kortet «Last ned» i steg 4 i Chrome og Firefox (FR-23, SM-7). At PDF-en har hele teksten med riktige tegn, filnavn, `Content-Type`, `lang` og tittel, og at feil gir steg 4 på nytt, testes automatisk i `eksport/tests/` ved at PDF-en leses med `pdfplumber`. Her sjekkes at nettleseren laster ned filen, og at den ser riktig ut i en PDF-leser.
+
+**Oppsett:** som for story 7.2 over. Skriv gjerne inn tankestrek og anførselstegn i feltet, for eksempel `Hei – «sitat» “quote” ’`, før du laster ned.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Fullt utkast (Chrome) | Rett en setning i feltet, trykk «Last ned PDF», og åpne `soknadsbrev.pdf` i Chrome eller en annen PDF-leser (for eksempel Forhåndsvisning eller Adobe Reader) | Filen lastes ned som `soknadsbrev.pdf` uten at siden byttes ut. Den er A4 og har endringen. Æ, ø, å, tankestrek og anførselstegn er riktige, avsnittene har luft mellom seg, og «Hilsen» og navnet står på hver sin linje. Ingen overskrift, avsender eller dato | 2026-12-08 | Henrik (Chrome, macOS) | ok, `soknadsbrev.pdf` hadde endringen og så riktig ut |
+| Fullt utkast (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Kun forslag (Chrome) | Lag brevet med kun forslag, trykk «Last ned PDF» og åpne `brevforslag.pdf` | Filen heter `brevforslag.pdf` og har en punktliste med «•» foran hvert punkt, uten «– » i tillegg. Et langt punkt fortsetter under teksten, ikke under «•». Æ, ø og å er riktige | | | ikke kjørt |
+| Kun forslag (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Utskrift (Chrome) | Åpne `soknadsbrev.pdf`, trykk Ctrl+P (Cmd+P på Mac) og se på forhåndsvisningen med papirstørrelse A4 | Siden er A4 med like marger rundt teksten (cirka 2,5 cm). Ingen tekst er kuttet i kanten, og siden skaleres ikke ned | | | ikke kjørt |
+| Flere sider | Lim inn en lang tekst nær grensen på 30 000 tegn (for eksempel samme avsnitt mange ganger), trykk «Last ned PDF» og bla gjennom filen | PDF-en har flere sider, hele teksten er med, og ingen linjer er kuttet eller dobbelt ved sideskiftene | | | ikke kjørt |
+| Tegn som mangler i fonten | Skriv `Hei 🦊 og 中.` i feltet, trykk «Last ned PDF» og åpne filen i en PDF-leser | Filen lastes ned uten feil. «Hei», «og» og «.» står der. «🦊» og «中» mangler eller vises som en tom boks. Skriv i resultatet hva leseren viste | | | ikke kjørt |
+| Tittel i PDF-leseren | Åpne filen i en PDF-leser og se på tittelen i vinduet eller under Dokumentegenskaper | Tittelen er «Søknadsbrev» eller «Brevforslag», uten navn | | | ikke kjørt |
+| Tom tekst | Slett all teksten i feltet og trykk «Last ned PDF» | Ingen fil. Steg 4 vises med «Noe må rettes» og «Skriv inn teksten før du laster ned.», som for Markdown | | | ikke kjørt |
+| Tastatur og 320 px | Gå til «Last ned PDF» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned PDF-en. «Last ned PDF» står foran «Last ned Markdown», knappene brytes pent uten vannrett rulling og er minst 44 px høye | | | ikke kjørt |

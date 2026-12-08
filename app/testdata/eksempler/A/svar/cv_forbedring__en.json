@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "feb500eda7aebf5a7acc7e923a7bea2a552599e841237950a94057c633141b12",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-08",
+    "mangler": [
+      "Driver's licence class B",
+      "førerkort klasse B",
+      "SQL"
+    ]
+  },
+  "svar": {
+    "forslag": [
+      {
+        "del_av_cv": "Tredjeårsstudent i informatikk som liker å programmere i Python og å løse problemer for folk.",
+        "forslag": "Make the profile point directly at a junior developer summer job. Mention the Python projects and Git use that are already in the CV, for example: \"Third-year computer science student with Python experience from coursework, a bachelor project and a personal project, using Git and GitHub for teamwork. Two years of customer service experience alongside my studies.\" This matches the posting's requirements for Python and Git."
+      },
+      {
+        "del_av_cv": "Bruker Git og GitHub med egne brancher og pull requests",
+        "forslag": "The posting asks for experience with Git, and this line already shows it. Consider moving the PROSJEKTER section above ERFARING so the Python and Git work appears earlier. You could also say clearly that this is team-based version control, for example: \"Collaborate in a three-person team using Git and GitHub with feature branches and pull requests.\""
+      },
+      {
+        "del_av_cv": "Leser kontoutskrifter fra CSV-filer og lager diagram med matplotlib",
+        "forslag": "The job involves extracting and compiling data, so it helps to describe this project as data handling in Python. For example: \"Python tool that reads bank statement data from CSV files and presents it as charts using matplotlib.\" This keeps to what the project does and uses wording that fits the posting."
+      },
+      {
+        "del_av_cv": "Hjelper kunder med å feilsøke ruter og nettverk",
+        "forslag": "The role includes customer visits, so your customer-facing experience is relevant. You could put this troubleshooting point first and link it to problem-solving, for example: \"Help private customers troubleshoot routers and network issues by phone and chat.\""
+      },
+      {
+        "del_av_cv": "Programmering: Python, HTML, CSS",
+        "forslag": "Have you worked with SQL? If so, it should be listed in the skills section and, if relevant, in the course list or projects."
+      },
+      {
+        "del_av_cv": "Språk: norsk (morsmål), engelsk (flytende)",
+        "forslag": "Do you have a class B driver's licence? If so, it should be in the CV, for example as its own line in the skills section."
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
 feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
 """
 
-from kjerne.grenser import PASSORD_MIN
+from kjerne.grenser import BREV_MAKS, PASSORD_MIN
 
 # KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
 KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
@@ -44,6 +44,20 @@ PDF_UTEN_TEKST = (
     "tekstprogram, eller en TXT-fil."
 )
 
+# Opplasting av CV-en (FR-1, FR-2, beslutning i spec-en for story 2.2)
+CV_FIL_MANGLER = "Velg en PDF- eller TXT-fil."
+CV_TEKST_TOM = "Vi fant ingen tekst i fila."
+# Grensen er CV_TEKST_MAKS i kjerne/grenser.py. En test sjekker at tallet stemmer.
+CV_TEKST_FOR_LANG = (
+    "CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen."
+)
+
+# Rettet CV-tekst og lagret CV i steg 1 (FR-2, UX-DR9, UX-DR11, beslutninger
+# i spec-en for story 2.3)
+CV_TEKST_TOM_RETTET = "Skriv inn CV-teksten, eller last opp en ny fil."
+CV_TEKST_LAGRET = "CV-teksten er lagret."
+ANALYSEN_ERSTATTES = "Dette erstatter analysen og utkastet du har nå."
+
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
 DOKUMENTER_ULESELIGE_ARSAK = (
@@ -65,7 +79,28 @@ PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
 INNLOGGING_FEILET = "Feil e-post eller passord."
 OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
 
+# Kopiere brevet i steg 4 (FR-22, UX-DR22, story 7.1). Malen gir dem til
+# static/js/kopier.js som data-attributter, så skriptet ikke har egen tekst.
+KOPIER_KNAPP = "Kopier teksten"
+KOPIERT = "Kopiert!"
+KOPIER_MARKERT = "Teksten er markert. Kopier den med Ctrl+C (Cmd+C på Mac)."
+
+# Laste ned brevet i steg 4 (FR-23, AD-15, AD-20, story 7.2). Grensen telles
+# etter at linjeskiftene er normalisert og mellomrom først og sist er fjernet.
+BREV_TOMT = "Skriv inn teksten før du laster ned."
+BREV_FOR_LANGT = f"Brevet kan ha maks {BREV_MAKS:,} tegn.".replace(",", " ")
+# Ukjent eller manglende format fra knappen i kortet «Last ned».
+FORMAT_UKJENT = "Velg et format å laste ned."
+
 # Slette konto (FR-17, UX-DR28). Legges inn etter utloggingen, fordi
 # FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
 # økten (AD-20).
 KONTO_SLETTET = "Kontoen din er slettet."
+
+# Slette dokumentene (FR-16, UX-DR28, UX-DR34, beslutninger i spec-en for
+# story 2.5). Bekreftelsen står på `/min-konto/slett-dokumenter/`, og
+# DOKUMENTER_SLETTET vises over opplastingen i steg 1 etterpå.
+DOKUMENTER_SLETT_BEKREFTELSE = (
+    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+)
+DOKUMENTER_SLETTET = "Dokumentene dine er slettet."

@@ -71,7 +71,7 @@ Hver person eier et område av appen, med både planlegging, kode og tester. Å 
 | 0 Appen kan startes og testes | Henrik (0.1–0.3) og Haakon (0.4) |
 | 1 Konto og innlogging | ~~Henrik (byttet fra Haakon 2026-12-02, issue #59)~~ Haakon. Henrik og Haakon ble muntlig enige om at Haakon likevel bygger Epic 1. Haakon bygde story 1.1–1.4 7. desember (PR #100–#104). |
 | 2 CV-en (steg 1) | Haakon |
-| 3 Annonse og nøkkelordanalyse (steg 2 og 3) | Haakon |
+| 3 Annonse og nøkkelordanalyse (steg 2 og 3) | ~~Haakon~~ Ole (3.1) og Haakon (3.2–3.3). Ole tok 3.1 etter avtale med Haakon, så 3.3 blir raskere klar (issue #59, bekreftet av Haakon 2026-12-08). |
 | 4 Gap-analyse med KI | Ole |
 | 5 Søknadsbrev (steg 4) | Ole (5.1–5.2: KI-laget og evalueringen) og Henrik (5.3–5.8: sidene og kjerneflyten) |
 | 6 CV-forbedringsforslag (P6) | Ole |
@@ -85,10 +85,12 @@ Hver person eier et område av appen, med både planlegging, kode og tester. Å 
 
 **Endret 2026-12-07:** Sjekkpunktet er flyttet fra 8. til 10. desember (Ole foreslo 10. desember i issue #59, og Haakon hadde sagt seg enig i en ny dato). Det faller dermed sammen med fristen for nye funksjoner. Henrik og Haakon ble muntlig enige om at Haakon likevel bygger Epic 1. Haakon bygde story 1.1–1.4 7. desember (PR #100–#104).
 
+**Endret 2026-12-08:** Ole tar story 3.1 (finne og matche nøkkelord i kode) fra Haakon, så 3.3 blir raskere klar. Story 4.2 og 6.2 venter på 3.3 (issue #97). Ole foreslo det i issue #59, og Haakon bekreftet det der.
+
 | Dager | Mål | Ferdig når |
 |---|---|---|
 | **2.–4. des** | Epic 0 ferdig: 0.1 (PR #57), 0.2 og 0.3 (Henrik), 0.4 (Haakon) | Hele Epic 0 er flettet inn i `main` (AD-21) |
-| **4.–8. des** | Epic 1–5 bygges samtidig: ~~Henrik Epic 1 og 5.3–5.8, Haakon Epic 2–3~~ Haakon Epic 1–3, Henrik 5.3–5.8, Ole Epic 4 og 5.1–5.2. Pull requests ses over samme dag | **Sjekkpunkt ~~8. des~~ 10. des:** SM-1 går i testmodus. Ellers kuttes (2) P6 og (3) KI-forklaringen |
+| **4.–8. des** | Epic 1–5 bygges samtidig: ~~Henrik Epic 1 og 5.3–5.8, Haakon Epic 2–3~~ Haakon Epic 1–2 og 3.2–3.3, Henrik 5.3–5.8, Ole 3.1, Epic 4 og 5.1–5.2. Pull requests ses over samme dag | **Sjekkpunkt ~~8. des~~ 10. des:** SM-1 går i testmodus. Ellers kuttes (2) P6 og (3) KI-forklaringen |
 | **8.–9. des** | P6–P8 så langt tiden rekker, og evalueringskjøring i KI-modus | Alt som er med, er flettet |
 | **10.–15. des** | Ingen nye funksjoner fra 10. desember. Feilretting, prøvekjøring etter README på en ren maskin, oppdatering av planene og refleksjonsrapport | Repoet er klart til innlevering |
 

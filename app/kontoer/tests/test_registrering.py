@@ -107,10 +107,12 @@ def test_skjemaet_sendes_ikke_med_cache(client, url):
 # Vellykket registrering
 
 
-def test_gyldig_registrering_lager_konto_logger_inn_og_sender_til_min_konto(client, url):
+def test_gyldig_registrering_lager_konto_logger_inn_og_sender_til_start(client, url):
+    # Fra story 2.2 går brukeren til `/`, som sender videre til steg 1.
     respons = send(client, url)
     assert respons.status_code == 302
-    assert respons["Location"] == reverse("kontoer:min_konto") == "/min-konto/"
+    assert respons["Location"] == "/"
+    assert client.get("/")["Location"] == reverse("dokumenter:cv")
 
     bruker = Bruker.objects.get()
     assert bruker.email == "emma@eksempel.no"
@@ -261,12 +263,12 @@ def test_passordreglene_bruker_grensen():
 # Innlogget bruker og Min konto
 
 
-def test_innlogget_bruker_sendes_fra_registrer_til_min_konto(client, url):
+def test_innlogget_bruker_sendes_fra_registrer_til_start(client, url):
     bruker = Bruker.objects.create_user("emma@eksempel.no", password=PASSORD)
     client.force_login(bruker)
     respons = client.get(url)
     assert respons.status_code == 302
-    assert respons["Location"] == reverse("kontoer:min_konto")
+    assert respons["Location"] == "/"
 
 
 def test_min_konto_viser_eposten_til_den_som_er_logget_inn(client):
@@ -331,13 +333,14 @@ def test_personvernsiden_godtar_ikke_post(client):
     assert client.post(reverse("kontoer:personvern")).status_code == 405
 
 
-# Startsiden lenker til registreringen
+# Besøkende på `/` havner på Logg inn, som lenker til registreringen (story 2.2)
 
 
-def test_startsiden_lenker_til_registrer(client):
-    html = client.get(reverse("kjerne:start")).content.decode()
-    assert f'<a href="{reverse("kontoer:registrer")}">Registrer deg</a>' in html
-    assert "Innlogging kommer snart" not in html
+def test_besokende_finner_registreringen_fra_start(client):
+    respons = client.get("/", follow=True)
+    assert respons.redirect_chain == [("/logg-inn/?next=/", 302)]
+    html = respons.content.decode()
+    assert f'href="{reverse("kontoer:registrer")}">Har du ikke en konto? Registrer deg</a>' in html
 
 
 @pytest.mark.parametrize("passord", [" " * grenser.PASSORD_MIN, " abc ", "	" * 10])

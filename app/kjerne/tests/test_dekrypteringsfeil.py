@@ -21,6 +21,8 @@ def view_som_ikke_kan_dekryptere(request):
 
 
 urlpatterns = [
+    # Topplinjen lenker til `/` (analyse:start) fra story 2.2.
+    path("", include("analyse.urls")),
     path("", include("kjerne.urls")),
     path("feiler/", view_som_ikke_kan_dekryptere),
 ]

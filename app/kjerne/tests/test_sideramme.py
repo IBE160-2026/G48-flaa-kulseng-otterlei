@@ -221,32 +221,28 @@ def test_ki_merke_og_ki_varsel(foresporsel):
     )
 
 
-def test_startsiden(client):
-    svar = client.get("/")
+# Den enkle startsiden fra story 0.3 er erstattet av `/` i analyse/ (story
+# 2.2), som krever innlogging. Siderammen sjekkes derfor på personvernsiden,
+# som er åpen for alle.
+
+
+def test_siderammen_pa_en_apen_side(client):
+    svar = client.get(reverse("kontoer:personvern"))
     assert svar.status_code == 200
-    assert [t.name for t in svar.templates][:2] == ["kjerne/start.html", "base.html"]
+    assert "base.html" in [t.name for t in svar.templates]
     html = svar.content.decode("utf-8")
 
     assert '<html lang="nb">' in html
     assert html.count("<h1") == 1
-    assert "<h1>Søknadshjelpen</h1>" in html
     assert "Hopp til innhold" in html
     assert BANNER in tekst(html)
-    assert tittel(html) == "Søknadshjelpen"
-
-
-def test_startsiden_har_navnet_kjerne_start():
-    assert reverse("kjerne:start") == "/"
+    assert tittel(html) == "Personvern – Søknadshjelpen"
 
 
 @override_settings(TESTMODUS=False)
-def test_startsiden_i_ki_modus_uten_banner(client):
-    html = client.get("/").content.decode("utf-8")
+def test_apen_side_i_ki_modus_uten_banner(client):
+    html = client.get(reverse("kontoer:personvern")).content.decode("utf-8")
     assert "Testmodus" not in html
-
-
-def test_startsiden_godtar_bare_get_og_head(client):
-    assert client.post("/").status_code == 405
 
 
 def test_felt_med_hjelpetekst_og_feil(foresporsel):

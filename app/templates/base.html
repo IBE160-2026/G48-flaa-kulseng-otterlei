@@ -11,7 +11,9 @@
   meldinger vises med felles/meldinger.html under feiloppsummeringen, og
   topplinjen bruker user (FR-13).
 
-  Blokker: tittel (hele <title>, uten «Feil: ») og innhold (med én h1).
+  Blokker: tittel (hele <title>, uten «Feil: »), innhold (med én h1) og
+  skript (ekstra <script defer> i <head> for én side, for eksempel kopier.js
+  i steg 4).
 {% endcomment %}
 <html lang="nb">
 <head>
@@ -22,6 +24,7 @@
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/komponenter.css' %}">
   <script src="{% static 'js/skjema.js' %}" defer></script>
+  {% block skript %}{% endblock %}
 </head>
 <body>
   <a class="hopp-lenke" href="#innhold">Hopp til innhold</a>

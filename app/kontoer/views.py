@@ -1,9 +1,10 @@
 """Sidene i kontoer (FR-12, FR-13, FR-14, FR-17, NFR-3, NFR-4, AD-2, AD-5, AD-10, AD-11, AD-20).
 
 - `registrer`: skjemaet for å lage en konto. Vellykket registrering lager
-  kontoen, logger inn og sender til Min konto. Feil vises med feilkontrakten
-  (`form.add_error`, status 200, AD-20). Den som er logget inn, sendes rett
-  til Min konto.
+  kontoen, logger inn og sender til `/` (`LOGIN_REDIRECT_URL`), som sender
+  videre til steget brukeren står i (story 2.2). Feil vises med
+  feilkontrakten (`form.add_error`, status 200, AD-20). Den som er logget
+  inn, sendes rett til `/`.
 - `personvern`: personvernsiden, åpen uten innlogging. Teksten står bare i
   maldelen `templates/kontoer/personvern.html` (AD-5, AD-15).
 - `min_konto`: viser e-posten til den som er logget inn (story 1.1) og
@@ -12,8 +13,8 @@
   `next` (FR-14).
 - `logg_inn`: Djangos `LoginView` med `InnloggingSkjema`. Feil gir status
   200 og `INNLOGGING_FEILET` i feiloppsummeringen. Etter innlogging går
-  brukeren til `next` hvis adressen er trygg, ellers til Min konto
-  (`LOGIN_REDIRECT_URL`). Den som er logget inn, sendes rett videre.
+  brukeren til `next` hvis adressen er trygg, ellers til `/`
+  (`LOGIN_REDIRECT_URL`, story 2.2). Den som er logget inn, sendes rett videre.
   `LoginView` har `never_cache`, så tilbakeknappen ikke viser siden fra
   hurtigbufferen (FR-13).
 - `logg_ut`: Djangos `LogoutView`, som bare godtar `POST` og sender til
@@ -31,6 +32,7 @@ Kontoer importerer ingen andre apper enn kjerne (AD-2).
 
 from urllib.parse import urlsplit
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
@@ -51,7 +53,7 @@ from kontoer.skjemaer import InnloggingSkjema, RegistreringSkjema
 @require_http_methods(["GET", "HEAD", "POST"])
 def registrer(request: HttpRequest) -> HttpResponse:
     if request.user.is_authenticated:
-        return redirect("kontoer:min_konto")
+        return redirect(settings.LOGIN_REDIRECT_URL)
 
     if request.method == "POST":
         skjema = RegistreringSkjema(request.POST)
@@ -64,7 +66,7 @@ def registrer(request: HttpRequest) -> HttpResponse:
                 skjema.add_error("email", meldinger.BRUKER_FINNES)
             else:
                 login(request, bruker)
-                return redirect("kontoer:min_konto")
+                return redirect(settings.LOGIN_REDIRECT_URL)
     else:
         skjema = RegistreringSkjema()
 
