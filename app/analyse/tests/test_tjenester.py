@@ -156,21 +156,3 @@ def test_brevtekst_uten_innhold_gir_tom_tekst():
     assert tjenester.brevtekst(Brev(svarform=Svarform.FULLT_UTKAST)) == ""
     assert tjenester.brevtekst(Brev(svarform=Svarform.KUN_FORSLAG)) == ""
 
-
-def _del_som_epic_7(tekst: str, svarform: str) -> list[str]:
-    """Delingen eksporten i Epic 7 skal gjøre: tomme linjer, eller linjeskift og «– »."""
-    if svarform == Svarform.KUN_FORSLAG:
-        return [linje.removeprefix(tjenester.PUNKTTEGN) for linje in tekst.split("\n")]
-    return tekst.split("\n\n")
-
-
-@pytest.mark.parametrize(
-    ("svarform", "felt", "deler"),
-    [
-        (Svarform.FULLT_UTKAST, {"avsnitt": ["Hei,\n\nSlik.", "Hilsen\nEmma"]}, ["Hei,\nSlik.", "Hilsen\nEmma"]),
-        (Svarform.KUN_FORSLAG, {"punkter": ["Nevn\nPython.", "Git"]}, ["Nevn Python.", "Git"]),
-    ],
-)
-def test_brevtekst_kan_deles_tilbake_slik_epic_7_gjor(svarform, felt, deler):
-    tekst = tjenester.brevtekst(Brev(svarform=svarform, **felt))
-    assert _del_som_epic_7(tekst, svarform) == deler

@@ -10,10 +10,14 @@ Story 5.5: brevet står i et tekstfelt (`name="brevtekst"`) med `lang` fra
 `Analyse.sprak`, 16 linjer, `maxlength` og etiketten «Søknadsbrevet» eller
 «Brevforslagene». Fullt utkast har tomme linjer mellom avsnittene, og kun
 forslag har «– » foran hvert punkt. Over feltet står at endringene ikke
-lagres, og siden har ikke noe skjema som sender teksten.
+lagres.
 
 Story 7.1: tekstfeltet har `data-kopier` med tekstene fra `kjerne/meldinger.py`,
 statusområdet med `aria-live` finnes fra start, og steg 4 laster `kopier.js`.
+
+Story 7.2: tekstfeltet, statusområdet og kortet «Last ned» ligger i ett
+`POST`-skjema til `eksport:brev` med `csrf`, og knappen «Last ned Markdown»
+sender `format=markdown`. Selve eksporten testes i `eksport/tests/`.
 """
 
 import html as htmlmodul
@@ -157,13 +161,15 @@ def test_teksten_om_at_endringer_ikke_lagres_star_over_feltet(client, emma, utka
     assert 'aria-describedby="brevtekst-hjelp"' in tekstfeltet(html).group(1)
 
 
-def test_tekstfeltet_sendes_ikke_med_noe_skjema(client, emma, utkast):
-    # Den redigerte teksten sendes ikke og lagres aldri (AD-10, AD-22). Eksporten kommer i
-    # Epic 7. Andre skjemaer på siden (5.6 og 5.7) skal ikke ta med tekstfeltet.
+def test_tekstfeltet_sendes_bare_med_eksportskjemaet(client, emma, utkast):
+    # Den redigerte teksten lagres aldri (AD-10, AD-22). Fra story 7.2 ligger feltet i
+    # skjemaet til eksporten. Andre skjemaer på siden (5.6 og 5.7) skal ikke ta det med.
     html = main(hent(client, emma).content.decode())
-    for skjema in re.findall(r"<form.*?</form>", html, flags=re.S):
-        assert "<textarea" not in skjema
-    assert " form=" not in tekstfeltet(html).group(1)
+    skjemaer = re.findall(r"<form.*?</form>", html, flags=re.S)
+    med_tekstfelt = [skjema for skjema in skjemaer if "<textarea" in skjema]
+    assert len(med_tekstfelt) == 1
+    assert f'action="{reverse("eksport:brev")}"' in med_tekstfelt[0]
+    assert not re.search(r"\sform=", tekstfeltet(html).group(1))
 
 
 def test_tekstfeltet_fylles_ikke_inn_igjen_av_nettleseren(client, emma, utkast):
@@ -411,3 +417,49 @@ def test_kopier_js_har_ingen_egen_tekst_og_ingen_cdn():
     for melding in (meldinger.KOPIER_KNAPP, meldinger.KOPIERT, "Ctrl+C"):
         assert melding not in kode
     assert "http" not in kode
+
+
+# Story 7.2: laste ned som Markdown (FR-23, UX-DR29, AD-10, AD-20). Selve eksporten
+# testes i eksport/tests/test_markdown_view.py.
+
+
+def eksportskjemaet(html: str) -> str:
+    """Skjemaet med action til eksport:brev, uansett rekkefølgen på attributtene."""
+    action = re.escape(f'action="{reverse("eksport:brev")}"')
+    skjema = re.search(rf"<form\b[^>]*{action}[^>]*>.*?</form>", html, flags=re.S).group(0)
+    assert re.match(r'<form\b[^>]*method="post"', skjema)
+    return skjema
+
+
+def test_eksportskjemaet_omslutter_feltet_statusen_og_kortet_last_ned(client, emma, utkast):
+    skjema = eksportskjemaet(main(hent(client, emma).content.decode()))
+    assert 'name="csrfmiddlewaretoken"' in skjema
+    assert skjema.index("<textarea") < skjema.index('id="kopier-status"') < skjema.index("Last ned</h3>")
+    kort = re.search(r'<section class="kort last-ned".*?</section>', skjema, flags=re.S).group(0)
+    assert '<h3 id="last-ned-tittel">Last ned</h3>' in kort
+    assert re.search(
+        r'<button type="submit" class="knapp knapp--sekundaer" name="format" value="markdown">Last ned Markdown</button>',
+        kort,
+    )
+
+
+def test_last_ned_kommer_etter_kopieringen(client, emma, utkast):
+    # kopier.js legger knappen rett etter tekstfeltet, så kortet står under kopieringen.
+    html = main(hent(client, emma).content.decode())
+    assert html.index("</textarea>") < html.index('id="kopier-status"') < html.index("Last ned Markdown")
+
+
+def test_kopieringsknappen_sender_ikke_skjemaet():
+    # Knappen ligger i eksportskjemaet fra 7.2, så den må ha type="button".
+    skript = (Path(__file__).resolve().parents[2] / "static" / "js" / "kopier.js").read_text(
+        encoding="utf-8"
+    )
+    assert 'knapp.type = "button";' in skript
+
+
+def test_tekstfeltet_har_ikke_feil_uten_eksport(client, emma, utkast):
+    respons = hent(client, emma)
+    html = respons.content.decode()
+    assert "aria-invalid" not in tekstfeltet(html).group(1)
+    assert "Noe må rettes" not in html
+    assert "<title>Søknad – Søknadshjelpen</title>" in html

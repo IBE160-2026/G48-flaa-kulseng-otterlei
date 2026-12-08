@@ -18,13 +18,20 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   med «– » foran, etter `Brev.svarform` (AD-8). Eksporten i Epic 7 deler
   teksten tilbake på tomme linjer og linjeskift. Derfor blir tomme linjer inne
   i et avsnitt til ett linjeskift, og linjeskift inne i et punkt til mellomrom.
+- `steg4_kontekst(brev, *, tekst=None, skjema=None, nytt_brev=False)`:
+  konteksten til malen for steg 4 (`analyse/brev.html`). Både `analyse.views.brev`
+  og eksporten i `eksport.views` bruker den, så siden bygges ett sted (story
+  7.2). Uten `tekst` står teksten fra `brevtekst(brev)` i feltet. Ved feil
+  i eksporten gir viewet teksten brukeren sendte og skjemaet med feilene.
 """
 
 import re
 
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
+from kjerne import meldinger
 from kjerne.fremdrift import STEG
+from kjerne.grenser import BREV_MAKS
 from kjerne.valg import Svarform
 
 PUNKTTEGN = "– "
@@ -69,3 +76,28 @@ def brevtekst(brev: Brev) -> str:
             PUNKTTEGN + _LINJESKIFT.sub(" ", punkt.strip()) for punkt in brev.punkter
         )
     return "\n\n".join(_TOMME_LINJER.sub("\n", avsnitt.strip()) for avsnitt in brev.avsnitt)
+
+
+def steg4_kontekst(
+    brev: Brev,
+    *,
+    tekst: str | None = None,
+    skjema=None,
+    nytt_brev: bool = False,
+) -> dict:
+    """Konteksten til `analyse/brev.html` for brevet (story 5.3, 5.5, 7.1 og 7.2)."""
+    return {
+        "brevtekst": brevtekst(brev) if tekst is None else tekst,
+        "kun_forslag": brev.svarform == Svarform.KUN_FORSLAG,
+        "sprak": brev.analyse.sprak,
+        "brev_maks": BREV_MAKS,
+        "kopier": {
+            "knapp": meldinger.KOPIER_KNAPP,
+            "ok": meldinger.KOPIERT,
+            "markert": meldinger.KOPIER_MARKERT,
+        },
+        "skjema": skjema,
+        "nytt_brev": nytt_brev,
+        "aktivt_steg": 4,
+        "siste_steg": 4,
+    }
