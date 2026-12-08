@@ -653,6 +653,25 @@ textarea.felt.brev {
   text-align: center;
 }
 
+/* Last ned i steg 4 (FR-23, story 7.2). Kortet ligger under kopieringen,
+   og knappene står side om side til venstre. Story 7.3 legger til PDF. */
+
+.last-ned h3 {
+  margin: 0;
+  font-size: var(--skrift-brodtekst-storrelse);
+  font-weight: var(--skrift-overskrift-liten-vekt);
+  line-height: var(--skrift-overskrift-liten-linjehoyde);
+}
+
+.last-ned .knapperad {
+  justify-content: flex-start;
+  margin-top: var(--avstand-3);
+}
+
+.last-ned .knapperad .knapp--sekundaer {
+  margin-right: 0;
+}
+
 /* Bekreftelse */
 
 .bekreftelse .knapperad {

@@ -11,6 +11,9 @@
   Fra story 5.5 står brevet i et tekstfelt (`brevtekst`). Endringene der
   sendes ikke til viewet og lagres aldri (AD-10, AD-22). Tekstene til
   kopieringsknappen (story 7.1) kommer fra `kjerne/meldinger.py`.
+  Fra story 7.2 bygges konteksten av `tjenester.steg4_kontekst`, som også
+  eksporten i `eksport.views` bruker. Tekstfeltet ligger i skjemaet som
+  sender det til eksporten (`eksport:brev`), ikke til dette viewet.
 
 Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2).
 """
@@ -22,9 +25,6 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from analyse import tjenester
-from kjerne import meldinger
-from kjerne.grenser import BREV_MAKS
-from kjerne.valg import Svarform
 
 
 @never_cache
@@ -38,18 +38,5 @@ def brev(request: HttpRequest) -> HttpResponse:
     return render(
         request,
         "analyse/brev.html",
-        {
-            "brevtekst": tjenester.brevtekst(funnet),
-            "kun_forslag": funnet.svarform == Svarform.KUN_FORSLAG,
-            "sprak": funnet.analyse.sprak,
-            "brev_maks": BREV_MAKS,
-            "kopier": {
-                "knapp": meldinger.KOPIER_KNAPP,
-                "ok": meldinger.KOPIERT,
-                "markert": meldinger.KOPIER_MARKERT,
-            },
-            "nytt_brev": nytt_brev,
-            "aktivt_steg": 4,
-            "siste_steg": 4,
-        },
+        tjenester.steg4_kontekst(funnet, nytt_brev=nytt_brev),
     )

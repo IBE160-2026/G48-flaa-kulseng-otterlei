@@ -197,3 +197,22 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 | Mobil | Bruk enhetsmodus i utviklerverktøyene (for eksempel iPhone), og trykk knappen. Appen kjører bare på `localhost` (`ALLOWED_HOSTS`), så en ekte telefon kan ikke prøves uten å endre innstillingene | Knappen fyller bredden, teksten kopieres, og «Kopiert!» vises | | | ikke kjørt |
 | Uten JavaScript | Slå av JavaScript i utviklerverktøyene og last siden på nytt | Ingen knapp. Teksten i feltet kan markeres og kopieres som vanlig | | | ikke kjørt |
 | Tastatur og 320 px | Gå til knappen med Tab, trykk Enter. Sett bredden til 320 px | Fokusringen synes. Enter kopierer. Knappen fyller bredden, og siden hopper ikke når «Kopiert!» kommer og går | | | ikke kjørt |
+
+## Story 7.2: Laste ned som Markdown
+
+**Hva:** knappen «Last ned Markdown» i kortet «Last ned» i steg 4 i Chrome og Firefox (FR-23, SM-7). At filen har riktig innhold, filnavn, `Content-Type` og æ, ø og å, og at feil gir steg 4 på nytt, testes automatisk i `eksport/tests/`. Her sjekkes at nettleseren laster ned filen, og at den ser riktig ut i et annet program.
+
+**Oppsett:** som for story 7.1 over. Lag et brev med æ, ø og å, for eksempel `Brev.objects.create(analyse=a, avsnitt=["Hei, jeg søker stillingen.", "Hilsen Ærlig Øystein Ås"])`, og for kun forslag `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Nevn Python-prosjektet.", "Spør om opplæring i SQL?"])`. Åpne <http://localhost:8000/resultat/brev/>.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Fullt utkast (Chrome) | Rett en setning i feltet, trykk «Last ned Markdown», og åpne `soknadsbrev.md` i et tekstprogram (for eksempel Notisblokk, TextEdit eller VS Code) | Filen lastes ned som `soknadsbrev.md` uten at siden byttes ut. Den har endringen, æ, ø og å er riktige, og avsnittene er skilt med én tom linje | | | ikke kjørt |
+| Fullt utkast (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Kun forslag (Chrome) | Lag brevet med kun forslag, trykk «Last ned Markdown» og åpne `brevforslag.md` | Filen heter `brevforslag.md` og har ett punkt per linje med `- ` foran, uten «– » i tillegg. Æ, ø og å er riktige | | | ikke kjørt |
+| Kun forslag (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
+| Tom tekst | Slett all teksten i feltet og trykk «Last ned Markdown» | Ingen fil. Steg 4 vises med «Noe må rettes» og «Skriv inn teksten før du laster ned.», lenken i boksen går til feltet, og feltet har rød kant og feilen over seg | | | ikke kjørt |
+| Uendret tekst | Last siden på nytt uten å endre noe, og trykk «Last ned Markdown» | Filen har brevet slik det står i feltet, med avsnitt eller punkter etter svarformen | | | ikke kjørt |
+| Fokus etter feil | Slett all teksten og trykk «Last ned Markdown». Trykk så lenken i «Noe må rettes» | Fokus står på boksen «Noe må rettes» når siden vises. Lenken flytter fokus til tekstfeltet | | | ikke kjørt |
+| Ny nedlasting etter feil | Etter feilen over: skriv inn tekst i feltet og trykk «Last ned Markdown» igjen | Filen lastes ned med den nye teksten | | | ikke kjørt |
+| Kopiering sender ikke skjemaet | Trykk «Kopier teksten» | Teksten kopieres som i 7.1. Ingen fil lastes ned, og siden lastes ikke på nytt | | | ikke kjørt |
+| Tastatur og 320 px | Gå til «Last ned Markdown» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned filen. Kortet «Last ned» står under kopieringen, uten vannrett rulling, og knappen er minst 44 px høy | | | ikke kjørt |

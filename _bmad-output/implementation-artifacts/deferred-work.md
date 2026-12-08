@@ -49,6 +49,10 @@ Funn fra bmad-build som hører til en senere story.
   summary: Eksporten i Epic 7 (7.2, 7.3) må gjøre `\r\n` om til `\n` før lengdesjekken mot `BREV_MAKS` og før teksten fra `brevtekst` deles i avsnitt eller punkter.
   evidence: Nettlesere sender linjeskift i et tekstfelt som `\r\n`, men `maxlength` teller `\n` som ett tegn. Uten normalisering kan en tekst som er innenfor grensen i feltet, bli avvist, og punktene får `\r` på slutten. Tekstfeltet kom i story 5.5 (`name="brevtekst"`).
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-2-laste-ned-som-markdown.md`
+  summary: Kopieringsknappen («Kopier teksten») ligger nå inne i eksportskjemaet. At den ikke sender skjemaet, er bare sjekket med en test av kildeteksten (`type = "button"`) og en manuell rad i testplanen.
+  evidence: Repoet har ingen nettleser- eller JavaScript-tester (ingen Playwright, Selenium eller package.json). Hvis knappen blir en submit-knapp, sendes skjemaet uten `format`, og brukeren får en feil i stedet for kopiert tekst. Den manuelle raden «Kopiering sender ikke skjemaet» må kjøres før fletting, eller det må lages en nettlesertest.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen.md`
   summary: Det siste akseptansekriteriet i story 4.5, at eksempelknappen A i steg 1 fulgt av «Analyser» i steg 2 viser den lagrede gap-analysen i steg 3, testes gjennom sidene når story 2.4 og 4.2 finnes.
   evidence: Sidene for steg 1–3 finnes ikke ennå. Ole godtok 2026-12-07 at kriteriet testes rett mot `TestmodusKlient` for par A (`ki/tests/test_lagrede_svar.py`), og raden står i `docs/testplan.md`.

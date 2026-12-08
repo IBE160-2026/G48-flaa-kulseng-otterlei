@@ -4,7 +4,7 @@ Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
 feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
 """
 
-from kjerne.grenser import PASSORD_MIN
+from kjerne.grenser import BREV_MAKS, PASSORD_MIN
 
 # KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
 KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
@@ -70,6 +70,13 @@ OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagre
 KOPIER_KNAPP = "Kopier teksten"
 KOPIERT = "Kopiert!"
 KOPIER_MARKERT = "Teksten er markert. Kopier den med Ctrl+C (Cmd+C på Mac)."
+
+# Laste ned brevet i steg 4 (FR-23, AD-15, AD-20, story 7.2). Grensen telles
+# etter at linjeskiftene er normalisert og mellomrom først og sist er fjernet.
+BREV_TOMT = "Skriv inn teksten før du laster ned."
+BREV_FOR_LANGT = f"Brevet kan ha maks {BREV_MAKS:,} tegn.".replace(",", " ")
+# Ukjent eller manglende format fra knappen i kortet «Last ned».
+FORMAT_UKJENT = "Velg et format å laste ned."
 
 # Slette konto (FR-17, UX-DR28). Legges inn etter utloggingen, fordi
 # FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
