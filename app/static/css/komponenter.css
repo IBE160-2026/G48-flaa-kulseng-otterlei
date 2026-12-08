@@ -569,6 +569,85 @@ textarea.felt {
   white-space: nowrap;
 }
 
+/* Steg 4: ✓-merket «Utkastet er klart» (UX-DR20). Sirkel på 64 px i
+   aksentfargen. Skaleres inn én gang bare når et nytt brev er laget
+   (utkast-merke--nytt), og står stille ved prefers-reduced-motion. */
+
+.utkast-klart {
+  margin-bottom: var(--avstand-5);
+  text-align: center;
+}
+
+.utkast-klart h1 {
+  margin-bottom: var(--avstand-2);
+}
+
+.utkast-klart p {
+  margin: 0;
+}
+
+.utkast-merke {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--avstand-3);
+  border-radius: var(--hjorne-full);
+  background: var(--farge-aksent);
+  color: var(--farge-pa-aksent);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.utkast-merke--nytt {
+  animation: skaler-inn 300ms ease-out 1;
+}
+
+@keyframes skaler-inn {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Brevet: letter-typografi (DESIGN.md). Linjeskift i teksten beholdes. */
+
+.brev {
+  font-size: var(--skrift-brev-storrelse);
+  font-weight: var(--skrift-brev-vekt);
+  line-height: var(--skrift-brev-linjehoyde);
+}
+
+.brev p,
+.brev li {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.brev p {
+  margin: 0 0 var(--avstand-4);
+}
+
+.brev p:last-child {
+  margin-bottom: 0;
+}
+
+.brev ul {
+  margin: 0;
+  padding-left: var(--avstand-5);
+}
+
+.brev li + li {
+  margin-top: var(--avstand-2);
+}
+
 /* Bekreftelse */
 
 .bekreftelse .knapperad {
@@ -591,6 +670,7 @@ textarea.felt {
 
   .ki-merke,
   .ki-varsel,
+  .utkast-merke,
   .melding,
   .testmodus-banner,
   .feltfeil::before {
@@ -615,5 +695,9 @@ textarea.felt {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .utkast-merke--nytt {
+    animation: none;
   }
 }
