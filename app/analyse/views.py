@@ -1,4 +1,4 @@
-"""Sidene i analyse (FR-6, FR-7, FR-14, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22).
+"""Sidene i analyse (FR-6, FR-7, FR-14, FR-16, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22).
 
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
@@ -14,6 +14,13 @@
   Fra story 7.2 bygges konteksten av `tjenester.steg4_kontekst`, som også
   eksporten i `eksport.views` bruker. Tekstfeltet ligger i skjemaet som
   sender det til eksporten (`eksport:brev`), ikke til dette viewet.
+- `ny_soknad`: «Start ny søknad» (`/ny-soknad/`, story 5.7, FR-16,
+  UX-DR25). `GET` og `HEAD` viser bekreftelsen og sletter ingenting. Uten
+  `Analyse` sendes brukeren til det siste steget som kan nås (AD-22). `POST`
+  sletter analysen med brevet og CV-forslagene (`slett_analyse`), beholder
+  CV-en og sender alltid til steg 1, også når det ikke var noe å slette, så
+  et dobbelt trykk ikke gir feil. Ingen melding etterpå. Metoden sjekkes før
+  innloggingen, som i `kontoer.views.slett_konto`.
 
 Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2).
 """
@@ -22,9 +29,10 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_http_methods, require_safe
 
 from analyse import tjenester
+from kjerne.fremdrift import STEG
 
 
 @never_cache
@@ -40,3 +48,17 @@ def brev(request: HttpRequest) -> HttpResponse:
         "analyse/brev.html",
         tjenester.steg4_kontekst(funnet, nytt_brev=nytt_brev),
     )
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def ny_soknad(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        tjenester.slett_analyse(request.user)
+        return redirect(STEG[0].sti)
+    # Steg 3 og 4 betyr at `Analyse` finnes (AD-22).
+    sti = tjenester.sti_til_siste_steg(request.user)
+    if tjenester.siste_steg(request.user) < 3:
+        return redirect(sti)
+    return render(request, "analyse/ny_soknad.html", {"avbryt_url": sti})
