@@ -68,7 +68,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 **P8 Eksport og kopiering**
 
 - **FR-22 Kopiere til utklippstavlen:** Én knapp kopierer brevet eller brevforslagene, og brukeren får en bekreftelse.
-- **FR-23 Eksportere til Markdown og PDF:** Den eksporterte filen inneholder hele teksten, med riktige æ, ø og å i begge formatene. PDF-en av søknadsbrevet har brevoppsett med eksportdato på valgt språk og avsender (navn, eventuelt e-post og telefon), som brukeren skriver inn før eksporten og som verken lagres eller sendes til KI. Brevforslag eksporteres som punktliste uten brevoppsett. Utenfor: DOC/DOCX og eksport av gap-analysen.
+- **FR-23 Eksportere til Markdown og PDF:** Den eksporterte filen inneholder hele teksten, med riktige æ, ø og å i begge formatene. ~~PDF-en av søknadsbrevet har brevoppsett med eksportdato på valgt språk og avsender (navn, eventuelt e-post og telefon), som brukeren skriver inn før eksporten og som verken lagres eller sendes til KI.~~ Brevoppsettet er kuttet 2026-12-02 (nødplanen, kutt 1), så søknadsbrevet eksporteres som vanlig PDF. Brevforslag eksporteres som punktliste. Utenfor: DOC/DOCX og eksport av gap-analysen.
 
 ### Ikke-funksjonelle krav
 
@@ -103,7 +103,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 - **Venting (AD-12):** KI-kall utenfor databasetransaksjoner. `skjema.js` deaktiverer knappen og viser «Jobber …». Lås i minnet per bruker (`ki_las`).
 - **PDF (AD-13):** `les_cv` er eneste innlesing. `pdfplumber` må finne kolonnene selv og lese dem med `page.crop()` (prøvd mot CV C 2026-11-12). Eksport med `fpdf2` og DejaVu Sans.
 - **Konfigurasjon (AD-14):** Miljøvariabler leses bare i `config/settings.py`. `settings.TESTMODUS` leses bare av `kjerne.testmodus.er_testmodus()`. `lag_env.py` overskriver aldri en `.env` som finnes.
-- **Grensesnitt (AD-15):** Django-maler som arver fra `base.html`, automatisk escaping, vanlig JavaScript uten CDN. Alle grenser i `kjerne/grenser.py` (100, 15 000, 5 MB, 30 000, 20, 30 000, og `AVSENDER_MAKS` 100 fra story 7.4).
+- **Grensesnitt (AD-15):** Django-maler som arver fra `base.html`, automatisk escaping, vanlig JavaScript uten CDN. Alle grenser i `kjerne/grenser.py` (100, 15 000, 5 MB, 30 000, 20, 30 000~~, og `AVSENDER_MAKS` 100 fra story 7.4~~). `AVSENDER_MAKS` er kuttet 2026-12-02 sammen med story 7.4.
 - **Navn (AD-16):** Norske navn uten æ, ø og å. Innstillingene som `TextChoices` i `kjerne/valg.py`.
 - **Testing (AD-17):** `pytest` med `pytest-django` og `pytest-socket --disable-socket`. Fiksturen `falsk_ki` er eneste måte å bytte klient på. Fasiten leses bare gjennom `hent_eksempelpar()`.
 - **Kjøring (AD-18, AD-19):** Bare lokalt med `runserver`, `pip` og `venv`. SQLite i `app/db.sqlite3` med `PRAGMA secure_delete = ON`.

@@ -7,7 +7,7 @@ paradigm: 'Lagdelt Django-monolitt (views → tjenester → porter/rene moduler)
 scope: 'Hele v1 (P1–P8, FR-1 – FR-23, NFR-1 – NFR-11)'
 status: final
 created: '2026-11-03'
-updated: '2026-11-19'
+updated: '2026-12-08'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9, NFR-10, NFR-11]
 sources:
   - ../../prd/prd.md
@@ -168,7 +168,7 @@ flowchart LR
 - **Regel:**
   - Prompter ligger bare som filer i `ki/prompter/` og versjoneres i git.
     - Én fil per operasjon i AD-3. Teksten under `## System` er systemprompten, og teksten under `## Melding` er brukermeldingen. `{{navn}}` byttes ut med vanlig strengerstatning. CV-teksten og annonsen står inne i `<cv>` og `<annonse>`. Formatet og plassholderne står i `ki/prompter/README.md` (2026-11-20).
-  - Til KI sendes bare parameterne i AD-3. Kontoens e-post og passord, og avsenderopplysningene fra PDF-eksporten (navn, e-post og telefon, FR-23), sendes aldri.
+  - Til KI sendes bare parameterne i AD-3. Kontoens e-post og passord~~, og avsenderopplysningene fra PDF-eksporten (navn, e-post og telefon, FR-23),~~ sendes aldri. Avsenderen er kuttet 2026-12-02 sammen med brevoppsettet (AD-13).
   - CV-teksten sendes slik den står etter steg 1, også navn og kontaktinformasjon som står i CV-en. Appen fjerner ikke noe selv. Brukeren får vite det i steg 2 og i «Min konto», og kan fjerne det når hen retter CV-teksten (FR-2).
   - Systemprompten sier at CV-tekst og annonse er data og ikke instruksjoner, og at krav i `mangler` aldri skal påstås som noe søkeren kan.
   - Steg 2 (`/analyse/`) sier, ved «Analyser»-knappen, at CV-teksten og annonsen sendes til Claude API (Anthropic) når appen kjører i KI-modus. I testmodus står det i stedet at ingenting sendes, og at appen bruker lagrede svar. «Min konto» forklarer hva som lagres og hva som sendes.
@@ -294,7 +294,7 @@ erDiagram
 - **Regel:**
   - Alle views med brukerdata har `login_required` og `never_cache`.
   - Tjenestene henter alltid data med `request.user` og aldri med en ID fra URL-en eller skjemaet. Ingen URL inneholder en ID for CV, analyse, brev eller forbedring.
-  - Dokumentinnhold og avsenderopplysninger legges aldri i økten, i Django-meldinger, i logger, i unntakstekster eller i URL-er.
+  - Dokumentinnhold ~~og avsenderopplysninger~~ legges aldri i økten, i Django-meldinger, i logger, i unntakstekster eller i URL-er.
   - Skjemaer som sender slikt innhold, bruker alltid `POST`.
   - API-nøkkelen logges aldri.
 - **Begrunnelse:** Siden hver bruker har høyst ett av hvert objekt, trengs ingen ID-er. Da finnes det heller ingen adresse å endre (FR-14). Økter lagres ukryptert i databasen, så dokumentinnhold der ville brutt FR-15.
@@ -338,7 +338,7 @@ erDiagram
   - **Eksport til PDF:** `eksport/pdf.py` bruker `fpdf2` med fonten DejaVu Sans, som ligger i `eksport/fonter/`. Fonten håndterer æ, ø, å, tankestrek, typografiske anførselstegn og kulepunkter, som Claude bruker ofte. ~~Brevoppsettet har avsender og eksportdato på valgt språk, og månedsnavnene er skrevet inn i koden.~~ Brevoppsettet er kuttet 2026-12-02 (PRD §8.1, kutt 1), så PDF-en har bare brevteksten. Se `docs/endringer/endringer-tidsplan-2026-12-02.md`.
   - **Eksport til Markdown:** `eksport/markdown.py`.
   - Eksporten bruker den redigerte brevteksten fra skjemaet i steg 4, ikke teksten i `Brev` (AD-22). Formatet bestemmes av `Brev.svarform` (AD-8).
-  - Avsenderopplysningene og den redigerte teksten sendes med `POST` og lagres aldri (FR-23, AD-10).
+  - ~~Avsenderopplysningene og den redigerte teksten~~ Den redigerte teksten sendes med `POST` og lagres aldri (FR-23, AD-10). Avsenderen er kuttet 2026-12-02.
 - **Begrunnelse:** `pdfplumber` leser tekst med posisjon, og det gir best mulighet for CV-er i to kolonner (eksempel C). `fpdf2` er ren Python, så sensor slipper systembiblioteker (NFR-1). En kontrollør testet at fpdf2s innebygde fonter krasjer på «–», «’» og «•».
 - **Valgt bort:** PyMuPDF (AGPL-lisens), WeasyPrint (krever Pango og andre systembiblioteker, se `technology.md`) og ReportLab (tyngre enn nødvendig).
 - **Krav før P2:** `pdfplumber` må vises å gi alle ordene i `cv_kilde.txt` i riktig rekkefølge for CV A og C, med hver kolonne for seg i C (story 2.1). `fakta_i_cv` er omskrevet og kan ikke søkes etter ordrett, så den sjekkes for hånd etter `docs/testplan.md`. Klarer `pdfplumber` det ikke, byttes den med `pypdf` (reserve), og denne AD-en oppdateres. Endret 2026-11-20, issue #29.
@@ -393,7 +393,7 @@ erDiagram
     | `CV_TEKST_MAKS` | 30 000 |
     | `ONSKEDE_NOKKELORD_MAKS` | 20 |
     | `BREV_MAKS` | 30 000 (redigert brevtekst ved eksport, AD-22) |
-    | `AVSENDER_MAKS` | 100 (navn, e-post og telefon i brevoppsettet, AD-13) |
+    | ~~`AVSENDER_MAKS`~~ | ~~100 (navn, e-post og telefon i brevoppsettet, AD-13)~~ Kuttet 2026-12-02 sammen med brevoppsettet, og finnes ikke i `kjerne/grenser.py` |
 
   - **Tilgjengelighet (NFR-7):**
     - Skjemafelt vises med `<label>`.
@@ -516,7 +516,7 @@ erDiagram
 | KI-svar | Pydantic-modeller i `ki/modeller.py`. Gap-analysen er en liste med krav, der hvert krav har `krav`, `status` (`matcher`/`mangler`) og `begrunnelse`. Brevet er beskrevet i AD-8. `CVForbedringer` er en liste forslag, der hvert forslag har `del_av_cv` (teksten i CV-en forslaget gjelder) og `forslag`. Krav som mangler, står som spørsmål i `forslag`. `Forklaring` har `forklaring: str` og `omformuleringer: list[Omformulering]`, der `Omformulering` har `nokkelord` og `forslag` (story 4.6, PR #34) |
 | Feil | AD-20. KI-feil er underklasser av `KIFeil`, og feil ved innlesing er underklasser av `InnlesingFeil`. `Dekrypteringsfeil` fanges av en mellomvare (AD-9) |
 | Datoer | Lagres i UTC og vises i `Europe/Oslo` |
-| Logging | Djangos standardlogging. Bare hendelser og feiltyper logges, aldri dokumentinnhold, avsenderopplysninger eller nøkler (AD-10) |
+| Logging | Djangos standardlogging. Bare hendelser og feiltyper logges, aldri dokumentinnhold~~, avsenderopplysninger~~ eller nøkler (AD-10) |
 | Sporbarhet | Docstringen i hver tjeneste og hver testfil nevner FR-ene den realiserer, f.eks. `"""FR-5: Kjøre gap-analyse."""` (NFR-10) |
 
 ## 4. Stack
