@@ -44,6 +44,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-07 | [Story 1.4: Slette konto](2026-12-07-story-1-4.md) | Haakon |
 | 2026-12-08 | [Epic 1: rettinger etter gjennomgangen fra Ole](2026-12-08-epic-1-gjennomgang.md) | Haakon |
 | 2026-12-08 | [Rettinger i tidsplanen og kuttet etter gjennomgangen av #66](2026-12-08-rettinger-tidsplan.md) | Henrik |
+| 2026-12-08 | [Story 5.3: Vise søknaden i steg 4](2026-12-08-story-5-3.md) | Henrik |
 
 ## Slik skriver du et innlegg
 
