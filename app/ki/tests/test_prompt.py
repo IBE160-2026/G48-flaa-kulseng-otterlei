@@ -142,6 +142,43 @@ def test_regel_2_forbyr_nye_fakta_om_soekeren(operasjon):
     assert "Du kan oppsummere det som står i CV-en" in system
 
 
-def test_gap_analysen_har_den_gamle_regel_2():
-    """Issue #89: gap_analyse.md er ikke endret, så de lagrede gap-svarene gjelder fortsatt."""
-    assert "Legg heller ikke til noe om søkeren" not in prompt.les_prompt("gap_analyse").system
+@pytest.mark.parametrize("operasjon", ["brev", "cv_forbedring", "nokkelord_forklaring"])
+def test_regel_2_og_4_er_strammet_inn_etter_issue_94(operasjon):
+    """Issue #89 og #94: slutninger om ferdigdato og oppstart, oppgaver fra annonsen og feil oversettelse."""
+    system = prompt.les_prompt(operasjon).system
+    assert "trekk ingen slutninger ut over det den sier" in system
+    assert "når en utdanning blir ferdig eller når hen kan begynne" in system
+    assert "Arbeidsoppgaver fra annonsen er ikke noe søkeren har gjort" in system
+    assert "Oversett med uttrykk som betyr det samme" in system
+
+
+def test_regel_2_og_4_har_samme_ordlyd_i_de_tre_promptene():
+    """Regel 2 og 4 endres samlet i brev, cv_forbedring og nokkelord_forklaring (ki/prompter/README.md)."""
+
+    def regel(operasjon, nummer):
+        return next(l for l in prompt.les_prompt(operasjon).system.splitlines() if l.startswith(f"{nummer}. "))
+
+    for nummer in (2, 4):
+        assert regel("brev", nummer) == regel("cv_forbedring", nummer) == regel("nokkelord_forklaring", nummer)
+
+
+def test_gap_analysen_har_den_gamle_regel_2_og_4():
+    """Issue #89 og #94: gap_analyse.md er ikke endret, så de lagrede gap-svarene gjelder fortsatt."""
+    system = prompt.les_prompt("gap_analyse").system
+    assert "Legg heller ikke til noe om søkeren" not in system
+    assert "Oversett med uttrykk" not in system
+
+
+def test_brevet_ber_om_riktig_annonse_og_kobling_til_stillingen():
+    """Issue #94: «interne verktøy for næringen», lagerjobben uten kobling og generell avslutning i forslag."""
+    system = prompt.les_prompt("brev").system
+    assert "Beskriv arbeidsgiveren og stillingen slik annonsen gjør" in system
+    assert "si hvilket krav eller hvilken arbeidsoppgave i annonsen den passer til" in system
+    assert "Ikke skriv generelle råd om brevskriving" in system
+
+
+def test_cv_eksempelet_skal_ikke_si_mer_enn_cv_en():
+    """Issue #94: eksempelet la inn «lager oversikter» fra annonsen som erfaring (par B)."""
+    system = prompt.les_prompt("cv_forbedring").system
+    assert "skal ikke si mer enn CV-en" in system
+    assert "legg ikke til arbeidsoppgaver eller resultater fra annonsen" in system

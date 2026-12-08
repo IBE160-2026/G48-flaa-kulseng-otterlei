@@ -9,7 +9,8 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
   endret uten at svarene er laget på nytt.
 - Alle 24 brevene finnes, validerer mot `Brev` med svarformen fra filnavnet og
   har `mangler` i `meta` (story 5.2).
-- Ingen brev har de nye faktaene Ole fant i sjekken for hånd (issue #89).
+- Ingen brev eller CV-forslag har formuleringene som ble funnet i sjekkene
+  for hånd (issue #89 og #94).
 - Alle 6 CV-forslagene finnes, validerer mot `CVForbedringer`, har `mangler` i
   `meta`, siterer CV-teksten ordrett og gis av `TestmodusKlient` for alle par
   og språk (story 6.1).
@@ -137,27 +138,48 @@ def test_testmodus_gir_det_lagrede_brevet_for_par_a(monkeypatch):
     assert brev.punkter and not brev.avsnitt
 
 
-# Formuleringer fra Oles sjekk for hånd 2026-12-07 som ikke står i CV-ene (issue #89).
+# Formuleringer fra sjekkene for hånd som ikke står i CV-ene eller annonsene. Testene fanger
+# bare de nøyaktige ordene, så sjekken for hånd er fortsatt det som måler rettingen.
+# Issue #89: Oles sjekk av par A og D i 2026-12-07-2.md.
 NYE_FAKTA = ["brukt mest", "jobbet mest", "used most", "use most", "hver dag", "every day", "much of"]
+# Issue #89 og #94: sjekken av alle par i 2026-12-07-3.md.
+BREVFUNN = [
+    "worked with most",
+    "worked most with",
+    "i det daglige",
+    "kan starte i februar",
+    "end of each day",
+    "product placement",
+    "motivered",
+    "verktøy for fiskeri",
+    "tools for the fisheries",
+]
+# Issue #94: sjekken av par B i 2026-12-07-5.md.
+CVFUNN = ["lager oversikt", "lager oversikter"]
 
 
-def nye_fakta_i(tekst: str) -> list[str]:
-    """Formuleringene i `NYE_FAKTA` som står som hele ord i teksten, uansett store og små bokstaver."""
-    return [f for f in NYE_FAKTA if re.search(rf"(?<!\w){re.escape(f)}(?!\w)", tekst, re.IGNORECASE)]
+def formuleringer_i(tekst: str, formuleringer: list[str]) -> list[str]:
+    """Formuleringene som står som hele ord i teksten, uansett store og små bokstaver."""
+    return [f for f in formuleringer if re.search(rf"(?<!\w){re.escape(f)}(?!\w)", tekst, re.IGNORECASE)]
 
 
-def test_nye_fakta_i_finner_hele_ord_uansett_store_og_sma_bokstaver():
-    assert nye_fakta_i("Python is what I USE MOST.") == ["use most"]
-    assert nye_fakta_i("Vi bruker Git hver dag, og jeg har jobbet mest med Python.") == ["jobbet mest", "hver dag"]
-    assert nye_fakta_i("I chose it because most tools use Python.") == []
+def test_formuleringer_i_finner_hele_ord_uansett_store_og_sma_bokstaver():
+    assert formuleringer_i("Python is what I USE MOST.", NYE_FAKTA) == ["use most"]
+    assert formuleringer_i("Vi bruker Git hver dag, og jeg har jobbet mest med Python.", NYE_FAKTA) == [
+        "jobbet mest",
+        "hver dag",
+    ]
+    assert formuleringer_i("I chose it because most tools use Python.", NYE_FAKTA) == []
+    assert formuleringer_i("Fører regnskapet og lager oversikter.", CVFUNN) == ["lager oversikter"]
+    assert formuleringer_i("Annonsen nevner å lage oversikter.", CVFUNN) == []
 
 
 @pytest.mark.parametrize(("par", "sprak", "tone", "svarform"), BREVFILER)
-def test_brevet_har_ikke_de_nye_faktaene_fra_sjekken_for_hand(par, sprak, tone, svarform):
+def test_brevet_har_ikke_formuleringene_fra_sjekkene_for_hand(par, sprak, tone, svarform):
     fil = eksempelpar.svarfil(par, "brev", sprak=sprak, tone=tone, svarform=svarform)
     brev = Brev.model_validate(les(fil)["svar"])
-    funnet = nye_fakta_i(" ".join(brev.avsnitt + brev.punkter))
-    assert funnet == [], f"{par}/{fil.name} har {funnet}, som ikke står i CV-en (issue #89)."
+    funnet = formuleringer_i(" ".join(brev.avsnitt + brev.punkter), NYE_FAKTA + BREVFUNN)
+    assert funnet == [], f"{par}/{fil.name} har {funnet} fra sjekkene for hånd (issue #89 og #94)."
 
 
 # CV-forslagene (story 6.1)
@@ -197,3 +219,11 @@ def test_testmodus_gir_de_lagrede_cv_forslagene(monkeypatch, par, sprak):
 
     fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
     assert forbedringer == CVForbedringer.model_validate(les(fil)["svar"])
+
+
+@pytest.mark.parametrize(("par", "sprak"), CV_FILER)
+def test_cv_forslagene_har_ikke_formuleringene_fra_sjekken_for_hand(par, sprak):
+    fil = eksempelpar.svarfil(par, "cv_forbedring", sprak=sprak)
+    forbedringer = CVForbedringer.model_validate(les(fil)["svar"])
+    funnet = formuleringer_i(" ".join(f.forslag for f in forbedringer.forslag), NYE_FAKTA + CVFUNN)
+    assert funnet == [], f"{par}/{fil.name} har {funnet} fra sjekken for hånd (issue #94)."
