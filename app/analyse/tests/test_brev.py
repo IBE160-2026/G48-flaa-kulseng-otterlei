@@ -11,6 +11,9 @@ Story 5.5: brevet står i et tekstfelt (`name="brevtekst"`) med `lang` fra
 «Brevforslagene». Fullt utkast har tomme linjer mellom avsnittene, og kun
 forslag har «– » foran hvert punkt. Over feltet står at endringene ikke
 lagres, og siden har ikke noe skjema som sender teksten.
+
+Story 7.1: tekstfeltet har `data-kopier` med tekstene fra `kjerne/meldinger.py`,
+statusområdet med `aria-live` finnes fra start, og steg 4 laster `kopier.js`.
 """
 
 import html as htmlmodul
@@ -22,6 +25,7 @@ from django.urls import reverse
 
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
+from kjerne import meldinger
 from kjerne.grenser import BREV_MAKS
 from kjerne.valg import Sprak, Svarform
 from kontoer.models import Bruker
@@ -357,3 +361,53 @@ def test_malen_bruker_ikke_safe():
     assert not re.search(r"\|\s*safe\b", innhold)
     assert not re.search(r"filter\s+safe\b", innhold)
     assert "autoescape off" not in innhold
+
+
+# Story 7.1: kopier teksten (FR-22, UX-DR22, AD-15, AD-17). Selve kopieringen er
+# JavaScript og testes for hånd etter docs/testplan.md.
+
+
+def test_tekstfeltet_har_data_attributtene_til_kopier_js(client, emma, utkast):
+    attributter = tekstfeltet(main(hent(client, emma).content.decode())).group(1)
+    assert 'data-kopier="kopier-status"' in attributter
+    for navn, melding in (
+        ("knapp", meldinger.KOPIER_KNAPP),
+        ("ok", meldinger.KOPIERT),
+        ("markert", meldinger.KOPIER_MARKERT),
+    ):
+        assert f'data-kopier-{navn}="{htmlmodul.escape(melding)}"' in attributter
+
+
+def test_statusomradet_finnes_fra_start_og_er_tomt(client, emma, utkast):
+    html = main(hent(client, emma).content.decode())
+    assert '<p class="kopier-status" id="kopier-status" aria-live="polite"></p>' in html
+    assert html.index("</textarea>") < html.index('id="kopier-status"')
+
+
+def test_steg_4_laster_kopier_js_med_defer(client, emma, utkast):
+    html = hent(client, emma).content.decode()
+    assert re.search(r'<script src="/static/js/kopier\.js" defer></script>', html)
+
+
+def test_knappen_finnes_ikke_uten_javascript(client, emma, utkast):
+    # Knappen legges inn av kopier.js, så HTML-en fra serveren har den ikke (UX-DR22).
+    # Andre knapper (5.6, 5.7 og 7.2) kan komme på siden. Bare kopieringsknappen sjekkes.
+    html = main(hent(client, emma).content.decode())
+    assert meldinger.KOPIER_KNAPP not in tekst(html.replace(tekstfeltet(html).group(0), ""))
+    assert "kopier-rad" not in html
+
+
+def test_andre_sider_laster_ikke_kopier_js(client, emma):
+    client.force_login(emma)
+    html = client.get(reverse("kontoer:min_konto")).content.decode()
+    assert "kopier.js" not in html
+
+
+def test_kopier_js_har_ingen_egen_tekst_og_ingen_cdn():
+    skript = (Path(__file__).resolve().parents[2] / "static" / "js" / "kopier.js").read_text(
+        encoding="utf-8"
+    )
+    kode = re.sub(r"/\*.*?\*/|//[^\n]*", "", skript, flags=re.S)
+    for melding in (meldinger.KOPIER_KNAPP, meldinger.KOPIERT, "Ctrl+C"):
+        assert melding not in kode
+    assert "http" not in kode
