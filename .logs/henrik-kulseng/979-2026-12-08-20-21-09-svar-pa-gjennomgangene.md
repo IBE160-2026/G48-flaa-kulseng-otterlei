@@ -95,3 +95,25 @@ Henrik ba Claude gå gjennom Haakons PR-er #132 (story 2.4) og #134 (story 2.5).
 
 ### Åpne punkter
 - Issue #130 og #133: de manuelle sjekkene for 2.4 og 2.5 er ikke kjørt.
+
+## 2026-12-08 kl. 23:08 — Henrik Kulseng
+
+### Oppgave
+Henrik spurte hva som var neste steg. Han ba Claude be Ole og Haakon se over #137, og deretter gå gjennom PR-ene som ventet på ham.
+
+### Plan
+- Lese sprintstatusen, de åpne PR-ene og issuene for å finne neste steg.
+- Be Ole og Haakon se over #137.
+- Finne PR-ene der Henrik var bedt om gjennomgang, eller som ingen hadde sett over: #139, #138, #129 og #107. Sjekke påstandene mot `main` og legge fram et forslag til gjennomgang før noe ble postet.
+
+### Resultat
+- **Neste steg:** Claude pekte på at 3.2 og 3.3 (Haakon) ikke er startet. Kjerneflyten 2.2 → 3.2 → 3.3 → 4.2 → 5.4 → 5.8 står og faller på dem før sjekkpunktet 10. desember. Henrik kan starte 5.6 nå. Ingenting er avgjort om dette.
+- **#137:** Ole og Haakon er bedt om å se over, med en kommentar.
+- **#139 (Oles utkast om kjente avvik), ber om endringer:** «har hatt ansvar for plukk og pakk» står som godtatt grensetilfelle, men Henrik satte «ikke ok» (`2026-12-08-3.md`, linje 801). To funn mangler i CV-forslagene: Henriks «lager» for C og Haakons Tripletex for B (`2026-12-08-2.md`, linje 228 og 157). «Hvert sitt gruppemedlem» stemmer ikke, siden Ole tok både A og D. PR-nummeret mangler i KI-logginnlegget.
+- **«Gruppa godtok avvikene»:** Claude spurte om Henrik var enig, og Henrik svarte «ja, post det slik». Claude tolket det som at han var enig, og skrev det i gjennomgangen av #139.
+- **#138** (Oles logg for par A og D): godkjent.
+- **#129** (Oles logg for CV-forslagene): godkjent, med en merknad om at beskrivelsen ikke nevner loggen `976-…-ny-sjekk-pr-111.md`.
+- **#107** (Haakons testplan for Epic 1): godkjent. Alle 22 sjekkene er fylt ut. PR-en har konflikt med `main`, og Haakon må flette `main` inn på nytt.
+
+### Åpne punkter
+- Ingen nye. Rettingene i #139 og konflikten i #107 følges opp i PR-ene.
