@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "e6cddcd8b1f36c62b3af9e0cd8296d3bea8043c151b609c941e55f9f282fe70d",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-07",
+    "mangler": [
+      "Tripletex"
+    ]
+  },
+  "svar": {
+    "forslag": [
+      {
+        "del_av_cv": "2025–nå: Kasserer i Økonomistudentenes forening",
+        "forslag": "Vervet er den erfaringen som ligner mest på arbeidsoppgavene i stillingen. Vurder å flytte det over butikkjobben, eller gi det overskriften «Relevant erfaring». Da ser arbeidsgiveren regnskapsføringen først."
+      },
+      {
+        "del_av_cv": "Fører regnskapet for foreningen i Excel og legger det fram på årsmøtet",
+        "forslag": "Bruk gjerne ord fra annonsen der CV-en dekker dem. Et eksempel: «Fører regnskapet for foreningen i Excel og lager oversikter som legges fram på årsmøtet.» Det viser at du har ført regnskap og laget oversikter, som er to av oppgavene i stillingen."
+      },
+      {
+        "del_av_cv": "Emner jeg har tatt: regnskap og skatt, bedriftsøkonomi, finansregnskap, Excel for økonomer",
+        "forslag": "Annonsen ber om regnskapsforståelse, gjerne fra studier. Du kan løfte frem regnskapsemnene, for eksempel slik: «Relevante emner: regnskap og skatt, finansregnskap, Excel for økonomer». Da ser leseren raskt at studiene dekker dette."
+      },
+      {
+        "del_av_cv": "Jeg studerer økonomi og administrasjon og liker å få tall til å stemme.",
+        "forslag": "Tilpass «Om meg» til stillingen ved å nevne vervet som kasserer og regnskapsføringen i Excel. Et eksempel: «Jeg studerer økonomi og administrasjon og fører regnskapet for Økonomistudentenes forening i Excel.» Du kan også skrive at du ser etter en deltidsjobb ved siden av studiene, siden stillingen er en studentstilling."
+      },
+      {
+        "del_av_cv": "Excel: pivottabeller, HVIS, FINN.RAD og diagrammer",
+        "forslag": "God kjennskap til Excel er et krav i stillingen. Vurder å flytte Excel-ferdighetene høyere opp, eller å vise til at du bruker Excel i regnskapsføringen for foreningen. Da henger ferdighetene sammen med konkret bruk."
+      },
+      {
+        "del_av_cv": "Ferdigheter",
+        "forslag": "Har du erfaring med Tripletex? I så fall bør det stå i CV-en."
+      }
+    ]
+  }
+}

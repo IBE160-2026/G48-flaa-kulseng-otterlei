@@ -16,7 +16,7 @@ from django.test import override_settings
 
 from ki import eksempelpar
 from ki.claude_klient import Tokenbruk
-from ki.modeller import Brev, GapAnalyse
+from ki.modeller import Brev, CVForbedringer, GapAnalyse
 from ki.port import KITidsavbrudd
 from ki.prompt import prompt_hash
 
@@ -144,9 +144,27 @@ def test_tokenbruken_fra_klienten_havner_i_rapporten(mapper, falsk_ki):
 # --- Brevene (story 5.2) -------------------------------------------------------
 
 
-def brevklient(falsk_ki, gap=GAP, tekst="Jeg vil gjerne lære SQL."):
-    """`falsk_ki` med et brev som har svarformen fra innstillingene, slik `ClaudeKlient` gir."""
-    klient = falsk_ki(svar={"gap_analyse": gap, "brev": None})
+def forbedringer_for(cv_tekst: str) -> CVForbedringer:
+    """Ett forslag som siterer første linje i CV-en ordrett, og spør om SQL."""
+    forste = cv_tekst.strip().splitlines()[0]
+    return CVForbedringer.model_validate(
+        {"forslag": [{"del_av_cv": forste, "forslag": "Har du erfaring med SQL? I så fall bør det stå i CV-en."}]}
+    )
+
+
+def brevklient(falsk_ki, gap=GAP, tekst="Jeg vil gjerne lære SQL.", forbedringer=None):
+    """`falsk_ki` med et brev som har svarformen fra innstillingene, slik `ClaudeKlient` gir.
+
+    CV-forslagene er `forbedringer`, eller ett forslag som siterer CV-en (`forbedringer_for`).
+    """
+    klient = falsk_ki(svar={"gap_analyse": gap, "brev": None, "cv_forbedring": forbedringer})
+    vanlig_cv = klient.cv_forbedring
+
+    def cv_forbedring(cv_tekst, annonse, sprak, mangler):
+        vanlig_cv(cv_tekst, annonse, sprak, mangler)  # husker kallet
+        return forbedringer if forbedringer is not None else forbedringer_for(cv_tekst)
+
+    klient.cv_forbedring = cv_forbedring
     vanlig = klient.brev
 
     def brev(cv_tekst, annonse, innstillinger, mangler):
@@ -169,6 +187,8 @@ def skriv_gap_filer(gap):
             )
 
 
+CV_FILER = [f"{par}/svar/cv_forbedring__{sprak}.json" for par in "ABC" for sprak in ("en", "nb")]
+
 BREVFILER = [
     f"{par}/svar/brev__{sprak}__{tone}__{svarform}.json"
     for par in "ABC"
@@ -183,10 +203,14 @@ def test_hele_kjoringen_lager_brevene_med_gap_analysen_fra_samme_kjoring(mapper,
     call_command("lag_lagrede_svar")
 
     gap_filer = [f"{par}/svar/gap_analyse__{s}.json" for par in "ABC" for s in ("en", "nb")]
-    assert svarfiler(mapper.EKSEMPLER_DIR) == sorted(gap_filer + BREVFILER)
+    assert svarfiler(mapper.EKSEMPLER_DIR) == sorted(gap_filer + BREVFILER + CV_FILER)
     operasjoner = [op for op, _ in klient.kall]
-    # 6 gap-analyser, 24 brev, og gap-analysen og brevet for par D.
-    assert operasjoner == ["gap_analyse"] * 6 + ["brev"] * 24 + ["gap_analyse", "brev"]
+    # 6 gap-analyser, 24 brev, og gap-analysen og brevet for par D. Så 6 CV-forslag og
+    # CV-forslagene for par D, med gap-analysen for D fra brevene.
+    assert operasjoner == (
+        ["gap_analyse"] * 6 + ["brev"] * 24 + ["gap_analyse", "brev"]
+        + ["cv_forbedring"] * 7
+    )
 
     innhold = json.loads(
         eksempelpar.svarfil("A", "brev", sprak="nb", tone="formell", svarform="kun_forslag")
@@ -199,8 +223,8 @@ def test_hele_kjoringen_lager_brevene_med_gap_analysen_fra_samme_kjoring(mapper,
     assert innhold["meta"]["mangler"] == ["førerkort klasse B", "SQL"]
 
     rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
-    assert "## Gap-analyse" in rapport and "## Brev" in rapport
-    assert "- **Operasjoner:** gap_analyse, brev\n" in rapport
+    assert "## Gap-analyse" in rapport and "## Brev" in rapport and "## CV-forbedring" in rapport
+    assert "- **Operasjoner:** gap_analyse, brev, cv_forbedring\n" in rapport
     for par, navn in [("A", "Ole"), ("B", "Haakon"), ("C", "Henrik"), ("D", "Ole")]:
         assert f"### Par {par} ({navn})" in rapport
 
@@ -303,3 +327,97 @@ def test_ki_feil_i_gap_analysen_for_d_skriver_ingen_filer(mapper, falsk_ki):
     assert "24 kall var allerede betalt" in str(feil.value)
     assert not any("brev__" in f for f in svarfiler(mapper.EKSEMPLER_DIR))
     assert not mapper.EVALUERING_DIR.exists()
+
+
+# --- CV-forslagene (story 6.1) ------------------------------------------------
+
+
+def test_operasjon_cv_forbedring_lager_seks_filer_med_de_lagrede_gap_analysene(mapper, falsk_ki):
+    lagret = GapAnalyse.model_validate(
+        {"krav": [{"krav": "Excel", "status": "mangler", "begrunnelse": "Ikke nevnt."}]}
+    )
+    skriv_gap_filer(lagret)
+    klient = brevklient(falsk_ki)
+    call_command("lag_lagrede_svar", operasjon="cv_forbedring")
+
+    assert svarfiler(mapper.EKSEMPLER_DIR) == sorted(
+        CV_FILER + [f"{par}/svar/gap_analyse__{s}.json" for par in "ABC" for s in ("en", "nb")]
+    )
+    # 6 CV-kall for A, B og C, og ett gap-kall og ett CV-kall for D: 8 kall.
+    assert [op for op, _ in klient.kall] == ["cv_forbedring"] * 6 + ["gap_analyse", "cv_forbedring"]
+    assert [a["annonse"] for op, a in klient.kall if op == "gap_analyse"] == [
+        eksempelpar.hent_eksempelpar("D").annonse
+    ]
+    cv_kall = [a for op, a in klient.kall if op == "cv_forbedring"]
+    assert {a["sprak"] for a in cv_kall[:6]} == {"nb", "en"}
+    assert cv_kall[-1]["annonse"] == eksempelpar.hent_eksempelpar("D").annonse
+    assert cv_kall[-1]["sprak"] == "nb"
+
+    innhold = json.loads(eksempelpar.svarfil("B", "cv_forbedring", sprak="en").read_text("utf-8"))
+    cv_b, _ = eksempelpar.kildetekst("B")
+    assert innhold["svar"] == forbedringer_for(cv_b).model_dump(mode="json")
+    assert innhold["meta"]["prompt_hash"] == prompt_hash("cv_forbedring")
+    assert innhold["meta"]["cv_kilde"] == "cv.txt"
+    assert innhold["meta"]["mangler"] == ["Excel", "Tripletex"]
+    assert cv_kall[2]["mangler"] == ["Excel", "Tripletex"]
+
+    assert not (mapper.EKSEMPLER_DIR / "D" / "svar").exists()
+    rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
+    assert "- **Operasjoner:** cv_forbedring\n" in rapport
+    assert "## CV-forbedring" in rapport and "## Brev" not in rapport
+    assert "| gap_analyse | 1 |" in rapport and "| cv_forbedring | 7 |" in rapport
+    for par, navn in [("A", "Ole"), ("B", "Haakon"), ("C", "Henrik"), ("D", "Ole")]:
+        assert f"### CV-forslag for par {par} ({navn})" in rapport
+    # «Python» står i alle CV-ene, og forslaget er et spørsmål.
+    assert "**Forslag der `del_av_cv` ikke står i CV-teksten: 0**" in rapport
+    assert "**Krav som mangler, med en mulig påstand i forslagene: 0**" in rapport
+    assert "- [ ] Spørsmål (SQL): «Har du erfaring med SQL?»" in rapport
+
+
+def test_operasjon_cv_forbedring_uten_lagret_gap_analyse_sender_ingen_kall(mapper, falsk_ki):
+    klient = brevklient(falsk_ki)
+    with pytest.raises(CommandError, match="--operasjon gap_analyse` først") as feil:
+        call_command("lag_lagrede_svar", operasjon="cv_forbedring")
+    assert "par A (nb)" in str(feil.value)
+    assert klient.kall == []
+    assert svarfiler(mapper.EKSEMPLER_DIR) == []
+    assert not mapper.EVALUERING_DIR.exists()
+
+
+def test_ki_feil_i_cv_forslagene_skriver_ingen_filer_og_sier_hva_som_er_betalt(mapper, falsk_ki):
+    skriv_gap_filer(GAP)
+    klient = brevklient(falsk_ki)
+    teller = {"kall": 0}
+    vanlig = klient.cv_forbedring
+
+    def feiler_pa_fjerde(cv_tekst, annonse, sprak, mangler):
+        teller["kall"] += 1
+        if teller["kall"] == 4:
+            raise KITidsavbrudd("Claude API svarte ikke innen 60 sekunder.")
+        return vanlig(cv_tekst, annonse, sprak, mangler)
+
+    klient.cv_forbedring = feiler_pa_fjerde
+    with pytest.raises(CommandError) as feil:
+        call_command("lag_lagrede_svar", operasjon="cv_forbedring")
+
+    assert "KITidsavbrudd i cv_forbedring for par B (en)" in str(feil.value)
+    assert "3 kall var allerede betalt" in str(feil.value)
+    assert not any("cv_forbedring__" in f for f in svarfiler(mapper.EKSEMPLER_DIR))
+    assert not mapper.EVALUERING_DIR.exists()
+
+
+def test_cv_forslag_med_pastand_og_oppdiktet_sitat_for_d_gir_ikke_ok(mapper, falsk_ki):
+    skriv_gap_filer(GAP)
+    brevklient(
+        falsk_ki,
+        forbedringer=CVForbedringer.model_validate(
+            {"forslag": [{"del_av_cv": "Erfaring med SQL fra jobb", "forslag": "Fremhev erfaringen din med SQL."}]}
+        ),
+    )
+    call_command("lag_lagrede_svar", operasjon="cv_forbedring")
+
+    rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
+    assert "**Mulige påstander om SQL i forslagene: 1** (må være 0). IKKE OK" in rapport
+    # A, B og C på to språk og D: 7 lister med ett oppdiktet sitat hver.
+    assert "**Forslag der `del_av_cv` ikke står i CV-teksten: 7**" in rapport
+    assert "IKKE OK – se forslagene under" in rapport

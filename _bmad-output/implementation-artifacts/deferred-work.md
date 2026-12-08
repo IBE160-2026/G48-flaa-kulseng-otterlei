@@ -58,6 +58,14 @@ Funn fra bmad-build som hører til en senere story.
   summary: `mangler` i engelske brev blander gap-analysens engelske kravnavn og de norske nøkkelordene, for eksempel «Driver's licence class B» og «førerkort klasse B» for par A. Story 3.1 og 5.4 bør avgjøre om listen skal slå sammen samme krav på tvers av språk.
   evidence: Funn E2 i gjennomgangen av story 5.2. `samle_mangler` fjerner bare like skrivemåter. Brevene ble riktige, men prompten får samme krav to ganger.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-1-ki-operasjonen-for-cv-forbedringsforslag.md`
+  summary: Migreringen for `CVForbedring` (`KryptertJSONFelt`, `OneToOne` til `Analyse` med `CASCADE`) og tjenesten `analyse.tjenester.lag_cv_forbedring(bruker)`, med testen at `falsk_ki(feil=KITidsavbrudd())` ikke lagrer noe, lages i story 6.2. Kriteriene er flyttet fra 6.1 til 6.2 i `epics.md`.
+  evidence: Ole bestemte 2026-12-07 at de flyttes, fordi `CV` og `Analyse` ikke har feltene tjenesten trenger (CV-teksten, annonsen, språket og gap-analysen) før story 2.1, 3.3 og 4.2. Story 6.1 lager bare KI-operasjonen, de lagrede svarene og CV-delen av rapporten.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-1-ki-operasjonen-for-cv-forbedringsforslag.md`
+  summary: Story 6.2 må avgjøre hva steg 3 gjør med et CV-forslag der `del_av_cv` ikke står i CV-teksten: vise det, merke det eller la det være ute.
+  evidence: Funn B5 i gjennomgangen av story 6.1. `ClaudeKlient.cv_forbedring` sjekker ikke sitatet, og bare evalueringsrapporten (`ki.evaluering.cv_del`) måler det. I KI-modus kan et oppdiktet sitat derfor komme rett til brukeren.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-finne-og-matche-nokkelord-i-kode.md`
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
