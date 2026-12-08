@@ -48,3 +48,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-5-rette-brevet-i-steg-4.md`
   summary: Eksporten i Epic 7 (7.2, 7.3) må gjøre `\r\n` om til `\n` før lengdesjekken mot `BREV_MAKS` og før teksten fra `brevtekst` deles i avsnitt eller punkter.
   evidence: Nettlesere sender linjeskift i et tekstfelt som `\r\n`, men `maxlength` teller `\n` som ett tegn. Uten normalisering kan en tekst som er innenfor grensen i feltet, bli avvist, og punktene får `\r` på slutten. Tekstfeltet kom i story 5.5 (`name="brevtekst"`).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-7-2-laste-ned-som-markdown.md`
+  summary: Kopieringsknappen («Kopier teksten») ligger nå inne i eksportskjemaet. At den ikke sender skjemaet, er bare sjekket med en test av kildeteksten (`type = "button"`) og en manuell rad i testplanen.
+  evidence: Repoet har ingen nettleser- eller JavaScript-tester (ingen Playwright, Selenium eller package.json). Hvis knappen blir en submit-knapp, sendes skjemaet uten `format`, og brukeren får en feil i stedet for kopiert tekst. Den manuelle raden «Kopiering sender ikke skjemaet» må kjøres før fletting, eller det må lages en nettlesertest.

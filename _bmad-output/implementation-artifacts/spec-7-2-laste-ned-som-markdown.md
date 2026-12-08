@@ -2,7 +2,7 @@
 title: 'Story 7.2: Laste ned som Markdown'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '4b9c29430ceb4ab10e1cd797c808075f577805b0'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -80,17 +80,17 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/eksport/__init__.py`, `apps.py`, `urls.py`, `config/settings.py`, `config/urls.py` -- appen og `eksport:brev` -- AD-2, AD-21
-- [ ] `app/eksport/tekst.py` -- `del_opp(tekst, svarform) -> list[str]` og `normaliser_linjeskift` -- felles med 7.3
-- [ ] `app/eksport/markdown.py` -- `lag_markdown(deler, svarform) -> str` og `FILNAVN` per svarform
-- [ ] `app/eksport/skjemaer.py` -- `EksportSkjema` (`brevtekst` med `\r\n`, `strip`, påkrevd og `BREV_MAKS`, og `format` med valget `markdown`), `auto_id="%s"`
-- [ ] `app/eksport/views.py` -- `brev`-viewet etter matrisen
-- [ ] `app/kjerne/meldinger.py` -- `BREV_TOMT` og `BREV_FOR_LANGT`
-- [ ] `app/analyse/tjenester.py`, `app/analyse/views.py` -- `steg4_kontekst`
-- [ ] `app/templates/analyse/brev.html`, `app/static/css/komponenter.css` -- skjemaet, kortet «Last ned», feil ved feltet og `aria-invalid`
-- [ ] `app/eksport/tests/` -- matrisen, `del_opp`, `lag_markdown`, æ, ø og å, at ingenting havner i `Brev`, økten eller logger (`caplog`), og at arkitekturen holder
-- [ ] `app/analyse/tests/test_brev.py` -- skriv om skjematesten, og sjekk knappen og skjemaet med `action` og `csrf`
-- [ ] `docs/testplan.md`, `README.md` (mappeoversikten), `sprint-status.yaml` -- manuell nedlasting i Chrome og Firefox, og 7.2 til `review`
+- [x] `app/eksport/__init__.py`, `apps.py`, `urls.py`, `config/settings.py`, `config/urls.py` -- appen og `eksport:brev` -- AD-2, AD-21
+- [x] `app/eksport/tekst.py` -- `del_opp(tekst, svarform) -> list[str]` og `normaliser_linjeskift` -- felles med 7.3
+- [x] `app/eksport/markdown.py` -- `lag_markdown(deler, svarform) -> str` og `FILNAVN` per svarform
+- [x] `app/eksport/skjemaer.py` -- `EksportSkjema` (`brevtekst` med `\r\n`, `strip`, påkrevd og `BREV_MAKS`, og `format` med valget `markdown`), `auto_id="%s"`
+- [x] `app/eksport/views.py` -- `brev`-viewet etter matrisen
+- [x] `app/kjerne/meldinger.py` -- `BREV_TOMT` og `BREV_FOR_LANGT`
+- [x] `app/analyse/tjenester.py`, `app/analyse/views.py` -- `steg4_kontekst`
+- [x] `app/templates/analyse/brev.html`, `app/static/css/komponenter.css` -- skjemaet, kortet «Last ned», feil ved feltet og `aria-invalid`
+- [x] `app/eksport/tests/` -- matrisen, `del_opp`, `lag_markdown`, æ, ø og å, at ingenting havner i `Brev`, økten eller logger (`caplog`), og at arkitekturen holder
+- [x] `app/analyse/tests/test_brev.py` -- skriv om skjematesten, og sjekk knappen og skjemaet med `action` og `csrf`
+- [x] `docs/testplan.md`, `README.md` (mappeoversikten), `sprint-status.yaml` -- manuell nedlasting i Chrome og Firefox, og 7.2 til `review`
 
 **Acceptance Criteria:**
 - Gitt steg 4, når siden vises, så står «Last ned Markdown» i kortet «Last ned», i et `POST`-skjema til `/resultat/brev/eksport/` som omslutter tekstfeltet, og kopieringsknappen fra 7.1 virker fortsatt (den har `type="button"`).
@@ -98,9 +98,42 @@ context:
 
 ## Implementation Notes
 
+Valg som ikke står i spec-en (Claude, gruppa må bekrefte):
+
+- Tekst med bare punkttegn (for eksempel «–») passerer `required`, men `del_opp` gir ingen deler. Viewet legger da til `BREV_TOMT`, så ingen tom fil lastes ned.
+- Manglende `format` er en feil, ikke Markdown som standard. Både manglende og ukjent format gir `FORMAT_UKJENT` («Velg et format å laste ned.»), så den innsendte verdien aldri vises.
+- Kortet «Last ned» har `id="format"` og `tabindex="-1"`, så lenken i feiloppsummeringen ved formatfeil har et mål.
+- Feilen ved feltet står over tekstfeltet, så `kopier.js` fortsatt legger knappen rett etter feltet.
+- Ett linjeskift inne i et avsnitt blir et hardt linjeskift i Markdown (to mellomrom før `\n`), så «Hilsen» og navnet ikke slås sammen til én linje.
+- `del_opp` fjerner også «— », «• » og «* » først i et punkt, i tillegg til «– » og «- », for tekst som er limt inn.
+- Anonym `POST` sendes til Logg inn med `next` til steg 4 (`/resultat/brev/`), ikke til eksporten, som bare tar `POST` og ville gitt 405 etter innloggingen. `GET` for den som er innlogget, gir 405.
+- Parameteren i `steg4_kontekst` heter `tekst`, ikke `brevtekst`, så den ikke skygger for funksjonen `brevtekst()`.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Tre lag: Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). Etter sammenslåing 17 funn: 10 rettet, 1 utsatt og 6 avvist.
+
+| # | Funn | Kilde | Vurdering | Begrunnelse | Rute |
+|---|------|-------|-----------|-------------|------|
+| 1 | Utløpt økt gir `next=/resultat/brev/eksport/`, og etter innlogging kommer en `GET` som gir 405 | E, V | medium | `login_required` og `require_POST` sammen gir en blindvei. Matrisen («GET gir 405», «anonym gir Logg inn») holdes. | patch: `redirect_to_login` med `next` til steg 4 |
+| 2 | Feiltekstene for `format` er Djangos egne og gjentar verdien som ble sendt | B, V | medium | Bryter AD-20 (`meldinger.py` er eneste kilde). Sjekket ved å kjøre `EksportSkjema`. | patch: `FORMAT_UKJENT` |
+| 3 | «•», «*» og «—» fjernes ikke foran punktene | B, E | low | Gir doble punkttegn i filen. Rettingen er direkte. | patch |
+| 4 | Ett linjeskift inne i et avsnitt blir et mykt linjeskift i Markdown («Hilsen Emma» på én linje) | B | low | Rettingen er direkte | patch: hardt linjeskift |
+| 5 | Parameteren `brevtekst=` skygger for funksjonen, derav aliaset | B | low | Rettingen er direkte | patch: `tekst=` |
+| 6 | Testen for å dele teksten tilbake bruker en kopi og ikke den ekte `del_opp` | V | medium | Endringer i den ene ville ikke blitt oppdaget i den andre. Funnet er allerede verifisert av laget. | patch |
+| 7 | Testene for skjemaet er skjøre (rekkefølgen på attributtene, `form="` på hele siden) | B | low | Rettingen er direkte | patch |
+| 8 | Kommentaren i malen er utdatert og har ujevne linjer | B | low | Kosmetisk, men rettingen er direkte | patch |
+| 9 | Testplanen mangler fokus etter feil, ny nedlasting etter retting og uendret tekst | B | low | Påstanden stemmer. Den røde kanten finnes (`.felt[aria-invalid="true"]`). | patch |
+| 10 | «Implementation Notes» er tom | B | low | Rettingen er direkte | patch |
+| 11 | Det finnes ingen test som kjører kopieringsknappen og sjekker at den ikke sender skjemaet | V | medium | Repoet har ingen nettleser- eller JavaScript-tester. Den manuelle raden må kjøres. | defer |
+| 12 | Tekst med bare punkttegn og feil format samtidig viser bare feilen for formatet | E | low | Svært sjeldent. Rettingen ville krevd en ny gren. | avvist |
+| 13 | Et punkt som er brutt over to linjer, blir to punkter | E | low | Formatet er ett punkt per linje (`brevtekst` slår sammen linjene). Brukeren ser linjene i feltet. | avvist |
+| 14 | Ingen Post/Redirect/Get etter feil, så adressen blir eksport | B | false | Matrisen sier at `GET` gir 405. Post/Redirect/Get ville krevd at teksten lagres i økten, og det bryter AD-10. Dette er vanlig for skjemaer i Django. | avvist |
+| 15 | Avsnitt som starter med `- ` eller `# `, blir liste eller overskrift | B | false | Den låste delen av spec-en sier at Markdown-tegn ikke escapes. Det er et bevisst valg. | avvist |
+| 16 | KI-logg mangler | B | false | Skrives i PR-steget | avvist |
+| 17 | `steg4_kontekst` legger visning i tjenestemodulen | B | low | Det er bestemt i spec-en. Konteksten må deles mellom to apper, og `analyse` kan ikke importere `eksport`. | avvist |
 
 ## Verification
 
