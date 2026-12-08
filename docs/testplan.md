@@ -191,9 +191,21 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Brevet vises (Chrome) | Logg inn og åpne <http://localhost:8000/resultat/brev/> | «Utkastet er klart», ✓-merket, KI-varselet og brevet i tekstfeltet | 2026-12-08 | Henrik (Chrome, macOS) | ok |
-| Lys og mørk modus | Bytt mellom lys og mørk modus i operativsystemet og last siden på nytt | Teksten er lett å lese i begge, og ✓-merket og kortene har riktige farger | | | ikke kjørt |
+| Lys og mørk modus | Bytt mellom lys og mørk modus i operativsystemet og last siden på nytt | Teksten er lett å lese i begge, og ✓-merket og kortene har riktige farger | 2026-12-08 | Henrik (Chrome, macOS) | ok. Mørk modus fra macOS, lys modus med «Emulate CSS media feature prefers-color-scheme» i fanen Rendering i utviklerverktøyene |
 | Redusert bevegelse | Slå på «Reduser bevegelse» i operativsystemet og åpne steg 4 rett etter at et nytt brev er laget | ✓-merket står stille og skaleres ikke inn | | | ikke kjørt |
 | Kun forslag | Logg inn med en bruker som har kun forslag | «Forslagene er klare» og punktene med «– » foran i feltet | | | ikke kjørt |
+
+## Story 5.5: Rette brevet i steg 4
+
+**Hva:** tekstfeltet i steg 4 i nettleseren: høyden, typografien og at nettleseren ikke fyller inn redigert tekst igjen (FR-6, FR-7, NFR-7, UX-DR21). At feltet har teksten, `lang`, etiketten og fast `name`, testes automatisk i `analyse/tests/test_brev.py`.
+
+**Oppsett:** som for story 7.1 under.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Høyden på feltet | Se på feltet, og prøv å dra i hjørnet nederst til høyre for å gjøre det lavere | Feltet er minst 16 linjer høyt og kan ikke gjøres lavere | 2026-12-08 | Henrik (Chrome, macOS) | ok. Innholdet er 422,4 px høyt, altså 16 linjer à 26,4 px |
+| Typografi | Inspiser feltet og se på `font-size` og `line-height` under Computed | 16 px og linjeavstand 1,65 (26,4 px) | 2026-12-08 | Henrik (Chrome, macOS) | ok |
+| Redigert tekst etter ny lasting (Firefox) | Rett en setning i feltet og last siden på nytt med F5 | Feltet viser brevet slik det er lagret, uten endringen | | | ikke kjørt |
 
 ## Story 5.7: Start ny søknad
 
@@ -231,9 +243,9 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 | Kopier med endringer (Firefox) | Som over, i Firefox | Som over | | | ikke kjørt |
 | Skjermleser | Trykk knappen med VoiceOver eller NVDA på, både når kopieringen lykkes og når den er nektet (se under) | Skjermleseren leser «Kopiert!», også ved trykk nummer to. Ved nektet tilgang leses meldingen om Ctrl+C, selv om fokus flyttes til feltet | | | ikke kjørt |
 | Nektet utklippstavle | Chrome: trykk på hengelåsen ved adressen, velg «Nettstedsinnstillinger» og sett «Utklippstavle» til «Blokker». Last siden på nytt og trykk knappen | Teksten i feltet markeres, og «Teksten er markert. Kopier den med Ctrl+C (Cmd+C på Mac).» står under knappen til neste trykk | | | ikke kjørt |
-| Mobil | Bruk enhetsmodus i utviklerverktøyene (for eksempel iPhone), og trykk knappen. Appen kjører bare på `localhost` (`ALLOWED_HOSTS`), så en ekte telefon kan ikke prøves uten å endre innstillingene | Knappen fyller bredden, teksten kopieres, og «Kopiert!» vises | | | ikke kjørt |
-| Uten JavaScript | Slå av JavaScript i utviklerverktøyene og last siden på nytt | Ingen knapp. Teksten i feltet kan markeres og kopieres som vanlig | | | ikke kjørt |
-| Tastatur og 320 px | Gå til knappen med Tab, trykk Enter. Sett bredden til 320 px | Fokusringen synes. Enter kopierer. Knappen fyller bredden, og siden hopper ikke når «Kopiert!» kommer og går | | | ikke kjørt |
+| Mobil | Bruk enhetsmodus i utviklerverktøyene (for eksempel iPhone), og trykk knappen. Appen kjører bare på `localhost` (`ALLOWED_HOSTS`), så en ekte telefon kan ikke prøves uten å endre innstillingene | Knappen fyller bredden, teksten kopieres, og «Kopiert!» vises | 2026-12-08 | Henrik (Chrome, macOS) | ok, med iPhone i enhetsmodus |
+| Uten JavaScript | Slå av JavaScript i utviklerverktøyene og last siden på nytt | Ingen knapp. Teksten i feltet kan markeres og kopieres som vanlig | 2026-12-08 | Henrik (Chrome, macOS) | ok |
+| Tastatur og 320 px | Gå til knappen med Tab, trykk Enter. Sett bredden til 320 px | Fokusringen synes. Enter kopierer. Knappen fyller bredden, og siden hopper ikke når «Kopiert!» kommer og går | 2026-12-08 | Henrik (Chrome, macOS) | ok |
 
 ## Story 7.2: Laste ned som Markdown
 
@@ -252,7 +264,7 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 | Fokus etter feil | Slett all teksten og trykk «Last ned Markdown». Trykk så lenken i «Noe må rettes» | Fokus står på boksen «Noe må rettes» når siden vises. Lenken flytter fokus til tekstfeltet | | | ikke kjørt |
 | Ny nedlasting etter feil | Etter feilen over: skriv inn tekst i feltet og trykk «Last ned Markdown» igjen | Filen lastes ned med den nye teksten | | | ikke kjørt |
 | Kopiering sender ikke skjemaet | Trykk «Kopier teksten» | Teksten kopieres som i 7.1. Ingen fil lastes ned, og siden lastes ikke på nytt | 2026-12-08 | Henrik (Chrome, macOS) | ok, «Kopiert!» og ingen nedlasting |
-| Tastatur og 320 px | Gå til «Last ned Markdown» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned filen. Kortet «Last ned» står under kopieringen, uten vannrett rulling, og knappen er minst 44 px høy | | | ikke kjørt |
+| Tastatur og 320 px | Gå til «Last ned Markdown» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned filen. Kortet «Last ned» står under kopieringen, uten vannrett rulling, og knappen er minst 44 px høy | 2026-12-08 | Henrik (Chrome, macOS) | ok for fokusringen og 320 px. Enter på «Last ned Markdown» ble ikke sjekket |
 
 ## Story 7.3: Laste ned som PDF
 
@@ -271,4 +283,4 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 | Tegn som mangler i fonten | Skriv `Hei 🦊 og 中.` i feltet, trykk «Last ned PDF» og åpne filen i en PDF-leser | Filen lastes ned uten feil. «Hei», «og» og «.» står der. «🦊» og «中» mangler eller vises som en tom boks. Skriv i resultatet hva leseren viste | | | ikke kjørt |
 | Tittel i PDF-leseren | Åpne filen i en PDF-leser og se på tittelen i vinduet eller under Dokumentegenskaper | Tittelen er «Søknadsbrev» eller «Brevforslag», uten navn | | | ikke kjørt |
 | Tom tekst | Slett all teksten i feltet og trykk «Last ned PDF» | Ingen fil. Steg 4 vises med «Noe må rettes» og «Skriv inn teksten før du laster ned.», som for Markdown | | | ikke kjørt |
-| Tastatur og 320 px | Gå til «Last ned PDF» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned PDF-en. «Last ned PDF» står foran «Last ned Markdown», knappene brytes pent uten vannrett rulling og er minst 44 px høye | | | ikke kjørt |
+| Tastatur og 320 px | Gå til «Last ned PDF» med Tab og trykk Enter. Sett bredden til 320 px | Fokusringen synes, og Enter laster ned PDF-en. «Last ned PDF» står foran «Last ned Markdown», knappene brytes pent uten vannrett rulling og er minst 44 px høye | 2026-12-08 | Henrik (Chrome, macOS) | ok |
