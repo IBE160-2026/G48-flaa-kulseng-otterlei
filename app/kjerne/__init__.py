@@ -1,6 +1,10 @@
-"""Felles kjerne for alle appene (AD-2, AD-14, AD-15, AD-19, AD-22).
+"""Felles kjerne for alle appene (FR-15, AD-2, AD-6, AD-9, AD-12, AD-14 – AD-16, AD-19 – AD-22).
 
-Story 0.1: testmodus og databaseoppsett. Story 0.3: fremdriftslinjen, context
-processoren for testmodus-banneret og den enkle startsiden. Resten av kjerne/
-kommer i story 0.4 (AD-21).
+- Story 0.1: testmodus (`testmodus.py`) og databaseoppsett (`database.py`).
+- Story 0.3: fremdriftslinjen (`fremdrift.py`), context processoren for
+  testmodus-banneret og den enkle startsiden.
+- Story 0.4: feiltyper (`feil.py`), norske meldinger (`meldinger.py`), grenser
+  (`grenser.py`), valg (`valg.py`), `normaliser` (`tekst.py`), låsen rundt
+  KI-kallene (`las.py`), kryptering og krypterte felt (`kryptering.py`,
+  `felt.py`) og mellomvaren og siden for dekrypteringsfeil (`mellomvare.py`).
 """

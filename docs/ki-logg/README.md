@@ -25,10 +25,24 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-11-20 | [Kreditt og forbruksgrense for API-kontoen](2026-11-20-api-konto.md) | Ole |
 | 2026-11-20 | [Forslag til evalueringsregel for issue #28 (avvist)](2026-11-20-evaluering-pastander.md) | Ole |
 | 2026-11-20 | [Sprint-planlegging og sjekk av at planen er klar](2026-11-20-sprint-planlegging.md) | Ole |
+| 2026-11-20 – 2026-11-23 | [Gjennomgang av PR #40 og #41, og hilsenen i brevet](2026-11-23-gjennomgang-og-brevhilsen.md) | Ole |
+| 2026-11-23 – 2026-11-24 | [Prøvekjøring av gap-analyse-prompten mot Claude](2026-11-24-provekjoring-gap-analyse.md) | Ole |
+| 2026-11-25 | [Kostnaden for lag_lagrede_svar i story 4.5](2026-11-25-kostnad-lagrede-svar.md) | Ole |
+| 2026-11-25 | [Evalueringen i story 5.2 flagger slutninger som ikke står i CV-en](2026-11-25-evaluering-slutninger.md) | Ole |
+| 2026-11-25 | [Prøvekjøring av brev- og CV-promptene mot Claude](2026-11-25-provekjoring-brev-og-cv.md) | Ole |
 | 2026-12-02 | [Story 0.1: Appen starter i testmodus etter README](2026-12-02-story-0-1.md) | Henrik |
 | 2026-12-02 | [Story 0.2: Testene kjører automatisk på GitHub](2026-12-02-story-0-2.md) | Henrik |
 | 2026-12-02 | [Story 0.3: Felles sideramme og designtokens](2026-12-02-story-0-3.md) | Henrik |
 | 2026-12-02 | [Ny tidsplan og kutt av brevoppsettet etter sjekkpunktet](2026-12-02-tidsplan-og-kutt.md) | Henrik |
+| 2026-12-04 | [Story 0.4: Felles kjerne og KI-grensesnitt](2026-12-04-story-0-4.md) | Haakon |
+| 2026-12-07 | [Story 4.1: Testmodus-klient med lagrede svar](2026-12-07-story-4-1.md) | Ole |
+| 2026-12-07 | [Fletting av #72 og #73, og Epic 0 ferdig i sprintstatusen](2026-12-07-fletting-epic-0.md) | Haakon |
+| 2026-12-07 | [Story 2.1: Lese CV-teksten fra PDF og TXT](2026-12-07-story-2-1.md) | Haakon |
+| 2026-12-07 | [Story 1.1: Registrere konto](2026-12-07-story-1-1.md) | Haakon |
+| 2026-12-07 | [Story 1.2: Logge inn og ut](2026-12-07-story-1-2.md) | Haakon |
+| 2026-12-07 | [Story 1.3: Min konto med personverninformasjon](2026-12-07-story-1-3.md) | Haakon |
+| 2026-12-07 | [Story 1.4: Slette konto](2026-12-07-story-1-4.md) | Haakon |
+| 2026-12-08 | [Epic 1: rettinger etter gjennomgangen fra Ole](2026-12-08-epic-1-gjennomgang.md) | Haakon |
 
 ## Slik skriver du et innlegg
 

@@ -1,0 +1,15 @@
+{% comment %}
+  Ett skjemafelt med etikett, hjelpetekst og feil (UX-DR29, UX-DR36, AD-20).
+  Brukes i Registrer og Logg inn. Avkrysninger har sin egen markering.
+
+  Variabel: felt, et bundet felt fra skjemaet (for eksempel skjema.email).
+
+  Django setter aria-invalid="true" og aria-describedby på feltet. Id-ene må
+  derfor være <auto_id>_helptext og <auto_id>_error, som Django peker til.
+{% endcomment %}
+<div class="feltgruppe">
+  <label for="{{ felt.auto_id }}">{{ felt.label }}</label>
+  {{ felt }}
+  {% if felt.help_text %}<p class="hjelpetekst" id="{{ felt.auto_id }}_helptext">{{ felt.help_text }}</p>{% endif %}
+  {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+</div>

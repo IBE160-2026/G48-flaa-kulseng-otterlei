@@ -1,4 +1,4 @@
-"""Innstillingene til appen (FR-9, NFR-1, NFR-3, AD-11, AD-14, AD-19).
+"""Innstillingene til appen (FR-9, FR-13, NFR-1, NFR-3, AD-9, AD-10, AD-11, AD-14, AD-19).
 
 Dette er det eneste stedet som leser miljøvariabler (AD-14). De leses fra
 app/.env med python-dotenv. Variabler som allerede finnes i miljøet,
@@ -9,8 +9,11 @@ verdier først.
 import os
 from pathlib import Path
 
+from cryptography.fernet import Fernet
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
+
+from kjerne.grenser import CV_FIL_MAKS_BYTE, PASSORD_MIN
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,30 +32,52 @@ def _sann(navn: str, standard: str) -> bool:
     return _tekst(navn, standard).lower() in SANNE_VERDIER
 
 
+def _stopp(navn: str, problem: str) -> ImproperlyConfigured:
+    """Feilen som stopper appen, med hjelpen om `python lag_env.py` (AD-14)."""
+    return ImproperlyConfigured(
+        f"{navn} {problem}. Kjør `python lag_env.py` fra mappen "
+        "app/ for å lage .env med nye nøkler. Finnes app/.env allerede, "
+        f"legger du inn {navn} der, eller sletter app/.env og "
+        "app/db.sqlite3 og kjører `python lag_env.py` igjen. "
+        "Se «Kom i gang» i README."
+    )
+
+
 def _pakrevd(navn: str) -> str:
     """Henter en nøkkel appen ikke kan starte uten (AD-14)."""
     verdi = _tekst(navn)
     if not verdi:
-        raise ImproperlyConfigured(
-            f"{navn} mangler i app/.env. Kjør `python lag_env.py` fra mappen "
-            "app/ for å lage .env med nye nøkler. Finnes app/.env allerede, "
-            f"legger du inn {navn} der, eller sletter app/.env og "
-            "app/db.sqlite3 og kjører `python lag_env.py` igjen. "
-            "Se «Kom i gang» i README."
-        )
+        raise _stopp(navn, "mangler i app/.env")
+    return verdi
+
+
+def _fernet_nokkel(navn: str) -> str:
+    """Henter krypteringsnøkkelen og sjekker at Fernet godtar den (AD-9, issue #56).
+
+    En avkortet eller ugyldig nøkkel ville ellers latt appen starte og gitt en
+    uforståelig feil første gang noe krypteres.
+    """
+    verdi = _pakrevd(navn)
+    try:
+        Fernet(verdi)
+    except (ValueError, TypeError):
+        raise _stopp(navn, "i app/.env er ikke en gyldig Fernet-nøkkel") from None
     return verdi
 
 
 # Hemmeligheter og modus (AD-14)
 
 SECRET_KEY = _pakrevd("DJANGO_SECRET_KEY")
-KRYPTERINGSNOKKEL = _pakrevd("KRYPTERINGSNOKKEL")
+KRYPTERINGSNOKKEL = _fernet_nokkel("KRYPTERINGSNOKKEL")
 ANTHROPIC_API_KEY = _tekst("ANTHROPIC_API_KEY")
 KI_MODELL = _tekst("KI_MODELL", "claude-opus-5-5")
 
 # Sann når TESTMODUS er true (eller 1, ja, yes, on) eller API-nøkkelen er tom. Bare
 # kjerne.testmodus.er_testmodus() leser verdien (FR-9, AD-14).
 TESTMODUS = _sann("TESTMODUS", "false") or not ANTHROPIC_API_KEY
+
+# Eksempelparene med fasit og lagrede KI-svar. Testene kan bytte mappen (AD-6).
+EKSEMPLER_DIR = BASE_DIR / "testdata" / "eksempler"
 
 # Appen kjøres bare lokalt, og runserver viser ikke CSS og JavaScript uten
 # DEBUG (AD-14, AD-18).
@@ -71,6 +96,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "kjerne",
     "kontoer",
+    "dokumenter",
+    "analyse",
+    "ki",
 ]
 
 MIDDLEWARE = [
@@ -80,7 +108,11 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    # Rett etter meldingene: melding om utløpt økt (FR-13, UX-DR34)
+    "kjerne.mellomvare.UtloptOktMellomvare",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Sist, så den får Dekrypteringsfeil først (AD-9)
+    "kjerne.mellomvare.DekrypteringsfeilMellomvare",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -113,6 +145,10 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
+        # IMMEDIATE tar skrivelåsen ved starten av transaksjonen, så to
+        # samtidige skrivinger venter på hverandre i stedet for å gi
+        # «database is locked» (Ole i #104).
+        "OPTIONS": {"transaction_mode": "IMMEDIATE"},
     }
 }
 
@@ -124,10 +160,21 @@ AUTH_USER_MODEL = "kontoer.Bruker"
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-        "OPTIONS": {"min_length": 8},
+        "NAME": "kontoer.validering.MinimumLengdeUtenMellomrom",
+        "OPTIONS": {"min_length": PASSORD_MIN},
     },
 ]
+
+# Innlogging (FR-13, FR-14, AD-10). Sider med brukerdata sender til Logg inn.
+# Etter innlogging går brukeren til Min konto. Story 2.2 endrer det til `/`.
+LOGIN_URL = "kontoer:logg_inn"
+LOGIN_REDIRECT_URL = "kontoer:min_konto"
+LOGOUT_REDIRECT_URL = "kontoer:logg_inn"
+
+# Standardverdiene, satt med vilje: kjerne.mellomvare.UtloptOktMellomvare
+# regner med at økter ligger i databasen og meldinger i en kake først.
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+MESSAGE_STORAGE = "django.contrib.messages.storage.fallback.FallbackStorage"
 
 
 # Språk og tid (AD-14, NFR-8)
@@ -142,3 +189,13 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+
+# Opplasting (AD-9): opplastede filer holdes bare i minnet, så en CV aldri
+# skrives ukryptert til en midlertidig fil. TemporaryFileUploadHandler er
+# derfor ikke med. Django sammenligner grensen med hele forespørselen, ikke
+# bare fila, så den er CV_FIL_MAKS_BYTE pluss 1 MB til resten av skjemaet.
+# En større forespørsel gir ingen fil i request.FILES.
+
+FILE_UPLOAD_HANDLERS = ["django.core.files.uploadhandler.MemoryFileUploadHandler"]
+FILE_UPLOAD_MAX_MEMORY_SIZE = CV_FIL_MAKS_BYTE + 1024 * 1024

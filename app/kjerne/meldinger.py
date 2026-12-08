@@ -1,0 +1,71 @@
+"""Alle norske feiltekster og varsler som tjenestene bruker (AD-5, AD-20, UX-DR31).
+
+Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
+feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
+"""
+
+from kjerne.grenser import PASSORD_MIN
+
+# KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
+KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
+
+# KI-feil (AD-3, AD-4, NFR-5). KI_FEILET brukes for tidsavbrudd, utilgjengelig
+# tjeneste og ugyldig svar.
+KI_FEILET = (
+    "Vi fikk ikke svar fra KI-tjenesten. CV-en og valgene dine er tatt vare på, "
+    "så du kan prøve igjen."
+)
+KI_FORBRUKSGRENSE = (
+    "KI-tjenesten tar ikke imot flere forespørsler akkurat nå. Prøv igjen senere, "
+    "eller bruk testmodus."
+)
+KI_UGYLDIG_NOKKEL = (
+    "KI-tjenesten godtok ikke API-nøkkelen. Sjekk `ANTHROPIC_API_KEY` i `.env`, "
+    "eller fjern den for å bruke testmodus."
+)
+FORKLARING_FEILET = "Forklaringen kunne ikke lages"
+
+# Låsen rundt KI-kallene (AD-12, UX-DR31)
+KI_OPPTATT = "Du har allerede en forespørsel som jobber. Vent til den er ferdig."
+
+# Testmodus (FR-11, AD-7)
+IKKE_I_TESTMODUS = (
+    "Testmodus: KI-svar finnes bare for eksempelparene. Legg inn en API-nøkkel "
+    "for å analysere din egen CV."
+)
+TESTMODUS_EGNE_NOKKELORD = "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
+
+# CV-fila (FR-1, AD-13, UX-DR33). Feiltypene i dokumenter/pdf_innlesing.py
+# bruker disse.
+FIL_FEIL_TYPE = "Bare PDF og TXT kan lastes opp."
+FIL_FOR_STOR = "Filen er større enn 5 MB."
+PDF_UTEN_TEKST = (
+    "Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et "
+    "tekstprogram, eller en TXT-fil."
+)
+
+# Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
+DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
+DOKUMENTER_ULESELIGE_ARSAK = (
+    "Dokumentene dine er lagret kryptert, og nøkkelen i app/.env passer ikke til "
+    "dem lenger. Det skjer hvis .env er byttet ut eller laget på nytt."
+)
+DOKUMENTER_ULESELIGE_RAD = (
+    "Har du den gamle .env, kan du legge den tilbake. Ellers må dokumentene "
+    "slettes og CV-en lastes opp på nytt."
+)
+
+# Registrering (FR-12, UX-DR34)
+BRUKER_FINNES = "Denne e-posten er allerede registrert."
+PASSORD_FOR_KORT = f"Passordet må ha minst {PASSORD_MIN} tegn."
+PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
+
+# Innlogging (FR-13, UX-DR34). Samme melding for feil e-post og feil passord,
+# så ingen kan finne ut hvilke e-poster som har konto.
+INNLOGGING_FEILET = "Feil e-post eller passord."
+OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
+
+# Slette konto (FR-17, UX-DR28). Legges inn etter utloggingen, fordi
+# FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
+# økten (AD-20).
+KONTO_SLETTET = "Kontoen din er slettet."
