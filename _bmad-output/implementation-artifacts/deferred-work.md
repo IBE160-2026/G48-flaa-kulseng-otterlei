@@ -57,3 +57,8 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-lagrede-brev-og-evaluering-av-brevene.md`
   summary: `mangler` i engelske brev blander gap-analysens engelske kravnavn og de norske nøkkelordene, for eksempel «Driver's licence class B» og «førerkort klasse B» for par A. Story 3.1 og 5.4 bør avgjøre om listen skal slå sammen samme krav på tvers av språk.
   evidence: Funn E2 i gjennomgangen av story 5.2. `samle_mangler` fjerner bare like skrivemåter. Brevene ble riktige, men prompten får samme krav to ganger.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-finne-og-matche-nokkelord-i-kode.md`
+  summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
+  evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
+  status: Løst 2026-12-08. `app/nokkelord/tests/test_fasit.py` kjører `finn_nokkelord` og `match` på A, B og C med `hent_eksempelpar()` og `les_cv()` og sammenligner med `nokkelord` i fasiten.

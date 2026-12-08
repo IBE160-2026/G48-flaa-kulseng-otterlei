@@ -126,7 +126,7 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── ki/                        KI-laget: KIKlient og KI-feilene (port.py), svartypene (modeller.py), hent_klient(), testmodus- og Claude-klienten, eksempelparene med fasit (eksempelpar.py) og evalueringen (evaluering.py) (AD-3 – AD-6)
 │   │   ├── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
 │   │   └── management/commands/   lag_lagrede_svar: lager de lagrede svarene og evalueringsrapporten (AD-6)
-│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
+│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py), finn_nokkelord og match (treff.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
 │   └── testdata/                  Eksempelpar A–D med fasit (PRD §10), de lagrede KI-svarene (svar/) og skriptet som lager CV-PDF-ene
 ├── docs/
 │   ├── arbeidsfordeling.md        Ansvarsområder og ukeplan fram til fristen
