@@ -1,4 +1,4 @@
-"""FR-10, FR-11, AD-6: eksempel_hash, svarfil og finn_par i ki/eksempelpar.py.
+"""FR-10, FR-11, AD-6: eksempel_hash, svarfil, finn_par og finn_eksempelpar i ki/eksempelpar.py.
 
 De fleste testene bruker egne eksempelpar (`eksempler` i conftest.py). Testene
 nederst bruker de ekte filene i `testdata/eksempler/` og den ekte `les_cv`
@@ -136,6 +136,41 @@ def test_finn_par_gir_paret_for_de_ekte_filene(par):
 
 def test_finn_par_gir_ingen_treff_for_det_ekte_paret_d():
     assert eksempelpar.finn_par(*ekte_tekster("D")) is None
+
+
+# finn_eksempelpar (story 3.2, AD-6): annonsen i steg 2 fylles inn fra paret
+
+
+@pytest.mark.parametrize("par", ["A", "B", "C"])
+def test_finn_eksempelpar_gir_paret_til_cv_teksten(eksempler, par):
+    assert eksempelpar.finn_eksempelpar(CV[par]) == par
+    assert eksempelpar.finn_eksempelpar(med_crlf(CV[par]) + "  \n\n\n") == par
+
+
+def test_finn_eksempelpar_gir_aldri_d(eksempler):
+    # D har samme CV som A, så CV-en til D gir A, aldri D (AD-6).
+    assert eksempelpar.finn_eksempelpar(CV["D"]) == "A"
+
+
+def test_finn_eksempelpar_gir_none_for_endret_eller_annen_tekst(eksempler):
+    assert eksempelpar.finn_eksempelpar(CV["A"] + "\nSertifikat klasse B") is None
+    assert eksempelpar.finn_eksempelpar("Helt annen CV") is None
+    assert eksempelpar.finn_eksempelpar("") is None
+
+
+def test_finn_eksempelpar_leser_cv_filene_bare_en_gang(eksempler):
+    eksempelpar.finn_eksempelpar(CV["A"])
+    eksempelpar.finn_eksempelpar(CV["B"])
+    assert sorted(eksempler.les_cv_kall) == ["cv.pdf", "cv.pdf", "cv.txt"]
+
+
+@pytest.mark.parametrize("par", ["A", "B", "C"])
+def test_finn_eksempelpar_gir_paret_for_de_ekte_filene(par):
+    assert eksempelpar.finn_eksempelpar(ekte_tekster(par)[0]) == par
+
+
+def test_finn_eksempelpar_gir_aldri_d_for_de_ekte_filene():
+    assert eksempelpar.finn_eksempelpar(ekte_tekster("D")[0]) == "A"
 
 
 def test_cv_kilden_til_d_er_lik_den_til_a():

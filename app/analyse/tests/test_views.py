@@ -141,7 +141,7 @@ def test_endret_tekst_sletter_analysen_og_varselet_forsvinner(innlogget, emma):
     cv = CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst="CV")
     Brev.objects.create(analyse=Analyse.objects.create(cv=cv))
     respons = innlogget.post("/cv/tekst/", {"tekst": "CV med rettet tekst"})
-    assert respons["Location"] == "/cv/"
+    assert respons["Location"] == "/analyse/"
     assert not Analyse.objects.exists()
     assert not Brev.objects.exists()
     html = innlogget.get("/cv/").content.decode()
@@ -153,7 +153,7 @@ def test_uendret_tekst_beholder_analysen(innlogget, emma):
     cv = CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst="CV")
     Analyse.objects.create(cv=cv)
     respons = innlogget.post("/cv/tekst/", {"tekst": "CV\r\n"})
-    assert respons["Location"] == "/cv/"
+    assert respons["Location"] == "/analyse/"
     assert Analyse.objects.exists()
 
 

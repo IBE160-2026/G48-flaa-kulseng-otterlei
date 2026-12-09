@@ -860,6 +860,7 @@ slik at analysen gjelder akkurat den stillingen jeg søker.
 **Gitt** at det finnes en lagret `Analyse`
 **Når** steg 2 vises
 **Så** er annonsen, språket og de ønskede nøkkelordene fylt inn fra den, og «Dette erstatter analysen og utkastet du har nå.» står over «Analyser» (UX-DR11, UX-DR12, AD-22)
+**Og** i story 3.2 fylles bare språket inn, fordi `Analyse` ikke har feltene for annonsen og de ønskede nøkkelordene før story 3.3. Utfyllingen av dem flyttes til 3.3 (endret 2026-12-09, Haakon)
 
 **Gitt** at det ikke finnes en `Analyse`, og at CV-teksten er teksten til et eksempelpar
 **Når** steg 2 vises
@@ -886,6 +887,7 @@ slik at jeg vet hvilke ord jeg bør vurdere å få med.
 **Så** har `Analyse` feltene for annonse, språk, ønskede nøkkelord og nøkkelordresultat, og alt dokumentinnhold ligger i krypterte felt (FR-15, AD-8, AD-9)
 **Og** `Analyse.sprak` finnes allerede fra story 5.3 (migreringen `analyse/0002_brev_og_sprak.py`, valgene `Sprak`, standard `nb`), så migreringen her bygger på 0002 og lager ikke feltet på nytt (endret 2026-12-08, Henrik, issue #110)
 **Og** feltene for gap-analysen, forklaringen og `ki_status` kommer i Epic 4, fordi Epic 3 ikke kaller KI
+**Og** steg 2 fyller inn annonsen og de ønskede nøkkelordene fra den lagrede `Analyse`, i `analyse.tjenester.steg2_startverdier`. Det var en del av story 3.2, men feltene finnes først her (endret 2026-12-09, Haakon, gjort i story 3.3)
 
 **Gitt** en gyldig annonse i steg 2
 **Når** jeg trykker «Analyser»
