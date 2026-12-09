@@ -74,6 +74,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)](2026-12-09-story-3-2.md) | Haakon |
 | 2026-12-09 | [Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)](2026-12-09-story-3-3.md) | Haakon |
 | 2026-12-09 | [Fletting av story 3.2 og 3.3](2026-12-09-fletting-epic-3.md) | Haakon |
+| 2026-12-09 | [Issue #106: valgene gruppa tok etter gjennomgangene av Epic 1](2026-12-09-issue-106-valg-etter-epic-1.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
