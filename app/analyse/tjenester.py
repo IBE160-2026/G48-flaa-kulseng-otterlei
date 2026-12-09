@@ -39,16 +39,22 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   (`analyse/annonse.html`). `steg` er `siste_steg(bruker)`, som viewet
   allerede har regnet ut. Varselet står når en `Analyse` finnes, altså når
   `steg` er 3 eller mer (UX-DR11). Personvernpåminnelsen (UX-DR14, AD-5).
-- `kjor_analyse(bruker, annonse, sprak, onskede)`: «Analyser» (story 3.3,
-  FR-19, FR-20, AD-7, AD-8). Finner nøkkelordene i annonsen med
-  `nokkelord.finn_nokkelord` og sjekker dem mot den lagrede CV-teksten med
-  `nokkelord.match`. Den gamle `Analyse` slettes (og med den `Brev` og
-  `CVForbedring` gjennom `CASCADE`), og den nye lagres i samme korte
-  `transaction.atomic` som CV-teksten leses i (AD-12). Resultatet lagres med
-  `model_dump(mode="json")` (AD-9). Ingen KI-kall før Epic 4.
+- `kjor_analyse(bruker, annonse, sprak, onskede)`: «Analyser» (story 3.3 og
+  4.2, FR-5, FR-19, FR-20, AD-7, AD-8, AD-12). Finner nøkkelordene i
+  annonsen, leser CV-teksten og kjører `ki.hent_klient().gap_analyse` inne i
+  `ki_las`, utenfor transaksjonen. Deretter leses CV-en på nytt i én kort
+  `transaction.atomic`, der `nokkelord.match` kjøres, den gamle `Analyse`
+  slettes (og med den `Brev` og `CVForbedring` gjennom `CASCADE`), og den nye
+  lagres med gap-analysen (`model_dump(mode="json")`, AD-9). `IkkeITestmodus`
+  lagrer analysen uten gap-analyse og med `ki_status="ikke_i_testmodus"`
+  (story 4.3). Andre `KIFeil` lagrer ingenting og blir `BrukerFeil` med
+  teksten fra `kjerne/meldinger.py` (AD-20). En opptatt lås gir også
+  `BrukerFeil`.
 - `steg3_kontekst(bruker)`: konteksten til malen for steg 3
   (`analyse/resultat.html`), eller `None` uten `Analyse`. Resultatet leses
-  med `Nokkelordresultat.model_validate()` (AD-9).
+  med `Nokkelordresultat.model_validate()` og gap-analysen med
+  `GapAnalyse.model_validate()` (AD-9). Kravene som matcher, står først
+  (UX-DR16).
 - `bruk_eksempelpar(bruker, par)`: lagrer CV-fila til paret som brukerens
   CV med `dokumenter.tjenester.lagre_cv` (story 2.4, FR-10). Teksten blir
   da `les_cv()` på parets CV-fil, som er referanseteksten (AD-6). En CV
@@ -62,14 +68,19 @@ import re
 
 from django.db import transaction
 
+import ki
 import nokkelord
-from analyse.models import Analyse, Brev
+from analyse.models import Analyse, Brev, KIStatus
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
 from ki.eksempelpar import PAR_I_TESTMODUS, finn_eksempelpar, hent_eksempelpar
+from ki.modeller import GapAnalyse
+from ki.port import IkkeITestmodus, KIFeil, KIForbruksgrense, KIUgyldigNokkel
 from kjerne import meldinger
+from kjerne.feil import BrukerFeil
 from kjerne.fremdrift import STEG
 from kjerne.grenser import ANNONSE_MAKS, BREV_MAKS
+from kjerne.las import ki_las
 from kjerne.testmodus import er_testmodus
 from kjerne.valg import Svarform
 from nokkelord.modeller import Nokkelordresultat
@@ -213,45 +224,97 @@ def steg2_kontekst(skjema, steg: int) -> dict:
     }
 
 
+def ki_feilmelding(feil: KIFeil) -> str:
+    """Teksten brukeren ser når et KI-kall feiler (AD-20, UX-DR31)."""
+    if isinstance(feil, KIForbruksgrense):
+        return meldinger.KI_FORBRUKSGRENSE
+    if isinstance(feil, KIUgyldigNokkel):
+        return meldinger.KI_UGYLDIG_NOKKEL
+    return meldinger.KI_FEILET
+
+
 def kjor_analyse(bruker, annonse: str, sprak: str, onskede: list[str]) -> Analyse | None:
-    """Kjører nøkkelordanalysen og lagrer den som den nye analysen (FR-19, FR-20, AD-7, AD-8).
+    """Kjører nøkkelordanalysen og gap-analysen og lagrer dem som den nye analysen (FR-5, AD-8, AD-12).
 
     `annonse`, `sprak` og `onskede` kommer fra `AnnonseSkjema` i steg 2.
-    Nøkkelordene i annonsen finnes før transaksjonen, fordi det kan ta opptil
-    et sekund for en lang annonse og ikke trenger CV-en. CV-teksten leses i
-    samme transaksjon som analysen lagres, så en ny CV eller rettet tekst i
-    en annen fane ikke kan komme imellom (SQLite med IMMEDIATE, som
-    `lagre_cv_tekst`). Inne i transaksjonen er bare `match`, slettingen og
-    lagringen, så den er kort (AD-12). Uten CV (for
-    eksempel slettet i en annen fane) lagres ingenting, og svaret er `None`.
+    Nøkkelordene i annonsen finnes først, og CV-teksten leses uten
+    transaksjon. KI-kallet kan ta opptil 60 sekunder, så det kjøres i
+    `ki_las` utenfor transaksjonen (AD-12). Så leses CV-en på nytt i en kort
+    `transaction.atomic` (SQLite med IMMEDIATE, som `lagre_cv_tekst`), der
+    bare `match`, slettingen og lagringen skjer.
+
+    - Uten CV, før eller etter KI-kallet (for eksempel slettet i en annen
+      fane), lagres ingenting, og svaret er `None`.
+    - Er CV-en byttet eller teksten endret mens KI-kallet gikk, ville
+      gap-analysen gjelde en gammel tekst (AD-8). Da lagres ingenting, og
+      svaret er `None`.
+    - `IkkeITestmodus` (egen CV i testmodus, story 4.3) lagrer analysen uten
+      gap-analyse og med `ki_status="ikke_i_testmodus"`.
+    - Andre `KIFeil` og en opptatt lås gir `BrukerFeil`. Ingenting lagres, og
+      en analyse fra før beholdes (NFR-5).
     """
     funnet_i_annonsen = nokkelord.finn_nokkelord(annonse, onskede)
+    cv = CV.objects.only("pk", "tekst").filter(bruker=bruker).first()
+    if cv is None:
+        return None
+
+    gap = None
+    ki_status = KIStatus.OK
+    with ki_las(bruker.pk):
+        try:
+            gap = ki.hent_klient().gap_analyse(cv.tekst, annonse, sprak)
+        except IkkeITestmodus:
+            ki_status = KIStatus.IKKE_I_TESTMODUS
+        except KIFeil as feil:
+            raise BrukerFeil(ki_feilmelding(feil)) from None
+
     with transaction.atomic():
-        cv = CV.objects.only("tekst").filter(bruker=bruker).first()
-        if cv is None:
+        naa = CV.objects.only("pk", "tekst").filter(bruker=bruker).first()
+        if naa is None or naa.pk != cv.pk or naa.tekst != cv.tekst:
             return None
-        resultat = nokkelord.match(cv.tekst, funnet_i_annonsen)
-        Analyse.objects.filter(cv=cv).only("pk").delete()
+        resultat = nokkelord.match(naa.tekst, funnet_i_annonsen)
+        Analyse.objects.filter(cv=naa).only("pk").delete()
         return Analyse.objects.create(
-            cv=cv,
+            cv=naa,
             sprak=sprak,
             annonse=annonse,
             onskede_nokkelord=list(onskede),
             nokkelordresultat=resultat.model_dump(mode="json"),
+            gap_analyse=gap.model_dump(mode="json") if gap is not None else None,
+            ki_status=ki_status,
         )
 
 
 def steg3_kontekst(bruker) -> dict | None:
-    """Konteksten til `analyse/resultat.html`, eller `None` uten `Analyse` (story 3.3, UX-DR17)."""
-    analyse = Analyse.objects.filter(cv__bruker=bruker).only("nokkelordresultat").first()
+    """Konteksten til `analyse/resultat.html`, eller `None` uten `Analyse` (story 3.3 og 4.2, UX-DR16, UX-DR17)."""
+    analyse = (
+        Analyse.objects.filter(cv__bruker=bruker)
+        .only("sprak", "nokkelordresultat", "gap_analyse", "ki_status")
+        .first()
+    )
     if analyse is None:
         return None
     resultat = Nokkelordresultat.model_validate(analyse.nokkelordresultat)
+    krav = []
+    if analyse.gap_analyse is not None:
+        gap = GapAnalyse.model_validate(analyse.gap_analyse)
+        # Stabil sortering: matcher først, ellers rekkefølgen fra KI (UX-DR16).
+        krav = sorted(gap.krav, key=lambda k: k.status != "matcher")
+    antall_dekket = sum(1 for k in krav if k.status == "matcher")
     return {
         "resultat": resultat,
         "antall_funnet": len(resultat.funnet),
         "antall_totalt": len(resultat.funnet) + len(resultat.mangler),
         "ingen_nokkelord": meldinger.INGEN_NOKKELORD,
+        "sprak": analyse.sprak,
+        "har_gap": analyse.gap_analyse is not None,
+        "krav": krav,
+        "krav_dekket": meldinger.KRAV_DEKKET.format(dekket=antall_dekket, totalt=len(krav)),
+        "ikke_i_testmodus": analyse.ki_status == KIStatus.IKKE_I_TESTMODUS,
+        "ikke_i_testmodus_tekst": meldinger.IKKE_I_TESTMODUS,
+        "readme_tekst": meldinger.README_KI_MODUS_TEKST,
+        "readme_url": meldinger.README_KI_MODUS_URL,
+        "prov_eksempel_a": meldinger.PROV_EKSEMPEL_A,
         "aktivt_steg": 3,
         # max(): slettes analysen i en annen fane mellom spørringene, ville
         # siste_steg gitt 1 eller 2, og fremdriftslinjen kastet ValueError

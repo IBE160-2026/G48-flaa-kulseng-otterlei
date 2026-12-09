@@ -29,8 +29,11 @@
   (UX-DR33, AD-20). Kravet til lengden står i hjelpeteksten før brukeren
   skriver (M-12 i review-tilgjengelighet.md).
 
-  «Analyser» har ikke data-ki ennå, fordi knappen ikke starter noe KI-kall
-  før Epic 4.
+  «Analyser» har ki=True fra story 4.2, fordi knappen starter gap-analysen.
+  Da får den data-ki, så static/js/skjema.js viser «Jobber …» og stopper nye
+  trykk, og ventetiden står under (NFR-6, UX-DR30). En KI-feil står i
+  feiloppsummeringen øverst, fra skjema.add_error(None, ...) i viewet
+  (UX-DR29, AD-20).
 {% endcomment %}
 {% block tittel %}Steg 2 av 4: Annonse og valg – Søknadshjelpen{% endblock %}
 {% block skript %}<script src="{% static 'js/tegnteller.js' %}" defer></script>{% endblock %}
@@ -64,6 +67,6 @@
   {% endif %}
   {% if har_analyse %}<p>{{ analysen_erstattes }}</p>{% endif %}
   {% url 'dokumenter:cv' as cv_url %}
-  {% include "felles/knapperad.html" with hovedknapp="Analyser" tilbake_url=cv_url %}
+  {% include "felles/knapperad.html" with hovedknapp="Analyser" tilbake_url=cv_url ki=True %}
 </form>
 {% endblock %}

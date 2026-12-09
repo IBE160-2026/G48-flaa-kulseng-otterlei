@@ -142,9 +142,12 @@ def test_steg_2_viser_skjemaet(innlogget, med_cv):
     # Tegntelleren er skjult til skriptet viser den (UX-DR12, UX-DR36)
     assert re.search(r'<p class="hjelpetekst tegnteller"[^>]*data-teller-for="id_annonse"[^>]*data-maks="15000" hidden>', html)
     assert '<script src="/static/js/tegnteller.js" defer></script>' in html
-    # Knapperaden: Tilbake til steg 1 og Analyser, uten KI-venting ennå
+    # Knapperaden: Tilbake til steg 1 og Analyser med KI-venting (story 4.2, UX-DR30)
     assert '<a class="knapp knapp--sekundaer" href="/cv/">Tilbake</a>' in html
-    assert '<button type="submit" class="knapp knapp--hoved">Analyser</button>' in html
+    assert (
+        '<button type="submit" class="knapp knapp--hoved" data-ki '
+        'aria-describedby="ki-ventetid">Analyser</button>'
+    ) in html
 
 
 def test_fremdriftslinjen_har_steg_2_aktivt(innlogget, med_cv):

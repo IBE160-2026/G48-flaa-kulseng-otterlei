@@ -478,6 +478,84 @@ a.fremdrift-celle {
   color: var(--farge-mangler);
 }
 
+/* Kravlista i gap-analysen i steg 3 (DESIGN.md «Kravrad», UX-DR16, UX-DR36).
+   Et rundt ikon på 22 px (✓ eller !), kravet i fet skrift med merket
+   «Matcher» eller «Mangler», og begrunnelsen under i liten, dempet tekst.
+   Symbol og tekst skiller radene, så farge aldri er eneste kjennetegn. */
+
+.krav-dekket {
+  margin: 0 0 var(--avstand-3);
+  font-weight: 600;
+}
+
+.kravliste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kravrad {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--avstand-3);
+  padding: var(--avstand-3) 0;
+  border-top: 1px solid var(--farge-kant);
+}
+
+.kravrad:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.kravrad-ikon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--hjorne-full);
+  font-size: var(--skrift-merke-storrelse);
+  font-weight: 700;
+}
+
+.kravrad--matcher .kravrad-ikon,
+.kravrad--matcher .kravrad-merke {
+  background: var(--farge-matcher-bg);
+  color: var(--farge-matcher);
+}
+
+.kravrad--mangler .kravrad-ikon,
+.kravrad--mangler .kravrad-merke {
+  background: var(--farge-mangler-bg);
+  color: var(--farge-mangler);
+}
+
+.kravrad-krav {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.kravrad-merke {
+  display: inline-block;
+  margin-left: var(--avstand-2);
+  padding: 0 var(--avstand-2);
+  border-radius: var(--hjorne-full);
+  font-size: var(--skrift-merke-storrelse);
+  font-weight: var(--skrift-merke-vekt);
+  line-height: var(--skrift-merke-linjehoyde);
+  vertical-align: middle;
+}
+
+.kravrad-begrunnelse {
+  margin: var(--avstand-1) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+  overflow-wrap: anywhere;
+}
+
 /* Skjemafelt */
 
 label,
@@ -799,6 +877,8 @@ textarea.felt.brev {
 
   .ki-merke,
   .ki-varsel,
+  .kravrad-ikon,
+  .kravrad-merke,
   .utkast-merke,
   .melding,
   .testmodus-banner,

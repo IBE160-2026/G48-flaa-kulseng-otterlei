@@ -18,12 +18,15 @@
   `POST` kjører analysen med `tjenester.kjor_analyse` og sender til steg 3
   (Post/Redirect/Get, story 3.3, UX-DR35), så tilbakeknappen ikke kjører den
   på nytt. Et ugyldig skjema vises på nytt med status 200, og analysen som
-  finnes, beholdes. Annonsen legges aldri i økten, i adressen eller i
+  finnes, beholdes. Feiler KI-kallet (story 4.2), står meldingen fra
+  `BrukerFeil` i feiloppsummeringen med `skjema.add_error(None, ...)`, og
+  steg 2 vises på nytt på samme måte (AD-20). Annonsen legges aldri i økten, i adressen eller i
   meldinger (AD-10). Metoden sjekkes før innloggingen.
 - `resultat`: steg 3 (`/resultat/`, story 3.3, FR-19, FR-20, UX-DR17). Viser
   nøkkelordkortet fra `tjenester.steg3_kontekst`. Uten `Analyse` sendes
-  brukeren til det siste steget som kan nås (AD-22). Godtar bare `GET` og
-  `HEAD` til Epic 4 og 5 legger til knapper.
+  brukeren til det siste steget som kan nås (AD-22). Fra story 4.2 står
+  KI-varselet og gap-analysen over nøkkelordkortet. Godtar bare `GET` og
+  `HEAD`. «Prøv eksempel A» (story 4.3) sender til `eksempel`.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -60,6 +63,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from analyse import tjenester
 from analyse.forms import AnnonseSkjema
+from kjerne.feil import BrukerFeil
 from kjerne.fremdrift import STEG
 
 
@@ -96,12 +100,18 @@ def annonse(request: HttpRequest) -> HttpResponse:
         skjema = AnnonseSkjema(request.POST)
         if skjema.is_valid():
             data = skjema.cleaned_data
-            analyse = tjenester.kjor_analyse(
-                request.user, data["annonse"], data["sprak"], data["onskede_nokkelord"]
-            )
-            if analyse is None:
-                return redirect(tjenester.sti_til_siste_steg(request.user))
-            return redirect(STEG[2].sti)
+            try:
+                analyse = tjenester.kjor_analyse(
+                    request.user, data["annonse"], data["sprak"], data["onskede_nokkelord"]
+                )
+            except BrukerFeil as feil:
+                # KI feilet eller låsen var opptatt: steg 2 på nytt med
+                # annonsen i feltet, og analysen fra før beholdes (story 4.2).
+                skjema.add_error(None, feil.melding)
+            else:
+                if analyse is None:
+                    return redirect(tjenester.sti_til_siste_steg(request.user))
+                return redirect(STEG[2].sti)
     else:
         skjema = AnnonseSkjema(initial=tjenester.steg2_startverdier(request.user))
     return render(request, "analyse/annonse.html", tjenester.steg2_kontekst(skjema, steg))

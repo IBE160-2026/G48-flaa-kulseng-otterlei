@@ -39,6 +39,15 @@ IKKE_I_TESTMODUS = (
     "Testmodus: KI-svar finnes bare for eksempelparene. Legg inn en API-nøkkel "
     "for å analysere din egen CV."
 )
+# Lenken etter IKKE_I_TESTMODUS i steg 3 (story 4.3, UX-DR32). Appen kan ikke
+# vise README.md selv, så lenken går til avsnittet om KI-modus på GitHub. En
+# test sjekker at README har overskriften ankeret peker på.
+README_KI_MODUS_TEKST = "Se README"
+README_KI_MODUS_URL = (
+    "https://github.com/ibe160-2026/g48-flaa-kulseng-otterlei#testmodus-og-ki-modus"
+)
+README_KI_MODUS_OVERSKRIFT = "### Testmodus og KI-modus"
+PROV_EKSEMPEL_A = "Prøv eksempel A"
 TESTMODUS_EGNE_NOKKELORD = "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
 
 # CV-fila (FR-1, AD-13, UX-DR33). Feiltypene i dokumenter/pdf_innlesing.py
@@ -86,6 +95,9 @@ PERSONVERN_PAMINNELSE = (
 )
 PERSONVERN_LES_MER = "Les mer om personvern"
 TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
+
+# Overskriften på gap-analysen i steg 3 (FR-5, UX-DR16, story 4.2)
+KRAV_DEKKET = "{dekket} av {totalt} krav dekket"
 
 # Steg 3 når annonsen ikke har noen kjente nøkkelord (UX-DR17, story 3.3).
 # Malen lenker til steg 2.
