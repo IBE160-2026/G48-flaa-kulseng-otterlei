@@ -973,6 +973,7 @@ slik at jeg vet hva jeg bør ta med i søknaden.
 **Og** resultatet lagres i `Analyse` i et kryptert felt i en kort `transaction.atomic` (AD-9, AD-12)
 **Og** storyen legger til feltet `ki_status` på `Analyse` med verdiene `ok` (standard) og `ikke_i_testmodus` (brukes i story 4.3), med migrering (AD-8)
 **Og** mens jeg venter, viser «Analyser» «Jobber …» med den felles ventetilstanden fra `skjema.js`, og et nytt trykk gir ikke et nytt kall (NFR-6, UX-DR30)
+**Og** «Lag søknad» fra story 5.4 finnes allerede og sender bare nøkkelordene som mangler til brevet. Storyen bytter ut `_gap_analyse(analyse)` i `analyse/tjenester.py`, så `lag_brev` også får kravene som mangler, og oversetter KI-feilene med `ki_feil_til_bruker_feil` derfra (endret 2026-12-09, Henrik)
 
 **Gitt** et svar fra `falsk_ki` for par A der «Python» og «Git» matcher, og «SQL» og «Førerkort klasse B» mangler (de ekte lagrede svarene kommer i story 4.5)
 **Når** steg 3 vises
@@ -1270,6 +1271,8 @@ slik at jeg selv bestemmer hvor mye KI skal skrive.
 **Så** kaller den `brev` gjennom `ki.hent_klient()` inne i `ki_las`, utenfor en databasetransaksjon, med `mangler` fra `ki.mangler.samle_mangler()` (AD-3, AD-12)
 **Og** lagrer `Brev` med `svarform`, `tone`, `avsnitt` og `punkter` i krypterte felt, og erstatter et tidligere `Brev` (AD-8, AD-9)
 **Og** sender meg til steg 4 fra story 5.3 (Post/Redirect/Get, UX-DR35)
+**Og** story 5.4 ble bygget før gap-analysen i story 4.2. Til 4.2 er flettet, sender `lag_brev` `mangler` fra `samle_mangler(GapAnalyse(krav=[]), resultat)`, altså bare nøkkelordene som mangler. Gap-analysen hentes ett sted, i `_gap_analyse(analyse)` i `analyse/tjenester.py`, som 4.2 bytter ut (endret 2026-12-09, Henrik)
+**Og** med egen CV i testmodus står «Tilbake» alene i steg 3 til story 4.3 legger til «Prøv eksempel A» (endret 2026-12-09, Henrik)
 
 **Gitt** at KI-tjenesten svarer med en feil
 **Når** jeg trykker «Lag søknad»

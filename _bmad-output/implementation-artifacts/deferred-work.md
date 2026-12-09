@@ -131,3 +131,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3-kjore-analyser-og-se-nokkelordanalysen.md`
   summary: Varselet «Dette erstatter analysen og utkastet du har nå.» i steg 2 er ikke koblet til «Analyser» med `aria-describedby`. `felles/knapperad.html` setter bare `aria-describedby` for KI-ventetiden, så partialen trenger en ny variabel.
   evidence: Henriks gjennomgang av PR #147 (2026-12-09). Varselet står rett over knappen og leses i rekkefølge, så det er en forbedring og ikke en feil.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-4-be-om-soknad-i-steg-3.md`
+  summary: KI-feil logges ikke noe sted, så gruppa ser ikke i KI-modus om «Vi fikk ikke svar fra KI-tjenesten» kom av tidsavbrudd, utilgjengelig tjeneste eller ugyldig svar.
+  evidence: Funn B9 i gjennomgangen av story 5.4. `ki_feil_til_bruker_feil` gjør tre feiltyper om til `KI_FEILET`, og `ClaudeKlient` logger ingenting (AD-10). Det bør avgjøres for alle KI-operasjonene (4.2, 5.4, 6.2) samtidig, for eksempel å logge bare navnet på unntaksklassen.

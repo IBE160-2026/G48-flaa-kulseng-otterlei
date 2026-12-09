@@ -2,7 +2,7 @@
 title: 'Story 5.4: Be om søknad i steg 3'
 type: 'feature'
 created: '2026-12-09'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'a292d0198f3e64e965709073d8480ff372b0ef39'
@@ -67,12 +67,12 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/kjerne/meldinger.py`, `app/analyse/forms.py` -- `BrevSkjema` -- FR-4, AD-20.
-- [ ] `app/analyse/tjenester.py` -- `lag_brev`, `_gap_analyse`, oversettingen av `KIFeil` og kortet i `steg3_kontekst` -- AD-3, AD-8, AD-12.
-- [ ] `app/analyse/views.py` -- `POST` på `brev` -- UX-DR35.
-- [ ] `app/templates/analyse/resultat.html` -- kortet -- UX-DR19, UX-DR30.
-- [ ] `app/analyse/tests/test_lag_soknad.py` -- én test per rad i matrisen, også at valgene står etter en KI-feil, og at `mangler` er nøkkelordene som mangler.
-- [ ] `docs/testplan.md` -- seksjon for 5.4 (venting, uten JavaScript, tastatur og 320 px, KI-modus). `epics.md` -- merknad under 5.4 og 4.2 om gap-analysen. Sprintstatus, KI-logg.
+- [x] `app/kjerne/meldinger.py`, `app/analyse/forms.py` -- `BrevSkjema` -- FR-4, AD-20.
+- [x] `app/analyse/tjenester.py` -- `lag_brev`, `_gap_analyse`, oversettingen av `KIFeil` og kortet i `steg3_kontekst` -- AD-3, AD-8, AD-12.
+- [x] `app/analyse/views.py` -- `POST` på `brev` -- UX-DR35.
+- [x] `app/templates/analyse/resultat.html` -- kortet -- UX-DR19, UX-DR30.
+- [x] `app/analyse/tests/test_lag_soknad.py` -- én test per rad i matrisen, også at valgene står etter en KI-feil, og at `mangler` er nøkkelordene som mangler.
+- [x] `docs/testplan.md` -- seksjon for 5.4 (venting, uten JavaScript, tastatur og 320 px, KI-modus). `epics.md` -- merknad under 5.4 og 4.2 om gap-analysen. Sprintstatus, KI-logg.
 
 **Acceptance Criteria:**
 - Given hele testsamlingen, when `pytest` kjøres fra `app/`, then består alt uten nettverk.
@@ -80,9 +80,37 @@ context:
 
 ## Implementation Notes
 
+- **Base:** #144 og #147 ble flettet til `main` 2026-12-09 kl. 14:00 og 14:01, mens storyen ble bygget. `main` inneholder hele basen (`a292d01`), så PR-en går rett mot `main` og trenger ikke stables.
+- Underagenten skrev koden fra spec-en. `steg3_kontekst(bruker, skjema=None)` lager `BrevSkjema` med valgene fra det siste `Brev`, og sier om kortet vises (`lag_soknad`). `lag_brev` stopper egen CV i testmodus før KI-kallet med den samme sjekken (`_kan_lage_brev`), og gir `None` hvis analysen er slettet eller erstattet mens KI jobbet.
+- `Brev.svarform` ble først lagret fra svaret til KI-klienten. Etter gjennomgangen (B6) lagres valget fra skjemaet.
+- `ki_feil_til_bruker_feil(feil)` er den felles oversettingen. `_gap_analyse(analyse)` er stedet 4.2 kobler seg på.
+- `SVARFORM_UGYLDIG` og `TONE_UGYLDIG` er tekster underagenten valgte, fordi UX-dokumentene ikke har noen.
+- `test_brev.py`: testen som ventet 405 på `POST` til steg 4, er skrevet om. `test_lag_soknad.py` har 30 tester, også en ekte kjøring i testmodus fra eksempel A gjennom «Analyser» og «Lag søknad» til steg 4 for begge svarformene. Testene setter `TESTMODUS` med `override_settings`, fordi arkitekturtesten bare tillater `settings.TESTMODUS` i `kjerne/testmodus.py`.
+- KI-logginnlegget og sprintstatusen skrives av hovedøkten.
+- Underagenten stoppet under rettingene etter gjennomgangen, fordi brukergrensen var nådd. Hovedøkten sjekket at rettingene var gjort, og fjernet tomme linjer etter en plassholdertest underagenten hadde fjernet selv.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-09): Blind Hunter (B), Edge Case Hunter (E), Verification Gap (V). Hele samlingen før gjennomgangen: 1298 bestått, 2 xfail.
+
+| Funn | Verdikt | Begrunnelse | Rute |
+|---|---|---|---|
+| V1 Ingen test viser at KI-kallet i `lag_brev` skjer utenfor transaksjonen (AD-12) | medium | Funnet fra V er allerede bekreftet: KI-kallet kan flyttes inn i `transaction.atomic` uten at en test feiler. | patch |
+| B6 `Brev.svarform` lagres fra KI-svaret, ikke fra valget | low | Stemmer. `ki/modeller.py` sier at koden setter svarformen ut fra `Innstillinger`. Rettingen er å lagre argumentet `svarform`. | patch |
+| B13 Ingen test av `HEAD` på `/resultat/brev/` etter byttet fra `require_safe`, og tomme `ids` i én parametrisering | low | `HEAD` er dekket av `test_head_godtas` i `test_brev.py` fra 5.3. De tomme `ids` stemmer. | patch (`ids`) |
+| B5 Merknadene i `epics.md` står midt i kjeden av Gitt/Når/Så | low | Stemmer for 5.4 (mellom «Så kaller den» og «Og lagrer») og 4.2. Flyttes til slutten av blokken. | patch |
+| B10 Testplanen har ingen manuell sjekk av feilveien i KI-modus | low | Stemmer. Rad lagt til (ugyldig nøkkel). | patch |
+| B11 Seksjonen for 5.4 står mellom 3.3 og 4.4 i testplanen | low | Stemmer. Flyttes etter 5.7. | patch |
+| B2/B3/B4 KI-loggen mangler commits, testresultat, den tredje beslutningen og gjennomgangen, og én setning har feil årsak | low | Stemmer. Rettes i innlegget, og hashene føres inn etter commit. | patch |
+| B9 KI-feil logges ikke, så gruppa ser ikke hvorfor et kall feilet i KI-modus | low | Stemmer, men logging gjelder alle KI-operasjonene (4.2, 6.2) og AD-10. Det bør avgjøres for alle samtidig. | defer |
+| B12/E3 Ugyldig `POST` med egen CV i testmodus gir lenker i feiloppsummeringen til felt som ikke vises | low | Stemmer, men krever en `POST` laget for hånd, siden kortet ikke vises. Rettingen gir en ny gren. | avvist |
+| E1 Uten JavaScript gir et dobbeltklikk `KI_OPPTATT` i nettleseren, mens det første kallet lagrer brevet | low | Stemmer i teorien. Med JavaScript stopper `skjema.js` andre trykk. Uten JavaScript og med dobbeltklikk er det sjelden, og rettingen gir en ny gren. | avvist |
+| E2 Analysen erstattes mens KI jobber, og brukeren sendes tilbake uten melding | low | Stemmer, men krever «Analyser» i en annen fane i løpet av KI-kallet. Rettingen gir en ny melding og gren. | avvist |
+| B7 Tidsluke mellom `exists()` og `create` gir `IntegrityError` | false | `DATABASES` har `transaction_mode: IMMEDIATE` (`config/settings.py:157`). Transaksjonen tar skrivelåsen ved starten, så en sletting i en annen fane kan ikke komme imellom. | avvist |
+| B8 `steg3_kontekst` og `lag_brev` leser CV-en fra ulike kilder | false | Brukeren har én `CV`, og `Analyse.cv` er den samme raden (`OneToOne`). | avvist |
+| B1 Sprintstatusen står på `in-progress`, mens spec-en er `in-review` | false | Steg 5 i `bmad-build` setter storyen til `review` før commit. | avvist |
 
 ## Verification
 
