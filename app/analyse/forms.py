@@ -32,6 +32,13 @@ Senere er verdiene fra det siste `Brev` valgt. Dem gir
 `analyse.tjenester.steg3_kontekst` som `initial` (AD-8). Et gyldig skjema
 sendes til `analyse.tjenester.lag_brev`. Ugyldige og manglende verdier gir
 feiltekstene fra `kjerne/meldinger.py` (AD-20).
+
+Fra story 5.6 brukes det samme skjemaet også i `<details>` «Vil du ha et
+annet utkast?» i steg 4 (UX-DR24). Det skjulte feltet `fra` sier hvilket
+steg skjemaet kom fra (`FRA_STEG3` eller `FRA_STEG4`), så en KI-feil viser
+det steget på nytt. Tjenestene setter det som `initial`. Andre verdier gjør
+skjemaet ugyldig, og viewet svarer da med 400, fordi skjemaene i appen alltid
+sender en av de to.
 """
 
 import re
@@ -43,6 +50,10 @@ from kjerne.grenser import ANNONSE_MAKS, ANNONSE_MIN, ONSKEDE_NOKKELORD_MAKS
 from kjerne.valg import Sprak, Svarform, Tone
 
 _SKILLE = re.compile(r"[,;\r\n]+")
+
+# Verdiene til det skjulte feltet `fra` i `BrevSkjema` (story 5.6).
+FRA_STEG3 = "steg3"
+FRA_STEG4 = "steg4"
 
 
 class TekstMedLinjeskiftFelt(forms.CharField):
@@ -138,4 +149,9 @@ class BrevSkjema(forms.Form):
             "invalid_choice": meldinger.TONE_UGYLDIG,
         },
         widget=forms.RadioSelect,
+    )
+    # Ingen feiltekst: en ugyldig verdi gir 400 i viewet, ikke en melding.
+    fra = forms.ChoiceField(
+        choices=[(FRA_STEG3, FRA_STEG3), (FRA_STEG4, FRA_STEG4)],
+        widget=forms.HiddenInput,
     )

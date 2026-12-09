@@ -96,6 +96,12 @@ SVARFORM_KUN_FORSLAG = "Kun forslag – du får punkter, og skriver brevet selv"
 SVARFORM_UGYLDIG = "Velg fullt utkast eller kun forslag."
 TONE_UGYLDIG = "Velg formell eller uformell."
 
+# «Vil du ha et annet utkast?» i steg 4 (FR-4, UX-DR24, story 5.6). Står rett
+# over «Lag nytt brev». Ordlyden er Claudes forslag i spec-en for story 5.6.
+NYTT_BREV_ERSTATTER = (
+    "Det nye utkastet erstatter dette, og endringene dine i tekstfeltet går tapt."
+)
+
 # Steg 3 når annonsen ikke har noen kjente nøkkelord (UX-DR17, story 3.3).
 # Malen lenker til steg 2.
 INGEN_NOKKELORD = (

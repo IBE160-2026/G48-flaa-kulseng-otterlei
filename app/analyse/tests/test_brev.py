@@ -32,10 +32,12 @@ import re
 from pathlib import Path
 
 import pytest
+from django.test import override_settings
 from django.urls import reverse
 
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
+from ki import modeller as ki_modeller
 from kjerne import meldinger
 from kjerne.grenser import BREV_MAKS
 from kjerne.valg import Sprak, Svarform
@@ -296,15 +298,21 @@ def test_ikke_innlogget_sendes_til_logg_inn(client, utkast):
     assert respons["Location"] == f"{reverse('kontoer:logg_inn')}?next={URL}"
 
 
-def test_post_med_redigert_tekst_endrer_ikke_brevet(client, emma, utkast, falsk_ki):
-    # Fra story 5.4 tar adressen POST fra «Lag søknad». Uten tone og svarform
-    # er skjemaet ugyldig, så steg 3 vises på nytt uten KI-kall.
-    klient = falsk_ki()
+@override_settings(TESTMODUS=False)
+def test_redigert_tekst_som_sendes_med_nytt_brev_lagres_ikke(client, emma, utkast, falsk_ki):
+    # Den redigerte teksten lagres aldri (AD-10, AD-22). Kommer den med i en
+    # POST fra «Lag nytt brev» (story 5.6), lagres bare KI-svaret.
+    falsk_ki(svar={"brev": ki_modeller.Brev(svarform="fullt_utkast", avsnitt=["Nytt avsnitt."], punkter=[])})
     client.force_login(emma)
-    assert client.post(URL, {"brevtekst": "Endret tekst."}).status_code == 200
-    assert klient.kall == []
-    utkast.refresh_from_db()
-    assert "Endret tekst." not in " ".join(utkast.avsnitt)
+    respons = client.post(
+        URL,
+        {"tone": "formell", "svarform": "fullt_utkast", "fra": "steg4", "brevtekst": "Endret tekst."},
+    )
+    assert respons.status_code == 302
+    assert respons["Location"] == URL
+    brev = Brev.objects.get()
+    assert brev.avsnitt == ["Nytt avsnitt."]
+    assert "Endret tekst." not in " ".join(brev.avsnitt + brev.punkter)
     assert "Endret tekst." not in str(dict(client.session))
 
 

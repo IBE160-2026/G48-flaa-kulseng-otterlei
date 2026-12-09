@@ -79,6 +79,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Issue #142: skjermleseren i «Kopier teksten»](2026-12-09-issue-142-kopier-skjermleser.md) | Henrik |
 | 2026-12-08 – 2026-12-09 | [Manuelle sjekker for steg 4](2026-12-09-manuelle-sjekker-steg-4.md) | Henrik |
 | 2026-12-09 | [Story 5.4: Be om søknad i steg 3](2026-12-09-story-5-4.md) | Henrik |
+| 2026-12-09 | [Story 5.6: Lage nytt brev med annen tone eller svarform](2026-12-09-story-5-6.md) | Henrik |
 
 ## Slik skriver du et innlegg
 

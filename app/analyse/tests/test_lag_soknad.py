@@ -98,7 +98,8 @@ def gammelt_brev(analyse):
 
 
 def lag_soknad(client, tone="formell", svarform="fullt_utkast"):
-    return client.post(URL, {"tone": tone, "svarform": svarform})
+    # Kortet i steg 3 sender fra=steg3 (story 5.6).
+    return client.post(URL, {"tone": tone, "svarform": svarform, "fra": "steg3"})
 
 
 def valgt(html: str, navn: str) -> list[str]:
@@ -399,8 +400,8 @@ def test_analysen_erstattet_mens_ki_jobbet_lagrer_ingenting(innlogget, emma, ana
 @pytest.mark.parametrize(
     ("data", "felt", "melding"),
     [
-        ({"tone": "sint", "svarform": "fullt_utkast"}, "tone", meldinger.TONE_UGYLDIG),
-        ({"tone": "formell"}, "svarform", meldinger.SVARFORM_UGYLDIG),
+        ({"tone": "sint", "svarform": "fullt_utkast", "fra": "steg3"}, "tone", meldinger.TONE_UGYLDIG),
+        ({"tone": "formell", "fra": "steg3"}, "svarform", meldinger.SVARFORM_UGYLDIG),
     ],
     ids=["ukjent_tone", "uten_svarform"],
 )

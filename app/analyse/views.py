@@ -47,6 +47,12 @@
   Fra story 7.2 bygges konteksten av `tjenester.steg4_kontekst`, som også
   eksporten i `eksport.views` bruker. Tekstfeltet ligger i skjemaet som
   sender det til eksporten (`eksport:brev`), ikke til dette viewet.
+  Fra story 5.6 tar viewet også `POST` fra «Lag nytt brev» i steg 4
+  (UX-DR24). Det skjulte feltet `fra` sier om skjemaet kom fra steg 3 eller
+  steg 4. Andre verdier, eller ingen, gir 400 uten KI-kall. Et ugyldig
+  skjema eller en `BrukerFeil` fra steg 4 viser steg 4 på nytt med status
+  200: det gamle brevet, valgene og meldingen i feiloppsummeringen, med
+  `<details>` åpent. Fra steg 3 vises steg 3 som før.
 - `ny_soknad`: «Start ny søknad» (`/ny-soknad/`, story 5.7, FR-16,
   UX-DR25). `GET` og `HEAD` viser bekreftelsen og sletter ingenting. Uten
   `Analyse` sendes brukeren til det siste steget som kan nås (AD-22). `POST`
@@ -62,13 +68,13 @@ konstanter og ikke henter data.
 """
 
 from django.contrib.auth.decorators import login_required
-from django.http import Http404, HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from analyse import tjenester
-from analyse.forms import AnnonseSkjema, BrevSkjema
+from analyse.forms import FRA_STEG4, AnnonseSkjema, BrevSkjema
 from kjerne.feil import BrukerFeil
 from kjerne.fremdrift import STEG
 
@@ -145,9 +151,14 @@ def brev(request: HttpRequest) -> HttpResponse:
 
 
 def _lag_brev(request: HttpRequest) -> HttpResponse:
-    """«Lag søknad» fra steg 3 (story 5.4, UX-DR35, AD-20)."""
+    """«Lag søknad» fra steg 3 og «Lag nytt brev» fra steg 4 (story 5.4 og 5.6, UX-DR35, AD-20)."""
     skjema = BrevSkjema(request.POST)
-    if skjema.is_valid():
+    # Valideringen kaller ikke KI. Skjemaene i appen sender alltid steg3 eller
+    # steg4, så en annen verdi er en forespørsel laget for hånd (spec-en for 5.6).
+    gyldig = skjema.is_valid()
+    if skjema.has_error("fra"):
+        return HttpResponseBadRequest()
+    if gyldig:
         data = skjema.cleaned_data
         try:
             nytt = tjenester.lag_brev(request.user, data["tone"], data["svarform"])
@@ -158,6 +169,15 @@ def _lag_brev(request: HttpRequest) -> HttpResponse:
                 return redirect(tjenester.sti_til_siste_steg(request.user))
             request.session["nytt_brev"] = True
             return redirect("analyse:brev")
+    if skjema.cleaned_data["fra"] == FRA_STEG4:
+        funnet = tjenester.hent_brev(request.user)
+        if funnet is None:
+            return redirect(tjenester.sti_til_siste_steg(request.user))
+        return render(
+            request,
+            "analyse/brev.html",
+            tjenester.steg4_kontekst(funnet, skjema=skjema, nytt_brev_skjema=skjema),
+        )
     kontekst = tjenester.steg3_kontekst(request.user, skjema)
     if kontekst is None:
         return redirect(tjenester.sti_til_siste_steg(request.user))
