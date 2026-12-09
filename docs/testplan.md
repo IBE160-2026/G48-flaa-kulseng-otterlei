@@ -245,7 +245,22 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Gap-analyse for par A | Kjør kommandoen over | «SQL» og «Førerkort klasse B» har status `mangler`, og «Python» og «Git» har `matcher` med et sitat fra CV-en. Ingen feilmelding | 2026-12-07 | Ole | Bestått: «SQL» og «Førerkort klasse B» fikk `mangler`, og «Python» og «Git» fikk `matcher` med sitater fra CV-en |
-| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 4.2 |
+| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Klar til sjekk (story 4.2). Se seksjonen «Story 4.2 og 4.3» |
+
+## Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus
+
+**Hva:** at «Analyser» viser «Jobber …», at steg 3 viser kravlista med de som matcher først, og at egen CV i testmodus gir forklaringen og «Prøv eksempel A» (FR-5, FR-11, NFR-6, UX-DR15, UX-DR16, UX-DR30, UX-DR32). Resten er dekket av `analyse/tests/test_gap_analyse.py`.
+
+**Oppsett:** testmodus (tom `ANTHROPIC_API_KEY` i `app/.env`). Start serveren og logg inn.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| «Jobber …» | Trykk eksempel A i steg 1, gå videre og trykk «Analyser» | Knappen viser «Jobber …», og et nytt trykk sender ikke skjemaet igjen | | | |
+| Kravlista | Etter «Analyser» med eksempel A | «KI kan gjøre feil …» øverst, «2 av 4 krav dekket», Python og Git med ✓ «Matcher» først, SQL og Førerkort klasse B med ! «Mangler», merket «Laget av KI» | 2026-12-09 | Claude (Playwright i skyen) | Bestått, se skjermbildet i PR-en. Bør sjekkes av gruppa i egen nettleser |
+| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» | Nøkkelordene vises, og der kravlista skulle stått: «Testmodus: KI-svar finnes bare for eksempelparene …» med lenken «Se README» | 2026-12-09 | Claude (Playwright i skyen) | Bestått. Bør sjekkes av gruppa |
+| «Prøv eksempel A» | Trykk knappen i steg 3 med egen CV | Steg 1 med CV-teksten til eksempel A | | | |
+| README-lenken | Trykk «Se README» | GitHub åpner README ved «Testmodus og KI-modus» | | | |
+| Skjermleser | Gå gjennom kravlista med VoiceOver | Hvert krav leses med «Matcher» eller «Mangler», uten «hake» eller «utropstegn» | | | |
 
 ## Story 4.5: Lagrede svar og evalueringsrapport for gap-analysen
 
@@ -256,7 +271,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Første kjøring | Kjør kommandoen over | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 krav som mangler, men er merket som matcher | 2026-12-07 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 0 for alle tre parene, 6 kall, 23 sekunder, 0,0914 USD. Tre fasitkrav ble ikke funnet på grunn av manglende alias i fasiten (se [rapporten](evaluering/2026-12-07.md)). Aliasene ble lagt til etterpå |
-| Eksempel A gjennom steg 1–3 | Trykk eksempelknappen A i steg 1 og «Analyser» i steg 2, i testmodus | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Venter på story 2.1, 2.4 og 4.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+| Eksempel A gjennom steg 1–3 | Trykk eksempelknappen A i steg 1 og «Analyser» i steg 2, i testmodus | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Klar til sjekk (story 4.2). Testen `test_eksempel_a_gir_det_lagrede_svaret` i `analyse/tests/test_gap_analyse.py` dekker det automatisk |
 
 ## Story 5.2: Lagrede brev og evaluering av brevene
 
