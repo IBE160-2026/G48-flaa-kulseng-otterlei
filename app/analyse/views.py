@@ -12,6 +12,14 @@
   `tjenester.eksempelpar_i_testmodus()` (KI-modus, D eller ukjent), gir 404,
   og ingenting lagres (AD-14). Metoden sjekkes før innloggingen, så andre
   metoder gir 405 også for besøkende.
+- `annonse`: steg 2 (`/analyse/`, story 3.2, FR-3, FR-4). Uten CV sendes
+  brukeren til det siste steget som kan nås (steg 1, AD-22). `GET` viser
+  skjemaet med startverdiene fra `tjenester.steg2_startverdier`. `POST`
+  validerer skjemaet og viser steg 2 på nytt med status 200, med feilene
+  eller med verdiene. Et gyldig skjema lagres og analyseres først i story
+  3.3, som bytter det ut med Post/Redirect/Get til steg 3. Annonsen legges
+  aldri i økten, i adressen eller i meldinger (AD-10). Metoden sjekkes før
+  innloggingen.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -34,7 +42,8 @@
   et dobbelt trykk ikke gir feil. Ingen melding etterpå. Metoden sjekkes før
   innloggingen, som i `kontoer.views.slett_konto`.
 
-Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2). I tillegg
+Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2), og steg 2
+bruker skjemaet i `analyse/forms.py`. I tillegg
 bruker de stiene til stegene i `kjerne.fremdrift.STEG`, som er konstanter og
 ikke henter data.
 """
@@ -46,6 +55,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from analyse import tjenester
+from analyse.forms import AnnonseSkjema
 from kjerne.fremdrift import STEG
 
 
@@ -69,6 +79,23 @@ def eksempel(request: HttpRequest, par: str) -> HttpResponse:
         raise Http404
     tjenester.bruk_eksempelpar(request.user, par)
     return redirect("dokumenter:cv")
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def annonse(request: HttpRequest) -> HttpResponse:
+    steg = tjenester.siste_steg(request.user)
+    if steg < 2:
+        return redirect(STEG[steg - 1].sti)
+    if request.method == "POST":
+        skjema = AnnonseSkjema(request.POST)
+        # Story 3.3 lagrer et gyldig skjema og sender til steg 3. Til da
+        # valideres skjemaet bare, og steg 2 vises på nytt.
+        skjema.is_valid()
+    else:
+        skjema = AnnonseSkjema(initial=tjenester.steg2_startverdier(request.user))
+    return render(request, "analyse/annonse.html", tjenester.steg2_kontekst(skjema, steg))
 
 
 @never_cache

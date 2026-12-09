@@ -4,7 +4,13 @@ Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
 feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
 """
 
-from kjerne.grenser import BREV_MAKS, PASSORD_MIN
+from kjerne.grenser import (
+    ANNONSE_MAKS,
+    ANNONSE_MIN,
+    BREV_MAKS,
+    ONSKEDE_NOKKELORD_MAKS,
+    PASSORD_MIN,
+)
 
 # KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
 KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
@@ -57,6 +63,25 @@ CV_TEKST_FOR_LANG = (
 CV_TEKST_TOM_RETTET = "Skriv inn CV-teksten, eller last opp en ny fil."
 CV_TEKST_LAGRET = "CV-teksten er lagret."
 ANALYSEN_ERSTATTES = "Dette erstatter analysen og utkastet du har nå."
+
+# Steg 2: annonsen, språket og de ønskede nøkkelordene (FR-3, FR-4, UX-DR33,
+# story 3.2). Tallene kommer fra kjerne/grenser.py, med mellomrom som
+# tusenskille. Ordlyden for nøkkelordene og språket er valgt i spec-en for
+# story 3.2, fordi UX-dokumentene ikke har noen.
+ANNONSE_FOR_KORT = f"Annonsen må ha minst {ANNONSE_MIN:,} tegn.".replace(",", " ")
+ANNONSE_FOR_LANG = f"Annonsen kan ha maks {ANNONSE_MAKS:,} tegn.".replace(",", " ")
+FOR_MANGE_NOKKELORD = f"Du kan ha maks {ONSKEDE_NOKKELORD_MAKS} ønskede nøkkelord."
+SPRAK_UGYLDIG = "Velg norsk eller engelsk."
+
+# Personvernpåminnelsen rett over «Analyser» i steg 2 (NFR-4, AD-5, UX-DR14).
+# I KI-modus står PERSONVERN_LES_MER etter teksten, som lenke til Min konto.
+PERSONVERN_PAMINNELSE = (
+    "Når du trykker Analyser, sendes CV-teksten og annonsen til KI-tjenesten "
+    "(Claude fra Anthropic), også navn og kontaktinformasjon som står i "
+    "CV-teksten. E-posten du logger inn med, sendes ikke."
+)
+PERSONVERN_LES_MER = "Les mer om personvern"
+TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
 
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
