@@ -83,6 +83,12 @@ PERSONVERN_PAMINNELSE = (
 PERSONVERN_LES_MER = "Les mer om personvern"
 TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
 
+# Steg 3 når annonsen ikke har noen kjente nøkkelord (UX-DR17, story 3.3).
+# Malen lenker til steg 2.
+INGEN_NOKKELORD = (
+    "Fant ingen kjente nøkkelord i annonsen. Du kan legge til egne nøkkelord i steg 2."
+)
+
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
 DOKUMENTER_ULESELIGE_ARSAK = (

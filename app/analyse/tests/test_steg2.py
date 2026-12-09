@@ -6,7 +6,9 @@ kort, for lang eller har `\\r\\n`, de ønskede nøkkelordene, ugyldig språk,
 gyldig skjema og andre metoder. I tillegg: personvernpåminnelsen i KI-modus
 og testmodus, attributtene fra `kjerne/grenser.py`, fremdriftslinjen (også i
 steg 1, fra `analyse.context_processors`), og at annonsen ikke havner i
-økten eller adressen (AD-10). Et gyldig skjema lagres ikke før story 3.3.
+økten eller adressen (AD-10). Fra story 3.3 lagres et gyldig skjema og
+sender til steg 3, og analysen fyller inn steg 2. Det testes også i
+`test_steg3.py`.
 Testene logger inn med `force_login`.
 """
 
@@ -202,15 +204,19 @@ def test_endret_eksempel_cv_gir_tomt_felt(innlogget, emma):
     assert annonsefelt(innlogget.get(URL).content.decode()) == ""
 
 
-def test_lagret_analyse_fyller_inn_spraket_og_gir_varselet(innlogget, med_cv):
-    Analyse.objects.create(cv=med_cv, sprak="en")
+def test_lagret_analyse_fyller_inn_skjemaet_og_gir_varselet(innlogget, med_cv):
+    Analyse.objects.create(
+        cv=med_cv, sprak="en", annonse="Vi søker <b>en</b> utvikler.", onskede_nokkelord=["Jira", "C#"]
+    )
     html = innlogget.get(URL).content.decode()
     assert re.search(r'<input type="radio" name="sprak" value="en"[^>]*checked', html)
     assert not re.search(r'<input type="radio" name="sprak" value="nb"[^>]*checked', html)
     assert f"<p>{meldinger.ANALYSEN_ERSTATTES}</p>" in html
     assert html.index(meldinger.ANALYSEN_ERSTATTES) < html.index(">Analyser</button>")
-    # Annonsen fylles inn fra analysen i story 3.3.
-    assert annonsefelt(html) == ""
+    # Annonsen og de ønskede nøkkelordene fylles inn fra analysen (story 3.3).
+    assert annonsefelt(html) == "Vi søker <b>en</b> utvikler."
+    assert "<b>en</b>" not in html
+    assert 'value="Jira, C#"' in html
 
 
 def test_ingen_startverdier_uten_cv(emma):
@@ -221,8 +227,12 @@ def test_ingen_startverdier_uten_cv(emma):
 @override_settings(TESTMODUS=True)
 def test_analysen_gar_foran_eksempelparet(emma):
     cv = bruk_eksempelpar(emma, "A")
-    Analyse.objects.create(cv=cv, sprak="en")
-    assert steg2_startverdier(emma) == {"sprak": "en"}
+    Analyse.objects.create(cv=cv, sprak="en", annonse="Annonsen fra analysen")
+    assert steg2_startverdier(emma) == {
+        "annonse": "Annonsen fra analysen",
+        "sprak": "en",
+        "onskede_nokkelord": "",
+    }
 
 
 def test_ingen_varsel_uten_analyse(innlogget, med_cv):
@@ -281,31 +291,33 @@ def test_15_000_tegn_med_crlf_er_akkurat_pa_grensen():
     assert skjema.errors["annonse"] == [meldinger.ANNONSE_FOR_LANG]
 
 
-def test_gyldig_skjema_blir_staende_i_steg_2(innlogget, med_cv):
+def test_gyldig_skjema_sender_til_steg_3(innlogget, med_cv):
+    # Fra story 3.3: Post/Redirect/Get til steg 3. Resten testes i test_steg3.py.
     respons = send(innlogget, sprak="en", onskede="Django, Jira")
-    assert respons.status_code == 200
-    html = respons.content.decode()
-    assert "feiloppsummering" not in html
-    assert "<title>Steg 2 av 4" in html
-    assert annonsefelt(html) == GYLDIG
-    assert re.search(r'<input type="radio" name="sprak" value="en"[^>]*checked', html)
-    assert 'value="Django, Jira"' in html
-    # Ingenting lagres før story 3.3.
-    assert not Analyse.objects.exists()
+    assert respons.status_code == 302
+    assert respons["Location"] == "/resultat/"
+    analyse = Analyse.objects.get()
+    assert (analyse.annonse, analyse.sprak, analyse.onskede_nokkelord) == (GYLDIG.strip(), "en", ["Django", "Jira"])
     assert CV.objects.get().tekst == med_cv.tekst
 
 
-def test_gyldig_skjema_sletter_ikke_en_lagret_analyse(innlogget, med_cv):
-    Brev.objects.create(analyse=Analyse.objects.create(cv=med_cv))
-    assert send(innlogget).status_code == 200
+def test_ugyldig_skjema_beholder_en_lagret_analyse(innlogget, med_cv):
+    Brev.objects.create(analyse=Analyse.objects.create(cv=med_cv, annonse="Den gamle"))
+    assert send(innlogget, annonse="for kort").status_code == 200
+    assert Analyse.objects.get().annonse == "Den gamle"
     assert Brev.objects.exists()
 
 
-@pytest.mark.parametrize("annonse", ["HEMMELIG-ANNONSE " * 10, "HEMMELIG"], ids=["gyldig", "for kort"])
-def test_annonsen_havner_ikke_i_okten_meldingene_eller_loggen(innlogget, med_cv, caplog, annonse):
+@pytest.mark.parametrize(
+    ("annonse", "status"), [("HEMMELIG-ANNONSE " * 10, 302), ("HEMMELIG", 200)], ids=["gyldig", "for kort"]
+)
+def test_annonsen_havner_ikke_i_okten_meldingene_eller_loggen(innlogget, med_cv, caplog, annonse, status):
     caplog.set_level(logging.DEBUG)
     respons = send(innlogget, annonse=annonse)
-    assert respons.status_code == 200
+    assert respons.status_code == status
+    if status == 302:
+        assert respons["Location"] == "/resultat/"
+        respons = innlogget.get(respons["Location"])
     assert "HEMMELIG" not in str(dict(innlogget.session.items()))
     assert all("HEMMELIG" not in str(melding) for melding in respons.context["messages"])
     assert "HEMMELIG" not in caplog.text

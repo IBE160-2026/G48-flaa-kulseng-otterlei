@@ -5,8 +5,8 @@ Navnerommet er `analyse`. Story 5.3 la til steg 4 (`analyse:brev`), og story
 (`analyse:start`), som sender brukeren til steget sitt, og story 2.4
 `/eksempel/<par>/` (`analyse:eksempel`) for eksempelknappene A, B og C i
 steg 1. Paret er en bokstav, ikke en ID. Story 3.2 la til steg 2
-(`/analyse/`, `analyse:annonse`), og story 3.3 legger til steg 3. Ingen
-adresse har en ID (AD-10).
+(`/analyse/`, `analyse:annonse`), og story 3.3 steg 3 (`/resultat/`,
+`analyse:resultat`). Ingen adresse har en ID (AD-10).
 """
 
 from django.urls import path
@@ -19,6 +19,7 @@ urlpatterns = [
     path("", views.start, name="start"),
     path("eksempel/<str:par>/", views.eksempel, name="eksempel"),
     path("analyse/", views.annonse, name="annonse"),
+    path("resultat/", views.resultat, name="resultat"),
     path("resultat/brev/", views.brev, name="brev"),
     path("ny-soknad/", views.ny_soknad, name="ny_soknad"),
 ]
