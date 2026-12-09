@@ -284,8 +284,17 @@ def test_prov_eksempel_a_vises_ikke_i_ki_modus(innlogget, med_cv):
 
 
 def test_readme_har_overskriften_lenken_peker_pa():
-    assert meldinger.README_KI_MODUS_URL.endswith("#testmodus-og-ki-modus")
-    linjer = README.read_text(encoding="utf-8").splitlines()
-    assert meldinger.README_KI_MODUS_OVERSKRIFT in linjer
     tekst = README.read_text(encoding="utf-8")
+    assert meldinger.README_KI_MODUS_OVERSKRIFT in tekst.splitlines()
+    # Ankeret slik GitHub lager det: små bokstaver og bindestrek for mellomrom.
+    anker = meldinger.README_KI_MODUS_OVERSKRIFT.lstrip("# ").lower().replace(" ", "-")
+    assert meldinger.README_KI_MODUS_URL.endswith("#" + anker)
     assert "ANTHROPIC_API_KEY" in tekst
+
+
+def test_tom_gap_analyse_gir_ikke_kravkortet(innlogget, med_cv, falsk_ki):
+    falsk_ki(svar={"gap_analyse": GapAnalyse(krav=[])})
+    analyser(innlogget)
+    html = innlogget.get(URL).content.decode()
+    assert "Krav i annonsen" not in html
+    assert "0 av 0" not in html

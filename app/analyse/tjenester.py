@@ -307,7 +307,8 @@ def steg3_kontekst(bruker) -> dict | None:
         "antall_totalt": len(resultat.funnet) + len(resultat.mangler),
         "ingen_nokkelord": meldinger.INGEN_NOKKELORD,
         "sprak": analyse.sprak,
-        "har_gap": analyse.gap_analyse is not None,
+        # En tom gap-analyse gir ikke kortet, så siden aldri viser «0 av 0».
+        "har_gap": bool(krav),
         "krav": krav,
         "krav_dekket": meldinger.KRAV_DEKKET.format(dekket=antall_dekket, totalt=len(krav)),
         "ikke_i_testmodus": analyse.ki_status == KIStatus.IKKE_I_TESTMODUS,

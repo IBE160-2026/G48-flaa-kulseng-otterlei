@@ -263,9 +263,10 @@ def test_to_brukere_ser_bare_sin_egen_analyse(client, emma, med_cv):
         html = client.get(URL).content.decode()
         assert eget in html
         assert annet not in html
-        # Ingen lenke i appen har en ID (AD-10). README-lenken til GitHub i
-        # testmodus (story 4.3) er en ekstern adresse og telles ikke.
-        assert not re.search(r'href="/[^"]*\d', html)
+        # Ingen lenke på siden har en ID (AD-10). Bare README-lenken til GitHub
+        # i testmodus (story 4.3) er unntatt, fordi den er en ekstern adresse.
+        html = html.replace(meldinger.README_KI_MODUS_URL, "")
+        assert not re.search(r'href="[^"]*\d', html)
 
 
 def test_fremdriftslinjen_lenker_til_steg_4_med_brev(innlogget, med_cv):
