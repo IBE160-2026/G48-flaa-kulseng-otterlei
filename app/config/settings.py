@@ -134,6 +134,8 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 # Testmodus-banneret på alle sider (FR-9, AD-14)
                 "kjerne.context_processors.testmodus",
+                # siste_steg til fremdriftslinjen, regnet ut ett sted (AD-22)
+                "analyse.context_processors.fremdrift",
             ],
         },
     },

@@ -11,7 +11,8 @@ loggen (AD-9).
 Matrisen i spec-en for story 2.3: steg 1 med lagret CV («Vil du bruke
 <filnavn>?», tekstfeltet, «Bruk denne og gå videre» og «Last opp ny»),
 «Last opp ny» (`?ny=1`), rettet tekst med Post/Redirect/Get og «CV-teksten
-er lagret.», tom og for lang tekst, `POST` uten CV, metodene, `never_cache`,
+er lagret.» (fra story 3.2 sendes brukeren til steg 2, `/analyse/`, der
+meldingen vises), tom og for lang tekst, `POST` uten CV, metodene, `never_cache`,
 to brukere, og at teksten ikke havner i meldingen, adressen eller økten.
 Varselet når en `Analyse` finnes, testes i `analyse/tests/test_views.py`,
 fordi `dokumenter` ikke importerer `analyse` (AD-2). Testene logger inn med
@@ -43,6 +44,8 @@ A_PDF = (EKSEMPLER / "A" / "cv.pdf").read_bytes()
 B_TXT = (EKSEMPLER / "B" / "cv.txt").read_bytes()
 URL = "/cv/"
 TEKST_URL = "/cv/tekst/"
+# «Bruk denne og gå videre» sender til steg 2 fra story 3.2 (AD-22).
+STEG2_URL = "/analyse/"
 
 
 @pytest.fixture
@@ -214,8 +217,10 @@ def test_gyldig_fil_lagres_og_teksten_vises(innlogget, emma, filnavn, innhold, f
     felt = tekstfelt(html)
     assert 'class="felt"' in felt.group(0)
     assert fra_teksten in felt.group(1)
-    # Fortsatt bare steg 1 i fremdriftslinjen (steg 2 finnes ikke før Epic 3)
-    assert "(fullført)" not in html
+    # Med CV er steg 2 en lenke i fremdriftslinjen, og steg 3 er låst
+    # (`siste_steg` fra analyse.context_processors, story 3.2).
+    assert '<a class="fremdrift-celle" href="/analyse/">' in html
+    assert '<a class="fremdrift-celle" href="/resultat/">' not in html
 
 
 def test_teksten_i_tekstfeltet_er_lik_den_lagrede(innlogget, emma):
@@ -451,24 +456,25 @@ def test_rettet_tekst_lagres_med_post_redirect_get(innlogget, emma):
     lagre_cv(emma, "cv.txt", B_TXT)
     respons = rett(innlogget, "  Emma Haugen\r\n\r\nRettet erfaring  ")
     assert respons.status_code == 302
-    assert respons["Location"] == URL
+    assert respons["Location"] == STEG2_URL
     assert CV.objects.get(bruker=emma).tekst == "Emma Haugen\n\nRettet erfaring"
 
-    html = innlogget.get(URL).content.decode()
+    html = innlogget.get(STEG2_URL).content.decode()
     melding = re.search(r'<div class="melding" role="status">.*?</div>', html, flags=re.S)
     assert f"<p>{meldinger.CV_TEKST_LAGRET}</p>" in melding.group(0)
+    # Meldingen vises bare én gang, og steg 1 viser den rettede teksten.
+    html = innlogget.get(URL).content.decode()
+    assert meldinger.CV_TEKST_LAGRET not in html
     assert "<h1>Vil du bruke cv.txt?</h1>" in html
     assert tekstfelt(html).group(1) == "\nEmma Haugen\n\nRettet erfaring"
-    # Meldingen vises bare én gang.
-    assert meldinger.CV_TEKST_LAGRET not in innlogget.get(URL).content.decode()
 
 
 def test_uendret_tekst_gir_samme_melding(innlogget, emma):
     lagre_cv(emma, "cv.txt", b"Emma Haugen\n\nErfaring")
     respons = rett(innlogget, "Emma Haugen  \r\n\r\n\r\nErfaring\r\n")
-    assert respons["Location"] == URL
+    assert respons["Location"] == STEG2_URL
     assert CV.objects.get(bruker=emma).tekst == "Emma Haugen\n\nErfaring"
-    assert meldinger.CV_TEKST_LAGRET in innlogget.get(URL).content.decode()
+    assert meldinger.CV_TEKST_LAGRET in innlogget.get(STEG2_URL).content.decode()
 
 
 @pytest.mark.parametrize(
@@ -549,7 +555,7 @@ def test_rettet_tekst_endrer_bare_brukerens_egen_cv(client, emma, jonas):
     lagre_cv(jonas, "jonas.txt", "Jonas sin CV".encode("utf-8"))
     client.force_login(jonas)
     for adresse in (TEKST_URL, f"{TEKST_URL}?bruker={emma.pk}"):
-        assert rett(client, "Jonas rettet", adresse)["Location"] == URL
+        assert rett(client, "Jonas rettet", adresse)["Location"] == STEG2_URL
     assert CV.objects.get(bruker=jonas).tekst == "Jonas rettet"
     assert CV.objects.get(bruker=emma).tekst == "Emma sin CV"
 

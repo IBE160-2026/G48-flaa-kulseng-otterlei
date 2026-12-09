@@ -1,7 +1,8 @@
 """Fiksturer for testene av testmodus (NFR-2, AD-6, AD-17).
 
-- Cachen for hashene til eksempelparene tømmes før og etter hver test, så en
-  test aldri ser hashene fra en annen test eller fra den ekte mappen.
+- Cachene for hashene og CV-tekstene til eksempelparene tømmes før og etter
+  hver test, så en test aldri ser verdiene fra en annen test eller fra den
+  ekte mappen.
 - `eksempler` lager egne eksempelpar i en midlertidig mappe og peker
   `settings.EKSEMPLER_DIR` dit. Ingen test bruker de ekte lagrede svarene.
 
@@ -55,8 +56,10 @@ class Eksempler:
 @pytest.fixture(autouse=True)
 def tom_hash_cache():
     eksempelpar._par_hasher.cache_clear()
+    eksempelpar._par_cv_tekster.cache_clear()
     yield
     eksempelpar._par_hasher.cache_clear()
+    eksempelpar._par_cv_tekster.cache_clear()
 
 
 @pytest.fixture

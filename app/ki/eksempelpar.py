@@ -10,6 +10,9 @@ Dette er det eneste stedet som vet hvordan eksempelparene ser ut (AD-6).
   svarfila, for eksempel `testdata/eksempler/A/svar/gap_analyse__en.json`.
 - `finn_par(cv_tekst, annonse)` gir paret (A, B eller C) tekstene hører til,
   eller `None`.
+- `finn_eksempelpar(cv_tekst)` gir paret (A, B eller C) CV-teksten alene
+  hører til, eller `None`. Steg 2 bruker den til å fylle inn annonsen til
+  paret (story 3.2). Par D har samme CV som A, så CV-en til D gir «A».
 - `hent_eksempelpar(par)` gir CV-fila, annonsen og `Fasit` for A, B, C og D.
   Fasiten leses bare herfra (AD-17).
 - `kildetekst(par)` gir CV-teksten fra `cv_kilde.txt` eller `cv.txt`, uten
@@ -115,6 +118,25 @@ def _par_hasher() -> dict[str, str]:
 def finn_par(cv_tekst: str, annonse: str) -> str | None:
     """Paret CV-en og annonsen hører til, eller `None` (FR-10, FR-11)."""
     return _par_hasher().get(eksempel_hash(cv_tekst, annonse))
+
+
+@functools.cache
+def _par_cv_tekster() -> dict[str, str]:
+    """`normaliser()` av referanseteksten til CV-en -> par for A, B og C (AD-6)."""
+    tekster = {}
+    for par in PAR_I_TESTMODUS:
+        cv_fil = _cv_fil(par)
+        tekster[normaliser(_les_cv(cv_fil.name, cv_fil.read_bytes()))] = par
+    return tekster
+
+
+def finn_eksempelpar(cv_tekst: str) -> str | None:
+    """Paret (A, B eller C) CV-teksten er referanseteksten til, eller `None` (AD-6).
+
+    Teksten sammenlignes etter `normaliser()`, så linjeskift og mellomrom på
+    slutten av linjene ikke spiller noen rolle. D er aldri med (AD-6).
+    """
+    return _par_cv_tekster().get(normaliser(cv_tekst))
 
 
 # Fasiten (AD-17). Formatet er bestemt av fasit.json i testdata/eksempler/.
