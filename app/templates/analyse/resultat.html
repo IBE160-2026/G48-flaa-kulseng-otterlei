@@ -9,6 +9,10 @@
     måleren kommer fra resultat.andel.
   - ingen_nokkelord: meldingen når annonsen ikke ga noen nøkkelord, med
     lenke til steg 2 (kjerne/meldinger.py).
+  - skjema: BrevSkjema med svarform og tone (story 5.4). Heter skjema, så
+    feiloppsummeringen i base.html virker, også når kortet ikke vises.
+  - lag_soknad: sann når kortet «Hvordan vil du ha søknaden?» vises. Usann
+    med egen CV i testmodus (FR-11).
   - aktivt_steg og siste_steg: fremdriftslinjen.
 
   Nøkkelordkortet har merket «Telt automatisk» (felles/ki_merke.html), en
@@ -17,7 +21,16 @@
   farge aldri er eneste kjennetegn (UX-DR36). Måleren er skjult for
   skjermlesere (aria-hidden), fordi teksten over den sier det samme.
   «Tilbake» til steg 2 står nederst (EXPERIENCE.md, «Tilbake /
-  hovedknapp»). Hovedknappen «Lag søknad» kommer i story 5.4.
+  hovedknapp»).
+
+  «Lag søknad» (story 5.4, UX-DR19, UX-DR30): kortet nederst ligger i et
+  POST-skjema til analyse:brev. Svarform og tone er radioknapper i hver sin
+  fieldset med legend, som språket i steg 2. Fieldset-en har id-en til
+  feltet, så lenken i feiloppsummeringen går dit. Knapperaden har «Tilbake»
+  til steg 2 og hovedknappen «Lag søknad» med data-ki, så skjema.js viser
+  «Jobber …» og stopper et nytt trykk. Skjemaet virker uten JavaScript.
+  Uten kortet (egen CV i testmodus) står «Tilbake» alene. «Prøv eksempel A»
+  kommer der i story 4.3.
   Nøkkelordene går gjennom Djangos escaping, aldri |safe (NFR-3).
 
   Steg 3 har ikke KI-varselet ennå, fordi siden ikke har KI-tekst før
@@ -51,7 +64,30 @@
   <p>{{ ingen_nokkelord }} <a href="{% url 'analyse:annonse' %}">Gå til steg 2</a></p>
   {% endif %}
 </section>
+{% if lag_soknad %}
+<form method="post" action="{% url 'analyse:brev' %}" novalidate>
+  {% csrf_token %}
+  <section class="kort" aria-labelledby="lag-soknad-tittel">
+    <h2 id="lag-soknad-tittel">Hvordan vil du ha søknaden?</h2>
+    {% for felt in skjema.visible_fields %}
+    <fieldset class="valg" id="{{ felt.auto_id }}" tabindex="-1"{% if felt.errors %} aria-describedby="{{ felt.auto_id }}_error"{% endif %}>
+      <legend>{{ felt.label }}</legend>
+      {% for valg in felt %}
+      <div class="valg-rad">
+        {{ valg.tag }}
+        <label for="{{ valg.id_for_label }}">{{ valg.choice_label }}</label>
+      </div>
+      {% endfor %}
+      {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+    </fieldset>
+    {% endfor %}
+  </section>
+  {% url 'analyse:annonse' as annonse_url %}
+  {% include "felles/knapperad.html" with hovedknapp="Lag søknad" ki=True tilbake_url=annonse_url %}
+</form>
+{% else %}
 <div class="knapperad">
   <a class="knapp knapp--sekundaer" href="{% url 'analyse:annonse' %}">Tilbake</a>
 </div>
+{% endif %}
 {% endblock %}

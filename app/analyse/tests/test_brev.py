@@ -296,9 +296,13 @@ def test_ikke_innlogget_sendes_til_logg_inn(client, utkast):
     assert respons["Location"] == f"{reverse('kontoer:logg_inn')}?next={URL}"
 
 
-def test_post_med_redigert_tekst_gir_405_og_endrer_ikke_brevet(client, emma, utkast):
+def test_post_med_redigert_tekst_endrer_ikke_brevet(client, emma, utkast, falsk_ki):
+    # Fra story 5.4 tar adressen POST fra «Lag søknad». Uten tone og svarform
+    # er skjemaet ugyldig, så steg 3 vises på nytt uten KI-kall.
+    klient = falsk_ki()
     client.force_login(emma)
-    assert client.post(URL, {"brevtekst": "Endret tekst."}).status_code == 405
+    assert client.post(URL, {"brevtekst": "Endret tekst."}).status_code == 200
+    assert klient.kall == []
     utkast.refresh_from_db()
     assert "Endret tekst." not in " ".join(utkast.avsnitt)
     assert "Endret tekst." not in str(dict(client.session))

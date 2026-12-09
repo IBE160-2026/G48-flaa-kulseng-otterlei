@@ -150,3 +150,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Testene av rettingen i `kopier.js` leser bare kildekoden og kjører ikke skriptet, så de sier ingenting om hva nettleseren gjør.
   evidence: Funn V i gjennomgangen av issue #142. Spec-en og story 7.1 har ingen testløper for JavaScript (AD-15). Det som avgjør, er raden «Skjermleser» i `docs/testplan.md`, prøvd for hånd.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-4-be-om-soknad-i-steg-3.md`
+  summary: KI-feil logges ikke noe sted, så gruppa ser ikke i KI-modus om «Vi fikk ikke svar fra KI-tjenesten» kom av tidsavbrudd, utilgjengelig tjeneste eller ugyldig svar.
+  evidence: Funn B9 i gjennomgangen av story 5.4. `ki_feil_til_bruker_feil` gjør tre feiltyper om til `KI_FEILET`, og `ClaudeKlient` logger ingenting (AD-10). Det bør avgjøres for alle KI-operasjonene (4.2, 5.4, 6.2) samtidig, for eksempel å logge bare navnet på unntaksklassen.
