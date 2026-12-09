@@ -151,3 +151,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-2-vise-cv-forslagene-i-steg-3.md`
   summary: Ingen test sjekker `Cache-Control: no-store` (`never_cache`) på viewene i `analyse`, også `cv_forbedring` fra 6.2.
   evidence: Funn i gjennomgangen av 6.2 (Verification Gap). Heller ikke `resultat`, `brev` eller `annonse` har en slik test, så det passer som én felles test for hele `analyse`-appen (Ole 2026-12-09).
+
+- source_spec: none
+  summary: Appdelen av story 4.6 (migrering med forklaringsfeltet og `ki_status="forklaring_feilet"`, forklaringen som tredje steg i `kjor_analyse`, `<details>` i steg 3, «Prøv forklaringen igjen» på `/resultat/forklaring/` og merknaden om egne nøkkelord i testmodus) bygges i en egen spec etter KI-laget.
+  evidence: Ole delte 4.6 i to 2026-12-09, fordi KI-laget (`ClaudeKlient`, prompten, lagrede svar og rapporten) og appen er to leveranser, og fristen for nye funksjoner er 10. desember. Appen kan ikke leveres før KI-laget. Gruppa avgjør om 4.6 kuttes (nødplanen, kutt 3).
