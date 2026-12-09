@@ -1,4 +1,4 @@
-"""Skjemaet i steg 2 (FR-3, FR-4, AD-7, AD-15, AD-16, AD-20, UX-DR13, UX-DR29, UX-DR33).
+"""Skjemaene i steg 2 og 3 (FR-3, FR-4, AD-7, AD-15, AD-16, AD-20, UX-DR13, UX-DR19, UX-DR29, UX-DR33).
 
 `AnnonseSkjema` har tre felt:
 
@@ -19,6 +19,19 @@ Django setter `required` og `minlength` på annonsefeltet ut fra grensene.
 å si fra. Django setter også og `aria-invalid` og `aria-describedby` når feltet har feil
 (UX-DR29). Alle feiltekster kommer fra `kjerne/meldinger.py` (AD-20).
 Et gyldig skjema lagres med `analyse.tjenester.kjor_analyse` (story 3.3).
+
+`BrevSkjema` er kortet «Hvordan vil du ha søknaden?» i steg 3 (story 5.4,
+UX-DR19). Det har to radioknapper med verdiene fra `kjerne.valg`:
+
+- `svarform`: `Svarform`, med forklaringene fra `kjerne/meldinger.py` som
+  etiketter. Fullt utkast er forhåndsvalgt (FR-4).
+- `tone`: `Tone` med etikettene Formell og Uformell. Formell er
+  forhåndsvalgt (FR-4).
+
+Senere er verdiene fra det siste `Brev` valgt. Dem gir
+`analyse.tjenester.steg3_kontekst` som `initial` (AD-8). Et gyldig skjema
+sendes til `analyse.tjenester.lag_brev`. Ugyldige og manglende verdier gir
+feiltekstene fra `kjerne/meldinger.py` (AD-20).
 """
 
 import re
@@ -27,7 +40,7 @@ from django import forms
 
 from kjerne import meldinger
 from kjerne.grenser import ANNONSE_MAKS, ANNONSE_MIN, ONSKEDE_NOKKELORD_MAKS
-from kjerne.valg import Sprak
+from kjerne.valg import Sprak, Svarform, Tone
 
 _SKILLE = re.compile(r"[,;\r\n]+")
 
@@ -100,3 +113,29 @@ class AnnonseSkjema(forms.Form):
         if len(nokkelord) > ONSKEDE_NOKKELORD_MAKS:
             raise forms.ValidationError(meldinger.FOR_MANGE_NOKKELORD)
         return nokkelord
+
+
+class BrevSkjema(forms.Form):
+    svarform = forms.ChoiceField(
+        label="Svarform",
+        choices=[
+            (Svarform.FULLT_UTKAST, meldinger.SVARFORM_FULLT_UTKAST),
+            (Svarform.KUN_FORSLAG, meldinger.SVARFORM_KUN_FORSLAG),
+        ],
+        initial=Svarform.FULLT_UTKAST,
+        error_messages={
+            "required": meldinger.SVARFORM_UGYLDIG,
+            "invalid_choice": meldinger.SVARFORM_UGYLDIG,
+        },
+        widget=forms.RadioSelect,
+    )
+    tone = forms.ChoiceField(
+        label="Tone",
+        choices=Tone.choices,
+        initial=Tone.FORMELL,
+        error_messages={
+            "required": meldinger.TONE_UGYLDIG,
+            "invalid_choice": meldinger.TONE_UGYLDIG,
+        },
+        widget=forms.RadioSelect,
+    )
