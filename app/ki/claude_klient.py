@@ -37,6 +37,13 @@ CV-forslagene (story 6.1) hentes rett som `CVForbedringer`. Prompten sier at
 spørsmål. Om utdraget faktisk står i CV-en, måles i evalueringsrapporten
 (`ki.evaluering.cv_del`), ikke her.
 
+Forklaringen av nøkkelordanalysen (story 4.6) hentes som `Forklaring`. KI får
+resultatet appen har telt (`Nokkelordresultat`): andelen som prosent og
+listene med nøkkelord som finnes og mangler. Prompten sier at resultatet er
+riktig og ikke skal telles på nytt (AD-7). Om forklaringen påstår at søkeren
+har et nøkkelord som mangler, måles i evalueringsrapporten
+(`ki.evaluering.forklaring_del`), ikke her.
+
 Brevet hentes som `BrevTekst`, uten `svarform`, så modellen ikke kan velge
 en annen svarform. Koden lager `Brev` med svarformen fra `Innstillinger`, og
 passer feltene ikke med den, kastes `KIUgyldigSvar` (AD-8).
@@ -161,7 +168,16 @@ class ClaudeKlient:
     def nokkelord_forklaring(
         self, cv_tekst: str, annonse: str, sprak: SprakKode, resultat: Nokkelordresultat
     ) -> Forklaring:
-        raise NotImplementedError("Forklaringen mot Claude API kommer i story 4.6.")
+        prompt = bygg(
+            "nokkelord_forklaring",
+            cv_tekst=cv_tekst,
+            annonse=annonse,
+            sprak=SPRAK_NAVN[sprak],
+            andel=f"{round(resultat.andel * 100)} %",
+            funnet=punktliste(resultat.funnet),
+            mangler_nokkelord=punktliste(resultat.mangler),
+        )
+        return self._spor(prompt, Forklaring)
 
     def _spor[T: pydantic.BaseModel](self, prompt: Prompt, returtype: type[T]) -> T:
         """Sender ett kall og gir svaret som returtypen, eller kaster en `KIFeil`."""

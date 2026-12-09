@@ -20,9 +20,8 @@ og `cv_forbedring` kan bruke gap-analysene fra samme kjøring.
 `brev` (story 5.2) lager 24 brev for A, B og C: to språk, to toner og to
 svarformer. `mangler` lages med `samle_mangler()` av gap-analysen på brevets
 språk og nøkkelordresultatet. Gap-analysen kommer fra samme kjøring, eller fra
-den lagrede fila når bare `--operasjon brev` kjøres. Til `nokkelord.match`
-kommer i story 3.1, lages nøkkelordresultatet av `nokkelord` i fasiten (Ole
-2026-12-07). Par D får en gap-analyse og et brev (norsk, formelt, fullt
+den lagrede fila når bare `--operasjon brev` kjøres. Nøkkelordresultatet
+lages av `nokkelord` i fasiten (Ole 2026-12-07). Par D får en gap-analyse og et brev (norsk, formelt, fullt
 utkast) bare til rapporten.
 
 `cv_forbedring` (story 6.1) lager 6 forslagslister for A, B og C: én per
@@ -30,6 +29,13 @@ språk. `mangler` lages på samme måte som for brevene, og gap-analysene kommer
 fra samme kjøring eller fra de lagrede filene. Par D får en gap-analyse og
 forslag på norsk bare til rapporten: 8 kall med `--operasjon cv_forbedring`.
 I hele kjøringen brukes gap-analysen for D fra `brev`, så det blir 7 kall.
+
+`nokkelord_forklaring` (story 4.6) lager 6 forklaringer for A, B og C: én per
+språk. KI får nøkkelordresultatet fra fasiten (`_nokkelordresultat`). For A, B
+og C er det testet mot `nokkelord.match`, så det er det samme resultatet som
+steg 3 viser.
+Operasjonen trenger ingen gap-analyse. Par D får en forklaring på norsk bare
+til rapporten: 7 kall. `meta` i filene har resultatet KI fikk.
 
 Til `les_cv` kommer i story 2.1, leses CV-teksten fra `cv_kilde.txt` eller
 `cv.txt` med `eksempelpar.kildetekst()` (Ole 2026-12-07).
@@ -161,7 +167,7 @@ def _hent_gap(par: str, sprak: str, tidligere: list[Resultat]) -> GapAnalyse:
 
 
 def _nokkelordresultat(par: str) -> Nokkelordresultat:
-    """Fra `nokkelord` i fasiten, til `nokkelord.match` finnes (story 3.1, Ole 2026-12-07)."""
+    """Fra `nokkelord` i fasiten (Ole 2026-12-07). `nokkelord/tests/test_fasit.py` tester den mot `nokkelord.match` for A, B og C."""
     fasit = eksempelpar.hent_eksempelpar(par).fasit.nokkelord
     return Nokkelordresultat(funnet=fasit.funnet, mangler=fasit.mangler, andel=fasit.andel)
 
@@ -287,10 +293,50 @@ def lag_cv_forbedring(klient: KIKlient, dato: str, tidligere: list[Resultat]) ->
     return Resultat(filer, kall, evaluering.cv_del(rader, par_d), cv_kilder)
 
 
+def lag_nokkelord_forklaring(klient: KIKlient, dato: str, tidligere: list[Resultat]) -> Resultat:
+    """Forklaringen av nøkkelordanalysen for A, B og C på begge språk, og par D til rapporten: 7 kall (FR-21)."""
+    filer: dict[Path, dict] = {}
+    rader: list[evaluering.ForklaringRad] = []
+    cv_kilder = {}
+    kall: list[evaluering.Kall] = []
+
+    def spor_forklaring(par: str, sprak: str) -> evaluering.ForklaringRad:
+        eksempel = eksempelpar.hent_eksempelpar(par)
+        cv_tekst, cv_kilde = eksempelpar.kildetekst(par)
+        cv_kilder[par] = cv_kilde
+        resultat = _nokkelordresultat(par)
+        start = time.perf_counter()
+        try:
+            forklaring = klient.nokkelord_forklaring(cv_tekst, eksempel.annonse, sprak, resultat)
+        except KIFeil as feil:
+            raise _ki_feil(
+                feil, f"nokkelord_forklaring for par {par} ({sprak})", [*_alle_kall(tidligere), *kall]
+            ) from None
+        kall.append(_kall(klient, "nokkelord_forklaring", par, sprak, start))
+        return evaluering.ForklaringRad(kall[-1], par, sprak, forklaring, resultat, eksempel.fasit)
+
+    for par in eksempelpar.PAR_I_TESTMODUS:
+        for sprak in SPRAK:
+            rad = spor_forklaring(par, sprak)
+            rader.append(rad)
+            filer[eksempelpar.svarfil(par, "nokkelord_forklaring", sprak=sprak)] = {
+                "meta": {
+                    **_meta("nokkelord_forklaring", cv_kilder[par], dato),
+                    "resultat": rad.resultat.model_dump(mode="json"),
+                },
+                "svar": rad.forklaring.model_dump(mode="json"),
+            }
+
+    # Par D: forklaringen lages bare til rapporten, og ingen fil skrives (NFR-3).
+    rad_d = spor_forklaring("D", "nb")
+    return Resultat(filer, kall, evaluering.forklaring_del(rader, rad_d), cv_kilder)
+
+
 OPERASJONER: dict[str, Callable[[KIKlient, str, list[Resultat]], Resultat]] = {
     "gap_analyse": lag_gap_analyse,
     "brev": lag_brev,
     "cv_forbedring": lag_cv_forbedring,
+    "nokkelord_forklaring": lag_nokkelord_forklaring,
 }
 
 

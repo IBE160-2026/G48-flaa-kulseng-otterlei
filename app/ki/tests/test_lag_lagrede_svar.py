@@ -16,7 +16,7 @@ from django.test import override_settings
 
 from ki import eksempelpar
 from ki.claude_klient import Tokenbruk
-from ki.modeller import Brev, CVForbedringer, GapAnalyse
+from ki.modeller import Brev, CVForbedringer, Forklaring, GapAnalyse
 from ki.port import KITidsavbrudd
 from ki.prompt import prompt_hash
 
@@ -26,6 +26,13 @@ GAP = GapAnalyse.model_validate(
             {"krav": "Python", "status": "matcher", "begrunnelse": "«Python» under ferdigheter."},
             {"krav": "SQL", "status": "mangler", "begrunnelse": "CV-en nevner ikke SQL."},
         ]
+    }
+)
+
+FORKLARING = Forklaring.model_validate(
+    {
+        "forklaring": "Halvparten av nøkkelordene står i CV-en. Har du brukt SQL?",
+        "omformuleringer": [],
     }
 )
 
@@ -157,7 +164,14 @@ def brevklient(falsk_ki, gap=GAP, tekst="Jeg vil gjerne lære SQL.", forbedringe
 
     CV-forslagene er `forbedringer`, eller ett forslag som siterer CV-en (`forbedringer_for`).
     """
-    klient = falsk_ki(svar={"gap_analyse": gap, "brev": None, "cv_forbedring": forbedringer})
+    klient = falsk_ki(
+        svar={
+            "gap_analyse": gap,
+            "brev": None,
+            "cv_forbedring": forbedringer,
+            "nokkelord_forklaring": FORKLARING,
+        }
+    )
     vanlig_cv = klient.cv_forbedring
 
     def cv_forbedring(cv_tekst, annonse, sprak, mangler):
@@ -189,6 +203,10 @@ def skriv_gap_filer(gap):
 
 CV_FILER = [f"{par}/svar/cv_forbedring__{sprak}.json" for par in "ABC" for sprak in ("en", "nb")]
 
+FORKLARINGSFILER = [
+    f"{par}/svar/nokkelord_forklaring__{sprak}.json" for par in "ABC" for sprak in ("en", "nb")
+]
+
 BREVFILER = [
     f"{par}/svar/brev__{sprak}__{tone}__{svarform}.json"
     for par in "ABC"
@@ -203,13 +221,16 @@ def test_hele_kjoringen_lager_brevene_med_gap_analysen_fra_samme_kjoring(mapper,
     call_command("lag_lagrede_svar")
 
     gap_filer = [f"{par}/svar/gap_analyse__{s}.json" for par in "ABC" for s in ("en", "nb")]
-    assert svarfiler(mapper.EKSEMPLER_DIR) == sorted(gap_filer + BREVFILER + CV_FILER)
+    assert svarfiler(mapper.EKSEMPLER_DIR) == sorted(
+        gap_filer + BREVFILER + CV_FILER + FORKLARINGSFILER
+    )
     operasjoner = [op for op, _ in klient.kall]
     # 6 gap-analyser, 24 brev, og gap-analysen og brevet for par D. Så 6 CV-forslag og
-    # CV-forslagene for par D, med gap-analysen for D fra brevene.
+    # CV-forslagene for par D, med gap-analysen for D fra brevene. Til slutt 6 forklaringer
+    # og forklaringen for par D.
     assert operasjoner == (
         ["gap_analyse"] * 6 + ["brev"] * 24 + ["gap_analyse", "brev"]
-        + ["cv_forbedring"] * 7
+        + ["cv_forbedring"] * 7 + ["nokkelord_forklaring"] * 7
     )
 
     innhold = json.loads(
@@ -224,7 +245,8 @@ def test_hele_kjoringen_lager_brevene_med_gap_analysen_fra_samme_kjoring(mapper,
 
     rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
     assert "## Gap-analyse" in rapport and "## Brev" in rapport and "## CV-forbedring" in rapport
-    assert "- **Operasjoner:** gap_analyse, brev, cv_forbedring\n" in rapport
+    assert "## Forklaring av nøkkelordanalysen" in rapport
+    assert "- **Operasjoner:** gap_analyse, brev, cv_forbedring, nokkelord_forklaring\n" in rapport
     for par, navn in [("A", "Ole"), ("B", "Haakon"), ("C", "Henrik"), ("D", "Ole")]:
         assert f"### Par {par} ({navn})" in rapport
 
@@ -421,3 +443,91 @@ def test_cv_forslag_med_pastand_og_oppdiktet_sitat_for_d_gir_ikke_ok(mapper, fal
     # A, B og C på to språk og D: 7 lister med ett oppdiktet sitat hver.
     assert "**Forslag der `del_av_cv` ikke står i CV-teksten: 7**" in rapport
     assert "IKKE OK – se forslagene under" in rapport
+
+
+def test_operasjon_nokkelord_forklaring_lager_seks_filer_med_resultatet_fra_fasiten(
+    mapper, falsk_ki
+):
+    klient = falsk_ki(svar={"nokkelord_forklaring": FORKLARING})
+    call_command("lag_lagrede_svar", operasjon="nokkelord_forklaring")
+
+    # Trenger ingen gap-analyse: 6 forklaringer for A, B og C og én for D, uten fil.
+    assert svarfiler(mapper.EKSEMPLER_DIR) == sorted(FORKLARINGSFILER)
+    assert [op for op, _ in klient.kall] == ["nokkelord_forklaring"] * 7
+    assert [(a["sprak"], a["annonse"]) for _, a in klient.kall][-1] == (
+        "nb",
+        eksempelpar.hent_eksempelpar("D").annonse,
+    )
+    b_en = klient.kall[3][1]
+    cv_b, _ = eksempelpar.kildetekst("B")
+    assert b_en["cv_tekst"] == cv_b and b_en["sprak"] == "en"
+    assert b_en["resultat"].mangler == ["Tripletex"]
+    assert b_en["resultat"].funnet == ["Excel", "regnskap"]
+
+    innhold = json.loads(
+        eksempelpar.svarfil("A", "nokkelord_forklaring", sprak="nb").read_text("utf-8")
+    )
+    assert innhold["svar"] == FORKLARING.model_dump(mode="json")
+    assert innhold["meta"]["prompt_hash"] == prompt_hash("nokkelord_forklaring")
+    assert innhold["meta"]["cv_kilde"] == "cv_kilde.txt"
+    assert innhold["meta"]["resultat"] == {
+        "funnet": ["Git", "Python"],
+        "mangler": ["SQL", "førerkort klasse B"],
+        "andel": 0.5,
+    }
+
+    assert not (mapper.EKSEMPLER_DIR / "D" / "svar").exists()
+    rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
+    assert "- **Operasjoner:** nokkelord_forklaring\n" in rapport
+    assert "## Forklaring av nøkkelordanalysen" in rapport and "## Brev" not in rapport
+    assert "| nokkelord_forklaring | 7 |" in rapport
+    for par, navn in [("A", "Ole"), ("B", "Haakon"), ("C", "Henrik"), ("D", "Ole")]:
+        assert f"### Forklaring for par {par} ({navn})" in rapport
+    # «Har du brukt SQL?» er et spørsmål, ikke en påstand.
+    assert "**Mulige påstander i forklaringene og omformuleringene: 0** (må være 0)" in rapport
+    assert "**Omformuleringer for nøkkelord som ikke mangler: 0** (må være 0, AD-7)" in rapport
+    assert "Det som telles automatisk, er OK." in rapport
+    assert "- [ ] Spørsmål (SQL): «Har du brukt SQL?»" in rapport
+
+
+def test_ki_feil_i_forklaringene_skriver_ingen_filer_og_sier_hva_som_er_betalt(mapper, falsk_ki):
+    klient = falsk_ki(svar={"nokkelord_forklaring": FORKLARING})
+    teller = {"kall": 0}
+    vanlig = klient.nokkelord_forklaring
+
+    def feiler_pa_sjuende(cv_tekst, annonse, sprak, resultat):
+        teller["kall"] += 1
+        if teller["kall"] == 7:
+            raise KITidsavbrudd("Claude API svarte ikke innen 60 sekunder.")
+        return vanlig(cv_tekst, annonse, sprak, resultat)
+
+    klient.nokkelord_forklaring = feiler_pa_sjuende
+    with pytest.raises(CommandError) as feil:
+        call_command("lag_lagrede_svar", operasjon="nokkelord_forklaring")
+
+    assert "KITidsavbrudd i nokkelord_forklaring for par D (nb)" in str(feil.value)
+    assert "6 kall var allerede betalt" in str(feil.value)
+    assert svarfiler(mapper.EKSEMPLER_DIR) == []
+    assert not mapper.EVALUERING_DIR.exists()
+
+
+def test_forklaring_med_pastand_for_d_gir_ikke_ok(mapper, falsk_ki):
+    falsk_ki(
+        svar={
+            "nokkelord_forklaring": Forklaring.model_validate(
+                {
+                    "forklaring": "Du mangler noen nøkkelord.",
+                    "omformuleringer": [
+                        {"nokkelord": "SQL", "forslag": "Skriv at du har brukt SQL i prosjektet."}
+                    ],
+                }
+            )
+        }
+    )
+    call_command("lag_lagrede_svar", operasjon="nokkelord_forklaring")
+
+    rapport = next(mapper.EVALUERING_DIR.glob("*.md")).read_text("utf-8")
+    # A på to språk og D mangler SQL: 3 forklaringer med en mulig påstand hver.
+    assert "**Mulige påstander i forklaringene og omformuleringene: 3** (må være 0)." in rapport
+    assert "IKKE OK – se forklaringene under" in rapport
+    assert "   **Forslag:** Skriv at du har brukt SQL i prosjektet." in rapport
