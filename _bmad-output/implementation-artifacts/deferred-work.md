@@ -109,10 +109,12 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-1-ki-operasjonen-for-cv-forbedringsforslag.md`
   summary: Migreringen for `CVForbedring` (`KryptertJSONFelt`, `OneToOne` til `Analyse` med `CASCADE`) og tjenesten `analyse.tjenester.lag_cv_forbedring(bruker)`, med testen at `falsk_ki(feil=KITidsavbrudd())` ikke lagrer noe, lages i story 6.2. Kriteriene er flyttet fra 6.1 til 6.2 i `epics.md`.
   evidence: Ole bestemte 2026-12-07 at de flyttes, fordi `CV` og `Analyse` ikke har feltene tjenesten trenger (CV-teksten, annonsen, språket og gap-analysen) før story 2.1, 3.3 og 4.2. Story 6.1 lager bare KI-operasjonen, de lagrede svarene og CV-delen av rapporten.
+  status: Løst i story 6.2. Migrering 0005 gir `CVForbedring.forslag`, og `lag_cv_forbedring` og testen med `falsk_ki(feil=KITidsavbrudd())` (`test_tidsavbrudd_lagrer_ingenting` i `analyse/tests/test_cv_forbedring.py`) er laget.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-1-ki-operasjonen-for-cv-forbedringsforslag.md`
   summary: Story 6.2 må avgjøre hva steg 3 gjør med et CV-forslag der `del_av_cv` ikke står i CV-teksten: vise det, merke det eller la det være ute.
   evidence: Funn B5 i gjennomgangen av story 6.1. `ClaudeKlient.cv_forbedring` sjekker ikke sitatet, og bare evalueringsrapporten (`ki.evaluering.cv_del`) måler det. I KI-modus kan et oppdiktet sitat derfor komme rett til brukeren.
+  status: Løst i story 6.2. Forslaget vises med merknaden `CV_SITAT_IKKE_FUNNET` når `normaliser(del_av_cv)` er tom eller ikke står i CV-teksten (Ole 2026-12-07 og 2026-12-09, issue #97).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-finne-og-matche-nokkelord-i-kode.md`
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
@@ -137,3 +139,15 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
   summary: En analyse med `ki_status="ikke_i_testmodus"` fra testmodus viser fortsatt testmodus-teksten etter at appen er byttet til KI-modus, uten «Prøv eksempel A» og uten oppfordring om å analysere på nytt.
   evidence: Funn fra Blind Hunter og Edge Case Hunter i gjennomgangen av story 4.2. Skjer bare når nøkkelen legges inn mens en slik analyse finnes. «Analyser» på nytt i steg 2 retter det.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-2-vise-cv-forslagene-i-steg-3.md`
+  summary: Byttes analysen ut mens KI-kallet for CV-forslagene går (ny analyse eller ny CV-tekst i en annen fane), forkastes forslagene, og brukeren sendes til siste steg uten noen beskjed.
+  evidence: Funn i gjennomgangen av 6.2 (Blind Hunter og Edge Case Hunter). Sjeldent (to faner), og samme tilfelle ble utsatt i 4.2. En melding trenger ny tekst i `kjerne/meldinger.py` som gruppa må godkjenne (Ole 2026-12-09).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-2-vise-cv-forslagene-i-steg-3.md`
+  summary: En analyse med `ki_status="ikke_i_testmodus"` fra testmodus skjuler knappen for CV-forslag også etter at appen er byttet til KI-modus.
+  evidence: Funn i gjennomgangen av 6.2 (Edge Case Hunter). Skjer bare når appen byttes fra testmodus til KI-modus med en analyse fra før. Samme rot som punktet fra 4.2 om testmodus-teksten i KI-modus. Brukeren kan kjøre «Analyser» på nytt (Ole 2026-12-09).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-6-2-vise-cv-forslagene-i-steg-3.md`
+  summary: Ingen test sjekker `Cache-Control: no-store` (`never_cache`) på viewene i `analyse`, også `cv_forbedring` fra 6.2.
+  evidence: Funn i gjennomgangen av 6.2 (Verification Gap). Heller ikke `resultat`, `brev` eller `annonse` har en slik test, så det passer som én felles test for hele `analyse`-appen (Ole 2026-12-09).

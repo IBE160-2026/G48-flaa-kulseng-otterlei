@@ -2,7 +2,7 @@
 title: 'Story 6.2: Vise CV-forslagene i steg 3'
 type: 'feature'
 created: '2026-12-09'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'a5db854eab63ddbd07959e3c11bda0454182b098'
@@ -55,6 +55,7 @@ context:
 - Knappen er en sekundærknapp i begge tilstander. Bare teksten skifter, fra «Vis forslag til CV-en» til «Lag nye forslag». Da blir «Lag søknad» fra 5.4 eneste hovedknapp i steg 3 (DESIGN.md: én hovedknapp per steg).
 - Merknaden når sitatet ikke finnes i CV-en, er `CV_SITAT_IKKE_FUNNET` i `kjerne/meldinger.py`: «Vi fant ikke dette ordrett i CV-en din. Sjekk at forslaget bygger på det du faktisk har skrevet.»
 - Når `Analyse.gap_analyse` er `None`, lages `mangler` med en tom `GapAnalyse(krav=[])`, så bare nøkkelordene som mangler, kommer med.
+- Svarer KI med en tom forslagsliste, vises kortet med `CV_FORSLAG_INGEN`: «KI fant ingen forslag til CV-en for denne annonsen.», og knappen heter «Lag nye forslag» (godkjent av Ole 2026-12-09 etter at Claude foreslo det under byggingen).
 - Spec-en holdes samlet (omtrent 2 300 tokens), selv om den er over grensen på 1 600: den har ett mål, og spec-en for 4.2 var like stor.
 
 </frozen-after-approval>
@@ -75,13 +76,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/analyse/models.py` + migrering 0005 -- feltet -- AD-8, AD-9.
-- [ ] `app/analyse/tjenester.py` -- `lag_cv_forbedring` og utvidet `steg3_kontekst`.
-- [ ] `app/analyse/views.py`, `urls.py`, `kjerne/meldinger.py` -- viewet og tekstene.
-- [ ] `app/templates/analyse/resultat.html` + CSS -- kortet, merknaden og knappen.
-- [ ] `app/analyse/tests/test_cv_forbedring.py` -- ny, hele matrisen.
-- [ ] `README.md` (mappeoversikten), `docs/testplan.md`, `sprint-status.yaml`, `deferred-work.md` (B5 avgjort) -- oppdater.
-- [ ] `docs/ki-logg/2026-12-09-story-6-2.md` + tabellen -- med tomt felt for gruppens vurderinger, som Ole skriver selv.
+- [x] `app/analyse/models.py` + migrering 0005 -- feltet -- AD-8, AD-9.
+- [x] `app/analyse/tjenester.py` -- `lag_cv_forbedring` og utvidet `steg3_kontekst`.
+- [x] `app/analyse/views.py`, `urls.py`, `kjerne/meldinger.py` -- viewet og tekstene.
+- [x] `app/templates/analyse/resultat.html` + CSS -- kortet, merknaden og knappen.
+- [x] `app/analyse/tests/test_cv_forbedring.py` -- ny, hele matrisen.
+- [x] `README.md` (mappeoversikten), `docs/testplan.md`, `sprint-status.yaml`, `deferred-work.md` (B5 avgjort) -- oppdater.
+- [x] `docs/ki-logg/2026-12-09-story-6-2.md` + tabellen -- med tomt felt for gruppens vurderinger, som Ole skriver selv.
 
 **Acceptance Criteria:**
 - Given hele testsuiten, when `pytest` kjøres fra `app/` uten nettverk, then alle tester passerer.
@@ -89,9 +90,40 @@ context:
 
 ## Implementation Notes
 
+- Claude skrev koden selv i økten, uten underagent for implementeringen, som i 4.2. Underagentene brukes bare i gjennomgangen.
+- Migreringen heter `0005_cv_forslag.py`. Feltet heter `forslag` og har en liste med `{del_av_cv, forslag}`, ikke hele `CVForbedringer`-objektet.
+- `steg3_kontekst` gir `cv_forslag` som `None` før første kall og en liste etterpå. En tom liste fra KI gir kortet med `CV_FORSLAG_INGEN` («KI fant ingen forslag til CV-en for denne annonsen.») og knappen «Lag nye forslag». Claude foreslo det under byggingen, fordi spec-en ikke sa noe om tom liste, og siden ellers ville vist «Lag nye forslag» uten noe kort. Ole godkjente teksten, og den står nå under «Beslutninger».
+- KI-varselet står øverst når gap-analysen eller CV-forslagene vises, så det også kommer med på rader fra før 4.2 som har forslag.
+- `felles/knapperad.html` er ikke endret. Knappen står i et eget skjema (`cv-forslag-skjema`) med ventetiden under, venstrestilt.
+- Etter gjennomgangen (Ole 2026-12-09): bare `cv-forslag-tekst` har `lang` etter språket, ikke hele lista. Det avviker fra ordlyden «i en liste med `lang`» i Boundaries, fordi utdraget er et sitat fra CV-en (punkt 7 i tabellen). Viewet tar også `GET` og sender til `/resultat/`, og et vellykket kall sender til `/resultat/#cv-forslag-tittel`.
+- Viewet viser feilen med et tomt, bundet `forms.Form(data={})`, fordi `add_error` på et ubundet skjema feiler (`cleaned_data` finnes ikke).
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Gjennomgang 1 (2026-12-09): Blind Hunter (B), Edge Case Hunter (E) og Verification Gap (V). Claude sjekket funnene mot koden, og Ole bestemte ruten for hvert punkt etter Claudes anbefaling.
+
+| # | Funn | Vurdering | Begrunnelse | Rute |
+|---|---|---|---|---|
+| 1 | B10a/V1 Ingen test av KI-varselet når bare CV-forslagene slår det på | medium | Fjernes `har_cv_forslag` fra betingelsen, består alle testene, og KI-tekst kan vises uten varsel (NFR-4). | patch: `test_ki_varselet_star_ogsa_uten_gap_analyse` (gap `None` og tom) |
+| 2 | V2 Ingen CSRF-test for skjemaet | medium | Uten `{% csrf_token %}` får alle ekte brukere 403, og ingen test feiler. | patch: to tester med `Client(enforce_csrf_checks=True)` |
+| 3 | V3 Ingen test av at `forslag` er kryptert | medium | Et vanlig `JSONField` ville bestått alle testene, og CV-utdrag ville ligget i klartekst (AD-9). | patch: `test_forslagene_er_kryptert_i_databasen` |
+| 4 | V4 KI-feil etter at analysen ble slettet er ikke testet | low | Grenen `kontekst is None` i viewet hindrer en 500-feil, men ingen test dekket den. | patch: ny test |
+| 5 | E1/V-annet `CV.DoesNotExist` i `_cv_forslag` | low | CV slettet i en annen fane mellom spørringene ga 500 i steg 3. | patch: `.filter().first()` og `None` |
+| 6 | B5 GET på `/resultat/cv-forbedring/` etter en feil gir 405 | low | Etter en KI-feil står brukeren på adressen, og Enter i adressefeltet ga 405. | patch: GET sender til `/resultat/` |
+| 7 | B3 Utdraget får `lang` etter søknadens språk | low | Utdraget er et sitat fra CV-en, som kan være på et annet språk. | patch: `lang` bare på forslaget |
+| 8 | B10b KI-feil-testen sjekker ikke at analysen og brevet er urørt | low | Kriteriet krever det, men testen lagde ikke noe brev. | patch: brev og analyse sjekkes i testen |
+| 9 | B8/B9/B10c Testplanen og docstringen | low | Raden for 6.1 sa «Venter på story 6.2», og 6.2-delen manglet tastatur, 360 px og mørk modus (NFR-7). | patch: testplanen og docstringen |
+| 10 | B6 Brukeren havner øverst i steg 3 etter trykket | low | Forslagene står under to kort, og h1 får fokus. | patch (Ole): omdirigering til `/resultat/#cv-forslag-tittel` |
+| 11 | B4/E2 Forslag forkastes uten beskjed når analysen byttes ut under kallet | low | Sjeldent (to faner), utsatt også i 4.2, og en melding trenger ny tekst. | defer |
+| 12 | E3 Testmodus-analyse skjuler knappen i KI-modus | low | Bare ved bytte fra testmodus til KI-modus med en gammel analyse. Samme rot som utsatt punkt fra 4.2. | defer |
+| 13 | V5 `never_cache` er ikke testet | low | Ingen view i `analyse` har en slik test. Passer som felles test. | defer |
+| 14 | B1 Sitat over linjeskift gir merknaden | low | Stemmer, men regelen er den samme som i evalueringsrapporten (E3 i 6.1 ble avvist på samme grunnlag), og merknaden ber bare brukeren sjekke. | avvist |
+| 15 | B2 Sitatsjekken finnes to steder | low | En felles funksjon ville fått `analyse` til å importere evalueringskoden for rapporten. Begge følger samme regel (`bool(utdrag) and utdrag in ...`). | avvist |
+| 16 | B7 `default=list` gir et misvisende kort for gamle rader | false | Ingen kode skrev `CVForbedring` før 6.2, så det finnes ingen gamle rader. | avvist |
+| 17 | B12 Ventetiden er fast tekst, og betingelsen for varselet er uklar | low | Samme faste tekst står i `felles/knapperad.html`. Edge Case Hunter bekreftet at `and` binder sterkere enn `or`, så betingelsen virker. | avvist |
+| 18 | B11/B13 KI-logg og spec-endringen mangler i diffen | false | KI-loggen skrives etter gjennomgangen, og spec-en ble holdt utenfor diffen med vilje. Begge kommer med i PR-en. | avvist |
 
 ## Verification
 

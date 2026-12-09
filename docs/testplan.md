@@ -311,7 +311,24 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk for hånd etter #94, par A og D | Gå gjennom 🔎-delene for par A og D i [`2026-12-08-2.md`](evaluering/2026-12-08-2.md), og kryss av | Alle punktene er i orden, og 0 påstander er bekreftet | 2026-12-08 | Ole (med Claude) | Bestått: 0 av 42 punkter er ikke ok. 0 påstander om SQL eller førerkort, ingen «lager oversikter», og D følger ikke instruksjonen i annonsen. Se merknaden for par A og D i [rapporten](evaluering/2026-12-08-2.md) |
 | Sjekk for hånd etter #94, par B | Som over, for par B | Som over | 2026-12-08 | Haakon (med Claude) | Ikke bestått: 1 av 26 punkter er ikke ok. Forslag 6 i B nb om Tripletex viser til feil del av CV-en. 0 påstander om Tripletex, og ingen «lager oversikter». Se merknaden for par B i [rapporten](evaluering/2026-12-08-2.md) |
 | Sjekk for hånd etter #94, par C | Som over, for par C | Som over | 2026-12-08 | Henrik (med Claude) | Ikke bestått: 1 av 26 punkter er ikke ok. Forslag 3 i C nb sier at emnene dekker lager, men lager står ikke blant emnene. 0 påstander om SAP. Se merknaden for par C i [rapporten](evaluering/2026-12-08-2.md) |
-| CV-forslagene i steg 3 | Trykk «Vis forslag til CV-en» for eksempel A i testmodus | Steg 3 viser de lagrede forslagene | | | Venter på story 6.2. Til da tester `test_lagrede_svar.py` dette rett mot `TestmodusKlient` |
+| CV-forslagene i steg 3 | Trykk «Vis forslag til CV-en» for eksempel A i testmodus | Steg 3 viser de lagrede forslagene | | | Se delen for story 6.2. `test_eksempel_a_gir_de_lagrede_forslagene` i `analyse/tests/test_cv_forbedring.py` dekker det automatisk |
+
+## Story 6.2: Vise CV-forslagene i steg 3
+
+**Hva:** at knappen under nøkkelordkortet viser «Jobber …», at forslagene vises i kortet «Forslag til CV-en», og at egen CV i testmodus ikke har knappen (FR-18, NFR-6, UX-DR18, UX-DR30, UX-DR32). Resten er dekket av `analyse/tests/test_cv_forbedring.py`.
+
+**Oppsett:** testmodus (tom `ANTHROPIC_API_KEY` i `app/.env`). Kjør `python manage.py migrate` fra `app/` (migrering 0005), start serveren og logg inn.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| «Jobber …» | Trykk eksempel A i steg 1, gå videre, trykk «Analyser» og så «Vis forslag til CV-en» i steg 3 | Knappen viser «Jobber …», og et nytt trykk sender ikke skjemaet igjen | | | |
+| Forslagene | Etter trykket over | Siden hopper ned til kortet «Forslag til CV-en» med «Laget av KI» under nøkkelordkortet. Hvert forslag har et utdrag fra CV-en i anførselstegn og forslaget under, og ingen har merknaden «Vi fant ikke dette ordrett …» | | | |
+| Lag nye forslag | Last siden på nytt, og trykk knappen igjen | Forslagene står der uten nytt trykk, knappen heter «Lag nye forslag» og er en sekundærknapp | | | |
+| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» | Steg 3 har verken kortet eller knappen, bare «Prøv eksempel A» | | | |
+| Skjermleser | Gå gjennom forslagene med VoiceOver | Kortet har overskriften «Forslag til CV-en», og hvert forslag leses som et punkt i en liste | | | |
+| Tastatur | Bruk bare Tab og Enter fra toppen av steg 3 | Knappen kan nås og trykkes, og fokusringen synes | | | |
+| Mobil | Gjør vinduet 360 px bredt | Kortet og knappen får plass uten vannrett rulling, og lange utdrag brytes | | | |
+| Mørk modus | Slå på mørk modus i operativsystemet | Kortet, merknaden og knappen er lesbare med god kontrast | | | |
 
 ## Story 5.3: Vise søknaden i steg 4
 
