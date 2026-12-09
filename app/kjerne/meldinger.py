@@ -99,6 +99,19 @@ TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruk
 # Overskriften på gap-analysen i steg 3 (FR-5, UX-DR16, story 4.2)
 KRAV_DEKKET = "{dekket} av {totalt} krav dekket"
 
+# CV-forslagene i steg 3 (FR-18, UX-DR18, story 6.2). Knappen er sekundær i
+# begge tilstander, og bare teksten skifter (Ole 2026-12-09). Merknaden står
+# under et forslag der `del_av_cv` ikke finnes ordrett i CV-teksten (issue
+# #97). Den ber brukeren sjekke, fordi KI kan ha oppsummert CV-en med egne ord.
+CV_FORSLAG_TITTEL = "Forslag til CV-en"
+CV_FORSLAG_VIS = "Vis forslag til CV-en"
+CV_FORSLAG_NYE = "Lag nye forslag"
+CV_FORSLAG_INGEN = "KI fant ingen forslag til CV-en for denne annonsen."
+CV_SITAT_IKKE_FUNNET = (
+    "Vi fant ikke dette ordrett i CV-en din. Sjekk at forslaget bygger på det "
+    "du faktisk har skrevet."
+)
+
 # Steg 3 når annonsen ikke har noen kjente nøkkelord (UX-DR17, story 3.3).
 # Malen lenker til steg 2.
 INGEN_NOKKELORD = (

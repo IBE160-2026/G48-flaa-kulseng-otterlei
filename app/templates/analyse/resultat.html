@@ -15,6 +15,12 @@
     med de som matcher først, og krav_dekket er «N av M krav dekket».
   - ikke_i_testmodus, ikke_i_testmodus_tekst, readme_tekst, readme_url og
     prov_eksempel_a: egen CV i testmodus (story 4.3, UX-DR32).
+  - cv_forslag, har_cv_forslag, cv_forslag_tittel, cv_forslag_ingen,
+    cv_forslag_knapp og cv_sitat_ikke_funnet: CV-forslagene (story 6.2).
+    cv_forslag er None før første kall, ellers en liste med del_av_cv,
+    forslag og i_cv.
+  - skjema: bare når «Vis forslag til CV-en» feilet. Feiloppsummeringen i
+    base.html leser det (AD-20).
   - aktivt_steg og siste_steg: fremdriftslinjen.
 
   Gap-analysen (story 4.2): KI-varselet øverst og kortet «Krav i annonsen»
@@ -38,6 +44,20 @@
   to lister med overskrift. De som mangler, har i tillegg stiplet kant, så
   farge aldri er eneste kjennetegn (UX-DR36). Måleren er skjult for
   skjermlesere (aria-hidden), fordi teksten over den sier det samme.
+  CV-forslagene (story 6.2, FR-18, UX-DR18): under nøkkelordkortet står
+  kortet «Forslag til CV-en» med «Laget av KI» når forslagene finnes. Hvert
+  forslag viser utdraget fra CV-en (del_av_cv) og forslaget. Står ikke
+  utdraget ordrett i CV-en, kommer merknaden under (issue #97). Bare selve
+  forslaget har lang etter språket. Utdraget er et sitat fra CV-en, som kan
+  være skrevet på et annet språk, så det får ingen lang (gjennomgangen av
+  6.2). Merknaden har lang="nb". Under kortet står et
+  POST-skjema til analyse:cv_forbedring med en sekundærknapp, «Vis forslag
+  til CV-en» eller «Lag nye forslag» (Ole 2026-12-09: én hovedknapp per
+  steg, og den blir «Lag søknad» i story 5.4). knapperad.html gir alltid en
+  hovedknapp, så knappen står her med data-ki og ventetiden, som i
+  knapperaden (UX-DR30). Med egen CV i testmodus vises verken kortet eller
+  knappen (UX-DR32).
+
   «Tilbake» til steg 2 står nederst (EXPERIENCE.md, «Tilbake /
   hovedknapp»). Hovedknappen «Lag søknad» kommer i story 5.4.
   All tekst, også KI-teksten, går gjennom Djangos escaping, aldri |safe
@@ -46,8 +66,8 @@
 {% block tittel %}Steg 3 av 4: Analyse – Søknadshjelpen{% endblock %}
 {% block innhold %}
 <h1>Slik matcher CV-en annonsen</h1>
+{% if har_gap or har_cv_forslag and not ikke_i_testmodus %}{% include "felles/ki_varsel.html" %}{% endif %}
 {% if har_gap %}
-{% include "felles/ki_varsel.html" %}
 <section class="kort" aria-labelledby="krav-tittel">
   <div class="kort-topp">
     <h2 id="krav-tittel">Krav i annonsen</h2>
@@ -98,6 +118,34 @@
   <p>{{ ingen_nokkelord }} <a href="{% url 'analyse:annonse' %}">Gå til steg 2</a></p>
   {% endif %}
 </section>
+{% if not ikke_i_testmodus %}
+{% if har_cv_forslag %}
+<section class="kort" aria-labelledby="cv-forslag-tittel">
+  <div class="kort-topp">
+    <h2 id="cv-forslag-tittel">{{ cv_forslag_tittel }}</h2>
+    {% include "felles/ki_merke.html" %}
+  </div>
+  {% if cv_forslag %}
+  <ul class="cv-forslag">
+    {% for f in cv_forslag %}
+    <li class="cv-forslag-rad">
+      <p class="cv-forslag-utdrag">«{{ f.del_av_cv }}»</p>
+      <p class="cv-forslag-tekst" lang="{{ sprak }}">{{ f.forslag }}</p>
+      {% if not f.i_cv %}<p class="cv-forslag-merknad" lang="nb">{{ cv_sitat_ikke_funnet }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>{{ cv_forslag_ingen }}</p>
+  {% endif %}
+</section>
+{% endif %}
+<form class="cv-forslag-skjema" method="post" action="{% url 'analyse:cv_forbedring' %}">
+  {% csrf_token %}
+  <button type="submit" class="knapp knapp--sekundaer" data-ki aria-describedby="cv-ventetid">{{ cv_forslag_knapp }}</button>
+  <p class="ventetid" id="cv-ventetid">Dette tar vanligvis 10–30 sekunder.</p>
+</form>
+{% endif %}
 {% if ikke_i_testmodus and testmodus %}
 <form method="post" action="{% url 'analyse:eksempel' 'A' %}">
   {% csrf_token %}

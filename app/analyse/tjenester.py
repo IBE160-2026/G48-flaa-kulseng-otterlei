@@ -54,7 +54,16 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   (`analyse/resultat.html`), eller `None` uten `Analyse`. Resultatet leses
   med `Nokkelordresultat.model_validate()` og gap-analysen med
   `GapAnalyse.model_validate()` (AD-9). Kravene som matcher, står først
-  (UX-DR16).
+  (UX-DR16). Fra story 6.2 har den også CV-forslagene, lest med
+  `CVForslag.model_validate()`, og for hvert forslag om `del_av_cv` står
+  ordrett i CV-teksten (`kjerne.tekst.normaliser`, issue #97).
+- `lag_cv_forbedring(bruker)`: «Vis forslag til CV-en» (story 6.2, FR-18,
+  AD-8, AD-12). Leser analysen og CV-teksten, lager `mangler` med
+  `ki.mangler.samle_mangler` og kjører `ki.hent_klient().cv_forbedring` inne
+  i `ki_las`, utenfor transaksjonen, som `kjor_analyse`. Deretter hentes
+  analysen på nytt i én kort `transaction.atomic`, og bare `CVForbedring`
+  overskrives. `IkkeITestmodus` gir `BrukerFeil` med FR-11-meldingen, og
+  andre `KIFeil` gir teksten fra `ki_feilmelding` (AD-20).
 - `bruk_eksempelpar(bruker, par)`: lagrer CV-fila til paret som brukerens
   CV med `dokumenter.tjenester.lagre_cv` (story 2.4, FR-10). Teksten blir
   da `les_cv()` på parets CV-fil, som er referanseteksten (AD-6). En CV
@@ -70,17 +79,19 @@ from django.db import transaction
 
 import ki
 import nokkelord
-from analyse.models import Analyse, Brev, KIStatus
+from analyse.models import Analyse, Brev, CVForbedring, KIStatus
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
 from ki.eksempelpar import PAR_I_TESTMODUS, finn_eksempelpar, hent_eksempelpar
-from ki.modeller import GapAnalyse
+from ki.mangler import samle_mangler
+from ki.modeller import CVForslag, GapAnalyse
 from ki.port import IkkeITestmodus, KIFeil, KIForbruksgrense, KIUgyldigNokkel
 from kjerne import meldinger
 from kjerne.feil import BrukerFeil
 from kjerne.fremdrift import STEG
 from kjerne.grenser import ANNONSE_MAKS, BREV_MAKS
 from kjerne.las import ki_las
+from kjerne.tekst import normaliser
 from kjerne.testmodus import er_testmodus
 from kjerne.valg import Svarform
 from nokkelord.modeller import Nokkelordresultat
@@ -290,11 +301,105 @@ def kjor_analyse(bruker, annonse: str, sprak: str, onskede: list[str]) -> Analys
         )
 
 
+def lag_cv_forbedring(bruker) -> CVForbedring | None:
+    """Lager CV-forslagene og lagrer dem på analysen (FR-18, AD-8, AD-12, story 6.2).
+
+    Analysen og CV-teksten leses uten transaksjon, og KI-kallet kjøres i
+    `ki_las` utenfor transaksjonen. Så hentes analysen på nytt i en kort
+    `transaction.atomic`, der bare `CVForbedring` overskrives. Analysen og
+    brevet røres ikke.
+
+    - Uten analyse, før eller etter KI-kallet, lagres ingenting, og svaret er
+      `None`. Er analysen byttet ut mens kallet gikk (ny analyse eller ny
+      CV-tekst i en annen fane), gjelder forslagene en gammel analyse, så
+      ingenting lagres, og svaret er også `None`.
+    - Uten gap-analyse (egen CV i testmodus, rader fra før story 4.2) lages
+      `mangler` med en tom `GapAnalyse` (Ole 2026-12-09).
+    - `IkkeITestmodus` gir `BrukerFeil` med `meldinger.IKKE_I_TESTMODUS`,
+      andre `KIFeil` og en opptatt lås gir `BrukerFeil` med teksten fra
+      `kjerne/meldinger.py`. Ingenting lagres, og forslag fra før beholdes
+      (NFR-5, AD-20).
+    """
+    analyse = (
+        Analyse.objects.select_related("cv")
+        .only(
+            "pk",
+            "sprak",
+            "annonse",
+            "nokkelordresultat",
+            "gap_analyse",
+            "cv__id",
+            "cv__tekst",
+        )
+        .filter(cv__bruker=bruker)
+        .first()
+    )
+    if analyse is None:
+        return None
+    gap = (
+        GapAnalyse.model_validate(analyse.gap_analyse)
+        if analyse.gap_analyse is not None
+        else GapAnalyse(krav=[])
+    )
+    mangler = samle_mangler(gap, Nokkelordresultat.model_validate(analyse.nokkelordresultat))
+
+    with ki_las(bruker.pk):
+        try:
+            svar = ki.hent_klient().cv_forbedring(
+                analyse.cv.tekst, analyse.annonse, analyse.sprak, mangler
+            )
+        except IkkeITestmodus:
+            raise BrukerFeil(meldinger.IKKE_I_TESTMODUS) from None
+        except KIFeil as feil:
+            raise BrukerFeil(ki_feilmelding(feil)) from None
+
+    with transaction.atomic():
+        naa = Analyse.objects.only("pk").filter(cv__bruker=bruker).first()
+        if naa is None or naa.pk != analyse.pk:
+            return None
+        forbedring, _ = CVForbedring.objects.update_or_create(
+            analyse=naa,
+            defaults={"forslag": [f.model_dump(mode="json") for f in svar.forslag]},
+        )
+        return forbedring
+
+
+def _cv_forslag(analyse: Analyse) -> list[dict] | None:
+    """CV-forslagene til analysen med `i_cv` per forslag, eller `None` uten forslag (story 6.2).
+
+    `i_cv` er usann når `del_av_cv` er tom eller ikke står ordrett i
+    CV-teksten etter `normaliser` (issue #97). Et tomt utdrag regnes ikke som
+    funnet, fordi `"" in tekst` alltid er sant (gjennomgangen av 6.1, B4).
+    """
+    forbedring = CVForbedring.objects.filter(analyse=analyse).only("forslag").first()
+    if forbedring is None:
+        return None
+    # CV-en kan være slettet i en annen fane mellom spørringene. Da finnes
+    # heller ikke analysen lenger, så det er ingen forslag å vise
+    # (gjennomgangen av 6.2).
+    cv = CV.objects.only("tekst").filter(pk=analyse.cv_id).first()
+    if cv is None:
+        return None
+    cv_tekst = normaliser(cv.tekst)
+    liste = []
+    for rad in forbedring.forslag:
+        forslag = CVForslag.model_validate(rad)
+        utdrag = normaliser(forslag.del_av_cv)
+        liste.append(
+            {
+                "del_av_cv": forslag.del_av_cv,
+                "forslag": forslag.forslag,
+                "i_cv": bool(utdrag) and utdrag in cv_tekst,
+            }
+        )
+    return liste
+
+
 def steg3_kontekst(bruker) -> dict | None:
     """Konteksten til `analyse/resultat.html`, eller `None` uten `Analyse` (story 3.3 og 4.2, UX-DR16, UX-DR17)."""
     analyse = (
         Analyse.objects.filter(cv__bruker=bruker)
-        .only("sprak", "nokkelordresultat", "gap_analyse", "ki_status")
+        .only("cv_id", "sprak", "nokkelordresultat", "gap_analyse", "ki_status")
         .first()
     )
     if analyse is None:
@@ -306,6 +411,7 @@ def steg3_kontekst(bruker) -> dict | None:
         # Stabil sortering: matcher først, ellers rekkefølgen fra KI (UX-DR16).
         krav = sorted(gap.krav, key=lambda k: k.status != "matcher")
     antall_dekket = sum(1 for k in krav if k.status == "matcher")
+    cv_forslag = _cv_forslag(analyse)
     return {
         "resultat": resultat,
         "antall_funnet": len(resultat.funnet),
@@ -321,6 +427,16 @@ def steg3_kontekst(bruker) -> dict | None:
         "readme_tekst": meldinger.README_KI_MODUS_TEKST,
         "readme_url": meldinger.README_KI_MODUS_URL,
         "prov_eksempel_a": meldinger.PROV_EKSEMPEL_A,
+        # CV-forslagene (story 6.2). cv_forslag er None før første kall, og
+        # en tom liste når KI ikke fant noen forslag.
+        "cv_forslag": cv_forslag,
+        "har_cv_forslag": cv_forslag is not None,
+        "cv_forslag_tittel": meldinger.CV_FORSLAG_TITTEL,
+        "cv_forslag_ingen": meldinger.CV_FORSLAG_INGEN,
+        "cv_forslag_knapp": (
+            meldinger.CV_FORSLAG_NYE if cv_forslag is not None else meldinger.CV_FORSLAG_VIS
+        ),
+        "cv_sitat_ikke_funnet": meldinger.CV_SITAT_IKKE_FUNNET,
         "aktivt_steg": 3,
         # max(): slettes analysen i en annen fane mellom spørringene, ville
         # siste_steg gitt 1 eller 2, og fremdriftslinjen kastet ValueError

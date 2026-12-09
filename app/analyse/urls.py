@@ -6,7 +6,9 @@ Navnerommet er `analyse`. Story 5.3 la til steg 4 (`analyse:brev`), og story
 `/eksempel/<par>/` (`analyse:eksempel`) for eksempelknappene A, B og C i
 steg 1. Paret er en bokstav, ikke en ID. Story 3.2 la til steg 2
 (`/analyse/`, `analyse:annonse`), og story 3.3 steg 3 (`/resultat/`,
-`analyse:resultat`). Ingen adresse har en ID (AD-10).
+`analyse:resultat`). Story 6.2 la til `/resultat/cv-forbedring/`
+(`analyse:cv_forbedring`), som bare tar `POST`. Ingen adresse har en ID
+(AD-10).
 """
 
 from django.urls import path
@@ -20,6 +22,7 @@ urlpatterns = [
     path("eksempel/<str:par>/", views.eksempel, name="eksempel"),
     path("analyse/", views.annonse, name="annonse"),
     path("resultat/", views.resultat, name="resultat"),
+    path("resultat/cv-forbedring/", views.cv_forbedring, name="cv_forbedring"),
     path("resultat/brev/", views.brev, name="brev"),
     path("ny-soknad/", views.ny_soknad, name="ny_soknad"),
 ]
