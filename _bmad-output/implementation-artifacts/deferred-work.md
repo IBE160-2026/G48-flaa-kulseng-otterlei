@@ -131,3 +131,22 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3-kjore-analyser-og-se-nokkelordanalysen.md`
   summary: Varselet «Dette erstatter analysen og utkastet du har nå.» i steg 2 er ikke koblet til «Analyser» med `aria-describedby`. `felles/knapperad.html` setter bare `aria-describedby` for KI-ventetiden, så partialen trenger en ny variabel.
   evidence: Henriks gjennomgang av PR #147 (2026-12-09). Varselet står rett over knappen og leses i rekkefølge, så det er en forbedring og ikke en feil.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at VoiceOver bruker `aria-live="assertive"` når attributtet endres på et område som allerede finnes (medium, ikke bekreftet).
+  evidence: Funn B1/E3 i gjennomgangen av issue #142. Noen skjermlesere leser nivået bare når området registreres. Prøven med VoiceOver i Chrome avgjør det. Virker det ikke, er alternativet et eget område med `assertive` fra start, og da må Henrik endre beslutningen.
+  status: Bekreftet 2026-12-09. Verken `assertive` eller et eget område med `role="alert"` avbrøt VoiceOver i Chrome. Henrik godtok at meldingen leses etter brevet.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at 50 ms er nok til at meldingen om Ctrl+C avbryter opplesningen av feltet etter `felt.focus()` (medium, ikke bekreftet).
+  evidence: Funn B2 i gjennomgangen av issue #142. Prøven med VoiceOver i Chrome med nektet utklippstavle avgjør det.
+  status: Bekreftet 2026-12-09. Med 50 ms ble meldingen ikke lest. Løst med et sekunds pause (`VENT_ETTER_FOKUS_MS`).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at VoiceOver skiller «Kopiert!» fra «Kopiert!» med ` ` på slutten (medium, ikke bekreftet).
+  evidence: Funn E2 i gjennomgangen av issue #142. En skjermleser kan fjerne mellomrom på slutten når den sammenligner tekst. Prøven med to trykk rett etter hverandre avgjør det.
+  status: Avkreftet 2026-12-09. VoiceOver leste «Kopiert!» ved to trykk rett etter hverandre.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Testene av rettingen i `kopier.js` leser bare kildekoden og kjører ikke skriptet, så de sier ingenting om hva nettleseren gjør.
+  evidence: Funn V i gjennomgangen av issue #142. Spec-en og story 7.1 har ingen testløper for JavaScript (AD-15). Det som avgjør, er raden «Skjermleser» i `docs/testplan.md`, prøvd for hånd.
