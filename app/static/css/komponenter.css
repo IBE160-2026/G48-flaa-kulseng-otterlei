@@ -845,6 +845,38 @@ textarea.felt.brev {
   margin-right: 0;
 }
 
+/* Lag nytt brev i steg 4 (UX-DR24, story 5.6): <details> «Vil du ha et
+   annet utkast?» under kortet «Last ned». Overskriften er hele raden, minst
+   44 px høy, og beholder trekanten (display: list-item). «Lag nytt brev» er
+   en sekundærknapp og står til venstre med ventetiden under, ikke til høyre
+   som hovedknappen i de andre stegene. */
+
+.nytt-brev summary {
+  display: list-item;
+  min-height: 2.75rem;
+  padding-block: var(--avstand-2);
+  box-sizing: border-box;
+  font-weight: var(--skrift-overskrift-liten-vekt);
+  cursor: pointer;
+}
+
+.nytt-brev[open] summary {
+  margin-bottom: var(--avstand-3);
+}
+
+.nytt-brev-advarsel {
+  margin: 0;
+}
+
+.nytt-brev .knapperad {
+  justify-content: flex-start;
+  margin-top: var(--avstand-3);
+}
+
+.nytt-brev .ventetid {
+  text-align: left;
+}
+
 /* Bekreftelse */
 
 .bekreftelse .knapperad {

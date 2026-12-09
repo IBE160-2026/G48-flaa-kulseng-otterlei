@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-09-2026 16:45
+last_updated: 12-09-2026 18:51
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -49,12 +49,12 @@ development_status:
   1-4-slette-konto: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done  # Manuelle sjekker gjenstår: #122 #127 #130 #133. Kjent feil: #131
   2-1-lese-cv-teksten-fra-pdf-og-txt: done
-  2-2-laste-opp-cv-og-se-teksten: review
-  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: review
-  2-4-prøve-med-eksempel-a-b-eller-c: review
-  2-5-slette-dokumentene-mine: review
+  2-2-laste-opp-cv-og-se-teksten: done
+  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: done
+  2-4-prøve-med-eksempel-a-b-eller-c: done
+  2-5-slette-dokumentene-mine: done
   epic-2-retrospective: optional
 
   epic-3: done
@@ -76,11 +76,11 @@ development_status:
   5-1-brev-og-brevforslag-i-ki-laget: done
   5-2-lagrede-brev-og-evaluering-av-brevene: done
   5-3-vise-søknaden-i-steg-4: done
-  5-4-be-om-søknad-i-steg-3: backlog
+  5-4-be-om-søknad-i-steg-3: review
   5-5-rette-brevet-i-steg-4: done
-  5-6-lage-nytt-brev-med-annen-tone-eller-svarform: backlog
+  5-6-lage-nytt-brev-med-annen-tone-eller-svarform: review
   5-7-start-ny-søknad: done
-  5-8-kjerneflyten-fra-start-til-slutt-i-testmodus: backlog
+  5-8-kjerneflyten-fra-start-til-slutt-i-testmodus: review
   epic-5-retrospective: optional
 
   epic-6: in-progress
