@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-09 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `3ce8ada` på `feature/4-6-nokkelord-forklaring` (PR #166), godkjenningen av PR #139, #166, #171 og #160, `4b3deb1` i #160, gjennomgangen av #157, `a1bba0a` i #171, PR #168 (`d00630b`), PR #165 (`134aa9d`, `646a546`) og commitene på branchen `docs/epic-5-ferdig` |
+| **Commits / PR** | `3ce8ada` på `feature/4-6-nokkelord-forklaring` (PR #166), godkjenningen av PR #139, #166, #171, #160 og #157, `4b3deb1` i #160, gjennomgangen av #157, `a1bba0a` i #171, PR #168 (`d00630b`), PR #165 (`134aa9d`, `646a546`) og commitene på branchen `docs/epic-5-ferdig` |
 
 ## Mål
 
@@ -32,6 +32,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - «sjekk om Haakon har løst konflikten i #160»
 - «sjekk om Ole har løst konflikten i #154»
 - «ja, svar Ole i #154»
+- «sjekk om Ole har pushet løsningen i #154» (10. desember)
 
 ## Hva KI gjorde
 
@@ -47,6 +48,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **#112:** Fant de sjekkene som gjensto (6 i Firefox og én med NVDA), startet appen i testmodus og ga Henrik oppsettet og de 6 sjekkene. Brevet ble laget i appen med story 5.4 i stedet for i `manage.py shell`. Da Henrik svarte «1–6 ok», sjekket Claude serverloggen. Den viste bare én nedlasting etter at brevet med kun forslag var laget, og den var på størrelse med en PDF, så Markdown-nedlastingen i sjekk 5 hadde ikke nådd appen. Henrik kjørte sjekk 5 på nytt, og da kom nedlastingen. Claude førte resultatene inn i testplanen. Detaljer Claude bare hadde foreslått (TextEdit, Forhåndsvisning, Cmd+R) ble fjernet igjen, fordi Henrik ikke hadde bekreftet dem. En erstatning traff også en Chrome-rad med samme tekst, og Claude satte den tilbake før commiten.
 - **Kjeden 4.2 → 6.2 → 4.6:** Claude sjekket #157 klokka 23:35. Den var uendret, og #154 hadde fått konflikter med `main` i 7 filer, fordi 5.4, 5.6 og 5.8 var flettet i kveld. Claude skrev en kommentar i #154 til Ole og Haakon med rekkefølgen videre. Kommentaren tilbyr også at Henrik tar konfliktene i sin egen kode fra 5.4–5.8, eller ser over løsningen.
 - **#160:** Sjekket at konflikten med #141 var løst i `6052231`, og at de tre punktene fra Henriks gjennomgang stemte (`personvern.html`, `test_slett_konto.py` og lista i `test_min_konto.py`). PR-en hadde fått en ny konflikt i KI-loggtabellen etter kveldens flettinger. Claude flettet `main` inn i Haakons branch, beholdt alle radene (`4b3deb1`), ventet på grønne tester og godkjente.
+- **Konfliktløsningene i #154 og #157 (10. desember):** Claude så over Oles flettecommiter `00cea91` og `07ead1e` med `git show --remerge-diff`, som viser hva som ble valgt i hver konflikt. Begge var i orden. Ole hadde også endret to av Henriks testfiler i flettecommiten for #154, fordi «Analyser» nå kjører gap-analysen og holder låsen. Endringene var riktige. Én endring i 5.4: kortet «Hvordan vil du ha søknaden?» skjules når CV-en er et eksempel, men annonsen ikke er det. Claude fant også at det nå finnes to funksjoner for KI-feil (`ki_feilmelding` og `ki_feil_til_bruker_feil`), og at docstringen til den siste ikke stemmer lenger. Claude kommenterte i #154 og godkjente #157.
 - Satte 5.4, 5.6, 5.8 og Epic 5 til `done` i sprintstatusen, og slettet den lokale branchen `feature/5-8-kjerneflyten`. Den hadde bare igjen en commit som flettet inn `main`, og den commiten var aldri pushet.
 
 ## Våre vurderinger og korrigeringer
@@ -59,6 +61,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **#165:** Henrik valgte å flette uten å vente på at Haakon så commitene etter godkjenningen. De endret bare logger og en tabell, ikke kode.
 - **#160:** Henrik valgte at Claude skulle løse tabellkonflikten før godkjenningen, så han godkjente den versjonen som går inn i `main`, slik han sa i gjennomgangen.
 - **#172:** Ole svarte i #154 at han løser konfliktene selv, ba Henrik se over løsningen og ba ham vente med å flette #172 til kjeden er inne, fordi begge endrer `sprint-status.yaml`. Henrik sa ja i #154.
+- **#154 og #157:** Henrik godtok at kortet skjules når annonsen ikke passer til eksempelet. Han valgte å bare kommentere #154, fordi det er Haakon som godkjenner den, og å godkjenne #157, som han hadde lovet. De to funksjonene for KI-feil ryddes etter kjeden.
 - **Epic 5:** Satt til `done` fordi alle storyene 5.1–5.8 er flettet. Sjekken av gap-analysen i kjerneflyten når #154 er flettet (#167) er ikke gjort ennå. Det står i en kommentar i sprintstatusen, slik det gjøres for Epic 2. Kommentaren nevnte først også #112, men den ble fjernet da sjekkene i Firefox var gjort og #112 ble lukket.
 
 ## Resultat
@@ -70,6 +73,6 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
   - Par B for story 4.6 del 1 (Haakon), og deretter kan issue #164 lukkes.
   - NVDA for «Kopier teksten» (krever Windows), flyttet til #142, og sjekken av kjerneflyten etter #154 (#167).
   - Haakon fletter #160 (godkjent).
-  - Se over Oles løsning av konfliktene i #154 når den er pushet.
+  - Haakon godkjenner #154, og Ole fletter `07ead1e` inn i #166.
+  - Rydde de to funksjonene for KI-feil når kjeden er flettet (issue #173).
   - Flette #172 først når #154, #157, #166 og #171 er flettet (Ole ba om det).
-  - Godkjenning av #157 når Ole har løst konflikten med #154, og en ny gjennomgang av #160 (Haakon) når konflikten er løst.
