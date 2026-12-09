@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% comment %}
+  Siden for CSRF-feil (E6 i story 1.2, issue #106, AD-20). Django viser den
+  når skjemaet har en utdatert eller manglende CSRF-nøkkel
+  (CSRF_FAILURE_VIEW = "kjerne.views.csrf_feil"), med status 403. Tekstene
+  står i kjerne/meldinger.py. Djangos tekniske årsak vises ikke. Lenken går
+  til / (analyse:start), som sender brukeren til riktig sted, ikke til
+  Referer.
+{% endcomment %}
+{% block tittel %}{{ tittel }} – Søknadshjelpen{% endblock %}
+{% block innhold %}
+<h1>{{ tittel }}</h1>
+<p>{{ arsak }}</p>
+<p>{{ rad }}</p>
+<p><a href="{% url 'analyse:start' %}">Tilbake til Søknadshjelpen</a></p>
+{% endblock %}

@@ -6,7 +6,8 @@
   melding, som står i feiloppsummeringen fra base.html (viewet gir skjemaet
   videre som skjema). Passordet fylles aldri inn igjen. next er bare med når
   LoginView har funnet at adressen er trygg. Meldingen om utløpt økt kommer
-  fra felles/meldinger.html i base.html.
+  fra felles/meldinger.html i base.html. Bare «Registrer deg» er lenke, ikke
+  hele setningen (issue #106).
 {% endcomment %}
 {% block tittel %}Logg inn – Søknadshjelpen{% endblock %}
 {% block innhold %}
@@ -20,5 +21,5 @@
 
   {% include "felles/knapperad.html" with hovedknapp="Logg inn" %}
 </form>
-<p><a href="{% url 'kontoer:registrer' %}">Har du ikke en konto? Registrer deg</a></p>
+<p>Har du ikke en konto? <a href="{% url 'kontoer:registrer' %}">Registrer deg</a></p>
 {% endblock %}

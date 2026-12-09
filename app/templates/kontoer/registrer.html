@@ -6,7 +6,7 @@
   markering, men samme id-er: <auto_id>_helptext og <auto_id>_error, som
   aria-describedby fra Django peker til. Feiloppsummeringen kommer fra
   base.html, fordi skjemaet heter skjema. Passordet fylles aldri inn igjen.
-  Lenken til Logg inn kom i story 1.2.
+  Lenken til Logg inn kom i story 1.2. Bare «Logg inn» er lenke (issue #106).
 {% endcomment %}
 {% block tittel %}Registrer deg – Søknadshjelpen{% endblock %}
 {% block innhold %}
@@ -31,5 +31,5 @@
 
   {% include "felles/knapperad.html" with hovedknapp="Registrer" %}
 </form>
-<p><a href="{% url 'kontoer:logg_inn' %}">Har du allerede en konto? Logg inn</a></p>
+<p>Har du allerede en konto? <a href="{% url 'kontoer:logg_inn' %}">Logg inn</a></p>
 {% endblock %}

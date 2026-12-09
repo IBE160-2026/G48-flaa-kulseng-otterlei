@@ -108,7 +108,8 @@ def test_min_konto_har_seksjonen_slett_konto_under_personverntekst(client, emma)
     assert "<h2>Slett konto</h2>" in html
     assert "Kontoen din og alt som er lagret, slettes for godt." in html
     # Under personverntekst, og rødt brukes bare på bekreftelsessiden (1B).
-    assert html.index("<h2>Slette alt</h2>") < html.index("<h2>Slett konto</h2>")
+    # Overskriftene i personverntekst er h3 i Min konto (B7, issue #106).
+    assert html.index("<h3>Slette alt</h3>") < html.index("<h2>Slett konto</h2>")
     assert "knapp--fare" not in html
 
 

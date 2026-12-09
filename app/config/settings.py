@@ -119,6 +119,10 @@ MIDDLEWARE = [
     "kjerne.mellomvare.DekrypteringsfeilMellomvare",
 ]
 
+# Norsk side i stedet for Djangos engelske 403-side når CSRF-nøkkelen er
+# utdatert, for eksempel etter innlogging i en annen fane (issue #106).
+CSRF_FAILURE_VIEW = "kjerne.views.csrf_feil"
+
 ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [

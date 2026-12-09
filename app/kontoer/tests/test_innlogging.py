@@ -88,8 +88,10 @@ def test_skjemaet_har_feltene_knappen_og_lenken(client, url):
     assert re.search(r'<button type="submit" class="knapp knapp--hoved">Logg inn</button>', html)
     assert "<title>Logg inn – Søknadshjelpen</title>" in html
     assert "<h1>Logg inn</h1>" in html
+    # Bare «Registrer deg» er lenke, ikke hele setningen (issue #106).
     assert (
-        f'<a href="{reverse("kontoer:registrer")}">Har du ikke en konto? Registrer deg</a>' in html
+        f'<p>Har du ikke en konto? <a href="{reverse("kontoer:registrer")}">Registrer deg</a></p>'
+        in html
     )
     assert "kontoer/logg_inn.html" in [mal.name for mal in respons.templates]
     assert "felles/felt.html" in [mal.name for mal in respons.templates]
