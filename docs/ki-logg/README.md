@@ -71,9 +71,13 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Story 2.3: Rette CV-teksten og bruke en lagret CV](2026-12-08-story-2-3.md) | Haakon |
 | 2026-12-08 | [Story 2.4: Prøve med eksempel A, B eller C](2026-12-08-story-2-4.md) | Haakon |
 | 2026-12-08 | [Story 2.5: Slette dokumentene mine](2026-12-08-story-2-5.md) | Haakon |
+| 2026-12-08 | [Fletting av Epic 2 etter story 5.3, og av #124 og #107](2026-12-08-fletting-epic-2.md) | Haakon |
+| 2026-12-09 | [Personverntekst etter Epic 1 og 2 (#103)](2026-12-09-personverntekst.md) | Haakon |
 | 2026-12-09 | [Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)](2026-12-09-story-3-2.md) | Haakon |
 | 2026-12-09 | [Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)](2026-12-09-story-3-3.md) | Haakon |
 | 2026-12-09 | [Fletting av story 3.2 og 3.3](2026-12-09-fletting-epic-3.md) | Haakon |
+| 2026-12-09 | [Issue #142: skjermleseren i «Kopier teksten»](2026-12-09-issue-142-kopier-skjermleser.md) | Henrik |
+| 2026-12-08 – 2026-12-09 | [Manuelle sjekker for steg 4](2026-12-09-manuelle-sjekker-steg-4.md) | Henrik |
 | 2026-12-09 | [Story 5.4: Be om søknad i steg 3](2026-12-09-story-5-4.md) | Henrik |
 
 ## Slik skriver du et innlegg
