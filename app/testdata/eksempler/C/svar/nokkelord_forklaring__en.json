@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "5c68532675b1077beea712b0dc37cb6507df6fdd0f697b6fb5a57365663befc3",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-09",
+    "resultat": {
+      "funnet": [
+        "bachelor",
+        "engelsk"
+      ],
+      "mangler": [
+        "SAP"
+      ],
+      "andel": 0.667
+    }
+  },
+  "svar": {
+    "forklaring": "Your CV contains 67 % of the keywords the app looked for in the job ad, which means two out of three were found. Many employers use systems that scan CVs for the same words used in the ad, so matching their wording can help your CV get noticed. Have you used SAP? Only add it to your CV if the answer is yes.",
+    "omformuleringer": []
+  }
+}

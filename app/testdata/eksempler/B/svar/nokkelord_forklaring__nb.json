@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "5c68532675b1077beea712b0dc37cb6507df6fdd0f697b6fb5a57365663befc3",
+    "cv_kilde": "cv.txt",
+    "laget": "2026-12-09",
+    "resultat": {
+      "funnet": [
+        "Excel",
+        "regnskap"
+      ],
+      "mangler": [
+        "Tripletex"
+      ],
+      "andel": 0.667
+    }
+  },
+  "svar": {
+    "forklaring": "67 % betyr at to av tre nøkkelord fra annonsen står i CV-en din. Mange arbeidsgivere bruker systemer som leter etter de samme ordene som står i annonsen, så det kan lønne seg at CV-en bruker samme ord der det stemmer. Har du brukt Tripletex? Bare hvis svaret er ja, bør det stå i CV-en.",
+    "omformuleringer": []
+  }
+}

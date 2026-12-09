@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "modell": "claude-opus-5-5",
+    "prompt_hash": "5c68532675b1077beea712b0dc37cb6507df6fdd0f697b6fb5a57365663befc3",
+    "cv_kilde": "cv_kilde.txt",
+    "laget": "2026-12-09",
+    "resultat": {
+      "funnet": [
+        "Git",
+        "Python"
+      ],
+      "mangler": [
+        "SQL",
+        "førerkort klasse B"
+      ],
+      "andel": 0.5
+    }
+  },
+  "svar": {
+    "forklaring": "Your CV contains 50 % of the keywords the app looked for in the job ad, meaning half of them appear in your CV with the same wording. Many employers use applicant tracking systems that search CVs for the same words used in the ad, so matching wording can matter. Have you used SQL? Do you hold a class B driving licence? Only add these to your CV if the answer is yes.",
+    "omformuleringer": []
+  }
+}
