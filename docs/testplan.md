@@ -326,6 +326,17 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | 320 px | Sett bredden til 320 px og se på bunnen av steg 4 og på bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
 | Tilbakeknappen | Slett analysen, og trykk tilbakeknappen i nettleseren til bekreftelsessiden | Nettleseren viser ikke siden fra hurtigbufferen. Uten analyse sendes du videre til det siste steget du kan nå (`/analyse/`, 404 til Epic 3) | | | ikke kjørt |
 
+## Story 5.8: Kjerneflyten fra start til slutt i testmodus
+
+**Hva:** kjerneflyten med eksempel A, fra registrering til brevet i steg 4, i nettleseren etter README og i KI-modus med API-nøkkel (SM-1, SM-10, NFR-1, PRD §9, AD-17). Flyten i testmodus, både med opplasting av `A/cv.pdf` og med eksempelknappen A, testes automatisk i `analyse/tests/test_kjerneflyt.py`, uten nettverk og uten at Claude kalles. Steg 3 har ingen gap-analyse før story 4.2 (#154) er flettet. SM-1 i KI-modus kjøres derfor først når 4.2 er flettet, så gap-analysen er med.
+
+**Oppsett:** en ny klone, startet etter «Installere og starte» i README, med tom `ANTHROPIC_API_KEY` (testmodus). For KI-modus: en egen nøkkel i `app/.env` og serveren startet på nytt. Bruk bare oppdiktede e-poster.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Flyten i nettleseren etter README | Følg «Prøv kjerneflyten» i README i testmodus | Steg 3 viser Git og Python under «Finnes i CV-en» og SQL og førerkort klasse B under «Mangler i CV-en». Steg 4 viser «Utkastet er klart» og brevet som begynner med «Hei,» og «Jeg søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund». Ingen melding om testmodus i steg 3 eller 4 | | | ikke kjørt |
+| SM-1 i KI-modus | Med API-nøkkelen: registrer en ny konto, last opp `app/testdata/eksempler/A/cv.pdf`, trykk «Bruk denne og gå videre», lim inn `app/testdata/eksempler/A/annonse.txt`, trykk «Analyser», og «Lag søknad» med «Fullt utkast» og «Formell». Koster litt på API-kontoen | Ingen feil. Steg 3 viser nøkkelordene og gap-analysen, og steg 4 viser et brev på norsk som nevner stillingen og Python og Git, og ikke påstår at søkeren kan SQL eller har førerkort | | | ikke kjørt (venter på story 4.2, #154) |
+
 ## Story 5.4: Be om søknad i steg 3
 
 **Hva:** kortet «Hvordan vil du ha søknaden?» nederst i steg 3 og «Lag søknad» i nettleseren: venting, uten JavaScript, bare tastatur, 320 px og KI-modus (FR-4, FR-6, FR-7, NFR-6, UX-DR19, UX-DR30, UX-DR35). Forhåndsvalgene, lagringen, feilmeldingene, egen CV i testmodus og låsen testes automatisk i `analyse/tests/test_lag_soknad.py`. Steg 3 har ingen gap-analyse før story 4.2, og med egen CV i testmodus står «Tilbake» alene til story 4.3 legger til «Prøv eksempel A».
