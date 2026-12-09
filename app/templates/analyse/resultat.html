@@ -33,6 +33,11 @@
   CV-en din og analysen.»), koblet med aria-describedby, som varselet i
   steg 1 og 2 (UX-DR11).
 
+  Er CV-en fra et eksempel, men annonsen hører ikke til det (eksempel_par
+  er satt), står teksten om å lime inn annonsen til eksempelet i stedet,
+  uten README-lenken og uten «Prøv eksempel A», så CV-en ikke erstattes.
+  «Tilbake» går til steg 2 (gjennomgangen av PR #154).
+
   En analyse uten gap-analyse og med ki_status ok (rader fra før story 4.2)
   viser bare nøkkelordkortet.
 
@@ -74,7 +79,7 @@
   <div class="kort-topp">
     <h2 id="krav-tittel">Krav i annonsen</h2>
   </div>
-  <p>{{ ikke_i_testmodus_tekst }} <a href="{{ readme_url }}">{{ readme_tekst }}</a></p>
+  <p>{{ ikke_i_testmodus_tekst }}{% if not eksempel_par %} <a href="{{ readme_url }}">{{ readme_tekst }}</a>{% endif %}</p>
 </section>
 {% endif %}
 <section class="kort" aria-labelledby="nokkelord-tittel">
@@ -101,7 +106,7 @@
   <p>{{ ingen_nokkelord }} <a href="{% url 'analyse:annonse' %}">Gå til steg 2</a></p>
   {% endif %}
 </section>
-{% if ikke_i_testmodus and testmodus %}
+{% if ikke_i_testmodus and testmodus and not eksempel_par %}
 <form method="post" action="{% url 'analyse:eksempel' 'A' %}">
   {% csrf_token %}
   <p id="eksempel-erstatter">{{ eksempel_erstatter }}</p>

@@ -54,7 +54,9 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   (`analyse/resultat.html`), eller `None` uten `Analyse`. Resultatet leses
   med `Nokkelordresultat.model_validate()` og gap-analysen med
   `GapAnalyse.model_validate()` (AD-9). Kravene som matcher, står først
-  (UX-DR16).
+  (UX-DR16). Med `ki_status="ikke_i_testmodus"` og en CV som er et
+  eksempelpar, var det annonsen som ikke passet, og teksten ber brukeren lime
+  inn annonsen til eksempelet (`eksempel_par`, gjennomgangen av PR #154).
 - `bruk_eksempelpar(bruker, par)`: lagrer CV-fila til paret som brukerens
   CV med `dokumenter.tjenester.lagre_cv` (story 2.4, FR-10). Teksten blir
   da `les_cv()` på parets CV-fil, som er referanseteksten (AD-6). En CV
@@ -306,6 +308,13 @@ def steg3_kontekst(bruker) -> dict | None:
         # Stabil sortering: matcher først, ellers rekkefølgen fra KI (UX-DR16).
         krav = sorted(gap.krav, key=lambda k: k.status != "matcher")
     antall_dekket = sum(1 for k in krav if k.status == "matcher")
+    ikke_i_testmodus = analyse.ki_status == KIStatus.IKKE_I_TESTMODUS
+    # Er CV-en fra et eksempel, var det annonsen som ikke passet. Da skal
+    # brukeren lime inn annonsen til eksempelet, ikke bytte CV (PR #154).
+    eksempel_par = None
+    if ikke_i_testmodus:
+        cv = CV.objects.filter(bruker=bruker).only("tekst").first()
+        eksempel_par = finn_eksempelpar(cv.tekst) if cv is not None else None
     return {
         "resultat": resultat,
         "antall_funnet": len(resultat.funnet),
@@ -316,8 +325,13 @@ def steg3_kontekst(bruker) -> dict | None:
         "har_gap": bool(krav),
         "krav": krav,
         "krav_dekket": meldinger.KRAV_DEKKET.format(dekket=antall_dekket, totalt=len(krav)),
-        "ikke_i_testmodus": analyse.ki_status == KIStatus.IKKE_I_TESTMODUS,
-        "ikke_i_testmodus_tekst": meldinger.IKKE_I_TESTMODUS,
+        "ikke_i_testmodus": ikke_i_testmodus,
+        "eksempel_par": eksempel_par,
+        "ikke_i_testmodus_tekst": (
+            meldinger.IKKE_I_TESTMODUS_ANNEN_ANNONSE.format(par=eksempel_par)
+            if eksempel_par
+            else meldinger.IKKE_I_TESTMODUS
+        ),
         "readme_tekst": meldinger.README_KI_MODUS_TEKST,
         "readme_url": meldinger.README_KI_MODUS_URL,
         "prov_eksempel_a": meldinger.PROV_EKSEMPEL_A,

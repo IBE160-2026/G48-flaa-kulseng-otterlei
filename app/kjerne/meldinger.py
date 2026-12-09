@@ -39,6 +39,15 @@ IKKE_I_TESTMODUS = (
     "Testmodus: KI-svar finnes bare for eksempelparene. Legg inn en API-nøkkel "
     "for å analysere din egen CV."
 )
+# Eksempel-CV med en annonse som ikke hører til eksempelet (gjennomgangen av
+# PR #154). {par} er eksempelet CV-en kommer fra. Ole godkjente teksten
+# 2026-12-09.
+IKKE_I_TESTMODUS_ANNEN_ANNONSE = (
+    "Testmodus: KI-svar finnes bare når CV-en og annonsen kommer fra samme "
+    "eksempel. Gå til steg 2 og lim inn annonsen til eksempel {par}, eller legg "
+    "inn en API-nøkkel for å bruke en annen annonse."
+)
+
 # Lenken etter IKKE_I_TESTMODUS i steg 3 (story 4.3, UX-DR32). Appen kan ikke
 # vise README.md selv, så lenken går til avsnittet om KI-modus på GitHub. En
 # test sjekker at README har overskriften ankeret peker på.
