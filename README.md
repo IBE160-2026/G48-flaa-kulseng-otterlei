@@ -50,7 +50,7 @@ python manage.py runserver
 
 Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. I ledeteksten (cmd) aktiveres miljøet med `.venv\Scripts\activate.bat`.
 
-Åpne så <http://localhost:8000>. Adressen sender deg til Logg inn. Har du ikke en konto, trykker du «Registrer deg» og lager en med en oppdiktet e-post. Etter registrering og innlogging kommer du til steg 1, der du laster opp en CV som PDF eller TXT, ser teksten appen har hentet ut, og kan rette den og trykke «Bruk denne og gå videre» (til steg 2 finnes, blir du stående i steg 1 med «CV-teksten er lagret.»). Neste gang du logger inn, spør appen «Vil du bruke cv.pdf?», og «Last opp ny» lar deg bytte fil. I testmodus trenger du ingen egen fil: trykk A, B eller C under «… eller prøv med et eksempel:», så brukes CV-en fra eksempelparet, og teksten vises i steg 1. Stillingsannonsen til hvert par ligger i `app/testdata/eksempler/<par>/annonse.txt`, og steg 2, der annonsen brukes, kommer i Epic 3. Eksempel-CV-er ligger i `app/testdata/eksempler/` (A og C er PDF, B er TXT). «Min konto» og «Logg ut» står øverst til høyre. I Min konto kan du slette CV-en og resultatet med «Slett mine dokumenter» og beholde kontoen, eller slette hele kontoen med «Slett konto». Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
+Åpne så <http://localhost:8000>. Adressen sender deg til Logg inn. Har du ikke en konto, trykker du «Registrer deg» og lager en med en oppdiktet e-post. Etter registrering og innlogging kommer du til steg 1, der du laster opp en CV som PDF eller TXT, ser teksten appen har hentet ut, og kan rette den og trykke «Bruk denne og gå videre» til steg 2. Neste gang du logger inn, spør appen «Vil du bruke cv.pdf?», og «Last opp ny» lar deg bytte fil. I testmodus trenger du ingen egen fil: trykk A, B eller C under «… eller prøv med et eksempel:», så brukes CV-en fra eksempelparet, og teksten vises i steg 1. Stillingsannonsen til hvert par ligger i `app/testdata/eksempler/<par>/annonse.txt`, og i steg 2 står den allerede i feltet når du bruker et eksempel. Hele flyten står i [Prøv kjerneflyten](#prøv-kjerneflyten). Eksempel-CV-er ligger i `app/testdata/eksempler/` (A og C er PDF, B er TXT). «Min konto» og «Logg ut» står øverst til høyre. I Min konto kan du slette CV-en og resultatet med «Slett mine dokumenter» og beholde kontoen, eller slette hele kontoen med «Slett konto». Stopp serveren med Ctrl+C. Neste gang holder det å aktivere miljøet og kjøre `python manage.py runserver` fra `app/`.
 
 Hva stegene gjør:
 
@@ -64,6 +64,21 @@ Hva stegene gjør:
 - **Testmodus** (standard): `ANTHROPIC_API_KEY` i `app/.env` er tom. Appen sender ingenting til Claude og bruker lagrede svar til eksempelparene A, B og C. Steg 1 har knappene A, B og C, som fyller inn CV-en fra eksempelparet.
 - **KI-modus:** Lim inn en egen nøkkel fra [Claude Console](https://console.anthropic.com/) etter `ANTHROPIC_API_KEY=` i `app/.env`, og start serveren på nytt. Kallene koster penger på kontoen nøkkelen hører til.
 - `TESTMODUS=true` i `app/.env` tvinger testmodus selv om en nøkkel er lagt inn.
+
+### Prøv kjerneflyten
+
+Slik går du gjennom hele flyten med eksempel A i testmodus, uten API-nøkkel (SM-1, SM-10):
+
+1. Start appen etter [Installere og starte](#installere-og-starte) og åpne <http://localhost:8000>. Trykk «Har du ikke en konto? Registrer deg», og lag en konto med en oppdiktet e-post og et passord på minst 8 tegn. Kryss av for «Jeg har lest hvordan appen behandler CV-en min», ellers blir ikke kontoen laget.
+2. I steg 1 trykker du **A** under «… eller prøv med et eksempel:». Teksten fra CV-en til eksempel A vises. Trykk «Bruk denne og gå videre».
+3. I steg 2 står annonsen til eksempel A allerede i feltet. La «Norsk» stå, og trykk «Analyser».
+4. Steg 3 viser nøkkelordene: **Git** og **Python** under «Finnes i CV-en», og **SQL** og **førerkort klasse B** under «Mangler i CV-en».
+5. Nederst i steg 3, under «Hvordan vil du ha søknaden?», lar du «Fullt utkast» og «Formell» stå, og trykker «Lag søknad».
+6. Steg 4 viser «Utkastet er klart», KI-varselet og søknadsbrevet i tekstfeltet. Brevet begynner med «Hei,» og «Jeg søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund», og slutter med «Med vennlig hilsen» og «Emma Haugen». Det påstår ikke at søkeren kan SQL eller har førerkort.
+
+Du kan også laste opp `app/testdata/eksempler/A/cv.pdf` selv i steg 1 og lime inn `app/testdata/eksempler/A/annonse.txt` i steg 2. Resultatet blir det samme. Med en annen CV finnes det ingen lagrede svar, og steg 3 har bare «Tilbake», uten kortet «Lag søknad» (til story 4.3). Med CV-en til A og en annen annonse vises kortet, men «Lag søknad» gir meldingen om at KI-svar bare finnes for eksempelparene (FR-11). Gap-analysen i steg 3 kommer med story 4.2.
+
+Den samme flyten kjøres automatisk i `app/analyse/tests/test_kjerneflyt.py`, både med opplasting og med eksempelknappen.
 
 ### Lage de lagrede svarene
 
@@ -140,6 +155,7 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── endringer/                 Forklaring av endringer i planleggingsdokumentene
 │   ├── evaluering/                Evalueringsrapportene fra lag_lagrede_svar: KI-svarene målt mot fasiten (NFR-11)
 │   ├── ki-logg/                   Logg over KI-økter: prompts, vurderinger og korrigeringer
+│   ├── refleksjon/                Notater og utkast til refleksjonsrapporten
 │   ├── testplan.md                Manuelle sjekker som pytest ikke kan måle, med dato, hvem og resultat (AD-17)
 │   └── tilbakemeldinger/          Tilbakemeldinger fra faglærer
 ├── .claude/                       Claude Code-skills

@@ -151,3 +151,37 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-2-vise-cv-forslagene-i-steg-3.md`
   summary: Ingen test sjekker `Cache-Control: no-store` (`never_cache`) på viewene i `analyse`, også `cv_forbedring` fra 6.2.
   evidence: Funn i gjennomgangen av 6.2 (Verification Gap). Heller ikke `resultat`, `brev` eller `annonse` har en slik test, så det passer som én felles test for hele `analyse`-appen (Ole 2026-12-09).
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
+  summary: Uten JavaScript kan «Analyser» trykkes to ganger. Det første trykket lagrer analysen, mens det andre får «Du har allerede en forespørsel som jobber» (status 200), så brukeren tror at analysen feilet.
+  evidence: Haakons gjennomgang av PR #154 (2026-12-09). Med JavaScript stopper `skjema.js` det andre trykket. Uten JavaScript trengs en egen løsning, for eksempel å sende til steg 3 når en analyse ble lagret de siste sekundene. Ole valgte å utsette det.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at VoiceOver bruker `aria-live="assertive"` når attributtet endres på et område som allerede finnes (medium, ikke bekreftet).
+  evidence: Funn B1/E3 i gjennomgangen av issue #142. Noen skjermlesere leser nivået bare når området registreres. Prøven med VoiceOver i Chrome avgjør det. Virker det ikke, er alternativet et eget område med `assertive` fra start, og da må Henrik endre beslutningen.
+  status: Bekreftet 2026-12-09. Verken `assertive` eller et eget område med `role="alert"` avbrøt VoiceOver i Chrome. Henrik godtok at meldingen leses etter brevet.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at 50 ms er nok til at meldingen om Ctrl+C avbryter opplesningen av feltet etter `felt.focus()` (medium, ikke bekreftet).
+  evidence: Funn B2 i gjennomgangen av issue #142. Prøven med VoiceOver i Chrome med nektet utklippstavle avgjør det.
+  status: Bekreftet 2026-12-09. Med 50 ms ble meldingen ikke lest. Løst med et sekunds pause (`VENT_ETTER_FOKUS_MS`).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at VoiceOver skiller «Kopiert!» fra «Kopiert!» med ` ` på slutten (medium, ikke bekreftet).
+  evidence: Funn E2 i gjennomgangen av issue #142. En skjermleser kan fjerne mellomrom på slutten når den sammenligner tekst. Prøven med to trykk rett etter hverandre avgjør det.
+  status: Avkreftet 2026-12-09. VoiceOver leste «Kopiert!» ved to trykk rett etter hverandre.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Testene av rettingen i `kopier.js` leser bare kildekoden og kjører ikke skriptet, så de sier ingenting om hva nettleseren gjør.
+  evidence: Funn V i gjennomgangen av issue #142. Spec-en og story 7.1 har ingen testløper for JavaScript (AD-15). Det som avgjør, er raden «Skjermleser» i `docs/testplan.md`, prøvd for hånd.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-4-be-om-soknad-i-steg-3.md`
+  summary: KI-feil logges ikke noe sted, så gruppa ser ikke i KI-modus om «Vi fikk ikke svar fra KI-tjenesten» kom av tidsavbrudd, utilgjengelig tjeneste eller ugyldig svar.
+  evidence: Funn B9 i gjennomgangen av story 5.4. `ki_feil_til_bruker_feil` gjør tre feiltyper om til `KI_FEILET`, og `ClaudeKlient` logger ingenting (AD-10). Det bør avgjøres for alle KI-operasjonene (4.2, 5.4, 6.2) samtidig, for eksempel å logge bare navnet på unntaksklassen.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-8-kjerneflyten-fra-start-til-slutt-i-testmodus.md`
+  summary: Når story 4.2 (#154) er flettet, skal begge testene i `app/analyse/tests/test_kjerneflyt.py` også sjekke gap-analysen i steg 3 mot `gap_analyse__nb.json` og fasiten for eksempel A (krav som matcher og mangler), og raden «SM-1 i KI-modus» i `docs/testplan.md` kjøres med API-nøkkelen. Samtidig oppdateres «Prøv kjerneflyten» i README (også setningen «Gap-analysen i steg 3 kommer med story 4.2»), så den sier hva sensor ser av gap-analysen i steg 3, og raden «Flyten i nettleseren etter README» i `docs/testplan.md` får det samme i «Forventet».
+  evidence: Beslutning i spec-en for 5.8 (Henrik, 2026-12-09). `_gap_analyse` gir en tom `GapAnalyse(krav=[])` til 4.2 er flettet, så testene sjekker bare nøkkelordene i steg 3 og brevet i steg 4. Issue #167.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-8-kjerneflyten-fra-start-til-slutt-i-testmodus.md`
+  summary: Raden «Tilbakeknappen» under story 5.7 i `docs/testplan.md` sier fortsatt «(`/analyse/`, 404 til Epic 3)», men steg 2 finnes nå.
+  evidence: Funn B10/E6 i gjennomgangen av story 5.8. Raden fantes før 5.8 (`820c599`) og hører til 5.7.

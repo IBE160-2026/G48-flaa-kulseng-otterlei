@@ -9,10 +9,12 @@ story 4.2 uten gap-analyse. KI-klienten byttes bare med `falsk_ki` (AD-17).
 """
 
 import re
+import sqlite3
 from html import unescape
 from pathlib import Path
 
 import pytest
+from django.db import connection
 from django.test import override_settings
 
 from analyse.models import Analyse, Brev, KIStatus
@@ -208,6 +210,7 @@ def test_opptatt_las_gir_meldingen_uten_ki_kall(innlogget, emma, med_cv, falsk_k
     assert not Analyse.objects.exists()
 
 
+@override_settings(TESTMODUS=False)
 def test_analyser_har_jobber_knappen(innlogget, med_cv):
     html = innlogget.get(STEG2).content.decode()
     assert re.search(r'<button type="submit" class="knapp knapp--hoved" data-ki[^>]*>Analyser', html)
@@ -261,7 +264,12 @@ def test_egen_cv_i_testmodus_viser_forklaringen_og_prov_eksempel_a(innlogget, me
     assert "nokkelord-tittel" in html
     assert meldinger.KI_VARSEL not in html
     assert '<form method="post" action="/eksempel/A/">' in html
-    assert re.search(r'class="knapp knapp--hoved"[^>]*>Prøv eksempel A</button>', html)
+    # Varselet står over knappen og er koblet til den (UX-DR11, PR #154).
+    assert f'<p id="eksempel-erstatter">{meldinger.EKSEMPEL_ERSTATTER}</p>' in html
+    assert re.search(
+        r'class="knapp knapp--hoved" aria-describedby="eksempel-erstatter">Prøv eksempel A</button>',
+        html,
+    )
 
 
 @override_settings(TESTMODUS=True)
@@ -276,7 +284,11 @@ def test_prov_eksempel_a_gir_steg_1_med_teksten_til_a(innlogget, emma, med_cv, f
 
 
 @override_settings(TESTMODUS=False)
-def test_prov_eksempel_a_vises_ikke_i_ki_modus(innlogget, med_cv):
+def test_utsatt_feil_testmodustekst_i_ki_modus_uten_prov_eksempel_a(innlogget, med_cv):
+    # Viser dagens oppførsel for den utsatte feilen i deferred-work.md (spec
+    # 4.2): en analyse fra testmodus viser testmodusteksten også i KI-modus.
+    # Testen sjekker at «Prøv eksempel A» ikke vises, fordi den gir 404 i
+    # KI-modus. Rettes feilen, skal teksten-sjekken her endres.
     Analyse.objects.create(cv=med_cv, ki_status=KIStatus.IKKE_I_TESTMODUS)
     html = innlogget.get(URL).content.decode()
     assert meldinger.IKKE_I_TESTMODUS in html
@@ -298,3 +310,67 @@ def test_tom_gap_analyse_gir_ikke_kravkortet(innlogget, med_cv, falsk_ki):
     html = innlogget.get(URL).content.decode()
     assert "Krav i annonsen" not in html
     assert "0 av 0" not in html
+
+
+# Kryptering (AD-9, FR-15, gjennomgangen av PR #154). transaction=True, som i
+# test_steg3.py, så kopieringen av databasen ikke venter på testtransaksjonen.
+
+
+@pytest.mark.django_db(transaction=True)
+def test_gap_analysen_finnes_ikke_i_klartekst(emma, med_cv, falsk_ki, tmp_path):
+    falsk_ki(
+        svar={
+            "gap_analyse": GapAnalyse(
+                krav=[Krav(krav="Hemmeligkrav", status="matcher", begrunnelse="«Hemmeligsitat»")]
+            )
+        }
+    )
+    kjor_analyse(emma, ANNONSE, "nb", [])
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT gap_analyse FROM analyse_analyse")
+        (kolonne,) = cursor.fetchone()
+    assert kolonne.startswith("gAAAAA")
+    connection.ensure_connection()
+    sti = tmp_path / "kopi.sqlite3"
+    kopi = sqlite3.connect(sti)
+    try:
+        connection.connection.backup(kopi)
+    finally:
+        kopi.close()
+    data = sti.read_bytes()
+    for klartekst in ("Hemmeligkrav", "Hemmeligsitat", "begrunnelse", '"matcher"'):
+        assert klartekst.encode("utf-8") not in data
+
+
+# Eksempel-CV med en annen annonse (gjennomgangen av PR #154)
+
+
+@override_settings(TESTMODUS=True)
+def test_eksempel_cv_med_annen_annonse_ber_om_annonsen_til_eksempelet(innlogget, emma):
+    bruk_eksempelpar(emma, "B")
+    analyser(innlogget)  # ANNONSE hører ikke til B
+    assert Analyse.objects.get().ki_status == KIStatus.IKKE_I_TESTMODUS
+    html = unescape(innlogget.get(URL).content.decode())
+    assert meldinger.IKKE_I_TESTMODUS_ANNEN_ANNONSE.format(par="B") in html
+    assert meldinger.IKKE_I_TESTMODUS not in html
+    assert meldinger.README_KI_MODUS_URL not in html
+    assert "/eksempel/A/" not in html
+    assert '<a class="knapp knapp--sekundaer" href="/analyse/">Tilbake</a>' in html
+
+
+# AD-12: KI-kallet går utenfor databasetransaksjonen (gjennomgangen av PR #154).
+# transaction=True, fordi testene ellers alltid kjører i en transaksjon.
+
+
+@pytest.mark.django_db(transaction=True)
+def test_ki_kallet_gar_utenfor_transaksjonen(emma, med_cv, falsk_ki):
+    klient = falsk_ki()
+    i_transaksjon = []
+
+    def gap_analyse(cv_tekst, annonse, sprak):
+        i_transaksjon.append(connection.in_atomic_block)
+        return GAP_A
+
+    klient.gap_analyse = gap_analyse
+    assert kjor_analyse(emma, ANNONSE, "nb", []) is not None
+    assert i_transaksjon == [False]

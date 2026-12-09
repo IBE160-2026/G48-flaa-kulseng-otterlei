@@ -67,14 +67,24 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par C](2026-12-08-gjennomgang-135-par-c.md) | Henrik |
 | 2026-12-08 | [Arbeidsfordeling: Ole tar story 3.1](2026-12-08-arbeidsfordeling-epic-3.md) | Haakon |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par A og D](2026-12-08-gjennomgang-135-par-a-og-d.md) | Ole |
+| 2026-12-08 | [Kjente avvik i KI-svarene: issue #89 og #94 lukkes](2026-12-08-kjente-avvik.md) | Ole |
 | 2026-12-08 | [Story 2.2: Laste opp CV og se teksten](2026-12-08-story-2-2.md) | Haakon |
 | 2026-12-08 | [Story 2.3: Rette CV-teksten og bruke en lagret CV](2026-12-08-story-2-3.md) | Haakon |
 | 2026-12-08 | [Story 2.4: Prøve med eksempel A, B eller C](2026-12-08-story-2-4.md) | Haakon |
 | 2026-12-08 | [Story 2.5: Slette dokumentene mine](2026-12-08-story-2-5.md) | Haakon |
+| 2026-12-08 | [Fletting av Epic 2 etter story 5.3, og av #124 og #107](2026-12-08-fletting-epic-2.md) | Haakon |
+| 2026-12-09 | [Personverntekst etter Epic 1 og 2 (#103)](2026-12-09-personverntekst.md) | Haakon |
 | 2026-12-09 | [Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)](2026-12-09-story-3-2.md) | Haakon |
 | 2026-12-09 | [Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)](2026-12-09-story-3-3.md) | Haakon |
+| 2026-12-09 | [Fletting av story 3.2 og 3.3](2026-12-09-fletting-epic-3.md) | Haakon |
 | 2026-12-09 | [Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus](2026-12-09-story-4-2.md) | Ole |
 | 2026-12-09 | [Story 6.2: Vise CV-forslagene i steg 3](2026-12-09-story-6-2.md) | Ole |
+| 2026-12-09 | [Issue #142: skjermleseren i «Kopier teksten»](2026-12-09-issue-142-kopier-skjermleser.md) | Henrik |
+| 2026-12-08 – 2026-12-09 | [Manuelle sjekker for steg 4](2026-12-09-manuelle-sjekker-steg-4.md) | Henrik |
+| 2026-12-09 | [Gjennomganger 9. desember: #139, #141, #140, #160 og #156, og konfliktene i #151 og #143](2026-12-09-gjennomgang-139-141-140.md) | Henrik |
+| 2026-12-09 | [Story 5.4: Be om søknad i steg 3](2026-12-09-story-5-4.md) | Henrik |
+| 2026-12-09 | [Story 5.6: Lage nytt brev med annen tone eller svarform](2026-12-09-story-5-6.md) | Henrik |
+| 2026-12-09 | [Story 5.8: Kjerneflyten fra start til slutt i testmodus](2026-12-09-story-5-8.md) | Henrik |
 
 ## Slik skriver du et innlegg
 
