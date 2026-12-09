@@ -99,7 +99,7 @@ OVERSKRIFTENE_I_PERSONVERNTEKST = [
     "Hvor lenge det lagres",
     "Hva som sendes til KI-tjenesten",
     "Navn og kontaktinformasjon i CV-en",
-    "Slette alt",
+    "Slette dokumenter og konto",
 ]
 
 
