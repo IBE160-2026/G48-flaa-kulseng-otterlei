@@ -11,6 +11,9 @@ den etter testen.
 
     def test_tidsavbrudd(falsk_ki):
         falsk_ki(feil=KITidsavbrudd())
+
+    def test_bare_forklaringen_feiler(falsk_ki):
+        falsk_ki(svar={"gap_analyse": gap, "nokkelord_forklaring": KITidsavbrudd()})
 """
 
 from typing import Any
@@ -27,6 +30,8 @@ class FalskKlient:
 
     - `svar` er en ordbok fra operasjonsnavn (`gap_analyse`, `brev`,
       `cv_forbedring`, `nokkelord_forklaring`) til det operasjonen skal gi.
+      Er svaret et unntak, kastes det, så én operasjon kan feile mens de
+      andre lykkes (story 4.6).
     - `feil` er et unntak som kastes ved hvert kall, for eksempel
       `KITidsavbrudd()`.
     - `kall` er en liste med `(operasjon, argumenter)` i den rekkefølgen
@@ -44,7 +49,10 @@ class FalskKlient:
             raise self.feil
         if operasjon not in self.svar:
             raise AssertionError(f"falsk_ki har ikke fått noe svar for {operasjon}.")
-        return self.svar[operasjon]
+        svar = self.svar[operasjon]
+        if isinstance(svar, Exception):
+            raise svar
+        return svar
 
     def gap_analyse(self, cv_tekst: str, annonse: str, sprak: str) -> GapAnalyse:
         return self._svar("gap_analyse", {"cv_tekst": cv_tekst, "annonse": annonse, "sprak": sprak})

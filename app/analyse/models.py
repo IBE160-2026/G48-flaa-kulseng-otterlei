@@ -39,6 +39,16 @@ Story 4.2 (migrering 0004) la til på `Analyse`:
 - `ki_status`: `ok` (standard) eller `ikke_i_testmodus` (story 4.3, AD-8).
   Story 4.6 legger til `forklaring_feilet`.
 
+Story 4.6 (migrering 0006) la til på `Analyse`:
+
+- `forklaring`: `ki.modeller.Forklaring.model_dump(mode="json")` fra
+  `nokkelord_forklaring` i KI-laget (kryptert JSON, AD-9). `None` når
+  forklaringen ikke ble kjørt (egen CV i testmodus, ingen nøkkelord i
+  annonsen), når den feilet, og i rader fra før.
+- `ki_status="forklaring_feilet"`: gap-analysen lyktes, men forklaringen
+  feilet (AD-8). Steg 3 viser da «Prøv forklaringen igjen», og
+  `lag_forklaring` setter `ok` når den lykkes.
+
 Story 6.2 (migrering 0005) la til på `CVForbedring`:
 
 - `forslag`: lista med CV-forslag, hvert som
@@ -55,10 +65,11 @@ from kjerne.valg import Sprak, Svarform, Tone
 
 
 class KIStatus(models.TextChoices):
-    """Hvordan KI-delen av analysen gikk (AD-8, story 4.2 og 4.3)."""
+    """Hvordan KI-delen av analysen gikk (AD-8, story 4.2, 4.3 og 4.6)."""
 
     OK = "ok", "OK"
     IKKE_I_TESTMODUS = "ikke_i_testmodus", "Ikke i testmodus"
+    FORKLARING_FEILET = "forklaring_feilet", "Forklaringen feilet"
 
 
 def tomt_nokkelordresultat() -> dict:
@@ -76,6 +87,7 @@ class Analyse(models.Model):
     nokkelordresultat = KryptertJSONFelt(default=tomt_nokkelordresultat)
     gap_analyse = KryptertJSONFelt(null=True, blank=True, default=None)
     ki_status = models.CharField(max_length=20, choices=KIStatus.choices, default=KIStatus.OK)
+    forklaring = KryptertJSONFelt(null=True, blank=True, default=None)
 
     class Meta:
         verbose_name = "analyse"

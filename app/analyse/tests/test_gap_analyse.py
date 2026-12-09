@@ -19,7 +19,7 @@ from analyse.models import Analyse, Brev, KIStatus
 from analyse.tjenester import bruk_eksempelpar, kjor_analyse
 from dokumenter.models import CV
 from ki.eksempelpar import hent_eksempelpar
-from ki.modeller import GapAnalyse, Krav
+from ki.modeller import Forklaring, GapAnalyse, Krav
 from ki.port import (
     IkkeITestmodus,
     KIForbruksgrense,
@@ -49,6 +49,8 @@ GAP_A = GapAnalyse(
         Krav(krav="Git", status="matcher", begrunnelse="«Ferdigheter: Python og Git»"),
     ]
 )
+# Når gap-analysen lykkes, kjører «Analyser» også forklaringen (story 4.6).
+FORKLARING = Forklaring(forklaring="To av fire nøkkelord står i CV-en.", omformuleringer=[])
 README = Path(__file__).resolve().parents[3] / "README.md"
 
 
@@ -86,18 +88,21 @@ def kravrader(html: str) -> list[tuple[str, str]]:
 
 
 def test_analyser_kaller_gap_analyse_og_lagrer_svaret(innlogget, med_cv, falsk_ki):
-    klient = falsk_ki(svar={"gap_analyse": GAP_A})
+    klient = falsk_ki(svar={"gap_analyse": GAP_A, "nokkelord_forklaring": FORKLARING})
     assert analyser(innlogget, sprak="en")["Location"] == URL
-    assert klient.kall == [
-        ("gap_analyse", {"cv_tekst": CV_TEKST, "annonse": ANNONSE, "sprak": "en"})
-    ]
+    assert klient.kall[0] == (
+        "gap_analyse",
+        {"cv_tekst": CV_TEKST, "annonse": ANNONSE, "sprak": "en"},
+    )
+    # Forklaringen er tredje steg og testes i test_forklaring.py (story 4.6).
+    assert [operasjon for operasjon, _ in klient.kall] == ["gap_analyse", "nokkelord_forklaring"]
     analyse = Analyse.objects.get(cv=med_cv)
     assert analyse.ki_status == KIStatus.OK
     assert GapAnalyse.model_validate(analyse.gap_analyse) == GAP_A
 
 
 def test_steg_3_viser_kravene_med_matcher_forst(innlogget, med_cv, falsk_ki):
-    falsk_ki(svar={"gap_analyse": GAP_A})
+    falsk_ki(svar={"gap_analyse": GAP_A, "nokkelord_forklaring": FORKLARING})
     analyser(innlogget)
     html = innlogget.get(URL).content.decode()
     assert "2 av 4 krav dekket" in html
@@ -113,7 +118,7 @@ def test_steg_3_viser_kravene_med_matcher_forst(innlogget, med_cv, falsk_ki):
 
 
 def test_kortet_har_merke_lang_og_ki_varselet_over_nokkelordene(innlogget, med_cv, falsk_ki):
-    falsk_ki(svar={"gap_analyse": GAP_A})
+    falsk_ki(svar={"gap_analyse": GAP_A, "nokkelord_forklaring": FORKLARING})
     analyser(innlogget, sprak="en")
     html = innlogget.get(URL).content.decode()
     assert meldinger.KI_VARSEL in html
@@ -129,7 +134,8 @@ def test_ki_teksten_escapes(innlogget, med_cv, falsk_ki):
         svar={
             "gap_analyse": GapAnalyse(
                 krav=[Krav(krav="<b>SQL</b>", status="mangler", begrunnelse="<script>x</script>")]
-            )
+            ),
+            "nokkelord_forklaring": FORKLARING,
         }
     )
     analyser(innlogget)
@@ -199,7 +205,7 @@ def test_ki_feil_uten_analyse_fra_for_lagrer_ingenting(innlogget, med_cv, falsk_
 
 
 def test_opptatt_las_gir_meldingen_uten_ki_kall(innlogget, emma, med_cv, falsk_ki):
-    klient = falsk_ki(svar={"gap_analyse": GAP_A})
+    klient = falsk_ki(svar={"gap_analyse": GAP_A, "nokkelord_forklaring": FORKLARING})
     with ki_las(emma.pk):
         respons = analyser(innlogget)
     assert respons.status_code == 200
@@ -215,7 +221,7 @@ def test_analyser_har_jobber_knappen(innlogget, med_cv):
 
 
 def test_cv_endret_mens_ki_kallet_gikk_lagrer_ingenting(emma, med_cv, falsk_ki):
-    klient = falsk_ki()
+    klient = falsk_ki(svar={"nokkelord_forklaring": FORKLARING})
 
     def endre_cv(cv_tekst, annonse, sprak):
         CV.objects.filter(pk=med_cv.pk).update(tekst="En helt annen tekst")
@@ -227,7 +233,7 @@ def test_cv_endret_mens_ki_kallet_gikk_lagrer_ingenting(emma, med_cv, falsk_ki):
 
 
 def test_cv_slettet_mens_ki_kallet_gikk_lagrer_ingenting(emma, med_cv, falsk_ki):
-    klient = falsk_ki()
+    klient = falsk_ki(svar={"nokkelord_forklaring": FORKLARING})
 
     def slett_cv(cv_tekst, annonse, sprak):
         CV.objects.filter(pk=med_cv.pk).delete()
@@ -293,7 +299,7 @@ def test_readme_har_overskriften_lenken_peker_pa():
 
 
 def test_tom_gap_analyse_gir_ikke_kravkortet(innlogget, med_cv, falsk_ki):
-    falsk_ki(svar={"gap_analyse": GapAnalyse(krav=[])})
+    falsk_ki(svar={"gap_analyse": GapAnalyse(krav=[]), "nokkelord_forklaring": FORKLARING})
     analyser(innlogget)
     html = innlogget.get(URL).content.decode()
     assert "Krav i annonsen" not in html
