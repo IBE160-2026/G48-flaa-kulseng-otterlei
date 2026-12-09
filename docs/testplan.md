@@ -258,7 +258,8 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | «Jobber …» | Trykk eksempel A i steg 1, gå videre og trykk «Analyser» | Knappen viser «Jobber …», og et nytt trykk sender ikke skjemaet igjen | | | |
 | Kravlista | Etter «Analyser» med eksempel A | «KI kan gjøre feil …» øverst, «2 av 4 krav dekket», Python og Git med ✓ «Matcher» først, SQL og Førerkort klasse B med ! «Mangler», merket «Laget av KI» | 2026-12-09 | Claude (Playwright i skyen) | Bestått, se skjermbildet i PR-en. Bør sjekkes av gruppa i egen nettleser |
 | Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» | Nøkkelordene vises, og der kravlista skulle stått: «Testmodus: KI-svar finnes bare for eksempelparene …» med lenken «Se README» | 2026-12-09 | Claude (Playwright i skyen) | Bestått. Bør sjekkes av gruppa |
-| «Prøv eksempel A» | Trykk knappen i steg 3 med egen CV | Steg 1 med CV-teksten til eksempel A | | | |
+| «Prøv eksempel A» | Trykk knappen i steg 3 med egen CV | «Dette erstatter CV-en din og analysen.» står over knappen. Etter trykket vises steg 1 med CV-teksten til eksempel A | | | |
+| Eksempel-CV med en annen annonse | Bruk eksempel B i steg 1, og lim inn en annen annonse i steg 2 | Steg 3 sier at CV-en og annonsen må komme fra samme eksempel, og ber om annonsen til eksempel B. Ingen «Prøv eksempel A» | | | |
 | README-lenken | Trykk «Se README» | GitHub åpner README ved «Testmodus og KI-modus» | | | |
 | Skjermleser | Gå gjennom kravlista med VoiceOver | Hvert krav leses med «Matcher» eller «Mangler», uten «hake» eller «utropstegn» | | | |
 
