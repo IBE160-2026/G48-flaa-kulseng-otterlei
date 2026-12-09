@@ -87,6 +87,21 @@ PERSONVERN_PAMINNELSE = (
 PERSONVERN_LES_MER = "Les mer om personvern"
 TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
 
+# Kortet «Hvordan vil du ha søknaden?» i steg 3 (FR-4, UX-DR19, story 5.4).
+# Forklaringene til svarformene står ordrett fra EXPERIENCE.md. Tone bruker
+# etikettene i kjerne.valg.Tone. Feiltekstene for ugyldige valg er valgt i
+# spec-en for story 5.4, fordi UX-dokumentene ikke har noen.
+SVARFORM_FULLT_UTKAST = "Fullt utkast – du får et brev du kan bygge videre på"
+SVARFORM_KUN_FORSLAG = "Kun forslag – du får punkter, og skriver brevet selv"
+SVARFORM_UGYLDIG = "Velg fullt utkast eller kun forslag."
+TONE_UGYLDIG = "Velg formell eller uformell."
+
+# «Vil du ha et annet utkast?» i steg 4 (FR-4, UX-DR24, story 5.6). Står rett
+# over «Lag nytt brev». Ordlyden er Claudes forslag i spec-en for story 5.6.
+NYTT_BREV_ERSTATTER = (
+    "Det nye utkastet erstatter dette, og endringene dine i tekstfeltet går tapt."
+)
+
 # Steg 3 når annonsen ikke har noen kjente nøkkelord (UX-DR17, story 3.3).
 # Malen lenker til steg 2.
 INGEN_NOKKELORD = (
@@ -136,6 +151,7 @@ KONTO_SLETTET = "Kontoen din er slettet."
 # story 2.5). Bekreftelsen står på `/min-konto/slett-dokumenter/`, og
 # DOKUMENTER_SLETTET vises over opplastingen i steg 1 etterpå.
 DOKUMENTER_SLETT_BEKREFTELSE = (
-    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. "
+    "Kontoen din beholdes."
 )
 DOKUMENTER_SLETTET = "Dokumentene dine er slettet."
