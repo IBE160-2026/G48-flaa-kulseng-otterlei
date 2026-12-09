@@ -326,6 +326,21 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk for hånd, par B | Som over, for par B | Som over | | Haakon | |
 | Sjekk for hånd, par C | Som over, for par C | Som over | | Henrik | |
 
+## Story 4.6 del 2: KI-forklaringen i steg 3
+
+**Hva:** at steg 3 viser KI-forklaringen i «Hva betyr nøkkelordanalysen?», lukket når siden lastes, at merknaden om egne nøkkelord står i testmodus, og at egen CV i testmodus ikke har noen forklaring (FR-10, FR-11, FR-21, UX-DR17). «Prøv forklaringen igjen» kan ikke fremkalles i testmodus, fordi de lagrede svarene ikke feiler, så den er dekket av `analyse/tests/test_forklaring.py` sammen med resten.
+
+**Oppsett:** testmodus (tom `ANTHROPIC_API_KEY` i `app/.env`). Kjør `python manage.py migrate` fra `app/` (migrering 0006), start serveren og logg inn.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Forklaringen | Trykk eksempel A i steg 1, gå videre og trykk «Analyser» | Under brikkene i nøkkelordkortet står «Hva betyr nøkkelordanalysen?», lukket. Åpnet viser den «Laget av KI» og forklaringen | | | |
+| Tastatur | Bruk bare Tab og Enter (eller mellomrom) fra toppen av steg 3 | «Hva betyr nøkkelordanalysen?» kan nås, åpnes og lukkes, og fokusringen synes | | | |
+| Egne nøkkelord | Gå tilbake til steg 2, skriv «docker» under ønskede nøkkelord og trykk «Analyser» | Forklaringen har merknaden «KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus.» | | | |
+| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» med en oppdiktet annonse | Steg 3 har ingen forklaring og ingen «Prøv forklaringen igjen» | | | |
+| Skjermleser | Åpne forklaringen med VoiceOver | «Hva betyr nøkkelordanalysen?» leses som en knapp som kan utvides, og teksten leses når den er åpen | | | |
+| Mobil | Gjør vinduet 360 px bredt og åpne forklaringen | Ingen vannrett rulling, og teksten brytes | | | |
+
 ## Story 6.2: Vise CV-forslagene i steg 3
 
 **Hva:** at knappen under nøkkelordkortet viser «Jobber …», at forslagene vises i kortet «Forslag til CV-en», og at egen CV i testmodus ikke har knappen (FR-18, NFR-6, UX-DR18, UX-DR30, UX-DR32). Resten er dekket av `analyse/tests/test_cv_forbedring.py`.
