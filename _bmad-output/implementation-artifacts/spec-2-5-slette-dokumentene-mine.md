@@ -95,6 +95,8 @@ context:
 
 ## Spec Change Log
 
+- 2026-12-09 (PR #141, etter Henriks gjennomgang): Bekreftelsesteksten har fått «Kontoen din beholdes.» til slutt, fordi siden kan nås fra siden for uleselige dokumenter uten at man har vært innom Min konto. Haakon godkjente ordlyden. Teksten under «Boundaries» er ikke endret, fordi den delen er låst etter godkjenningen.
+
 ## Review Triage Log
 
 Gjennomgang 1 (2026-12-08, full rute: Blind Hunter, Edge Case Hunter og Verification Gap). 12 funn: 7 rettet, 1 utsatt og 4 avvist. Verification Gap fant ingen hull.

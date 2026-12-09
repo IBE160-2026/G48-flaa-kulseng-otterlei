@@ -4,22 +4,27 @@
   tar inn maldelen under sin egen h1, så overskriftene her er h2.
   Utkastet er skrevet av Claude. Etter at 1.4, 2.2 og 2.5 var flettet,
   ble avsnittet om sletting rettet, fordi «Slett mine dokumenter» beholder
-  kontoen (issue #103). Haakon valgte den nye teksten. Teksten beskriver
-  den ferdige appen, så annonsen og analysen (Epic 3 og 4) er med.
+  kontoen (issue #103). Haakon valgte den nye teksten. Etter Henriks
+  gjennomgang av PR #141 kom det med hva som slettes av seg selv, hva
+  Anthropic gjør med det som sendes, og de ønskede nøkkelordene. Haakon
+  godkjente ordlyden. Teksten beskriver den ferdige appen, så gap-analysen
+  (Epic 4) og forslagene til CV-en (Epic 6) er med. Sjekk teksten igjen når
+  de er flettet (issue i sesjonsloggen for #141).
 {% endcomment %}
 <h2>Hva appen lagrer</h2>
-<p>Appen lagrer den siste CV-en du har lastet opp, teksten fra CV-en, stillingsannonsen og resultatet: analysen, søknadsbrevet og forslagene til CV-en. Alt dette lagres kryptert. Laster du opp en ny CV, erstatter den den gamle.</p>
+<p>Appen lagrer den siste CV-en du har lastet opp, teksten fra CV-en, stillingsannonsen, de ønskede nøkkelordene og resultatet: analysen, søknadsbrevet og forslagene til CV-en. Alt dette lagres kryptert. Laster du opp en ny CV, erstatter den den gamle.</p>
 <p>For at du skal kunne logge inn, lagrer appen også e-posten din og passordet. Passordet lagres ikke slik du skrev det, bare som en kode (hash) som ikke kan gjøres om til passordet igjen.</p>
 
 <h2>Hvor lenge det lagres</h2>
-<p>Alt lagres til du sletter det selv.</p>
+<p>Appen tar bare vare på det siste. Laster du opp en ny CV, retter CV-teksten eller kjører en ny analyse, slettes det forrige resultatet. Med «Start ny søknad» slettes resultatet, men CV-en beholdes. Alt annet lagres til du sletter det selv.</p>
 
 <h2>Hva som sendes til KI-tjenesten</h2>
 <p>Når du ber om en analyse, et søknadsbrev eller forslag til CV-en, sender appen CV-teksten, stillingsannonsen og valgene dine, for eksempel språk og tone, til KI-tjenesten. E-posten og passordet til kontoen sendes aldri.</p>
 <p>KI-tjenesten er Claude fra Anthropic. I testmodus sendes ingenting til KI-tjenesten, og appen bruker lagrede svar.</p>
+<p>Anthropic bruker ikke det appen sender, til å trene KI-modeller. Anthropic sletter det innen 30 dager, med unntak av det de må ta vare på for å håndheve bruksvilkårene sine. Det som allerede er sendt, slettes ikke når du sletter dokumentene eller kontoen i appen.</p>
 
 <h2>Navn og kontaktinformasjon i CV-en</h2>
 <p>CV-teksten sendes slik den står, også med navnet ditt og kontaktinformasjon som e-post og telefonnummer hvis de står i CV-en. Vil du ikke sende dem, kan du fjerne dem når du retter CV-teksten.</p>
 
-<h2>Slette alt</h2>
-<p>Du kan slette dokumentene dine i Min konto når som helst. Da slettes CV-en, annonsen og resultatet, men kontoen beholdes. Sletter du hele kontoen, slettes alt appen har lagret om deg, også e-posten og passordet.</p>
+<h2>Slette dokumenter og konto</h2>
+<p>Du kan slette dokumentene dine i Min konto når som helst. Da slettes CV-en, annonsen og resultatet, men kontoen beholdes. Sletter du hele kontoen, slettes alt appen har lagret om deg i databasen, også e-posten og passordet.</p>
