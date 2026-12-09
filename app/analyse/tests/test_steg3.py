@@ -264,6 +264,36 @@ def test_to_brukere_ser_bare_sin_egen_analyse(client, emma, med_cv):
         assert not re.search(r'href="[^"]*\d', html)
 
 
+def test_fremdriftslinjen_lenker_til_steg_4_med_brev(innlogget, med_cv):
+    analyser(innlogget)
+    Brev.objects.create(analyse=Analyse.objects.get())
+    html = innlogget.get(URL).content.decode()
+    assert '<a class="fremdrift-celle" href="/resultat/brev/">' in html
+
+
+def test_analyse_slettet_underveis_gir_ikke_500(innlogget, med_cv, monkeypatch):
+    # Analysen slettes i en annen fane mellom spørringene i steg3_kontekst.
+    analyser(innlogget)
+    monkeypatch.setattr(tjenester, "siste_steg", lambda bruker: 2)
+    respons = innlogget.get(URL)
+    assert respons.status_code == 200
+    assert "Slik matcher CV-en annonsen" in respons.content.decode()
+
+
+def test_steg_4_leser_ikke_annonsen_og_resultatet(innlogget, med_cv):
+    # Kan annonsen og resultatet ikke dekrypteres, vises brevet likevel.
+    analyser(innlogget)
+    Brev.objects.create(analyse=Analyse.objects.get(), avsnitt=["Et avsnitt."])
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "UPDATE analyse_analyse SET annonse = 'ugyldig', onskede_nokkelord = 'ugyldig', "
+            "nokkelordresultat = 'ugyldig'"
+        )
+    respons = innlogget.get("/resultat/brev/")
+    assert respons.status_code == 200
+    assert "Et avsnitt." in respons.content.decode()
+
+
 def test_rettet_cv_tekst_sletter_analysen(innlogget, med_cv):
     analyser(innlogget)
     innlogget.post("/cv/tekst/", {"tekst": CV_TEKST + "\nSQL"})

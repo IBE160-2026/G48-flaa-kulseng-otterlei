@@ -5,7 +5,8 @@
 
   Variabler fra analyse.tjenester.steg3_kontekst:
   - resultat: Nokkelordresultat med funnet, mangler og andel (AD-7).
-  - antall_funnet og antall_totalt: tallene i «N av M funnet».
+  - antall_funnet og antall_totalt: tallene i «N av M funnet». Bredden på
+    måleren kommer fra resultat.andel.
   - ingen_nokkelord: meldingen når annonsen ikke ga noen nøkkelord, med
     lenke til steg 2 (kjerne/meldinger.py).
   - aktivt_steg og siste_steg: fremdriftslinjen.
@@ -33,7 +34,7 @@
   </div>
   {% if antall_totalt %}
   <p class="maler-tekst">{{ antall_funnet }} av {{ antall_totalt }} funnet</p>
-  <div class="maler" aria-hidden="true"><div class="maler-fyll" style="width: {% widthratio antall_funnet antall_totalt 100 %}%"></div></div>
+  <div class="maler" aria-hidden="true"><div class="maler-fyll" style="width: {% widthratio resultat.andel 1 100 %}%"></div></div>
   {% if resultat.funnet %}
   <h3 class="brikker-tittel">Finnes i CV-en</h3>
   <ul class="brikker">

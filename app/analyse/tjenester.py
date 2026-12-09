@@ -106,8 +106,11 @@ def slett_analyse(bruker) -> None:
 
 def hent_brev(bruker) -> Brev | None:
     """Brevet til brukeren uten tomme avsnitt og punkter, eller `None`."""
+    # Annonsen og nøkkelordene på analysen trengs ikke i steg 4 eller i
+    # eksporten, så de leses og dekrypteres ikke (gjennomgangen av PR #147).
     brev = (
         Brev.objects.select_related("analyse")
+        .defer("analyse__annonse", "analyse__onskede_nokkelord", "analyse__nokkelordresultat")
         .filter(analyse__cv__bruker=bruker)
         .first()
     )
@@ -250,5 +253,8 @@ def steg3_kontekst(bruker) -> dict | None:
         "antall_totalt": len(resultat.funnet) + len(resultat.mangler),
         "ingen_nokkelord": meldinger.INGEN_NOKKELORD,
         "aktivt_steg": 3,
-        "siste_steg": siste_steg(bruker),
+        # max(): slettes analysen i en annen fane mellom spørringene, ville
+        # siste_steg gitt 1 eller 2, og fremdriftslinjen kastet ValueError
+        # (gjennomgangen av PR #147).
+        "siste_steg": max(3, siste_steg(bruker)),
     }

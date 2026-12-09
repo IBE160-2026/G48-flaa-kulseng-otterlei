@@ -128,3 +128,6 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-lime-inn-annonsen-og-velge-sprak-og-nokkelord.md`
   summary: Lenken «Les mer om personvern» i steg 2 åpnes i samme fane, så en annonse som er limt inn, går tapt. Gruppa bør avgjøre om lenken skal åpnes i en ny fane (med beskjed om det) eller om teksten på Min konto også skal stå i steg 2.
   evidence: Henriks gjennomgang av PR #144 (2026-12-09). Å åpne lenker i en ny fane har ulemper for tilgjengeligheten, så det er en avgjørelse for gruppa, ikke en ren retting.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3-kjore-analyser-og-se-nokkelordanalysen.md`
+  summary: Varselet «Dette erstatter analysen og utkastet du har nå.» i steg 2 er ikke koblet til «Analyser» med `aria-describedby`. `felles/knapperad.html` setter bare `aria-describedby` for KI-ventetiden, så partialen trenger en ny variabel.
+  evidence: Henriks gjennomgang av PR #147 (2026-12-09). Varselet står rett over knappen og leses i rekkefølge, så det er en forbedring og ikke en feil.

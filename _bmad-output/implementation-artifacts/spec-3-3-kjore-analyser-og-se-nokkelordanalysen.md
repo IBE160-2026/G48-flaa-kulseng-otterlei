@@ -134,3 +134,18 @@ Tre underagenter (Blind Hunter = B, Edge Case Hunter = E, Verification Gap = V) 
 | E4 | Ingen grense for lengden på et ønsket nøkkelord | utsatt | Finnes alt som issue #146 |
 | V1 | Ingen test viser `/resultat/` med standardverdien | rettet | `test_analyse_uten_resultat_viser_ingen_nokkelord` |
 | V3 | Utdatert kommentar i `test_brev.py` | rettet | Fjernet |
+
+Gjennomgang 2 (2026-12-09): Henrik i PR #147, med `bmad-review`. Claude sjekket funnene mot koden og sorterte dem, og Haakon godkjente forslaget.
+
+| Funn | Hva | Vurdering | Hva ble gjort |
+|---|---|---|---|
+| H1 | To rader i testplanen står som «Venter på Epic 3», og oppskriften for 5.3 og 7.1 lager `Analyse` for hånd | rettet | Radene sier hvordan analysen lages med «Analyser» og står som «ikke kjørt». Oppskriften henter analysen fra «Analyser» |
+| H2 | B7 på nytt: lokale databaser har `Analyse` laget for hånd | rettet (i testplanen) | Avsnitt i testplanen for 3.3: trykk «Start ny søknad» etter `migrate`. Ingen kode, fordi det bare gjelder lokale databaser fra testoppskriften |
+| H3 | Ingen test av lenken til steg 4 i steg 3 | rettet | `test_fremdriftslinjen_lenker_til_steg_4_med_brev` |
+| H4 | Slettes analysen mellom spørringene i `steg3_kontekst`, gir steg 3 500 | rettet | `max(3, siste_steg(bruker))`, med test |
+| H5 | «Analyser» uten endringer sletter brevet | avvist | Akseptansekriteriet i `epics.md` sier at en ny analyse sletter den gamle, og varselet står over knappen. At varselet ikke er koblet til knappen med `aria-describedby`, er utsatt i `deferred-work.md` |
+| H6 | `hent_brev` dekrypterer annonsen og resultatet uten å bruke dem | rettet | `.defer()` på de tre feltene, med test der de ikke kan dekrypteres |
+| H7 | Tekstene i steg 3 står i malen, ikke i `meldinger.py` | avvist | AD-20 gjelder feiltekster, og meldingen for tomt resultat står i `meldinger.py`. Overskrifter og lenketekster står i malene, som i steg 1, 2 og 4. Linjen under «Always» i spec-en mente det samme |
+| H8 | Måleren regner ut bredden på nytt i stedet for å bruke `andel` | rettet | `widthratio resultat.andel 1 100` |
+| H9 | Ingen test av 0003 mot rader som finnes fra før | utsatt | Kommentert i issue #113, som gjelder det samme for 0002 |
+
