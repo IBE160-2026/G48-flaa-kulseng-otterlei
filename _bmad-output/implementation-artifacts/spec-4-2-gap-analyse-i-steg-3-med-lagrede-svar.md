@@ -2,7 +2,7 @@
 title: 'Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus'
 type: 'feature'
 created: '2026-12-09'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'c433af80dd82af7a9ac52ac7eb53e332b5ea3533'
