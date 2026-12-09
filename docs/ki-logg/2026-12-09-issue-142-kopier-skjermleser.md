@@ -30,19 +30,31 @@ Rette de to feilene Henrik fant med VoiceOver i Chrome på macOS i steg 4 (issue
 - **Tester i `app/analyse/tests/test_brev.py`:** to tester leser skriptet som tekst og sjekker det harde mellomrommet, at meldingen om Ctrl+C skrives med `assertive` etter `felt.focus()`, og at «Kopiert!» skrives med `polite`. De vakter mot at rettingen fjernes uten at noen merker det.
 - **Sjekk uten nettleser:** Underagenten kjørte skriptet i Node med en enkel etterligning av DOM-en, og så at teksten veksler mellom med og uten hardt mellomrom, og at `aria-live` er `polite` for «Kopiert!» og `assertive` for meldingen om Ctrl+C. Det sier ingenting om hva VoiceOver faktisk leser.
 
+## Prøven med VoiceOver
+
+Henrik prøvde rettingen med VoiceOver i Chrome på macOS 9. desember, mens Claude endret koden mellom prøvene:
+
+1. **To trykk rett etter hverandre:** VoiceOver leste «Kopiert!» begge gangene. Det harde mellomrommet virker.
+2. **Nektet utklippstavle, 50 ms:** VoiceOver leste hele brevet og ikke meldingen om Ctrl+C, som før rettingen.
+3. **Et sekunds pause:** VoiceOver leste meldingen først etter at hele brevet var lest. `assertive` avbryter altså ikke.
+4. **Eget område med `role="alert"`:** Claude foreslo det, og Henrik valgte å prøve. Det avbrøt heller ikke brevet, og forsøket ble fjernet igjen.
+
+Henrik la også merke til at meldingen ble lest når han holdt inne knappen. Etter at siden var lastet på nytt med et sekunds pause, skjedde ingenting når han holdt inne.
+
 ## Våre vurderinger og korrigeringer
 
-- **Henrik bestemte** at meldingen om Ctrl+C skal avbryte opplesningen (`assertive`), og at raden «Skjermleser» i testplanen oppdateres etter at PR #143 er flettet.
+- **Henrik bestemte først** at meldingen om Ctrl+C skulle avbryte opplesningen (`assertive`), og at raden «Skjermleser» i testplanen oppdateres etter at PR #143 er flettet.
+- **Etter prøven godtok Henrik** at meldingen leses etter brevet, fordi verken `assertive` eller `role="alert"` avbrøt VoiceOver. Meldingen skrives nå et sekund etter at fokus er flyttet (`VENT_ETTER_FOKUS_MS`). `assertive` er beholdt for skjermlesere som avbryter.
 - Disse valgene er Claudes, og gruppa bør se på dem:
   - Det harde mellomrommet veksler mellom med og uten, så teksten aldri vokser.
   - `aria-live` settes i `skriv`, ikke i hver funksjon for seg.
   - Malen har fortsatt `aria-live="polite"` fra start.
-- **Ikke sjekket av et menneske ennå:** Prøven med VoiceOver i Chrome. Resultatet føres i PR-beskrivelsen og her.
+  - Pausen er ett sekund. Den er ikke prøvd med andre verdier.
 
 ## Resultat
 
 - `kopier.js` er rettet, og to nye tester er lagt til. `pytest` fra `app/`: 1178 passed, 2 xfailed.
+- «Kopiert!» leses nå ved andre trykk. Meldingen om Ctrl+C leses, men i VoiceOver først etter brevet.
 - Gjenstår:
-  - Henrik prøver raden «Skjermleser» og «Nektet utklippstavle» for story 7.1 på nytt med VoiceOver i Chrome.
-  - Raden «Skjermleser» i `docs/testplan.md` oppdateres når PR #143 er flettet.
-  - NVDA og Firefox er ikke prøvd.
+  - Raden «Skjermleser» i `docs/testplan.md` oppdateres med resultatet når PR #143 er flettet.
+  - NVDA og Firefox er ikke prøvd (issue #112).

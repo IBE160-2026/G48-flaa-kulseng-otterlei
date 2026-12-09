@@ -464,9 +464,13 @@ def test_kopier_js_setter_aria_live_for_hver_melding():
     )
     assert 'skriv(okTekst, "polite");' in funksjon(kode, "kopiert")
     marker = funksjon(kode, "markerTeksten")
-    # Meldingen om Ctrl+C avbryter, og skrives etter at fokus er flyttet til feltet.
-    assert 'skriv(markertTekst, "assertive");' in marker
-    assert marker.index("felt.focus();") < marker.index('skriv(markertTekst, "assertive");')
+    # Meldingen om Ctrl+C skrives med assertive, et sekund etter at fokus er flyttet
+    # til feltet. Med 50 ms leste VoiceOver bare brevet (prøvd 2026-12-09).
+    kall = 'skriv(markertTekst, "assertive", VENT_ETTER_FOKUS_MS);'
+    assert kall in marker
+    assert marker.index("felt.focus();") < marker.index(kall)
+    assert "var VENT_ETTER_FOKUS_MS = 1000;" in kode
+    assert "}, venteMs || 50);" in skriv
 
 
 # Story 7.2: laste ned som Markdown (FR-23, UX-DR29, AD-10, AD-20). Selve eksporten

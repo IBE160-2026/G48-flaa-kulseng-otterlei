@@ -28,6 +28,7 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 
 **Beslutninger (Henrik, 2026-12-09):**
 - **Meldingen om Ctrl+C avbryter:** Statusområdet settes til `aria-live="assertive"` rett før meldingen om Ctrl+C skrives, og tilbake til `polite` før «Kopiert!» skrives. Skjermleseren avbryter opplesningen av brevet og leser meldingen. Malen har fortsatt `aria-live="polite"` fra start.
+- **Endret av Henrik etter prøven med VoiceOver (2026-12-09):** Med 50 ms leste VoiceOver bare brevet. Med et sekunds pause leste VoiceOver meldingen først når brevet var lest ferdig, så `assertive` avbryter ikke. Et eget område med `role="alert"` avbrøt heller ikke. Henrik godtok at meldingen leses etter brevet: den skrives med `assertive` et sekund etter at fokus er flyttet, og det egne området er ikke med.
 - **Testplanen endres ikke i denne PR-en:** Raden «Skjermleser» er endret i PR #143. Den nye VoiceOver-prøven føres i PR-beskrivelsen og KI-loggen, og raden oppdateres når #143 er flettet.
 
 ## Boundaries & Constraints
@@ -47,7 +48,7 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 |----------|--------------|---------------------------|----------------|
 | Første trykk | Utklippstavlen virker | «Kopiert!» synes i 3 sekunder, og skjermleseren leser det | N/A |
 | Andre trykk rett etter | Trykk to ganger innen 3 sekunder | Skjermleseren leser «Kopiert!» begge gangene | N/A |
-| Nektet | `writeText` avvises | Teksten er markert, fokus står i feltet, og skjermleseren leser meldingen om Ctrl+C | N/A |
+| Nektet | `writeText` avvises | Teksten er markert, fokus står i feltet, og skjermleseren leser meldingen om Ctrl+C (i VoiceOver etter brevet) | N/A |
 | Nektet, så lykkes | Nektet, deretter tilgang og nytt trykk | «Kopiert!» erstatter meldingen om Ctrl+C og leses | N/A |
 
 </frozen-after-approval>
@@ -82,6 +83,8 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 - Claude rettet et bokstavelig hardt mellomrom i KI-logginnlegget og i spec-en til teksten `\u00a0`.
 
 ## Spec Change Log
+
+- **2026-12-09, prøven med VoiceOver:** Henrik prøvde rettingen i Chrome. «Kopiert!» ved to trykk virket. Meldingen om Ctrl+C ble ikke lest med 50 ms (B2 bekreftet). Claude prøvde så et sekunds pause, der meldingen kom etter brevet (B1/E3 bekreftet: `assertive` avbryter ikke). Deretter prøvde Claude et eget område med `role="alert"`, som heller ikke avbrøt. Henrik endret beslutningen i den låste delen til å godta at meldingen kommer etter brevet. Endringen: `VENT_ETTER_FOKUS_MS = 1000` i `kopier.js` og testen av pausen. Forsøket med `role="alert"` er fjernet. KEEP: det vekslende `\u00a0`, at flagget byttes når teksten skrives, og at `aria-live` settes før området tømmes.
 
 ## Review Triage Log
 

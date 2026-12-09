@@ -121,14 +121,17 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Det er ikke bekreftet at VoiceOver bruker `aria-live="assertive"` når attributtet endres på et område som allerede finnes (medium, ikke bekreftet).
   evidence: Funn B1/E3 i gjennomgangen av issue #142. Noen skjermlesere leser nivået bare når området registreres. Prøven med VoiceOver i Chrome avgjør det. Virker det ikke, er alternativet et eget område med `assertive` fra start, og da må Henrik endre beslutningen.
+  status: Bekreftet 2026-12-09. Verken `assertive` eller et eget område med `role="alert"` avbrøt VoiceOver i Chrome. Henrik godtok at meldingen leses etter brevet.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Det er ikke bekreftet at 50 ms er nok til at meldingen om Ctrl+C avbryter opplesningen av feltet etter `felt.focus()` (medium, ikke bekreftet).
   evidence: Funn B2 i gjennomgangen av issue #142. Prøven med VoiceOver i Chrome med nektet utklippstavle avgjør det.
+  status: Bekreftet 2026-12-09. Med 50 ms ble meldingen ikke lest. Løst med et sekunds pause (`VENT_ETTER_FOKUS_MS`).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Det er ikke bekreftet at VoiceOver skiller «Kopiert!» fra «Kopiert!» med ` ` på slutten (medium, ikke bekreftet).
   evidence: Funn E2 i gjennomgangen av issue #142. En skjermleser kan fjerne mellomrom på slutten når den sammenligner tekst. Prøven med to trykk rett etter hverandre avgjør det.
+  status: Avkreftet 2026-12-09. VoiceOver leste «Kopiert!» ved to trykk rett etter hverandre.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Testene av rettingen i `kopier.js` leser bare kildekoden og kjører ikke skriptet, så de sier ingenting om hva nettleseren gjør.

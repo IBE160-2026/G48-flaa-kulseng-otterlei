@@ -22,15 +22,20 @@
  * - Annethvert trykk får teksten et hardt mellomrom (\u00a0) på slutten. Det
  *   synes ikke, men gjør teksten ulik den forrige, så VoiceOver leser
  *   «Kopiert!» også ved andre trykk rett etter.
- * - Meldingen om Ctrl+C skrives etter at fokus er flyttet til feltet, med
- *   aria-live="assertive", så skjermleseren avbryter opplesningen av brevet og
- *   leser meldingen. «Kopiert!» skrives med aria-live="polite" som før. Malen
- *   har polite fra start.
+ * - Meldingen om Ctrl+C skrives et sekund etter at fokus er flyttet til
+ *   feltet, med aria-live="assertive". Med 50 ms leste VoiceOver i Chrome bare
+ *   brevet og aldri meldingen. Med et sekund leser VoiceOver meldingen når
+ *   brevet er lest ferdig. VoiceOver avbryter ikke brevet, verken for
+ *   assertive eller for et eget område med role="alert" (prøvd 2026-12-09).
+ *   assertive beholdes for skjermlesere som avbryter. «Kopiert!» skrives med
+ *   aria-live="polite" som før. Malen har polite fra start.
  */
 (function () {
   "use strict";
 
   var VARIGHET_MS = 3000;
+  // Pausen før meldingen om Ctrl+C, så skjermleseren har begynt på feltet.
+  var VENT_ETTER_FOKUS_MS = 1000;
 
   function leggInnKnapp(felt) {
     var status = document.getElementById(felt.getAttribute("data-kopier"));
@@ -45,7 +50,7 @@
     var skrivTidtaker = null;
     var hardtMellomrom = false;
 
-    function skriv(tekst, aria) {
+    function skriv(tekst, aria, venteMs) {
       // Begge tidtakerne stoppes, så en eldre melding aldri skriver over en nyere.
       window.clearTimeout(tidtaker);
       window.clearTimeout(skrivTidtaker);
@@ -61,7 +66,7 @@
         hardtMellomrom = !hardtMellomrom;
         var ny = hardtMellomrom ? tekst + "\u00a0" : tekst;
         status.textContent = ny;
-      }, 50);
+      }, venteMs || 50);
     }
 
     function kopiert() {
@@ -77,8 +82,9 @@
       felt.select();
       // select() markerer ikke alltid i Safari på iOS.
       felt.setSelectionRange(0, felt.value.length);
-      // Skrives etter at fokus er flyttet, og avbryter opplesningen av feltet.
-      skriv(markertTekst, "assertive");
+      // Skrives et sekund etter at fokus er flyttet, så skjermleseren ikke
+      // mister meldingen når den begynner å lese feltet (issue #142).
+      skriv(markertTekst, "assertive", VENT_ETTER_FOKUS_MS);
     }
 
     var rad = document.createElement("div");
