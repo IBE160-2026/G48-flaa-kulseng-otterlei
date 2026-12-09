@@ -334,12 +334,12 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Forklaringen | Trykk eksempel A i steg 1, gå videre og trykk «Analyser» | Under brikkene i nøkkelordkortet står «Hva betyr nøkkelordanalysen?», lukket. Åpnet viser den «Laget av KI» og forklaringen | | | |
-| Tastatur | Bruk bare Tab og Enter (eller mellomrom) fra toppen av steg 3 | «Hva betyr nøkkelordanalysen?» kan nås, åpnes og lukkes, og fokusringen synes | | | |
-| Egne nøkkelord | Gå tilbake til steg 2, skriv «docker» under ønskede nøkkelord og trykk «Analyser» | Forklaringen har merknaden «KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus.» | | | |
-| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» med en oppdiktet annonse | Steg 3 har ingen forklaring og ingen «Prøv forklaringen igjen» | | | |
-| Skjermleser | Åpne forklaringen med VoiceOver | «Hva betyr nøkkelordanalysen?» leses som en knapp som kan utvides, og teksten leses når den er åpen | | | |
-| Mobil | Gjør vinduet 360 px bredt og åpne forklaringen | Ingen vannrett rulling, og teksten brytes | | | |
+| Forklaringen | Trykk eksempel A i steg 1, gå videre og trykk «Analyser» | Under brikkene i nøkkelordkortet står «Hva betyr nøkkelordanalysen?», lukket. Åpnet viser den «Laget av KI» og forklaringen | 2026-12-09 | Ole (med Claude) | Bestått: lukket når siden lastes, åpnet viser «Laget av KI» og forklaringen, og KI-varselet står øverst |
+| Tastatur | Bruk bare Tab og Enter (eller mellomrom) fra toppen av steg 3 | «Hva betyr nøkkelordanalysen?» kan nås, åpnes og lukkes, og fokusringen synes | 2026-12-09 | Ole (med Claude) | Bestått: fokusringen synes, og Enter åpner og lukker den |
+| Egne nøkkelord | Gå tilbake til steg 2, skriv «docker» under ønskede nøkkelord og trykk «Analyser» | Forklaringen har merknaden «KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus.» | 2026-12-09 | Ole (med Claude) | Bestått: merknaden står under forklaringen, og «docker» er en brikke |
+| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» med en oppdiktet annonse | Steg 3 har ingen forklaring og ingen «Prøv forklaringen igjen» | 2026-12-09 | Ole (med Claude) | Bestått: ingen forklaring og ingen knapp for forklaringen, bare «Prøv eksempel A» |
+| Skjermleser | Åpne forklaringen med VoiceOver | «Hva betyr nøkkelordanalysen?» leses som en knapp som kan utvides, og teksten leses når den er åpen | 2026-12-09 | Ole (med Claude) | Bestått: VoiceOver leser den som skjult og sier utvidet når den åpnes |
+| Mobil | Gjør vinduet 360 px bredt og åpne forklaringen | Ingen vannrett rulling, og teksten brytes | 2026-12-09 | Ole (med Claude) | Bestått i Chromes enhetsmodus: ingen vannrett rulling, og teksten brytes |
 
 ## Story 6.2: Vise CV-forslagene i steg 3
 
