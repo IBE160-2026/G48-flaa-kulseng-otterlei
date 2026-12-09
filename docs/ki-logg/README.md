@@ -74,6 +74,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)](2026-12-09-story-3-2.md) | Haakon |
 | 2026-12-09 | [Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)](2026-12-09-story-3-3.md) | Haakon |
 | 2026-12-09 | [Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus](2026-12-09-story-4-2.md) | Ole |
+| 2026-12-09 | [Story 6.2: Vise CV-forslagene i steg 3](2026-12-09-story-6-2.md) | Ole |
 
 ## Slik skriver du et innlegg
 
