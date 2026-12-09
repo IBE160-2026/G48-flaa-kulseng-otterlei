@@ -72,7 +72,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Når viewene for steg 2–4 finnes (Epic 3–5), byttes stiene i `kjerne/fremdrift.py` til `reverse_lazy()`, og `siste_steg` i viewet for `/cv/` settes fra `analyse.tjenester.siste_steg` i stedet for 1. Et steg som ikke kan nås, skal sende til det siste steget som kan nås (EXPERIENCE.md).
   evidence: I story 2.2 finnes bare steg 1. `/` sender til `/resultat/` og `/resultat/brev/` fra `STEG` når brukeren har `Analyse` eller `Brev`, men de sidene gir 404 til viewene finnes (#63 B11).
-  status: Delvis løst i story 3.2 (Haakon 2026-12-09). Steg 2 bruker `reverse_lazy("analyse:annonse")`, og steg 1 får `siste_steg` fra context processoren `analyse.context_processors.fremdrift`, fordi `dokumenter` ikke får importere `analyse`. Stiene til steg 3 og 4 byttes når viewene for dem finnes.
+  status: Delvis løst i story 3.2 (Haakon 2026-12-09). Steg 2 bruker `reverse_lazy("analyse:annonse")`, og steg 1 får `siste_steg` fra context processoren `analyse.context_processors.fremdrift`, fordi `dokumenter` ikke får importere `analyse`. Stiene til steg 3 og 4 byttes når viewene for dem finnes. Steg 3 bruker `reverse_lazy("analyse:resultat")` fra story 3.3 (Haakon 2026-12-09). Steg 4 har fortsatt en fast sti.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Størrelsen på fila bør også sjekkes i nettleseren før opplastingen, så brukeren slipper å sende 5 MB for å få «Filen er større enn 5 MB.» (NFR-3, EXPERIENCE.md «Fil og størrelse sjekkes i nettleseren og på serveren»).

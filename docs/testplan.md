@@ -205,6 +205,22 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 | KI-modus | Start appen med API-nøkkel i `.env` og åpne steg 2 | Påminnelsen om at CV-teksten og annonsen sendes til Claude fra Anthropic står rett over «Analyser», med lenken «Les mer om personvern» til Min konto | | | ikke kjørt |
 | 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus | Ingen vannrett rulling. Feltene, telleren og påminnelsen er lesbare | | | ikke kjørt |
 
+## Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)
+
+**Hva:** «Analyser» i steg 2 og steg 3 på `/resultat/` i nettleseren: nøkkelordkortet, måleren og brikkene (FR-19, FR-20, UX-DR17, UX-DR35, UX-DR36). De automatiske testene står i `analyse/tests/test_steg3.py`.
+
+**Oppsett:** start appen etter README (testmodus), logg inn, trykk eksempelknappen A, «Bruk denne og gå videre» og så «Analyser».
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Eksempel A | Trykk «Analyser» med annonsen til A | Steg 3 viser «2 av 4 funnet», Git og Python under «Finnes i CV-en», førerkort klasse B og SQL under «Mangler i CV-en», og merket «Telt automatisk» | | | ikke kjørt |
+| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 3 | Steg 2 vises med annonsen. Nettleseren spør ikke om å sende skjemaet på nytt, og ingen ny analyse lages | | | ikke kjørt |
+| Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | | | ikke kjørt |
+| Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | | | ikke kjørt |
+| Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | | | ikke kjørt |
+| Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | | | ikke kjørt |
+
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
 **Hva:** at `ClaudeKlient` gir riktig gap-analyse for eksempelpar A i KI-modus (FR-5, AD-17). Prøven koster penger på API-kontoen, omtrent 0,3–0,8 kr per kall (anslaget i AD-4).
