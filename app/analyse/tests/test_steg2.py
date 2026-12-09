@@ -123,12 +123,13 @@ def test_steg_2_viser_skjemaet(innlogget, med_cv):
     assert '<form method="post" action="/analyse/" novalidate>' in html
     assert '<label for="id_annonse">Stillingsannonse</label>' in html
     felt = re.search(r'<textarea name="annonse"[^>]*>', html).group(0)
-    assert f'maxlength="{ANNONSE_MAKS}"' in felt
+    # Ikke maxlength: nettleseren ville kuttet en lang annonse uten å si fra
+    assert "maxlength" not in felt
     assert f'minlength="{ANNONSE_MIN}"' in felt
     assert "required" in felt
     # Kravet til lengden står før brukeren skriver (M-12), koblet til feltet
     assert 'aria-describedby="id_annonse_helptext"' in felt
-    assert '<p class="hjelpetekst" id="id_annonse_helptext">Mellom 100 og 15 000 tegn.</p>' in html
+    assert '<p class="hjelpetekst" id="id_annonse_helptext">Mellom 100 og 15\u00a0000 tegn.</p>' in html
     assert annonsefelt(html) == ""
     # Språket i en fieldset med legend, norsk forhåndsvalgt (UX-DR13)
     fieldset = re.search(r'<fieldset class="valg".*?</fieldset>', html, flags=re.S).group(0)
@@ -176,7 +177,7 @@ def test_personvernpaminnelsen_i_testmodus(innlogget, med_cv):
 
 def test_tekstene_i_meldinger():
     assert meldinger.ANNONSE_FOR_KORT == "Annonsen må ha minst 100 tegn."
-    assert meldinger.ANNONSE_FOR_LANG == "Annonsen kan ha maks 15 000 tegn."
+    assert meldinger.ANNONSE_FOR_LANG == "Annonsen kan ha maks 15\u00a0000 tegn."
     assert meldinger.TESTMODUS_PAMINNELSE == (
         "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
     )
@@ -233,6 +234,33 @@ def test_analysen_gar_foran_eksempelparet(emma):
         "sprak": "en",
         "onskede_nokkelord": "",
     }
+
+
+def test_varselet_vises_ogsa_med_brev(innlogget, med_cv):
+    # Med et brev har brukeren mest å miste.
+    Brev.objects.create(analyse=Analyse.objects.create(cv=med_cv))
+    html = innlogget.get(URL).content.decode()
+    assert f"<p>{meldinger.ANALYSEN_ERSTATTES}</p>" in html
+    assert html.index(meldinger.ANALYSEN_ERSTATTES) < html.index(">Analyser</button>")
+
+
+@pytest.mark.parametrize("med_brev", [False, True], ids=["analyse", "brev"])
+def test_fremdriftslinjen_lenker_til_stegene_som_finnes(innlogget, med_cv, med_brev):
+    analyse = Analyse.objects.create(cv=med_cv)
+    if med_brev:
+        Brev.objects.create(analyse=analyse)
+    html = innlogget.get(URL).content.decode()
+    assert '<a class="fremdrift-celle" href="/cv/">' in html
+    assert '<a class="fremdrift-celle" href="/resultat/">' in html
+    assert ('<a class="fremdrift-celle" href="/resultat/brev/">' in html) is med_brev
+
+
+def test_nul_tegn_gir_meldingen_fra_meldinger(innlogget, med_cv):
+    respons = send(innlogget, annonse=GYLDIG + "\x00", onskede="Django\x00")
+    assert respons.status_code == 200
+    skjema = respons.context["skjema"]
+    assert skjema.errors["annonse"] == [meldinger.UGYLDIG_TEGN]
+    assert skjema.errors["onskede_nokkelord"] == [meldinger.UGYLDIG_TEGN]
 
 
 def test_ingen_varsel_uten_analyse(innlogget, med_cv):
@@ -348,6 +376,8 @@ def test_ugyldig_sprak_gir_melding_ved_feltet(innlogget, med_cv, sprak):
         ("Machine   learning,  Power BI ", ["Machine learning", "Power BI"]),
         ("SQL\r\nsql\rPython", ["SQL", "Python"]),
         ("Straße, STRASSE", ["Straße"]),
+        ("Django; SQL;C#", ["Django", "SQL", "C#"]),
+        ("-, --, ..., Git", ["Git"]),
     ],
 )
 def test_nokkelordene_deles_opp_og_duplikater_fjernes(tekst, forventet):

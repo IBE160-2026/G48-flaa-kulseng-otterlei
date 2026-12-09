@@ -11,7 +11,8 @@ loggen (AD-9).
 Matrisen i spec-en for story 2.3: steg 1 med lagret CV («Vil du bruke
 <filnavn>?», tekstfeltet, «Bruk denne og gå videre» og «Last opp ny»),
 «Last opp ny» (`?ny=1`), rettet tekst med Post/Redirect/Get og «CV-teksten
-er lagret.» (fra story 3.2 til steg 2, `/analyse/`, der meldingen vises), tom og for lang tekst, `POST` uten CV, metodene, `never_cache`,
+er lagret.» (fra story 3.2 sendes brukeren til steg 2, `/analyse/`, der
+meldingen vises), tom og for lang tekst, `POST` uten CV, metodene, `never_cache`,
 to brukere, og at teksten ikke havner i meldingen, adressen eller økten.
 Varselet når en `Analyse` finnes, testes i `analyse/tests/test_views.py`,
 fordi `dokumenter` ikke importerer `analyse` (AD-2). Testene logger inn med

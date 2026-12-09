@@ -68,8 +68,12 @@ ANALYSEN_ERSTATTES = "Dette erstatter analysen og utkastet du har nå."
 # story 3.2). Tallene kommer fra kjerne/grenser.py, med mellomrom som
 # tusenskille. Ordlyden for nøkkelordene og språket er valgt i spec-en for
 # story 3.2, fordi UX-dokumentene ikke har noen.
-ANNONSE_FOR_KORT = f"Annonsen må ha minst {ANNONSE_MIN:,} tegn.".replace(",", " ")
-ANNONSE_FOR_LANG = f"Annonsen kan ha maks {ANNONSE_MAKS:,} tegn.".replace(",", " ")
+# Hardt mellomrom (\u00a0) i «15 000», som i tegntelleren, så tallet ikke
+# deles over to linjer (gjennomgangen av PR #144).
+ANNONSE_FOR_KORT = f"Annonsen må ha minst {ANNONSE_MIN:,} tegn.".replace(",", "\u00a0")
+ANNONSE_FOR_LANG = f"Annonsen kan ha maks {ANNONSE_MAKS:,} tegn.".replace(",", "\u00a0")
+# Tegnet NUL (\x00) i et tekstfelt. Erstatter Djangos engelske melding (AD-20).
+UGYLDIG_TEGN = "Teksten har et tegn som ikke kan brukes. Fjern det og prøv igjen."
 FOR_MANGE_NOKKELORD = f"Du kan ha maks {ONSKEDE_NOKKELORD_MAKS} ønskede nøkkelord."
 SPRAK_UGYLDIG = "Velg norsk eller engelsk."
 

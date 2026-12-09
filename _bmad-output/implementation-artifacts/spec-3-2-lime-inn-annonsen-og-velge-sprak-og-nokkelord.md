@@ -131,6 +131,21 @@ Gjennomgang 1 (2026-12-09): Blind Hunter (B), Edge Case Hunter (E), Verification
 | E1 CV-en slettes i en annen fane mellom sjekken og `CV.objects.get` | low | Stemmer i teorien, og gir 500. Rettet direkte: `filter().first()` og ingen startverdier uten CV, med test. | patch |
 | V1 Tegntelleren i `tegnteller.js` testes ikke automatisk | low | Stemmer. Det finnes ingen testløper for JavaScript, og telleren sjekkes med raden «Tegnteller» i `docs/testplan.md`, som ikke er kjørt. | defer |
 
+Gjennomgang 2 (2026-12-09): Henrik i PR #144, med `bmad-review`. Claude sjekket funnene mot koden og sorterte dem, og Haakon godkjente forslaget.
+
+| Funn | Alvor | Vurdering | Avgjørelse |
+|---|---|---|---|
+| H1 `maxlength` kutter en lang annonse uten melding, også med `novalidate` | medium | Stemmer. `maxlength` fjernes i `AnnonseSkjema.__init__`, og tjeneren gir «Annonsen kan ha maks 15 000 tegn.». Raden «Tegnteller» i testplanen er endret. | patch |
+| H2 Eksempel C får norsk, selv om annonsen er på engelsk | – | Beholdes, og avviker ikke fra spec-en. Issue #28 bruker C som eksempel, men krever ikke engelsk. Fasiten for C har krav for begge språkene, og C har lagrede svar på begge. Å fylle inn språket fra paret ville gitt et spesialtilfelle. Ny rad «Eksempel C» i testplanen. Haakon valgte dette. | reject |
+| H3 Ingen test av varselet når det finnes et brev, eller av lenkene til steg 3 og 4 | low | Stemmer. Testene er lagt til. | patch |
+| H4 Semikolon skiller ikke nøkkelord, og «-» godtas | low | Stemmer. Skiller også på semikolon, og et nøkkelord må ha en bokstav eller et tall. | patch |
+| H5 `\x00` gir Djangos engelske melding | low | Stemmer. `UGYLDIG_TEGN` i `meldinger.py` brukes for begge feltene (AD-20). | patch |
+| H6 «Les mer om personvern» åpnes i samme fane, så annonsen går tapt | low | Stemmer, men en ny fane har ulemper for tilgjengeligheten. Gruppa avgjør. | defer |
+| H7 Vanlig mellomrom i «15 000» | low | Stemmer. Hardt mellomrom i hjelpeteksten og meldingene, som i telleren. | patch |
+| H8 En feil i `fasit.json` gir 500 i steg 2 | low | Fasiten er data i repoet som testene validerer (`ki/tests`), så en feil der stopper testene før den når appen. | reject |
+| H9 Spec-en har `done`, mens sprintstatusen har `review` | – | Det er slik BMAD gjør det: spec-en er ferdig, og storyen står som `review` til PR-en er flettet. | reject |
+| H10 Uklar docstring i `dokumenter/tests/test_views.py` | low | Stemmer. Omskrevet. | patch |
+
 ## Design Notes
 
 Valg Claude tok, som Haakon kan endre ved godkjenningen:
