@@ -14,8 +14,9 @@
   skrivemåte beholdes. Flere enn `ONSKEDE_NOKKELORD_MAKS` gir en melding ved
   feltet (AD-7, AD-15). `cleaned_data` har en liste.
 
-Django setter `required`, `minlength` og `maxlength` på annonsefeltet ut fra
-grensene, og `aria-invalid` og `aria-describedby` når feltet har feil
+Django setter `required` og `minlength` på annonsefeltet ut fra grensene.
+`maxlength` fjernes, fordi nettleseren ellers kutter en for lang annonse uten
+å si fra. Django setter også og `aria-invalid` og `aria-describedby` når feltet har feil
 (UX-DR29). Alle feiltekster kommer fra `kjerne/meldinger.py` (AD-20).
 Skjemaet lagres først i story 3.3.
 """
@@ -28,7 +29,7 @@ from kjerne import meldinger
 from kjerne.grenser import ANNONSE_MAKS, ANNONSE_MIN, ONSKEDE_NOKKELORD_MAKS
 from kjerne.valg import Sprak
 
-_SKILLE = re.compile(r"[,\r\n]+")
+_SKILLE = re.compile(r"[,;\r\n]+")
 
 
 class TekstMedLinjeskiftFelt(forms.CharField):
@@ -40,12 +41,16 @@ class TekstMedLinjeskiftFelt(forms.CharField):
 
 
 def del_opp_nokkelord(tekst: str) -> list[str]:
-    """Nøkkelordene i teksten, uten tomme og uten duplikater (casefold)."""
+    """Nøkkelordene i teksten, delt på komma, semikolon og linjeskift.
+
+    Uten tomme, uten de som bare er tegn som «-», og uten duplikater (casefold).
+    """
     sett: set[str] = set()
     nokkelord = []
     for ord_ in _SKILLE.split(tekst):
         ord_ = " ".join(ord_.split())
-        if ord_ and ord_.casefold() not in sett:
+        # Et nøkkelord må ha minst én bokstav eller ett tall, så «-» telles ikke.
+        if any(tegn.isalnum() for tegn in ord_) and ord_.casefold() not in sett:
             sett.add(ord_.casefold())
             nokkelord.append(ord_)
     return nokkelord
@@ -54,13 +59,14 @@ def del_opp_nokkelord(tekst: str) -> list[str]:
 class AnnonseSkjema(forms.Form):
     annonse = TekstMedLinjeskiftFelt(
         label="Stillingsannonse",
-        help_text=f"Mellom {ANNONSE_MIN} og {ANNONSE_MAKS:,} tegn.".replace(",", " "),
+        help_text=f"Mellom {ANNONSE_MIN} og {ANNONSE_MAKS:,} tegn.".replace(",", "\u00a0"),
         min_length=ANNONSE_MIN,
         max_length=ANNONSE_MAKS,
         error_messages={
             "required": meldinger.ANNONSE_FOR_KORT,
             "min_length": meldinger.ANNONSE_FOR_KORT,
             "max_length": meldinger.ANNONSE_FOR_LANG,
+            "null_characters_not_allowed": meldinger.UGYLDIG_TEGN,
         },
         widget=forms.Textarea(attrs={"rows": 14, "class": "felt", "data-tegnteller": ""}),
     )
@@ -78,8 +84,16 @@ class AnnonseSkjema(forms.Form):
         label="Ønskede nøkkelord (valgfritt)",
         help_text=f"Skill med komma. Maks {ONSKEDE_NOKKELORD_MAKS}.",
         required=False,
+        error_messages={"null_characters_not_allowed": meldinger.UGYLDIG_TEGN},
         widget=forms.TextInput(attrs={"class": "felt", "placeholder": "f.eks. Django, smidig"}),
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Uten maxlength i HTML-en: nettleseren ville kuttet en lang annonse uten
+        # å si fra, også med novalidate. Tjeneren gir meldingen i stedet
+        # (gjennomgangen av PR #144).
+        self.fields["annonse"].widget.attrs.pop("maxlength", None)
 
     def clean_onskede_nokkelord(self) -> list[str]:
         nokkelord = del_opp_nokkelord(self.cleaned_data["onskede_nokkelord"])

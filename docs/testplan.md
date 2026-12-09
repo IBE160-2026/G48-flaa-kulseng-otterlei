@@ -199,7 +199,8 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Utfylt annonse | Kom til steg 2 fra eksempel A | Annonsen til A står i feltet, norsk er valgt, og påminnelsen sier «Testmodus: ingenting sendes …» | | | ikke kjørt |
-| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren stopper ved 15 000 tegn | | | ikke kjørt |
+| Eksempel C | Kom til steg 2 fra eksempel C. Velg «Engelsk» for å få svarene på engelsk | Den engelske annonsen til C står i feltet, og norsk er valgt. Språket fylles ikke inn fra eksempelparet (beslutning etter gjennomgangen av PR #144). C har lagrede svar på begge språkene | | | ikke kjørt |
+| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren kutter ikke teksten over 15 000 tegn. Etter «Analyser» står «Annonsen kan ha maks 15 000 tegn.» ved feltet | | | ikke kjørt |
 | Uten JavaScript | Slå av JavaScript og last siden på nytt. Send en annonse på under 100 tegn | Ingen teller vises. Skjemaet sendes, og «Annonsen må ha minst 100 tegn.» står i oppsummeringen og ved feltet | | | ikke kjørt |
 | Radioknapper | Velg «Engelsk» ved å trykke på ordet, og bruk piltastene. Mål raden med inspektøren | Ordet velger knappen, piltastene bytter språk, og hver rad er minst 44 px høy | | | ikke kjørt |
 | KI-modus | Start appen med API-nøkkel i `.env` og åpne steg 2 | Påminnelsen om at CV-teksten og annonsen sendes til Claude fra Anthropic står rett over «Analyser», med lenken «Les mer om personvern» til Min konto | | | ikke kjørt |

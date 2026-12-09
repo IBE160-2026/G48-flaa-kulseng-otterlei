@@ -125,3 +125,6 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-lime-inn-annonsen-og-velge-sprak-og-nokkelord.md`
   summary: Tegntelleren i `static/js/tegnteller.js` testes ikke automatisk. Raden «Tegnteller» i `docs/testplan.md` må kjøres for hånd.
   evidence: Funn V1 fra gjennomgangen av story 3.2. Det finnes ingen testløper for JavaScript. Pytest sjekker bare at `<p hidden>` og skriptet står i HTML-en, så telleren kan slutte å virke uten at en test feiler.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-lime-inn-annonsen-og-velge-sprak-og-nokkelord.md`
+  summary: Lenken «Les mer om personvern» i steg 2 åpnes i samme fane, så en annonse som er limt inn, går tapt. Gruppa bør avgjøre om lenken skal åpnes i en ny fane (med beskjed om det) eller om teksten på Min konto også skal stå i steg 2.
+  evidence: Henriks gjennomgang av PR #144 (2026-12-09). Å åpne lenker i en ny fane har ulemper for tilgjengeligheten, så det er en avgjørelse for gruppa, ikke en ren retting.
