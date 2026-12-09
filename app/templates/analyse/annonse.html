@@ -1,0 +1,69 @@
+{% extends "base.html" %}{% load static %}
+{% comment %}
+  Steg 2: Annonse og valg (FR-3, FR-4, NFR-4, UX-DR7, UX-DR11 – UX-DR14,
+  UX-DR29, UX-DR33, UX-DR36, AD-5, story 3.2).
+
+  Variabler fra analyse.tjenester.steg2_kontekst:
+  - skjema: AnnonseSkjema. Heter skjema, så feiloppsummeringen i base.html
+    virker (#63 B8b).
+  - har_analyse og analysen_erstattes: varselet over «Analyser» (UX-DR11).
+  - personvern_paminnelse, personvern_les_mer og testmodus_paminnelse:
+    påminnelsen rett over «Analyser» (UX-DR14). testmodus kommer fra
+    context processoren.
+  - annonse_maks: grensen tegntelleren viser (UX-DR12).
+  - aktivt_steg og siste_steg: fremdriftslinjen.
+
+  Tegntelleren er et skjult <p> som static/js/tegnteller.js viser og
+  oppdaterer. Uten JavaScript er den skjult, og skjemaet virker likevel
+  (UX-DR36). Den har ikke aria-live, så skjermlesere ikke leser opp hvert
+  tastetrykk.
+
+  Radioknappene står i en fieldset med legend (UX-DR13, UX-DR36). Feilen
+  for språket står i fieldset-en. Fieldset-en har id-en til feltet
+  (id_sprak), så lenken i feiloppsummeringen går dit. Radioknappene har
+  id_sprak_0 og id_sprak_1.
+
+  Skjemaet har novalidate, så nettleseren ikke stopper det med sine egne
+  bobler. Feltene beholder required, minlength og maxlength (AD-15), men
+  feilene vises med feiloppsummeringen og tekstene fra kjerne/meldinger.py
+  (UX-DR33, AD-20). Kravet til lengden står i hjelpeteksten før brukeren
+  skriver (M-12 i review-tilgjengelighet.md).
+
+  «Analyser» har ikke data-ki ennå, fordi knappen ikke starter noe KI-kall
+  før Epic 4.
+{% endcomment %}
+{% block tittel %}Steg 2 av 4: Annonse og valg – Søknadshjelpen{% endblock %}
+{% block skript %}<script src="{% static 'js/tegnteller.js' %}" defer></script>{% endblock %}
+{% block innhold %}
+<h1>Hvilken stilling søker du?</h1>
+<p>Lim inn annonsen, så ser vi hva den ber om.</p>
+<form method="post" action="{% url 'analyse:annonse' %}" novalidate>
+  {% csrf_token %}
+  <div class="feltgruppe">
+    <label for="{{ skjema.annonse.auto_id }}">{{ skjema.annonse.label }}</label>
+    {{ skjema.annonse }}
+    <p class="hjelpetekst" id="{{ skjema.annonse.auto_id }}_helptext">{{ skjema.annonse.help_text }}</p>
+    <p class="hjelpetekst tegnteller" id="{{ skjema.annonse.auto_id }}_teller" data-teller-for="{{ skjema.annonse.auto_id }}" data-maks="{{ annonse_maks }}" hidden></p>
+    {% if skjema.annonse.errors %}<div id="{{ skjema.annonse.auto_id }}_error">{% for feil in skjema.annonse.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+  </div>
+  <fieldset class="valg" id="{{ skjema.sprak.auto_id }}" tabindex="-1"{% if skjema.sprak.errors %} aria-describedby="{{ skjema.sprak.auto_id }}_error"{% endif %}>
+    <legend>{{ skjema.sprak.label }}</legend>
+    {% for valg in skjema.sprak %}
+    <div class="valg-rad">
+      {{ valg.tag }}
+      <label for="{{ valg.id_for_label }}">{{ valg.choice_label }}</label>
+    </div>
+    {% endfor %}
+    {% if skjema.sprak.errors %}<div id="{{ skjema.sprak.auto_id }}_error">{% for feil in skjema.sprak.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+  </fieldset>
+  {% include "felles/felt.html" with felt=skjema.onskede_nokkelord %}
+  {% if testmodus %}
+  <div class="melding"><p>{{ testmodus_paminnelse }}</p></div>
+  {% else %}
+  <div class="melding"><p>{{ personvern_paminnelse }} <a href="{% url 'kontoer:min_konto' %}">{{ personvern_les_mer }}</a></p></div>
+  {% endif %}
+  {% if har_analyse %}<p>{{ analysen_erstattes }}</p>{% endif %}
+  {% url 'dokumenter:cv' as cv_url %}
+  {% include "felles/knapperad.html" with hovedknapp="Analyser" tilbake_url=cv_url %}
+</form>
+{% endblock %}

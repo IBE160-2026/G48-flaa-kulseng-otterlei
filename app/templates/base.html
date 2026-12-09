@@ -7,6 +7,8 @@
     og feiloppsummeringen står øverst i <main> (UX-DR29).
   - aktivt_steg og siste_steg: gir fremdriftslinjen på stegsidene (UX-DR7),
     og data-steg på <main>, som static/js/skjema.js bruker for fokus til h1.
+    Setter ikke viewet siste_steg, kommer den fra context processoren
+    analyse.context_processors.fremdrift (story 3.2, AD-22).
   Variabel fra context processoren: testmodus (FR-9, AD-14). Djangos
   meldinger vises med felles/meldinger.html under feiloppsummeringen, og
   topplinjen bruker user (FR-13).

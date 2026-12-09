@@ -2,8 +2,9 @@
 
 Dekker matrisen i spec-en for story 2.1: én og to kolonner, datokolonne,
 TXT med og uten BOM og som cp1252, feil filtype, for stor fil, PDF uten tekst,
-ødelagt PDF og tom TXT. Ordrekkefølgen sammenlignes med `cv_kilde.txt`, der
-kulepunkt er «- » og PDF-en har «•».
+ødelagt PDF og tom TXT. Story 2.2 la til TXT med NUL-byte og med BOM for
+UTF-16 og UTF-32 (issue #91). Ordrekkefølgen sammenlignes med
+`cv_kilde.txt`, der kulepunkt er «- » og PDF-en har «•».
 """
 
 from pathlib import Path
@@ -232,6 +233,16 @@ def test_endelsen_pdf_er_lik_uansett_store_og_sma_bokstaver():
         pytest.param("cv.pdf", b" %PDF-1.4", id="pdf som ikke starter med %PDF-"),
         pytest.param("cv.txt", b"%PDF-1.4\nKari", id="txt som starter med %PDF-"),
         pytest.param("cv.pdf.exe", b"%PDF-1.4", id="exe"),
+        # Issue #91: NUL-byte betyr UTF-16 eller en binær fil, ikke tekst.
+        pytest.param("cv.txt", "Kari Nordmann".encode("utf-16-le"), id="txt i utf-16 uten BOM"),
+        pytest.param("cv.txt", "Kari Nordmann".encode("utf-16"), id="txt i utf-16 med BOM"),
+        pytest.param("cv.txt", b"\xef\xbb\xbfKari\x00Nordmann", id="txt i utf-8 med NUL"),
+        pytest.param("cv.txt", b"PK\x03\x04\x14\x00\x00\x00", id="binaer fil som txt"),
+        # UTF-16 med bare kyrilliske tegn har ingen NUL-byte, men har BOM.
+        pytest.param("cv.txt", "Привет".encode("utf-16"), id="txt i utf-16 med BOM uten NUL"),
+        pytest.param("cv.txt", b"\xfe\xff\x04\x1f", id="utf-16 BE BOM"),
+        pytest.param("cv.txt", "Kari".encode("utf-32"), id="txt i utf-32 med BOM"),
+        pytest.param("cv.txt", b"\x00\x00\xfe\xff", id="utf-32 BE BOM"),
     ],
 )
 def test_feil_filtype(filnavn, innhold):

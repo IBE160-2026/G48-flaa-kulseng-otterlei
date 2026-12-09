@@ -134,6 +134,8 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 # Testmodus-banneret på alle sider (FR-9, AD-14)
                 "kjerne.context_processors.testmodus",
+                # siste_steg til fremdriftslinjen, regnet ut ett sted (AD-22)
+                "analyse.context_processors.fremdrift",
             ],
         },
     },
@@ -169,10 +171,11 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Innlogging (FR-13, FR-14, AD-10). Sider med brukerdata sender til Logg inn.
-# Etter innlogging går brukeren til Min konto. Story 2.2 endrer det til `/`.
+# Innlogging (FR-13, FR-14, AD-10, AD-22). Sider med brukerdata sender til
+# Logg inn. Etter innlogging går brukeren til `/`, som sender videre til
+# steget brukeren står i (story 2.2).
 LOGIN_URL = "kontoer:logg_inn"
-LOGIN_REDIRECT_URL = "kontoer:min_konto"
+LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "kontoer:logg_inn"
 
 # Standardverdiene, satt med vilje: kjerne.mellomvare.UtloptOktMellomvare
@@ -203,3 +206,19 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 
 FILE_UPLOAD_HANDLERS = ["django.core.files.uploadhandler.MemoryFileUploadHandler"]
 FILE_UPLOAD_MAX_MEMORY_SIZE = CV_FIL_MAKS_BYTE + 1024 * 1024
+
+
+# Logging (AD-9): pdfminer, som pdfplumber bruker, logger biter av PDF-en
+# (for eksempel tekst fra fila) på DEBUG-nivå. Dokumentinnhold skal aldri i
+# loggen, så disse loggerne sendes til en NullHandler og videre til ingen
+# (story 2.2). Ellers gjelder Djangos standard.
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"ingen": {"class": "logging.NullHandler"}},
+    "loggers": {
+        navn: {"handlers": ["ingen"], "level": "CRITICAL", "propagate": False}
+        for navn in ("pdfminer", "pdfplumber")
+    },
+}

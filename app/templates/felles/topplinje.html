@@ -1,13 +1,14 @@
 {% comment %}
-  Topplinjen (UX-DR3, FR-13). Viser appnavnet. For innloggede står «Min konto»
-  (lenke) og «Logg ut» til høyre. Logg ut er en knapp i et lite POST-skjema,
-  stylet som lenke, fordi utlogging bare skjer med POST. Ingen hamburgermeny,
-  heller ikke på mobil. Besøkende ser bare appnavnet. Story 2.2 gjør
-  appnavnet til en lenke til steget brukeren står i.
+  Topplinjen (UX-DR3, FR-13). Appnavnet er en lenke til / (analyse:start),
+  som sender brukeren til steget sitt, og besøkende til Logg inn (story
+  2.2). For innloggede står «Min konto» (lenke) og «Logg ut» til høyre. Logg
+  ut er en knapp i et lite POST-skjema, stylet som lenke, fordi utlogging
+  bare skjer med POST. Ingen hamburgermeny, heller ikke på mobil. Besøkende
+  ser bare appnavnet.
 {% endcomment %}
 <div class="topplinje">
   <div class="midtkolonne topplinje-innhold">
-    <span class="topplinje-navn">Søknadshjelpen</span>
+    <a class="topplinje-navn topplinje-lenke" href="{% url 'analyse:start' %}">Søknadshjelpen</a>
     {% if user.is_authenticated %}
     <nav class="topplinje-lenker" aria-label="Konto">
       <a class="topplinje-lenke" href="{% url 'kontoer:min_konto' %}">Min konto</a>

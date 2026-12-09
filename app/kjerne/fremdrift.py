@@ -12,6 +12,9 @@ av story 0.3). Siste steg kan ikke være mindre enn det aktive steget.
 
 from dataclasses import dataclass
 
+from django.urls import reverse_lazy
+from django.utils.functional import Promise
+
 FULLFORT = "fullfort"
 AKTIVT = "aktivt"
 LAST = "last"
@@ -22,7 +25,7 @@ class Steg:
     nr: int
     navn: str
     kortnavn: str
-    sti: str
+    sti: str | Promise  # steg 1–3 er reverse_lazy()
 
 
 @dataclass(frozen=True)
@@ -30,14 +33,16 @@ class Fremdriftssteg:
     nr: int
     navn: str
     kortnavn: str
-    sti: str
+    sti: str | Promise  # steg 1–3 er reverse_lazy()
     status: str
 
 
+# Steg 1–3 bruker URL-navnene fra story 2.2, 3.2 og 3.3. Steg 4 har en fast
+# sti (#63 B11, deferred-work.md).
 STEG = (
-    Steg(1, "CV", "CV", "/cv/"),
-    Steg(2, "Annonse og valg", "Annonse", "/analyse/"),
-    Steg(3, "Analyse", "Analyse", "/resultat/"),
+    Steg(1, "CV", "CV", reverse_lazy("dokumenter:cv")),
+    Steg(2, "Annonse og valg", "Annonse", reverse_lazy("analyse:annonse")),
+    Steg(3, "Analyse", "Analyse", reverse_lazy("analyse:resultat")),
     Steg(4, "Søknad", "Søknad", "/resultat/brev/"),
 )
 

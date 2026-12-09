@@ -4,7 +4,13 @@ Tekstene står ordrett fra EXPERIENCE.md og PRD-en. Ingen andre moduler skriver
 feiltekster selv (AD-20). Senere stories legger til sine egne meldinger her.
 """
 
-from kjerne.grenser import BREV_MAKS, PASSORD_MIN
+from kjerne.grenser import (
+    ANNONSE_MAKS,
+    ANNONSE_MIN,
+    BREV_MAKS,
+    ONSKEDE_NOKKELORD_MAKS,
+    PASSORD_MIN,
+)
 
 # KI-varselet på alle sider med KI-tekst (AD-5, NFR-4)
 KI_VARSEL = "KI kan gjøre feil – les gjennom før du sender."
@@ -42,6 +48,49 @@ FIL_FOR_STOR = "Filen er større enn 5 MB."
 PDF_UTEN_TEKST = (
     "Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et "
     "tekstprogram, eller en TXT-fil."
+)
+
+# Opplasting av CV-en (FR-1, FR-2, beslutning i spec-en for story 2.2)
+CV_FIL_MANGLER = "Velg en PDF- eller TXT-fil."
+CV_TEKST_TOM = "Vi fant ingen tekst i fila."
+# Grensen er CV_TEKST_MAKS i kjerne/grenser.py. En test sjekker at tallet stemmer.
+CV_TEKST_FOR_LANG = (
+    "CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen."
+)
+
+# Rettet CV-tekst og lagret CV i steg 1 (FR-2, UX-DR9, UX-DR11, beslutninger
+# i spec-en for story 2.3)
+CV_TEKST_TOM_RETTET = "Skriv inn CV-teksten, eller last opp en ny fil."
+CV_TEKST_LAGRET = "CV-teksten er lagret."
+ANALYSEN_ERSTATTES = "Dette erstatter analysen og utkastet du har nå."
+
+# Steg 2: annonsen, språket og de ønskede nøkkelordene (FR-3, FR-4, UX-DR33,
+# story 3.2). Tallene kommer fra kjerne/grenser.py, med mellomrom som
+# tusenskille. Ordlyden for nøkkelordene og språket er valgt i spec-en for
+# story 3.2, fordi UX-dokumentene ikke har noen.
+# Hardt mellomrom (\u00a0) i «15 000», som i tegntelleren, så tallet ikke
+# deles over to linjer (gjennomgangen av PR #144).
+ANNONSE_FOR_KORT = f"Annonsen må ha minst {ANNONSE_MIN:,} tegn.".replace(",", "\u00a0")
+ANNONSE_FOR_LANG = f"Annonsen kan ha maks {ANNONSE_MAKS:,} tegn.".replace(",", "\u00a0")
+# Tegnet NUL (\x00) i et tekstfelt. Erstatter Djangos engelske melding (AD-20).
+UGYLDIG_TEGN = "Teksten har et tegn som ikke kan brukes. Fjern det og prøv igjen."
+FOR_MANGE_NOKKELORD = f"Du kan ha maks {ONSKEDE_NOKKELORD_MAKS} ønskede nøkkelord."
+SPRAK_UGYLDIG = "Velg norsk eller engelsk."
+
+# Personvernpåminnelsen rett over «Analyser» i steg 2 (NFR-4, AD-5, UX-DR14).
+# I KI-modus står PERSONVERN_LES_MER etter teksten, som lenke til Min konto.
+PERSONVERN_PAMINNELSE = (
+    "Når du trykker Analyser, sendes CV-teksten og annonsen til KI-tjenesten "
+    "(Claude fra Anthropic), også navn og kontaktinformasjon som står i "
+    "CV-teksten. E-posten du logger inn med, sendes ikke."
+)
+PERSONVERN_LES_MER = "Les mer om personvern"
+TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
+
+# Steg 3 når annonsen ikke har noen kjente nøkkelord (UX-DR17, story 3.3).
+# Malen lenker til steg 2.
+INGEN_NOKKELORD = (
+    "Fant ingen kjente nøkkelord i annonsen. Du kan legge til egne nøkkelord i steg 2."
 )
 
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
@@ -82,3 +131,11 @@ FORMAT_UKJENT = "Velg et format å laste ned."
 # FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
 # økten (AD-20).
 KONTO_SLETTET = "Kontoen din er slettet."
+
+# Slette dokumentene (FR-16, UX-DR28, UX-DR34, beslutninger i spec-en for
+# story 2.5). Bekreftelsen står på `/min-konto/slett-dokumenter/`, og
+# DOKUMENTER_SLETTET vises over opplastingen i steg 1 etterpå.
+DOKUMENTER_SLETT_BEKREFTELSE = (
+    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+)
+DOKUMENTER_SLETTET = "Dokumentene dine er slettet."

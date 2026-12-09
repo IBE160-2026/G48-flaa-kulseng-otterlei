@@ -19,12 +19,28 @@ Story 5.3 (migrering 0002) la til:
   issue #108) når KI-svaret valideres. Django-modellen sjekker det ikke selv,
   og visningen følger alltid `svarform`. At feltene passer med
   `ki.modeller.Brev`, testes i `analyse/tests/test_brev_felt.py`.
+
+Story 3.3 (migrering 0003) la til på `Analyse`:
+
+- `annonse`: stillingsannonsen slik skjemaet i steg 2 renser den (kryptert
+  tekst, AD-9).
+- `onskede_nokkelord`: lista med ønskede nøkkelord fra skjemaet (kryptert
+  JSON).
+- `nokkelordresultat`: `Nokkelordresultat.model_dump(mode="json")` fra
+  `nokkelord.match` (kryptert JSON). Leses med `model_validate()` i
+  `analyse.tjenester` (AD-9). Standardverdien er et tomt resultat, så rader
+  fra før og tester som lager `Analyse(cv=cv)`, kan leses.
 """
 
 from django.db import models
 
-from kjerne.felt import KryptertJSONFelt
+from kjerne.felt import KryptertJSONFelt, KryptertTekstFelt
 from kjerne.valg import Sprak, Svarform, Tone
+
+
+def tomt_nokkelordresultat() -> dict:
+    """Standardverdien for `Analyse.nokkelordresultat`: ingen nøkkelord (story 3.3)."""
+    return {"funnet": [], "mangler": [], "andel": 0.0}
 
 
 class Analyse(models.Model):
@@ -32,6 +48,9 @@ class Analyse(models.Model):
         "dokumenter.CV", on_delete=models.CASCADE, related_name="analyse"
     )
     sprak = models.CharField(max_length=2, choices=Sprak.choices, default=Sprak.NORSK)
+    annonse = KryptertTekstFelt(default="")
+    onskede_nokkelord = KryptertJSONFelt(default=list)
+    nokkelordresultat = KryptertJSONFelt(default=tomt_nokkelordresultat)
 
     class Meta:
         verbose_name = "analyse"

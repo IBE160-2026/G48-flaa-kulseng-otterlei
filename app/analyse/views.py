@@ -1,5 +1,29 @@
-"""Sidene i analyse (FR-6, FR-7, FR-14, FR-16, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22).
+"""Sidene i analyse (FR-6, FR-7, FR-13, FR-14, FR-16, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22, UX-DR35).
 
+- `start`: `/` (story 2.2). Besøkende sendes til Logg inn med `next`
+  (`login_required`). Innloggede sendes til steget sitt: steg 1 (`/cv/`) når
+  `siste_steg` er 1 eller 2, ellers stien for steget i
+  `kjerne.fremdrift.STEG`. Viewet viser ingen side selv, og erstatter den
+  enkle startsiden fra story 0.3.
+- `eksempel`: `POST /eksempel/<par>/` (story 2.4, FR-10). Eksempelknappene
+  A, B og C i steg 1. Lagrer CV-en til paret med
+  `tjenester.bruk_eksempelpar` og sender til `/cv/` (Post/Redirect/Get,
+  UX-DR35), der teksten vises. Et par som ikke er i
+  `tjenester.eksempelpar_i_testmodus()` (KI-modus, D eller ukjent), gir 404,
+  og ingenting lagres (AD-14). Metoden sjekkes før innloggingen, så andre
+  metoder gir 405 også for besøkende.
+- `annonse`: steg 2 (`/analyse/`, story 3.2, FR-3, FR-4). Uten CV sendes
+  brukeren til det siste steget som kan nås (steg 1, AD-22). `GET` viser
+  skjemaet med startverdiene fra `tjenester.steg2_startverdier`. Et gyldig
+  `POST` kjører analysen med `tjenester.kjor_analyse` og sender til steg 3
+  (Post/Redirect/Get, story 3.3, UX-DR35), så tilbakeknappen ikke kjører den
+  på nytt. Et ugyldig skjema vises på nytt med status 200, og analysen som
+  finnes, beholdes. Annonsen legges aldri i økten, i adressen eller i
+  meldinger (AD-10). Metoden sjekkes før innloggingen.
+- `resultat`: steg 3 (`/resultat/`, story 3.3, FR-19, FR-20, UX-DR17). Viser
+  nøkkelordkortet fra `tjenester.steg3_kontekst`. Uten `Analyse` sendes
+  brukeren til det siste steget som kan nås (AD-22). Godtar bare `GET` og
+  `HEAD` til Epic 4 og 5 legger til knapper.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -22,19 +46,75 @@
   et dobbelt trykk ikke gir feil. Ingen melding etterpå. Metoden sjekkes før
   innloggingen, som i `kontoer.views.slett_konto`.
 
-Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2). I tillegg
+Views kaller bare tjenestene i `analyse/tjenester.py` (AD-2), og steg 2
+bruker skjemaet i `analyse/forms.py`. I tillegg
 bruker de stiene til stegene i `kjerne.fremdrift.STEG`, som er konstanter og
 ikke henter data.
 """
 
 from django.contrib.auth.decorators import login_required
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from analyse import tjenester
+from analyse.forms import AnnonseSkjema
 from kjerne.fremdrift import STEG
+
+
+@never_cache
+@require_safe
+@login_required
+def start(request: HttpRequest) -> HttpResponse:
+    steg = tjenester.siste_steg(request.user)
+    if steg <= 2:
+        # Steg 2 finnes ikke før Epic 3. Med CV står brukeren i steg 1 med
+        # teksten synlig (EXPERIENCE.md).
+        return redirect("dokumenter:cv")
+    return redirect(STEG[steg - 1].sti)
+
+
+@never_cache
+@require_POST
+@login_required
+def eksempel(request: HttpRequest, par: str) -> HttpResponse:
+    if par not in tjenester.eksempelpar_i_testmodus():
+        raise Http404
+    tjenester.bruk_eksempelpar(request.user, par)
+    return redirect("dokumenter:cv")
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def annonse(request: HttpRequest) -> HttpResponse:
+    steg = tjenester.siste_steg(request.user)
+    if steg < 2:
+        return redirect(STEG[steg - 1].sti)
+    if request.method == "POST":
+        skjema = AnnonseSkjema(request.POST)
+        if skjema.is_valid():
+            data = skjema.cleaned_data
+            analyse = tjenester.kjor_analyse(
+                request.user, data["annonse"], data["sprak"], data["onskede_nokkelord"]
+            )
+            if analyse is None:
+                return redirect(tjenester.sti_til_siste_steg(request.user))
+            return redirect(STEG[2].sti)
+    else:
+        skjema = AnnonseSkjema(initial=tjenester.steg2_startverdier(request.user))
+    return render(request, "analyse/annonse.html", tjenester.steg2_kontekst(skjema, steg))
+
+
+@never_cache
+@require_safe
+@login_required
+def resultat(request: HttpRequest) -> HttpResponse:
+    kontekst = tjenester.steg3_kontekst(request.user)
+    if kontekst is None:
+        return redirect(tjenester.sti_til_siste_steg(request.user))
+    return render(request, "analyse/resultat.html", kontekst)
 
 
 @never_cache
