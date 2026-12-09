@@ -2,7 +2,7 @@
 title: 'Issue #142: skjermleseren i «Kopier teksten»'
 type: 'bugfix'
 created: '2026-12-09'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '5252d3aab42ceef35e5402224cc3c677972c8dba'
@@ -55,7 +55,7 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 ## Code Map
 
 - `app/static/js/kopier.js` -- hele rettingen:
-  - `skriv(tekst)` tømmer området og skriver teksten etter 50 ms. Her legges et vekslende ` ` til på slutten, slik at teksten er ulik ved hvert trykk. ` ` brukes også i `tegnteller.js`.
+  - `skriv(tekst)` tømmer området og skriver teksten etter 50 ms. Her legges et vekslende `\u00a0` til på slutten, slik at teksten er ulik ved hvert trykk. `\u00a0` brukes også i `tegnteller.js`.
   - `markerTeksten()` flytter fokus og kaller `skriv`. Her settes `aria-live="assertive"` før meldingen skrives.
   - `kopiert()` setter tidtakeren på 3 sekunder.
 - `app/templates/analyse/brev.html:80` -- `<p class="kopier-status" id="kopier-status" aria-live="polite">`. Endres ikke. Testen `test_brev.py:396` sjekker denne linjen.
@@ -65,9 +65,9 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `app/static/js/kopier.js` -- et vekslende ` ` i `skriv`, og `aria-live="assertive"` for meldingen om Ctrl+C, med `polite` tilbake for «Kopiert!». Kommentaren øverst oppdateres -- issue #142, UX-DR22.
-- [ ] `app/analyse/tests/test_brev.py` -- tester som leser skriptet som tekst: det vekslende ` `, at `"assertive"` settes for meldingen om Ctrl+C, og at `"polite"` settes tilbake -- vakt mot at rettingen fjernes uten at noen merker det.
-- [ ] `docs/ki-logg/` og `docs/ki-logg/README.md` -- innlegg for økten -- CLAUDE.md.
+- [x] `app/static/js/kopier.js` -- et vekslende `\u00a0` i `skriv`, og `aria-live="assertive"` for meldingen om Ctrl+C, med `polite` tilbake for «Kopiert!». Kommentaren øverst oppdateres -- issue #142, UX-DR22.
+- [x] `app/analyse/tests/test_brev.py` -- tester som leser skriptet som tekst: det vekslende `\u00a0`, at `"assertive"` settes for meldingen om Ctrl+C, og at `"polite"` settes tilbake -- vakt mot at rettingen fjernes uten at noen merker det.
+- [x] `docs/ki-logg/` og `docs/ki-logg/README.md` -- innlegg for økten -- CLAUDE.md.
 
 **Acceptance Criteria:**
 - Given hele testsamlingen, when `pytest` kjøres fra `app/`, then består alt uten nettverk.
@@ -75,13 +75,40 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 
 ## Implementation Notes
 
+- Underagenten skrev koden fra spec-en. `skriv(tekst, aria)` setter `aria-live` og veksler `hardtMellomrom` ved hvert kall. `kopiert()` sender `"polite"`, og `markerTeksten()` sender `"assertive"` etter `felt.focus()`.
+- Testene leser `kopier.js` som tekst. Hjelperen `funksjon()` finner en funksjon ut fra innrykket, så de kan feile hvis fila formateres om.
+- Radene i matrisen kan ikke testes automatisk, fordi det ikke finnes noen testløper for JavaScript (Never). Testene vakter mot at rettingen fjernes, og selve opplesningen prøves for hånd med VoiceOver (Acceptance Criteria). Underagenten kjørte skriptet i Node med en enkel etterligning av DOM-en og så at teksten veksler og at `aria-live` settes riktig.
+- `tegnteller.js`, som Code Map viser til for `\u00a0`, finnes bare på branchen til #144. Det påvirker ikke rettingen.
+- Claude rettet et bokstavelig hardt mellomrom i KI-logginnlegget og i spec-en til teksten `\u00a0`.
+
 ## Spec Change Log
 
 ## Review Triage Log
 
+Gjennomgang 1 (2026-12-09): Blind Hunter (B), Edge Case Hunter (E), Verification Gap (V).
+
+| Funn | Verdikt | Begrunnelse | Rute |
+|---|---|---|---|
+| B1/E3 Skjermlesere leser kanskje `aria-live` bare én gang, så `assertive` kan bli ignorert | maybe-false | Avgjøres av prøven med VoiceOver. Virker det ikke, er alternativet et eget område med `assertive` fra start. Det endrer beslutningen i den låste delen, så Henrik må velge. | defer (medium, ikke bekreftet) |
+| B2 50 ms er kanskje for kort mot opplesningen av feltet | maybe-false | Avgjøres av den samme prøven med VoiceOver | defer (medium, ikke bekreftet) |
+| E2 Skjermleseren fjerner kanskje ` ` på slutten når den sammenligner | maybe-false | Avgjøres av prøven med VoiceOver (to trykk rett etter hverandre) | defer (medium, ikke bekreftet) |
+| E1 To kall innen 50 ms snur `hardtMellomrom` to ganger, så teksten som skrives, kan bli lik den forrige | low | Stemmer: flagget snus i `skriv`, selv når skrivingen stoppes av neste kall. Det er en direkte retting å snu det når teksten faktisk skrives. | patch |
+| B4/E4 `funksjon()` gir `AttributeError` når den ikke finner noe, og docstringen beskriver ikke regexen riktig | low | Stemmer. `assert` med en lesbar melding, og en docstring som sier at slutten finnes ut fra innrykket. | patch |
+| B3 Lesingen av fila og regexen står to ganger i `test_brev.py` | low | Stemmer. Testen som finnes, bruker den nye hjelperen. | patch |
+| B5/V `skriv`-testen sjekker ikke rekkefølgen, og fanger ikke at `hardtMellomrom` flyttes inn i `skriv` | low | Stemmer. Begge regresjonene V viser, gir grønne tester. Billige kontroller med `index()` og at deklarasjonen står utenfor `skriv`, tettes nå. At testene bare leser kildekoden, utsettes som V foreslår. | patch, resten defer |
+| B7 KI-loggen sier at Claude kjørte skriptet i Node, ikke at en underagent skrev koden | low | Stemmer delvis, og bør være presist (CLAUDE.md) | patch |
+| B8 KI-loggen mangler hash og antall tester | low | Antall tester legges til nå, og hashene i commit-steget | patch |
+| B10 Uklart om PR-en lukker #142 før VoiceOver-prøven | low | Ordnes i PR-beskrivelsen: PR-en viser til #142 uten «Closes» før prøven er ok | ordnes i PR-en |
+| B6 Code Map viser til `tegnteller.js` og linjenumre som er endret | low | Rettingen er å endre spec-en | avvist |
+| B11 Verification viser til konsollmetoden i PR #143 | low | Rettingen er å endre spec-en | avvist |
+| E5 Approach gir inntrykk av at det å skrive etter fokus er nytt | low | Stemmer for spec-teksten (baseline skrev også etter `felt.focus()`), men kommentaren i koden er riktig, og rettingen er å endre spec-en | avvist |
+| B9 Den mislykkede prøven 9. desember står ikke noe varig sted | false | Den står i issue #142, i sesjonsloggen og i testplanen i PR #143 | avvist |
+| B12 Ingen eier eller tid for NVDA og Firefox | false | Følges opp i issue #112 | avvist |
+| V (annet) Raden i testplanen trenger bare resultatet, ikke ny tekst | false | Ingen skade: spec-en sier at raden oppdateres med resultatet | avvist |
+
 ## Design Notes
 
-- **Hvorfor ` `:** VoiceOver ser ut til å hoppe over en melding som er lik den forrige, selv om området ble tømt i mellomtiden. Et hardt mellomrom på slutten synes ikke, men gjør teksten ulik. Det veksler mellom med og uten, så teksten aldri vokser.
+- **Hvorfor `\u00a0`:** VoiceOver ser ut til å hoppe over en melding som er lik den forrige, selv om området ble tømt i mellomtiden. Et hardt mellomrom på slutten synes ikke, men gjør teksten ulik. Det veksler mellom med og uten, så teksten aldri vokser.
 - **Hvorfor bare skriptet:** Malen og CSS-en fungerer. Feilen ligger i hvordan og når teksten skrives inn i området.
 
 ## Verification

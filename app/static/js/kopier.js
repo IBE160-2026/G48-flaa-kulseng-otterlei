@@ -17,6 +17,15 @@
  * til utklippstavlen, eller mangler navigator.clipboard (for eksempel utenfor
  * localhost og https), markeres teksten i feltet, og statusen sier at den kan
  * kopieres med Ctrl+C (Cmd+C på Mac). Den meldingen står til neste trykk.
+ *
+ * Skjermleser (issue #142, UX-DR22):
+ * - Annethvert trykk får teksten et hardt mellomrom (\u00a0) på slutten. Det
+ *   synes ikke, men gjør teksten ulik den forrige, så VoiceOver leser
+ *   «Kopiert!» også ved andre trykk rett etter.
+ * - Meldingen om Ctrl+C skrives etter at fokus er flyttet til feltet, med
+ *   aria-live="assertive", så skjermleseren avbryter opplesningen av brevet og
+ *   leser meldingen. «Kopiert!» skrives med aria-live="polite" som før. Malen
+ *   har polite fra start.
  */
 (function () {
   "use strict";
@@ -34,21 +43,29 @@
 
     var tidtaker = null;
     var skrivTidtaker = null;
+    var hardtMellomrom = false;
 
-    function skriv(tekst) {
+    function skriv(tekst, aria) {
       // Begge tidtakerne stoppes, så en eldre melding aldri skriver over en nyere.
       window.clearTimeout(tidtaker);
       window.clearTimeout(skrivTidtaker);
       tidtaker = null;
+      // aria-live settes før teksten endres, så skjermleseren bruker riktig nivå.
+      status.setAttribute("aria-live", aria);
       // Tøm først, så skjermlesere leser «Kopiert!» også ved trykk nummer to.
       status.textContent = "";
       skrivTidtaker = window.setTimeout(function () {
-        status.textContent = tekst;
+        // Vekselvis med og uten hardt mellomrom, så teksten er ulik den forrige
+        // og aldri vokser (issue #142). Byttes først når teksten faktisk skrives,
+        // så en skriving som stoppes, ikke gjør to tekster like.
+        hardtMellomrom = !hardtMellomrom;
+        var ny = hardtMellomrom ? tekst + "\u00a0" : tekst;
+        status.textContent = ny;
       }, 50);
     }
 
     function kopiert() {
-      skriv(okTekst);
+      skriv(okTekst, "polite");
       tidtaker = window.setTimeout(function () {
         status.textContent = "";
         tidtaker = null;
@@ -60,7 +77,8 @@
       felt.select();
       // select() markerer ikke alltid i Safari på iOS.
       felt.setSelectionRange(0, felt.value.length);
-      skriv(markertTekst);
+      // Skrives etter at fokus er flyttet, og avbryter opplesningen av feltet.
+      skriv(markertTekst, "assertive");
     }
 
     var rad = document.createElement("div");

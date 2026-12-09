@@ -117,3 +117,19 @@ Funn fra bmad-build som hører til en senere story.
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
   status: Løst 2026-12-08. `app/nokkelord/tests/test_fasit.py` kjører `finn_nokkelord` og `match` på A, B og C med `hent_eksempelpar()` og `les_cv()` og sammenligner med `nokkelord` i fasiten.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at VoiceOver bruker `aria-live="assertive"` når attributtet endres på et område som allerede finnes (medium, ikke bekreftet).
+  evidence: Funn B1/E3 i gjennomgangen av issue #142. Noen skjermlesere leser nivået bare når området registreres. Prøven med VoiceOver i Chrome avgjør det. Virker det ikke, er alternativet et eget område med `assertive` fra start, og da må Henrik endre beslutningen.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at 50 ms er nok til at meldingen om Ctrl+C avbryter opplesningen av feltet etter `felt.focus()` (medium, ikke bekreftet).
+  evidence: Funn B2 i gjennomgangen av issue #142. Prøven med VoiceOver i Chrome med nektet utklippstavle avgjør det.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Det er ikke bekreftet at VoiceOver skiller «Kopiert!» fra «Kopiert!» med ` ` på slutten (medium, ikke bekreftet).
+  evidence: Funn E2 i gjennomgangen av issue #142. En skjermleser kan fjerne mellomrom på slutten når den sammenligner tekst. Prøven med to trykk rett etter hverandre avgjør det.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
+  summary: Testene av rettingen i `kopier.js` leser bare kildekoden og kjører ikke skriptet, så de sier ingenting om hva nettleseren gjør.
+  evidence: Funn V i gjennomgangen av issue #142. Spec-en og story 7.1 har ingen testløper for JavaScript (AD-15). Det som avgjør, er raden «Skjermleser» i `docs/testplan.md`, prøvd for hånd.

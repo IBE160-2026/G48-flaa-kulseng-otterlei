@@ -416,14 +416,57 @@ def test_andre_sider_laster_ikke_kopier_js(client, emma):
     assert "kopier.js" not in html
 
 
-def test_kopier_js_har_ingen_egen_tekst_og_ingen_cdn():
+def kopier_js_uten_kommentarer() -> str:
     skript = (Path(__file__).resolve().parents[2] / "static" / "js" / "kopier.js").read_text(
         encoding="utf-8"
     )
-    kode = re.sub(r"/\*.*?\*/|//[^\n]*", "", skript, flags=re.S)
+    return re.sub(r"/\*.*?\*/|//[^\n]*", "", skript, flags=re.S)
+
+
+def funksjon(kode: str, navn: str) -> str:
+    """Kroppen til en funksjon i kopier.js. Slutten finnes ut fra innrykket: den første
+    linjen som bare er fire mellomrom og }."""
+    treff = re.search(rf"function {navn}\(.*?\n    \}}\n", kode, flags=re.S)
+    assert treff, f"fant ikke function {navn} i kopier.js"
+    return treff.group(0)
+
+
+def test_kopier_js_har_ingen_egen_tekst_og_ingen_cdn():
+    kode = kopier_js_uten_kommentarer()
     for melding in (meldinger.KOPIER_KNAPP, meldinger.KOPIERT, "Ctrl+C"):
         assert melding not in kode
     assert "http" not in kode
+
+
+# Issue #142: VoiceOver leste ikke «Kopiert!» ved andre trykk, og leste brevet i stedet
+# for meldingen om Ctrl+C. Rettingen er JavaScript, så testene leser skriptet som tekst
+# og vakter mot at den fjernes. Skjermleseren prøves for hånd etter docs/testplan.md.
+
+
+def test_kopier_js_gjor_teksten_ulik_ved_hvert_trykk():
+    # Et hardt mellomrom på slutten annenhver gang, så teksten aldri er lik den forrige.
+    kode = kopier_js_uten_kommentarer()
+    skriv = funksjon(kode, "skriv")
+    assert "hardtMellomrom = !hardtMellomrom;" in skriv
+    assert 'hardtMellomrom ? tekst + "\\u00a0" : tekst' in skriv
+    assert "status.textContent = ny;" in skriv
+    # Flagget må leve mellom trykkene, så det står utenfor skriv.
+    assert "var hardtMellomrom = false;" in kode
+    assert "var hardtMellomrom = false;" not in skriv
+
+
+def test_kopier_js_setter_aria_live_for_hver_melding():
+    kode = kopier_js_uten_kommentarer()
+    skriv = funksjon(kode, "skriv")
+    # aria-live settes før teksten endres.
+    assert skriv.index('status.setAttribute("aria-live", aria);') < skriv.index(
+        'status.textContent = "";'
+    )
+    assert 'skriv(okTekst, "polite");' in funksjon(kode, "kopiert")
+    marker = funksjon(kode, "markerTeksten")
+    # Meldingen om Ctrl+C avbryter, og skrives etter at fokus er flyttet til feltet.
+    assert 'skriv(markertTekst, "assertive");' in marker
+    assert marker.index("felt.focus();") < marker.index('skriv(markertTekst, "assertive");')
 
 
 # Story 7.2: laste ned som Markdown (FR-23, UX-DR29, AD-10, AD-20). Selve eksporten
