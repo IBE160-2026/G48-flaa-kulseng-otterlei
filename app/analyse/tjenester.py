@@ -121,7 +121,12 @@ def hent_brev(bruker) -> Brev | None:
     # eksporten, så de leses og dekrypteres ikke (gjennomgangen av PR #147).
     brev = (
         Brev.objects.select_related("analyse")
-        .defer("analyse__annonse", "analyse__onskede_nokkelord", "analyse__nokkelordresultat")
+        .defer(
+            "analyse__annonse",
+            "analyse__onskede_nokkelord",
+            "analyse__nokkelordresultat",
+            "analyse__gap_analyse",
+        )
         .filter(analyse__cv__bruker=bruker)
         .first()
     )

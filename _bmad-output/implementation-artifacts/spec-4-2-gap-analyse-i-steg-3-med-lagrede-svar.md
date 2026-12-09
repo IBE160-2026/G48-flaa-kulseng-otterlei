@@ -5,7 +5,7 @@ created: '2026-12-09'
 status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
-baseline_commit: 'c433af80dd82af7a9ac52ac7eb53e332b5ea3533'
+baseline_commit: 'edcc08a87d02c04765679bdbe2081af4b5cc7fad'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md'
 ---
