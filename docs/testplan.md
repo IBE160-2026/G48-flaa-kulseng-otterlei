@@ -341,6 +341,54 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | 320 px | Sett bredden til 320 px og se på bunnen av steg 4 og på bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | 2026-12-09 | Henrik (Chrome, macOS) | ok |
 | Tilbakeknappen | Slett analysen, og trykk tilbakeknappen i nettleseren til bekreftelsessiden | Nettleseren viser ikke siden fra hurtigbufferen. Uten analyse sendes du videre til det siste steget du kan nå (`/analyse/`, 404 til Epic 3) | 2026-12-09 | Henrik (Chrome, macOS) | ok, sendt videre til `/analyse/` (404 til Epic 3) |
 
+## Story 5.8: Kjerneflyten fra start til slutt i testmodus
+
+**Hva:** kjerneflyten med eksempel A, fra registrering til brevet i steg 4, i nettleseren etter README og i KI-modus med API-nøkkel (SM-1, SM-10, NFR-1, PRD §9, AD-17). Flyten i testmodus, både med opplasting av `A/cv.pdf` og med eksempelknappen A, testes automatisk i `analyse/tests/test_kjerneflyt.py`, uten nettverk og uten at Claude kalles. Steg 3 har ingen gap-analyse før story 4.2 (#154) er flettet. SM-1 i KI-modus kjøres derfor først når 4.2 er flettet, så gap-analysen er med.
+
+**Oppsett:** en ny klone, startet etter «Installere og starte» i README, med tom `ANTHROPIC_API_KEY` (testmodus). For KI-modus: en egen nøkkel i `app/.env` og serveren startet på nytt. Bruk bare oppdiktede e-poster.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Flyten i nettleseren etter README | Følg «Prøv kjerneflyten» i README i testmodus | Steg 3 viser Git og Python under «Finnes i CV-en» og SQL og førerkort klasse B under «Mangler i CV-en». Steg 4 viser «Utkastet er klart» og brevet som begynner med «Hei,» og «Jeg søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund». Ingen melding om testmodus i steg 3 eller 4 | | | ikke kjørt |
+| SM-1 i KI-modus | Med API-nøkkelen: registrer en ny konto, last opp `app/testdata/eksempler/A/cv.pdf`, trykk «Bruk denne og gå videre», lim inn `app/testdata/eksempler/A/annonse.txt`, trykk «Analyser», og «Lag søknad» med «Fullt utkast» og «Formell». Koster litt på API-kontoen | Ingen feil. Steg 3 viser nøkkelordene og gap-analysen, og steg 4 viser et brev på norsk som nevner stillingen og Python og Git, og ikke påstår at søkeren kan SQL eller har førerkort | | | ikke kjørt (venter på story 4.2, #154) |
+
+## Story 5.4: Be om søknad i steg 3
+
+**Hva:** kortet «Hvordan vil du ha søknaden?» nederst i steg 3 og «Lag søknad» i nettleseren: venting, uten JavaScript, bare tastatur, 320 px og KI-modus (FR-4, FR-6, FR-7, NFR-6, UX-DR19, UX-DR30, UX-DR35). Forhåndsvalgene, lagringen, feilmeldingene, egen CV i testmodus og låsen testes automatisk i `analyse/tests/test_lag_soknad.py`. Steg 3 har ingen gap-analyse før story 4.2, og med egen CV i testmodus står «Tilbake» alene til story 4.3 legger til «Prøv eksempel A».
+
+**Oppsett:** start appen etter README (testmodus), logg inn, trykk eksempelknappen A, «Bruk denne og gå videre» og så «Analyser».
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Hele flyten med eksempel A | Steg 3 med eksempel A: la «Fullt utkast» og «Formell» stå, og trykk «Lag søknad» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Utkastet er klart» med brevet. ✓-merket skaleres inn én gang | | | ikke kjørt |
+| Forhåndsvalg | Gå til steg 3 med fremdriftslinjen, velg «Kun forslag» og «Uformell», og lag søknaden. Gå tilbake til steg 3 igjen | Steg 4 viser «Forslagene er klare». I steg 3 er «Kun forslag» og «Uformell» valgt | | | ikke kjørt |
+| Dobbeltklikk | Dobbeltklikk raskt på «Lag søknad» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | | | ikke kjørt |
+| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 4 | Steg 3 vises. Nettleseren spør ikke om å sende skjemaet på nytt, og det lages ikke noe nytt brev | | | ikke kjørt |
+| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript») og trykk «Lag søknad» | Skjemaet sendes og steg 4 vises, bare uten «Jobber …» | | | ikke kjørt |
+| Bare tastatur | Gå med Tab til radioknappene, velg med piltastene, og trykk Enter på «Lag søknad» | Fokusringen synes. Piltastene bytter valg i hver gruppe, og Enter sender skjemaet | | | ikke kjørt |
+| Skjermleser | Gå gjennom kortet med NVDA eller Skjermleser i Windows | Gruppene leses som «Svarform» og «Tone» med valgene. «Dette tar vanligvis 10–30 sekunder» leses ved knappen | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og se på kortet | Forklaringene til svarformene brytes uten vannrett rulling, og knappene er minst 44 px høye | | | ikke kjørt |
+| Egen CV i testmodus | Last opp en egen oppdiktet CV, trykk «Analyser» | Steg 3 har ikke kortet, bare «Tilbake» | | | ikke kjørt |
+| KI-modus | Legg `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og lag søknad for eksempel A. Koster litt på API-kontoen | «Jobber …» i 10–30 sekunder, og så steg 4 med brevet. Brevet påstår ikke SQL eller førerkort | | | ikke kjørt |
+| KI-feil | Sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og trykk «Lag søknad» med et brev fra før | Steg 3 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen, og valgene står. Steg 4 viser fortsatt det gamle brevet | | | ikke kjørt |
+
+## Story 5.6: Lage nytt brev med annen tone eller svarform
+
+**Hva:** `<details>` «Vil du ha et annet utkast?» under kortet «Last ned» i steg 4 og «Lag nytt brev» i nettleseren: åpne og lukke, venting, bare tastatur, uten JavaScript og KI-feil (FR-4, NFR-5, UX-DR24, UX-DR30). Forhåndsvalgene, at bare `Brev` erstattes, feilvisningen fra steg 3 og steg 4, 400 for ugyldig `fra` og at `<details>` står etter en eksportfeil, testes automatisk i `analyse/tests/test_nytt_brev.py`.
+
+**Oppsett:** som for story 5.4 over, og trykk «Lag søknad» med «Fullt utkast», så steg 4 viser brevet for eksempel A.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Åpne og lukke | Trykk «Vil du ha et annet utkast?» under kortet «Last ned», og trykk igjen | `<details>` åpnes med Svarform, Tone, teksten «Det nye utkastet erstatter dette, og endringene dine i tekstfeltet går tapt.» og «Lag nytt brev», og lukkes igjen. Valgene er de fra brevet («Fullt utkast» og «Formell») | | | ikke kjørt |
+| Nytt brev med eksempel A | Åpne `<details>`, velg «Kun forslag» og trykk «Lag nytt brev» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Forslagene er klare» med punktene. ✓-merket skaleres inn én gang. I `<details>` er «Kun forslag» valgt | | | ikke kjørt |
+| Endringer går tapt | Rett en setning i tekstfeltet, og lag et nytt brev | Det nye brevet står i feltet, og endringen er borte, som teksten over knappen sier | | | ikke kjørt |
+| Dobbeltklikk | Dobbeltklikk raskt på «Lag nytt brev» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | | | ikke kjørt |
+| Bare tastatur | Tab til «Vil du ha et annet utkast?» og trykk Enter. Tab videre til radioknappene, velg med piltastene, og trykk Enter på «Lag nytt brev» | Fokusringen synes på overskriften, radioknappene og knappen. Enter åpner `<details>` og sender skjemaet | | | ikke kjørt |
+| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript»), åpne `<details>` og lag et nytt brev | `<details>` åpnes uten JavaScript, skjemaet sendes og steg 4 viser det nye brevet, bare uten «Jobber …» | | | ikke kjørt |
+| KI-feil | Lag brevet i testmodus først (oppsettet over). Stopp appen, sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env` og start appen på nytt. Gå til steg 4, rett litt i teksten, og trykk «Lag nytt brev» med «Uformell» | Steg 4 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen. Det gamle brevet står i feltet uten rettelsene (de går tapt, som teksten over knappen sier), `<details>` er åpent, og «Uformell» er valgt | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og åpne `<details>` | Ingen vannrett rulling. Forklaringene brytes pent, og knappen og overskriften er minst 44 px høye | | | ikke kjørt |
+
 ## Story 7.1: Kopiere teksten
 
 **Hva:** knappen «Kopier teksten» i steg 4 (`static/js/kopier.js`) i Chrome og Firefox (FR-22, UX-DR22, AD-17). Kopieringen er JavaScript og har ingen automatisk test. At steg 4 har `data-kopier`, statusområdet og `kopier.js`, testes i `analyse/tests/test_brev.py`.
