@@ -26,6 +26,7 @@ Avgjøre om issue #89 og #94 skulle lukkes med kjente avvik eller få en ny rund
 - Ole valgte å lukke issuene med kjente avvik i stedet for en tredje runde.
 - Utkastet er Claudes. Ole skriver det om med egne ord før det går inn i refleksjonsrapporten.
 - Henrik ba om endringer i PR #139. «Har hatt ansvar for plukk og pakk» var vurdert som «ikke ok», ikke som grensetilfelle. To funn i CV-forslagene manglet (lager hos C og Tripletex hos B). Setningen om hvem som sjekket parene var feil, fordi Ole tok både A og D. Claude rettet dette etter Oles ja. Henrik var enig i å stoppe etter to runder.
+- I ny gjennomgang fant Henrik to småfeil i rettingen: «plukk og pakk» sto under feil variant (uformell i stedet for formell), og fem avvik, ikke fire, er «ikke ok». Claude rettet begge etter Oles ja.
 
 ## Resultat
 

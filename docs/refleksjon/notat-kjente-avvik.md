@@ -4,15 +4,15 @@ _Utkast skrevet av Claude 2026-12-08 etter Oles ønske. Ole skriver det om med e
 
 ## Hva vi godtok
 
-Etter to runder med innstramming av promptene for brev og CV-forslag (issue #89 og #94, PR #135) godtok gruppa disse avvikene i de lagrede svarene ([`2026-12-08-3.md`](../evaluering/2026-12-08-3.md) og [`2026-12-08-2.md`](../evaluering/2026-12-08-2.md)). Fire av dem er vurdert som «ikke ok» i sjekken for hånd, men står igjen som kjente feil i stedet for å utløse en tredje runde:
+Etter to runder med innstramming av promptene for brev og CV-forslag (issue #89 og #94, PR #135) godtok gruppa disse avvikene i de lagrede svarene ([`2026-12-08-3.md`](../evaluering/2026-12-08-3.md) og [`2026-12-08-2.md`](../evaluering/2026-12-08-2.md)). Fem av dem er vurdert som «ikke ok» i sjekken for hånd, men står igjen som kjente feil i stedet for å utløse en tredje runde:
 
 | Avvik | Hvor | Hva er galt | Hvordan det fanges |
 |---|---|---|---|
-| «worked with most» | A: en, uformell, fullt utkast | En rangering av søkerens erfaring som CV-en ikke sier | Kjent avvik i `test_lagrede_svar.py` (`xfail`, `strict=True`) |
+| «worked with most» | A: en, uformell, fullt utkast | En rangering av søkerens erfaring som CV-en ikke sier. Ikke ok | Kjent avvik i `test_lagrede_svar.py` (`xfail`, `strict=True`) |
 | «motivered» | C: en, uformell, kun forslag | Skrivefeil | Kjent avvik i `test_lagrede_svar.py` (`xfail`, `strict=True`) |
-| «the main task is to further develop internal tools» | A: en, formell, fullt utkast | Én av tre likestilte arbeidsoppgaver i annonsen blir gjort til hovedoppgaven | Sjekken for hånd |
+| «the main task is to further develop internal tools» | A: en, formell, fullt utkast | Én av tre likestilte arbeidsoppgaver i annonsen blir gjort til hovedoppgaven. Ikke ok | Sjekken for hånd |
 | «compiling data», «sammenstiller data» | CV-forslag og brev for A | Ord fra annonsen knyttes til søkerens prosjekter. Godtatt med merknad, fordi det kan lede mot å bruke annonsen som erfaring | Sjekken for hånd |
-| «har hatt ansvar for plukk og pakk» | C: nb, uformell, fullt utkast (funnet av Henrik) | CV-en har bare «Plukk og pakk». Ansvar er et nytt faktum. Ikke ok | Sjekken for hånd |
+| «har hatt ansvar for plukk og pakk» | C: nb, formell, fullt utkast (funnet av Henrik) | CV-en har bare «Plukk og pakk». Ansvar er et nytt faktum. Ikke ok | Sjekken for hånd |
 | «det språket jeg har jobbet med» | A: nb, uformell, fullt utkast (funnet av Ole) | En liten omskriving som sier litt mer enn CV-en. Godtatt som grensetilfelle | Sjekken for hånd |
 | «blant annet innkjøp og lager» | CV-forslag for C: nb (funnet av Henrik) | Lager står ikke blant emnene i CV-en. Ikke ok | Sjekken for hånd |
 | Forslaget om Tripletex | CV-forslag for B: nb (funnet av Haakon) | Forslaget viser til «Betaler regninger og holder oversikt over medlemskontingenten», men handler om Tripletex. Feil del av CV-en. Ikke ok | Sjekken for hånd |
