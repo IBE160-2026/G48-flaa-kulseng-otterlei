@@ -1,15 +1,15 @@
-# Epic 5 ferdig, sjekk av par C og gjennomgang av #139
+# Epic 5 ferdig, sjekk av par C og gjennomgang av #139 og #166
 
 | | |
 |---|---|
 | **Dato** | 2026-12-09 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `3ce8ada` på `feature/4-6-nokkelord-forklaring` (PR #166), godkjenningen av PR #139, PR #168 (`d00630b`) og commitene på branchen `docs/epic-5-ferdig` |
+| **Commits / PR** | `3ce8ada` på `feature/4-6-nokkelord-forklaring` (PR #166), godkjenningen av PR #139 og #166, PR #168 (`d00630b`) og commitene på branchen `docs/epic-5-ferdig` |
 
 ## Mål
 
-Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dagen før fristen for nye funksjoner. Deretter: sjekke par C for hånd for story 4.6 del 1, se igjen på #139, flette story 5.8 (#168) og sette Epic 5 til `done` i sprintstatusen.
+Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dagen før fristen for nye funksjoner. Deretter: sjekke par C for hånd for story 4.6 del 1, se igjen på #139, flette story 5.8 (#168), sette Epic 5 til `done` i sprintstatusen og gå gjennom #166.
 
 ## Viktigste prompts
 
@@ -19,6 +19,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - «skal 168 flettes og ikke 139?»
 - «ja, flett 168»
 - «ja, gjør begge deler» (sprintstatusen og PR-en for Epic 5, og slette den lokale branchen for 5.8)
+- «ta gjennomgangen av #166»
 
 ## Hva KI gjorde
 
@@ -27,20 +28,22 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **Loggen på Oles branch:** Den første pushen av sesjonsloggen ble avvist, fordi Ole hadde pushet to commits i mellomtiden. Claude så hva commitene var, la logg-commiten oppå dem og pushet på nytt. Den ene var at Ole selv hadde rettet henvisningen til synonymene, som Claude hadde nevnt i #166.
 - **#139:** Sjekket de to rettingene i `aeb68df` mot `docs/evaluering/2026-12-08-3.md` på `main`. Claude sjekket også at flettingen av `main` ikke hadde dratt med andre filer, og at PR-en var uten konflikt. Så godkjente Claude PR-en på Henriks vegne.
 - **#168:** Sjekket at Ole hadde godkjent kl. 18:27 og at det ikke hadde kommet commits etterpå. Claude flettet så PR-en.
+- **#166:** Leste `claude_klient.py`, prompten, `lag_lagrede_svar.py`, `evaluering.py`, testene og dokumentasjonen. Claude sjekket også at fasiten faktisk er testet mot `nokkelord.match` (`nokkelord/tests/test_fasit.py`), og at steg 3 i #171 viser nøkkelordet foran omformuleringsforslaget, siden prompten sier at forslaget ikke skal nevne det. Claude fant ingen feil som stopper PR-en, bare tre småting: en utdatert setning i `deferred-work.md`, at testen og rapporten ser etter litt forskjellige ord, og en tekst om `les_cv` som var der fra før.
 - Satte 5.4, 5.6, 5.8 og Epic 5 til `done` i sprintstatusen, og slettet den lokale branchen `feature/5-8-kjerneflyten`. Den hadde bare igjen en commit som flettet inn `main`, og den commiten var aldri pushet.
 
 ## Våre vurderinger og korrigeringer
 
 - **Par C:** Henrik vurderte alle fire punktene som ok. Ett av dem fikk en merknad: C nb sier «de samme ordene som står i annonsen», men «engelsk» matcher «Fluent English» gjennom et synonym. Henrik valgte at avkrysningene skulle inn som en commit på Oles branch, ikke bare som en kommentar.
 - **Hvem som fletter:** Henrik spurte hvorfor #168 skulle flettes og ikke #139. Claude svarte at begge skal flettes, men at Henrik bare fletter sine egne PR-er. #139 er Oles, så Ole fletter den.
+- **#166:** Henrik valgte å godkjenne nå og la de tre småtingene være valgfrie for Ole, i stedet for å vente til par B er sjekket og PR-en står mot `main`.
 - **Epic 5:** Satt til `done` fordi alle storyene 5.1–5.8 er flettet. Den manuelle sjekken av steg 4 (#112) og sjekken av gap-analysen i kjerneflyten når #154 er flettet (#167) er ikke gjort ennå. Det står i en kommentar i sprintstatusen, slik det gjøres for Epic 2.
 
 ## Resultat
 
 - Story 5.8 er i `main` (`d00630b`), og sprintstatusen sier `done` for 5.4, 5.6, 5.8 og Epic 5.
-- Par C for story 4.6 del 1 er sjekket (0 av 4 punkter er ikke ok), og #139 er godkjent.
+- Par C for story 4.6 del 1 er sjekket (0 av 4 punkter er ikke ok), og #139 og #166 er godkjent.
 - **Gjenstår:**
   - Par B for story 4.6 del 1 (Haakon), og deretter kan issue #164 lukkes.
   - Den manuelle sjekken av steg 4 (#112) og sjekken av kjerneflyten etter #154 (#167).
-  - Gjennomgang av #166, #171 og #157 (Ole), og en ny gjennomgang av #160 (Haakon) når konflikten er løst.
+  - Gjennomgang av #171 og #157 (Ole), og en ny gjennomgang av #160 (Haakon) når konflikten er løst.
   - #165 har konflikt med `main` og må løses før den kan flettes.

@@ -81,7 +81,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Story 5.4: Be om søknad i steg 3](2026-12-09-story-5-4.md) | Henrik |
 | 2026-12-09 | [Story 5.6: Lage nytt brev med annen tone eller svarform](2026-12-09-story-5-6.md) | Henrik |
 | 2026-12-09 | [Story 5.8: Kjerneflyten fra start til slutt i testmodus](2026-12-09-story-5-8.md) | Henrik |
-| 2026-12-09 | [Epic 5 ferdig, sjekk av par C og gjennomgang av #139](2026-12-09-epic-5-ferdig.md) | Henrik |
+| 2026-12-09 | [Epic 5 ferdig, sjekk av par C og gjennomgang av #139 og #166](2026-12-09-epic-5-ferdig.md) | Henrik |
 
 ## Slik skriver du et innlegg
 
