@@ -14,12 +14,16 @@
   metoder gir 405 også for besøkende.
 - `annonse`: steg 2 (`/analyse/`, story 3.2, FR-3, FR-4). Uten CV sendes
   brukeren til det siste steget som kan nås (steg 1, AD-22). `GET` viser
-  skjemaet med startverdiene fra `tjenester.steg2_startverdier`. `POST`
-  validerer skjemaet og viser steg 2 på nytt med status 200, med feilene
-  eller med verdiene. Et gyldig skjema lagres og analyseres først i story
-  3.3, som bytter det ut med Post/Redirect/Get til steg 3. Annonsen legges
-  aldri i økten, i adressen eller i meldinger (AD-10). Metoden sjekkes før
-  innloggingen.
+  skjemaet med startverdiene fra `tjenester.steg2_startverdier`. Et gyldig
+  `POST` kjører analysen med `tjenester.kjor_analyse` og sender til steg 3
+  (Post/Redirect/Get, story 3.3, UX-DR35), så tilbakeknappen ikke kjører den
+  på nytt. Et ugyldig skjema vises på nytt med status 200, og analysen som
+  finnes, beholdes. Annonsen legges aldri i økten, i adressen eller i
+  meldinger (AD-10). Metoden sjekkes før innloggingen.
+- `resultat`: steg 3 (`/resultat/`, story 3.3, FR-19, FR-20, UX-DR17). Viser
+  nøkkelordkortet fra `tjenester.steg3_kontekst`. Uten `Analyse` sendes
+  brukeren til det siste steget som kan nås (AD-22). Godtar bare `GET` og
+  `HEAD` til Epic 4 og 5 legger til knapper.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -90,12 +94,27 @@ def annonse(request: HttpRequest) -> HttpResponse:
         return redirect(STEG[steg - 1].sti)
     if request.method == "POST":
         skjema = AnnonseSkjema(request.POST)
-        # Story 3.3 lagrer et gyldig skjema og sender til steg 3. Til da
-        # valideres skjemaet bare, og steg 2 vises på nytt.
-        skjema.is_valid()
+        if skjema.is_valid():
+            data = skjema.cleaned_data
+            analyse = tjenester.kjor_analyse(
+                request.user, data["annonse"], data["sprak"], data["onskede_nokkelord"]
+            )
+            if analyse is None:
+                return redirect(tjenester.sti_til_siste_steg(request.user))
+            return redirect(STEG[2].sti)
     else:
         skjema = AnnonseSkjema(initial=tjenester.steg2_startverdier(request.user))
     return render(request, "analyse/annonse.html", tjenester.steg2_kontekst(skjema, steg))
+
+
+@never_cache
+@require_safe
+@login_required
+def resultat(request: HttpRequest) -> HttpResponse:
+    kontekst = tjenester.steg3_kontekst(request.user)
+    if kontekst is None:
+        return redirect(tjenester.sti_til_siste_steg(request.user))
+    return render(request, "analyse/resultat.html", kontekst)
 
 
 @never_cache

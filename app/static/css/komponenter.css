@@ -426,6 +426,58 @@ a.fremdrift-celle {
   margin: 0;
 }
 
+/* Nøkkelordkortet i steg 3 (UX-DR17, UX-DR36). Måleren er en stolpe på
+   8 px med andelen i aksentfargen. Brikkene er pilleformet, og de som
+   mangler, har stiplet kant og mangler-farge, så forskjellen synes også
+   uten farge. */
+
+.maler-tekst {
+  margin: 0 0 var(--avstand-2);
+  font-weight: 600;
+}
+
+.maler {
+  height: 8px;
+  margin-bottom: var(--avstand-4);
+  overflow: hidden;
+  border-radius: var(--hjorne-full);
+  background: var(--farge-kant);
+}
+
+.maler-fyll {
+  height: 100%;
+  background: var(--farge-aksent);
+}
+
+.brikker-tittel {
+  margin: var(--avstand-3) 0 var(--avstand-2);
+  font-size: var(--skrift-etikett-storrelse);
+  line-height: var(--skrift-etikett-linjehoyde);
+}
+
+.brikker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--avstand-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brikke {
+  max-width: 100%;
+  padding: var(--avstand-1) var(--avstand-3);
+  border: 1px solid var(--farge-kant);
+  border-radius: var(--hjorne-full);
+  color: var(--farge-tekst);
+  overflow-wrap: anywhere;
+}
+
+.brikke--mangler {
+  border: 1px dashed var(--farge-mangler);
+  color: var(--farge-mangler);
+}
+
 /* Skjemafelt */
 
 label,
@@ -732,6 +784,16 @@ textarea.felt.brev {
 
   .fremdrift-steg--fullfort .fremdrift-strek,
   .fremdrift-steg--aktivt .fremdrift-strek {
+    background: CanvasText;
+  }
+
+  .maler {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .maler-fyll {
     background: CanvasText;
   }
 

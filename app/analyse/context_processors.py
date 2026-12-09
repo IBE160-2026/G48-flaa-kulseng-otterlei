@@ -7,8 +7,8 @@ malene, så steg 1 ikke trenger å regne den ut selv.
 
 Verdien er en funksjon uten argumenter. Django kaller den først når en mal
 bruker variabelen, så sider uten fremdriftslinje ikke spør databasen.
-Besøkende får ingen verdi. Et view som setter `siste_steg` selv (steg 2 og
-4), går foran, fordi konteksten fra viewet legges over den fra context
+Besøkende får ingen verdi. Et view som setter `siste_steg` selv (steg 2–4),
+går foran, fordi konteksten fra viewet legges over den fra context
 processorene.
 """
 

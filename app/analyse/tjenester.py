@@ -30,15 +30,25 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   (story 2.4, FR-9, FR-10). `PAR_I_TESTMODUS` (A, B og C) i testmodus, ellers
   ingen (AD-14). D brukes bare i evalueringen (AD-6).
 - `steg2_startverdier(bruker)`: det som står i skjemaet i steg 2 når siden
-  vises (story 3.2, UX-DR12, AD-22). Finnes en `Analyse`, fylles språket inn
-  fra den. Annonsen og de ønskede nøkkelordene fylles inn fra analysen i
-  story 3.3, når feltene finnes (Haakon 2026-12-09). Uten `Analyse` fylles
-  annonsen til eksempelparet inn når CV-teksten er referanseteksten til A, B
-  eller C (`ki.eksempelpar.finn_eksempelpar`, AD-6).
+  vises (story 3.2 og 3.3, UX-DR12, AD-22). Finnes en `Analyse`, fylles
+  annonsen, språket og de ønskede nøkkelordene inn fra den, med komma og
+  mellomrom mellom nøkkelordene. Uten `Analyse` fylles annonsen til
+  eksempelparet inn når CV-teksten er referanseteksten til A, B eller C
+  (`ki.eksempelpar.finn_eksempelpar`, AD-6).
 - `steg2_kontekst(skjema, steg)`: konteksten til malen for steg 2
   (`analyse/annonse.html`). `steg` er `siste_steg(bruker)`, som viewet
   allerede har regnet ut. Varselet står når en `Analyse` finnes, altså når
   `steg` er 3 eller mer (UX-DR11). Personvernpåminnelsen (UX-DR14, AD-5).
+- `kjor_analyse(bruker, annonse, sprak, onskede)`: «Analyser» (story 3.3,
+  FR-19, FR-20, AD-7, AD-8). Finner nøkkelordene i annonsen med
+  `nokkelord.finn_nokkelord` og sjekker dem mot den lagrede CV-teksten med
+  `nokkelord.match`. Den gamle `Analyse` slettes (og med den `Brev` og
+  `CVForbedring` gjennom `CASCADE`), og den nye lagres i samme korte
+  `transaction.atomic` som CV-teksten leses i (AD-12). Resultatet lagres med
+  `model_dump(mode="json")` (AD-9). Ingen KI-kall før Epic 4.
+- `steg3_kontekst(bruker)`: konteksten til malen for steg 3
+  (`analyse/resultat.html`), eller `None` uten `Analyse`. Resultatet leses
+  med `Nokkelordresultat.model_validate()` (AD-9).
 - `bruk_eksempelpar(bruker, par)`: lagrer CV-fila til paret som brukerens
   CV med `dokumenter.tjenester.lagre_cv` (story 2.4, FR-10). Teksten blir
   da `les_cv()` på parets CV-fil, som er referanseteksten (AD-6). En CV
@@ -50,6 +60,9 @@ aldri `ki`, så eksempelparene hentes her (AD-2).
 
 import re
 
+from django.db import transaction
+
+import nokkelord
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
@@ -59,6 +72,7 @@ from kjerne.fremdrift import STEG
 from kjerne.grenser import ANNONSE_MAKS, BREV_MAKS
 from kjerne.testmodus import er_testmodus
 from kjerne.valg import Svarform
+from nokkelord.modeller import Nokkelordresultat
 
 PUNKTTEGN = "– "
 _TOMME_LINJER = re.compile(r"[ \t]*\n\s*\n\s*")
@@ -92,8 +106,11 @@ def slett_analyse(bruker) -> None:
 
 def hent_brev(bruker) -> Brev | None:
     """Brevet til brukeren uten tomme avsnitt og punkter, eller `None`."""
+    # Annonsen og nøkkelordene på analysen trengs ikke i steg 4 eller i
+    # eksporten, så de leses og dekrypteres ikke (gjennomgangen av PR #147).
     brev = (
         Brev.objects.select_related("analyse")
+        .defer("analyse__annonse", "analyse__onskede_nokkelord", "analyse__nokkelordresultat")
         .filter(analyse__cv__bruker=bruker)
         .first()
     )
@@ -160,9 +177,17 @@ def steg2_startverdier(bruker) -> dict:
 
     Uten CV (for eksempel slettet i en annen fane) er det ingen startverdier.
     """
-    analyse = Analyse.objects.filter(cv__bruker=bruker).only("sprak").first()
+    analyse = (
+        Analyse.objects.filter(cv__bruker=bruker)
+        .only("sprak", "annonse", "onskede_nokkelord")
+        .first()
+    )
     if analyse is not None:
-        return {"sprak": analyse.sprak}
+        return {
+            "annonse": analyse.annonse,
+            "sprak": analyse.sprak,
+            "onskede_nokkelord": ", ".join(analyse.onskede_nokkelord),
+        }
     cv = CV.objects.filter(bruker=bruker).only("tekst").first()
     par = finn_eksempelpar(cv.tekst) if cv is not None else None
     if par is None:
@@ -185,4 +210,51 @@ def steg2_kontekst(skjema, steg: int) -> dict:
         "annonse_maks": ANNONSE_MAKS,
         "aktivt_steg": 2,
         "siste_steg": steg,
+    }
+
+
+def kjor_analyse(bruker, annonse: str, sprak: str, onskede: list[str]) -> Analyse | None:
+    """Kjører nøkkelordanalysen og lagrer den som den nye analysen (FR-19, FR-20, AD-7, AD-8).
+
+    `annonse`, `sprak` og `onskede` kommer fra `AnnonseSkjema` i steg 2.
+    Nøkkelordene i annonsen finnes før transaksjonen, fordi det kan ta opptil
+    et sekund for en lang annonse og ikke trenger CV-en. CV-teksten leses i
+    samme transaksjon som analysen lagres, så en ny CV eller rettet tekst i
+    en annen fane ikke kan komme imellom (SQLite med IMMEDIATE, som
+    `lagre_cv_tekst`). Inne i transaksjonen er bare `match`, slettingen og
+    lagringen, så den er kort (AD-12). Uten CV (for
+    eksempel slettet i en annen fane) lagres ingenting, og svaret er `None`.
+    """
+    funnet_i_annonsen = nokkelord.finn_nokkelord(annonse, onskede)
+    with transaction.atomic():
+        cv = CV.objects.only("tekst").filter(bruker=bruker).first()
+        if cv is None:
+            return None
+        resultat = nokkelord.match(cv.tekst, funnet_i_annonsen)
+        Analyse.objects.filter(cv=cv).only("pk").delete()
+        return Analyse.objects.create(
+            cv=cv,
+            sprak=sprak,
+            annonse=annonse,
+            onskede_nokkelord=list(onskede),
+            nokkelordresultat=resultat.model_dump(mode="json"),
+        )
+
+
+def steg3_kontekst(bruker) -> dict | None:
+    """Konteksten til `analyse/resultat.html`, eller `None` uten `Analyse` (story 3.3, UX-DR17)."""
+    analyse = Analyse.objects.filter(cv__bruker=bruker).only("nokkelordresultat").first()
+    if analyse is None:
+        return None
+    resultat = Nokkelordresultat.model_validate(analyse.nokkelordresultat)
+    return {
+        "resultat": resultat,
+        "antall_funnet": len(resultat.funnet),
+        "antall_totalt": len(resultat.funnet) + len(resultat.mangler),
+        "ingen_nokkelord": meldinger.INGEN_NOKKELORD,
+        "aktivt_steg": 3,
+        # max(): slettes analysen i en annen fane mellom spørringene, ville
+        # siste_steg gitt 1 eller 2, og fremdriftslinjen kastet ValueError
+        # (gjennomgangen av PR #147).
+        "siste_steg": max(3, siste_steg(bruker)),
     }

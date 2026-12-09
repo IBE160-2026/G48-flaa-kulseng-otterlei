@@ -18,7 +18,7 @@ Django setter `required` og `minlength` på annonsefeltet ut fra grensene.
 `maxlength` fjernes, fordi nettleseren ellers kutter en for lang annonse uten
 å si fra. Django setter også og `aria-invalid` og `aria-describedby` når feltet har feil
 (UX-DR29). Alle feiltekster kommer fra `kjerne/meldinger.py` (AD-20).
-Skjemaet lagres først i story 3.3.
+Et gyldig skjema lagres med `analyse.tjenester.kjor_analyse` (story 3.3).
 """
 
 import re

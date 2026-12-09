@@ -887,7 +887,7 @@ slik at jeg vet hvilke ord jeg bør vurdere å få med.
 **Så** har `Analyse` feltene for annonse, språk, ønskede nøkkelord og nøkkelordresultat, og alt dokumentinnhold ligger i krypterte felt (FR-15, AD-8, AD-9)
 **Og** `Analyse.sprak` finnes allerede fra story 5.3 (migreringen `analyse/0002_brev_og_sprak.py`, valgene `Sprak`, standard `nb`), så migreringen her bygger på 0002 og lager ikke feltet på nytt (endret 2026-12-08, Henrik, issue #110)
 **Og** feltene for gap-analysen, forklaringen og `ki_status` kommer i Epic 4, fordi Epic 3 ikke kaller KI
-**Og** steg 2 fyller inn annonsen og de ønskede nøkkelordene fra den lagrede `Analyse`, i `analyse.tjenester.steg2_startverdier`. Det var en del av story 3.2, men feltene finnes først her (endret 2026-12-09, Haakon)
+**Og** steg 2 fyller inn annonsen og de ønskede nøkkelordene fra den lagrede `Analyse`, i `analyse.tjenester.steg2_startverdier`. Det var en del av story 3.2, men feltene finnes først her (endret 2026-12-09, Haakon, gjort i story 3.3)
 
 **Gitt** en gyldig annonse i steg 2
 **Når** jeg trykker «Analyser»
