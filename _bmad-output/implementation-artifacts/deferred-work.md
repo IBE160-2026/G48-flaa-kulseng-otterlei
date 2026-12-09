@@ -72,6 +72,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Når viewene for steg 2–4 finnes (Epic 3–5), byttes stiene i `kjerne/fremdrift.py` til `reverse_lazy()`, og `siste_steg` i viewet for `/cv/` settes fra `analyse.tjenester.siste_steg` i stedet for 1. Et steg som ikke kan nås, skal sende til det siste steget som kan nås (EXPERIENCE.md).
   evidence: I story 2.2 finnes bare steg 1. `/` sender til `/resultat/` og `/resultat/brev/` fra `STEG` når brukeren har `Analyse` eller `Brev`, men de sidene gir 404 til viewene finnes (#63 B11).
+  status: Delvis løst i story 3.2 (Haakon 2026-12-09). Steg 2 bruker `reverse_lazy("analyse:annonse")`, og steg 1 får `siste_steg` fra context processoren `analyse.context_processors.fremdrift`, fordi `dokumenter` ikke får importere `analyse`. Stiene til steg 3 og 4 byttes når viewene for dem finnes.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-laste-opp-cv-og-se-teksten.md`
   summary: Størrelsen på fila bør også sjekkes i nettleseren før opplastingen, så brukeren slipper å sende 5 MB for å få «Filen er større enn 5 MB.» (NFR-3, EXPERIENCE.md «Fil og størrelse sjekkes i nettleseren og på serveren»).
@@ -117,3 +118,13 @@ Funn fra bmad-build som hører til en senere story.
   summary: Testen av `finn_nokkelord` og `match` mot fasiten for eksempelpar A, B og C, lest gjennom `ki.eksempelpar.hent_eksempelpar()` og `les_cv()`, lages når story 4.5 (PR #84) med `Fasit` og `hent_eksempelpar` er flettet (issue #98).
   evidence: Story 3.1 er bygget fra `main`, der `Fasit` og `hent_eksempelpar` ikke finnes, og AD-17 sier at fasiten bare leses gjennom `hent_eksempelpar()` (Oles beslutning 2026-12-07). En prototype av reglene ga fasiten for A, B, C og D.
   status: Løst 2026-12-08. `app/nokkelord/tests/test_fasit.py` kjører `finn_nokkelord` og `match` på A, B og C med `hent_eksempelpar()` og `les_cv()` og sammenligner med `nokkelord` i fasiten.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-lime-inn-annonsen-og-velge-sprak-og-nokkelord.md`
+  summary: De ønskede nøkkelordene har ingen grense for lengde, verken for hvert ord eller for hele feltet. AD-15 og `kjerne/grenser.py` bør få en grense, og `AnnonseSkjema` bør bruke den.
+  evidence: Funn B5/E4 fra gjennomgangen av story 3.2. Nå begrenses feltet bare av `ONSKEDE_NOKKELORD_MAKS` (20 ord) og `DATA_UPLOAD_MAX_MEMORY_SIZE`. Verdien går videre til `finn_nokkelord` og lagres i story 3.3.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-lime-inn-annonsen-og-velge-sprak-og-nokkelord.md`
+  summary: Tegntelleren i `static/js/tegnteller.js` testes ikke automatisk. Raden «Tegnteller» i `docs/testplan.md` må kjøres for hånd.
+  evidence: Funn V1 fra gjennomgangen av story 3.2. Det finnes ingen testløper for JavaScript. Pytest sjekker bare at `<p hidden>` og skriptet står i HTML-en, så telleren kan slutte å virke uten at en test feiler.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-lime-inn-annonsen-og-velge-sprak-og-nokkelord.md`
+  summary: Lenken «Les mer om personvern» i steg 2 åpnes i samme fane, så en annonse som er limt inn, går tapt. Gruppa bør avgjøre om lenken skal åpnes i en ny fane (med beskjed om det) eller om teksten på Min konto også skal stå i steg 2.
+  evidence: Henriks gjennomgang av PR #144 (2026-12-09). Å åpne lenker i en ny fane har ulemper for tilgjengeligheten, så det er en avgjørelse for gruppa, ikke en ren retting.

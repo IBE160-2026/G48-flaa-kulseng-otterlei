@@ -71,6 +71,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Story 2.3: Rette CV-teksten og bruke en lagret CV](2026-12-08-story-2-3.md) | Haakon |
 | 2026-12-08 | [Story 2.4: Prøve med eksempel A, B eller C](2026-12-08-story-2-4.md) | Haakon |
 | 2026-12-08 | [Story 2.5: Slette dokumentene mine](2026-12-08-story-2-5.md) | Haakon |
+| 2026-12-09 | [Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)](2026-12-09-story-3-2.md) | Haakon |
 
 ## Slik skriver du et innlegg
 

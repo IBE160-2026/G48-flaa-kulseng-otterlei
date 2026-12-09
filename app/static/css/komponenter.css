@@ -494,6 +494,34 @@ textarea.felt {
   padding-block: var(--avstand-2);
 }
 
+/* Radioknapper i en fieldset (UX-DR13, UX-DR36), som i steg 2. Hver rad er
+   minst 44 px høy, og etiketten kan også trykkes på. */
+.valg-rad {
+  display: flex;
+  align-items: center;
+  gap: var(--avstand-3);
+}
+
+.valg-rad input[type="radio"] {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.625rem 0;
+  accent-color: var(--farge-aksent);
+}
+
+.valg-rad label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+/* Tegntelleren under annonsefeltet (UX-DR12). Skjult uten JavaScript. */
+.tegnteller {
+  font-variant-numeric: tabular-nums;
+}
+
 .hjelpetekst {
   margin: var(--avstand-1) 0 0;
   color: var(--farge-tekst-dempet);

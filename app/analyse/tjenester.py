@@ -29,6 +29,16 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
 - `eksempelpar_i_testmodus()`: parene eksempelknappene i steg 1 kan bruke
   (story 2.4, FR-9, FR-10). `PAR_I_TESTMODUS` (A, B og C) i testmodus, ellers
   ingen (AD-14). D brukes bare i evalueringen (AD-6).
+- `steg2_startverdier(bruker)`: det som står i skjemaet i steg 2 når siden
+  vises (story 3.2, UX-DR12, AD-22). Finnes en `Analyse`, fylles språket inn
+  fra den. Annonsen og de ønskede nøkkelordene fylles inn fra analysen i
+  story 3.3, når feltene finnes (Haakon 2026-12-09). Uten `Analyse` fylles
+  annonsen til eksempelparet inn når CV-teksten er referanseteksten til A, B
+  eller C (`ki.eksempelpar.finn_eksempelpar`, AD-6).
+- `steg2_kontekst(skjema, steg)`: konteksten til malen for steg 2
+  (`analyse/annonse.html`). `steg` er `siste_steg(bruker)`, som viewet
+  allerede har regnet ut. Varselet står når en `Analyse` finnes, altså når
+  `steg` er 3 eller mer (UX-DR11). Personvernpåminnelsen (UX-DR14, AD-5).
 - `bruk_eksempelpar(bruker, par)`: lagrer CV-fila til paret som brukerens
   CV med `dokumenter.tjenester.lagre_cv` (story 2.4, FR-10). Teksten blir
   da `les_cv()` på parets CV-fil, som er referanseteksten (AD-6). En CV
@@ -43,10 +53,10 @@ import re
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
-from ki.eksempelpar import PAR_I_TESTMODUS, hent_eksempelpar
+from ki.eksempelpar import PAR_I_TESTMODUS, finn_eksempelpar, hent_eksempelpar
 from kjerne import meldinger
 from kjerne.fremdrift import STEG
-from kjerne.grenser import BREV_MAKS
+from kjerne.grenser import ANNONSE_MAKS, BREV_MAKS
 from kjerne.testmodus import er_testmodus
 from kjerne.valg import Svarform
 
@@ -143,3 +153,36 @@ def bruk_eksempelpar(bruker, par: str) -> CV:
         raise ValueError(f"Eksempelparet kan ikke brukes her: {par!r}")
     cv_fil = hent_eksempelpar(par).cv_fil
     return lagre_cv(bruker, cv_fil.name, cv_fil.read_bytes())
+
+
+def steg2_startverdier(bruker) -> dict:
+    """Startverdiene i skjemaet i steg 2: fra analysen eller eksempelparet (AD-6, AD-22).
+
+    Uten CV (for eksempel slettet i en annen fane) er det ingen startverdier.
+    """
+    analyse = Analyse.objects.filter(cv__bruker=bruker).only("sprak").first()
+    if analyse is not None:
+        return {"sprak": analyse.sprak}
+    cv = CV.objects.filter(bruker=bruker).only("tekst").first()
+    par = finn_eksempelpar(cv.tekst) if cv is not None else None
+    if par is None:
+        return {}
+    return {"annonse": hent_eksempelpar(par).annonse.strip()}
+
+
+def steg2_kontekst(skjema, steg: int) -> dict:
+    """Konteksten til `analyse/annonse.html` (story 3.2, UX-DR11 – UX-DR14).
+
+    `steg` er `siste_steg(bruker)`. Med 3 eller mer finnes en `Analyse` (AD-22).
+    """
+    return {
+        "skjema": skjema,
+        "har_analyse": steg >= 3,
+        "analysen_erstattes": meldinger.ANALYSEN_ERSTATTES,
+        "personvern_paminnelse": meldinger.PERSONVERN_PAMINNELSE,
+        "personvern_les_mer": meldinger.PERSONVERN_LES_MER,
+        "testmodus_paminnelse": meldinger.TESTMODUS_PAMINNELSE,
+        "annonse_maks": ANNONSE_MAKS,
+        "aktivt_steg": 2,
+        "siste_steg": steg,
+    }

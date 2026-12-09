@@ -25,7 +25,7 @@ class Steg:
     nr: int
     navn: str
     kortnavn: str
-    sti: str | Promise  # steg 1 er reverse_lazy()
+    sti: str | Promise  # steg 1 og 2 er reverse_lazy()
 
 
 @dataclass(frozen=True)
@@ -33,15 +33,15 @@ class Fremdriftssteg:
     nr: int
     navn: str
     kortnavn: str
-    sti: str | Promise  # steg 1 er reverse_lazy()
+    sti: str | Promise  # steg 1 og 2 er reverse_lazy()
     status: str
 
 
-# Steg 1 bruker URL-navnet fra story 2.2. Steg 2–4 har faste stier til
-# viewene finnes (Epic 3–5, #63 B11, deferred-work.md).
+# Steg 1 og 2 bruker URL-navnene fra story 2.2 og 3.2. Steg 3 og 4 har faste
+# stier til viewene finnes (Epic 3–5, #63 B11, deferred-work.md).
 STEG = (
     Steg(1, "CV", "CV", reverse_lazy("dokumenter:cv")),
-    Steg(2, "Annonse og valg", "Annonse", "/analyse/"),
+    Steg(2, "Annonse og valg", "Annonse", reverse_lazy("analyse:annonse")),
     Steg(3, "Analyse", "Analyse", "/resultat/"),
     Steg(4, "Søknad", "Søknad", "/resultat/brev/"),
 )
