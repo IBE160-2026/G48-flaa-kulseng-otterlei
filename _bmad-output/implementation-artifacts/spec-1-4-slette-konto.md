@@ -112,7 +112,7 @@ Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verificati
 | B4 | Hjelperen `okter_for` dekoder øktene slik tjenesten gjør | low | Testen med to nettlesere og den nye tilbakerullingstesten sjekker kjente øktnøkler, uavhengig av hjelperen | reject |
 | B7 | Sprintstatus og spec-en stemmer ikke | false | Begge oppdateres i steg 5 | reject |
 | B8 | KI-logg mangler | false | Lages før pull requesten | reject |
-| B9 | Sletting krever ikke passordet igjen | low | Ikke krevd i FR-17 eller UX-DR28. Bekreftelsessiden og CSRF hindrer sletting ved et uhell. Nevnt for gruppa i KI-loggen | reject |
+| B9 | Sletting krever ikke passordet igjen | low | Ikke krevd i FR-17 eller UX-DR28. Bekreftelsessiden og CSRF hindrer sletting ved et uhell. Nevnt for gruppa i KI-loggen. **Issue #106 (2026-12-09):** gruppa (Ole og Henrik sa ja til Haakons forslag) bestemte å beholde dette. Sletting krever ikke passordet igjen | reject, bekreftet i #106 |
 | E3 | `slett_konto` med anonym bruker kaster `NotImplementedError` | false | Viewet har `login_required`, så tjenesten nås aldri uten innlogging | reject |
 | E4 | En innlogging samtidig med slettingen kan etterlate en økt | low | Svært sjeldent. Økten inneholder ingen e-post og virker ikke uten brukeren | reject |
 

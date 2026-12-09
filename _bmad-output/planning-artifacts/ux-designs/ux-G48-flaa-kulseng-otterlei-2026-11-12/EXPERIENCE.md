@@ -121,6 +121,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i `DESIGN.md` unde
 | **Steg som ikke kan nås** | Direkte adresse | Brukeren sendes til det siste steget hun kan nå (se tabellen under Information Architecture). |
 | **Tilbakeknappen i nettleseren** | Alle steg | Hvert steg er en `GET`-side. Alle skjemaer bruker Post/Redirect/Get: et vellykket `POST` sender brukeren videre til adressen for neste steg. Tilbakeknappen viser derfor alltid forrige steg med lagrede verdier og sender aldri et KI-kall på nytt. Unntaket er skjemaer som vises på nytt med feil (AD-20). |
 | **Økten har utløpt** | Alle skjemaer | Brukeren sendes til Logg inn med meldingen: «Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret.» |
+| **Skjemaet er for gammelt** | Alle skjemaer, for eksempel etter innlogging i en annen fane | En egen side med status 403 og overskriften «Siden var for gammel»: «Skjemaet ble ikke sendt. Det skjer for eksempel når du har logget inn i en annen fane.» og «Det du skrev inn, ble ikke lagret. Gå tilbake og prøv igjen.», med lenken «Tilbake til Søknadshjelpen» til `/`. Topplinjen vises som ellers, og ingenting lagres (AD-20, issue #106) |
 | **Feil ved innlogging eller registrering** | Logg inn, Registrer | «Feil e-post eller passord.», «Denne e-posten er allerede registrert.», «Passordet må ha minst 8 tegn.» eller «Du må krysse av for at du har lest om personvern.» (FR-12, FR-13) |
 | **Sletting utført** | Min konto, eller Logg inn etter sletting av konto | «Dokumentene dine er slettet.» eller «Kontoen din er slettet.» |
 
@@ -175,7 +176,7 @@ Testmodus er laget for sensor (UJ-3) og for de automatiske testene.
 - **Registrering:** en avkrysning, «Jeg har lest hvordan appen behandler CV-en min», med lenke til en kort forklaring. Kontoen kan ikke lages uten avkrysningen.
 - **Steg 2:** en påminnelse rett over «Analyser» (se Component Patterns).
 - **Steg 4:** ~~«Brukes bare i PDF-en og lagres ikke» ved avsenderfeltene, og~~ «Endringene dine lagres ikke» ved brevet. Avsenderfeltene er kuttet 2026-12-02.
-- **Min konto** forklarer med enkle ord:
+- **Min konto** forklarer med enkle ord, under en egen overskrift «Personvern» (B7, issue #106):
   - hva som lagres: siste CV, CV-tekst, annonse og resultat, kryptert
   - hvor lenge det lagres: til du sletter det
   - hva som sendes til KI-tjenesten: CV-tekst, annonse og valg, aldri e-posten og passordet til kontoen

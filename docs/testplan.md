@@ -50,7 +50,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 ## Story 1.2: Logge inn og ut
 
-**Hva:** Logg inn på `/logg-inn/`, Logg ut i topplinjen og meldingen om utløpt økt i nettleseren, også bare med tastatur og med tilbakeknappen (FR-13, FR-14, UX-DR3, UX-DR34). De automatiske testene står i `kontoer/tests/test_innlogging.py`, `kjerne/tests/test_utlopt_okt.py` og `kjerne/tests/test_topplinje.py`.
+**Hva:** Logg inn på `/logg-inn/`, Logg ut i topplinjen og meldingen om utløpt økt i nettleseren, også bare med tastatur og med tilbakeknappen (FR-13, FR-14, UX-DR3, UX-DR34). De automatiske testene står i `kontoer/tests/test_innlogging.py`, `kjerne/tests/test_utlopt_okt.py`, `kjerne/tests/test_topplinje.py` og `kjerne/tests/test_csrf_feil.py`.
 
 **Oppsett:** start appen etter README og lag en konto med en oppdiktet e-post, for eksempel `emma@eksempel.no`. Logg ut før sjekkene som starter utlogget.
 
@@ -64,6 +64,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Uten økt | Åpne `/min-konto/` i et privat vindu | Du kommer til Logg inn uten melding | 2026-12-08 | Haakon | ok |
 | Topplinjen, 320 px og 44 px | Logg inn, sett bredden til 320 px og mål «Min konto» og «Logg ut» med inspektøren | Begge står til høyre (eller på egen linje) uten hamburgermeny og uten vannrett rulling. Hver er minst 44 px høy. «Logg ut» ser ut som en lenke | 2026-12-08 | Haakon | ok |
 | Mørk modus | Slå på mørk modus og se på Logg inn, topplinjen og meldingen om utløpt økt | Teksten og lenkene er lesbare | 2026-12-08 | Haakon | ok |
+| Logg inn i to faner (issue #106) | Logg ut, og åpne Logg inn i to faner. Logg inn i den ene. Gå til den andre fanen, fyll inn e-post og passord, og trykk «Logg inn» | Siden «Siden var for gammel» med forklaringen og lenken «Tilbake til Søknadshjelpen», ikke Djangos engelske side. Topplinjen viser «Min konto» og «Logg ut». Lenken går til steget ditt, og «Logg ut» på siden logger ut | | | ikke kjørt |
 
 ## Story 1.3: Min konto med personverninformasjon
 
@@ -72,6 +73,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette alt». Avsnittet «Slette alt» lover sletting i Min konto, som først kommer med story 1.4 og 2.5. Det er ikke en feil i 1.3 | 2026-12-08 | Haakon | ok |
+| Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | | | ikke kjørt |
 
 ## Story 1.4: Slette konto
 

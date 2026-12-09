@@ -107,7 +107,7 @@ Meldingen lagres i kaka for meldinger (`FallbackStorage`), ikke i økten, så de
 ## Implementation Notes
 
 - **Utløpt økt:** `UtloptOktMellomvare` bruker ikke `request.session.exists(kake)` som i Design Notes. `exists()` ser bare om nøkkelen finnes i tabellen, så en økt som er utløpt, men ikke ryddet bort, ville ikke gitt melding. Mellomvaren leser i stedet økten, så Django laster den, og ser om `session_key` da er `None`. Det dekker både slettet, utløpt og ugyldig øktkake (`kjerne/tests/test_utlopt_okt.py`).
-- **Lenkene mellom Logg inn og Registrer:** hele teksten er lenke («Har du ikke en konto? Registrer deg» og «Har du allerede en konto? Logg inn»), slik beslutningen sier. Startsiden har «Registrer deg eller Logg inn».
+- **Lenkene mellom Logg inn og Registrer:** hele teksten er lenke («Har du ikke en konto? Registrer deg» og «Har du allerede en konto? Logg inn»), slik beslutningen sier. Startsiden har «Registrer deg eller Logg inn». Endret i issue #106: nå er bare «Registrer deg» og «Logg inn» lenke (se under Review Triage Log).
 - **`test_registrering.py`:** to tester er endret. `test_skjemaet_har_feltene_og_knappen` sjekket at «Logg inn» ikke sto på siden, og sjekker nå lenken. `test_min_konto_krever_innlogging` bruker `resolve_url(settings.LOGIN_URL)`. Resten går gjennom uendret etter at feltmarkeringen ble flyttet til `felles/felt.html`.
 - **`test_sideramme.py`:** `felt` og `meldinger` er lagt til i `MALDELER`, fordi testen krever at alle filene i `templates/felles/` er med.
 - **`deferred-work.md`:** det fantes ikke noe punkt om `LOGIN_URL`. Det er lagt til med status «Løst i story 1.2».
@@ -132,7 +132,7 @@ Gjennomgang 1 (2026-12-07): Blind Hunter (B), Edge Case Hunter (E) og Verificati
 | E3 | Gyldig økt for slettet eller deaktivert bruker gir ingen melding | low | Appen kan ikke endre passord eller deaktivere brukere, og sletting av konto (1.4) sletter øktene | reject |
 | E4/B5 | Tomme felt og ugyldig e-post gir Djangos tekster, og nettleseren stopper skjemaet | low | Samme valg som i 1.1 (raden «Ugyldig e-post» i spec-en for 1.1). Teksten avslører ikke om kontoen finnes | reject |
 | E5 | `next=/logg-ut/` gir 405 etter innlogging | low | Krever en laget adresse, og brukeren er logget inn uansett | reject |
-| E6 | CSRF-nøkkel som er byttet i en annen fane, gir Djangos 403-side | low | Stemmer, men rettingen er et eget view for CSRF-feil. Sjeldent | reject |
+| E6 | CSRF-nøkkel som er byttet i en annen fane, gir Djangos 403-side | low | Stemmer, men rettingen er et eget view for CSRF-feil. Sjeldent. **Issue #106 (2026-12-09):** rettet likevel. `CSRF_FAILURE_VIEW = "kjerne.views.csrf_feil"` gir en norsk side med status 403, tekstene `CSRF_FEIL_*` og lenken «Tilbake til Søknadshjelpen» til `/` (`kjerne/tests/test_csrf_feil.py`) | reject, rettet i #106 |
 | E7/B6 | `meldinger.html` viser ikke nivå, og `role="status"` leses kanskje ikke opp ved lasting | low | Story 1.4 har bare én bekreftelse. Vurderes når en side får flere nivåer | reject |
 | B9 | KI-logg mangler, og endringen i spec-en er ikke i diffen | false | KI-loggen kommer i steg 5. Spec-en holdes bevisst utenfor diffen som gjennomgås | reject |
 | V-a | `"inactive"` i `error_messages` kan ikke nås med `ModelBackend` | low | Stemmer, men den gir samme melding hvis motoren byttes. Ufarlig | reject |
@@ -141,3 +141,7 @@ Etter gjennomgangen fra Ole i PR #101 (2026-12-08):
 - Funn 1: en økt som ikke kan dekodes (for eksempel etter ny `SECRET_KEY`) ga ingen melding, fordi Django beholder nøkkelen og gir en tom økt. `UtloptOktMellomvare` regner nå også en tom økt med kake som død. Django lagrer aldri en tom økt, så det gir ingen falske treff.
 - Funn 2 (E2/B1 over, som var avvist): «Logg ut» med utløpt økt ga meldingen om utløpt økt. Mellomvaren hopper nå over sidene i `SIDER_UTEN_MELDING` (`kontoer:logg_ut`).
 - Begge har tester, og begge testene feiler uten rettingen (sjekket med mutasjon).
+
+Etter issue #106 (Ole og Henrik sa ja til Haakons forslag, 2026-12-09):
+- E6 er rettet, se raden i tabellen over.
+- Lenketekst: hele setningen «Har du ikke en konto? Registrer deg» var lenke. Nå er bare «Registrer deg» lenke. Haakon bestemte at «Har du allerede en konto? Logg inn» på Registrer får samme mønster, så bare «Logg inn» er lenke. Dette erstatter teksten om lenkene i beslutningene fra 2026-12-07.
