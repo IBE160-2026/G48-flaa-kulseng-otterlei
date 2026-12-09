@@ -49,14 +49,14 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **#171:** Henrik valgte at Claude skulle løse konflikten selv, siden den kom av vår egen commit, i stedet for å la Ole gjøre det.
 - **#157:** Henrik valgte å vente med godkjenningen til Ole har løst konflikten med #154, slik han gjorde i #160, fordi konflikten er i koden og versjonen som går inn i `main`, blir en annen.
 - **#165:** Henrik valgte å flette uten å vente på at Haakon så commitene etter godkjenningen. De endret bare logger og en tabell, ikke kode.
-- **Epic 5:** Satt til `done` fordi alle storyene 5.1–5.8 er flettet. Den manuelle sjekken av steg 4 (#112) og sjekken av gap-analysen i kjerneflyten når #154 er flettet (#167) er ikke gjort ennå. Det står i en kommentar i sprintstatusen, slik det gjøres for Epic 2.
+- **Epic 5:** Satt til `done` fordi alle storyene 5.1–5.8 er flettet. Sjekken av gap-analysen i kjerneflyten når #154 er flettet (#167) er ikke gjort ennå. Det står i en kommentar i sprintstatusen, slik det gjøres for Epic 2. Kommentaren nevnte først også #112, men den ble fjernet da sjekkene i Firefox var gjort og #112 ble lukket.
 
 ## Resultat
 
-- Sjekkene i Firefox for steg 4 er ok (6 rader i `docs/testplan.md`).
+- Sjekkene i Firefox for steg 4 er ok (6 rader i `docs/testplan.md`). Issue #112 er lukket, og NVDA er flyttet til #142, som gjelder samme rad i testplanen (Henriks valg).
 - Story 5.8 er i `main` (`d00630b`), og sprintstatusen sier `done` for 5.4, 5.6, 5.8 og Epic 5.
 - Par C for story 4.6 del 1 er sjekket (0 av 4 punkter er ikke ok), og #139, #166 og #171 er godkjent.
 - **Gjenstår:**
   - Par B for story 4.6 del 1 (Haakon), og deretter kan issue #164 lukkes.
-  - NVDA for «Kopier teksten» (#112, krever Windows) og sjekken av kjerneflyten etter #154 (#167).
+  - NVDA for «Kopier teksten» (krever Windows), flyttet til #142, og sjekken av kjerneflyten etter #154 (#167).
   - Godkjenning av #157 når Ole har løst konflikten med #154, og en ny gjennomgang av #160 (Haakon) når konflikten er løst.

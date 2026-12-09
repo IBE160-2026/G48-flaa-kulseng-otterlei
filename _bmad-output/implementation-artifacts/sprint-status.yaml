@@ -72,7 +72,7 @@ development_status:
   4-6-ki-forklaring-av-nøkkelordanalysen: backlog
   epic-4-retrospective: optional
 
-  epic-5: done  # Manuell sjekk gjenstår: #112. Gap-analysen i kjerneflyten venter på #154: #167
+  epic-5: done  # Gap-analysen i kjerneflyten venter på #154: #167
   5-1-brev-og-brevforslag-i-ki-laget: done
   5-2-lagrede-brev-og-evaluering-av-brevene: done
   5-3-vise-søknaden-i-steg-4: done
