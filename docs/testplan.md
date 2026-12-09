@@ -346,6 +346,23 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | KI-modus | Legg `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og lag søknad for eksempel A. Koster litt på API-kontoen | «Jobber …» i 10–30 sekunder, og så steg 4 med brevet. Brevet påstår ikke SQL eller førerkort | | | ikke kjørt |
 | KI-feil | Sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og trykk «Lag søknad» med et brev fra før | Steg 3 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen, og valgene står. Steg 4 viser fortsatt det gamle brevet | | | ikke kjørt |
 
+## Story 5.6: Lage nytt brev med annen tone eller svarform
+
+**Hva:** `<details>` «Vil du ha et annet utkast?» under kortet «Last ned» i steg 4 og «Lag nytt brev» i nettleseren: åpne og lukke, venting, bare tastatur, uten JavaScript og KI-feil (FR-4, NFR-5, UX-DR24, UX-DR30). Forhåndsvalgene, at bare `Brev` erstattes, feilvisningen fra steg 3 og steg 4, 400 for ugyldig `fra` og at `<details>` står etter en eksportfeil, testes automatisk i `analyse/tests/test_nytt_brev.py`.
+
+**Oppsett:** som for story 5.4 over, og trykk «Lag søknad» med «Fullt utkast», så steg 4 viser brevet for eksempel A.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Åpne og lukke | Trykk «Vil du ha et annet utkast?» under kortet «Last ned», og trykk igjen | `<details>` åpnes med Svarform, Tone, teksten «Det nye utkastet erstatter dette, og endringene dine i tekstfeltet går tapt.» og «Lag nytt brev», og lukkes igjen. Valgene er de fra brevet («Fullt utkast» og «Formell») | | | ikke kjørt |
+| Nytt brev med eksempel A | Åpne `<details>`, velg «Kun forslag» og trykk «Lag nytt brev» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Forslagene er klare» med punktene. ✓-merket skaleres inn én gang. I `<details>` er «Kun forslag» valgt | | | ikke kjørt |
+| Endringer går tapt | Rett en setning i tekstfeltet, og lag et nytt brev | Det nye brevet står i feltet, og endringen er borte, som teksten over knappen sier | | | ikke kjørt |
+| Dobbeltklikk | Dobbeltklikk raskt på «Lag nytt brev» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | | | ikke kjørt |
+| Bare tastatur | Tab til «Vil du ha et annet utkast?» og trykk Enter. Tab videre til radioknappene, velg med piltastene, og trykk Enter på «Lag nytt brev» | Fokusringen synes på overskriften, radioknappene og knappen. Enter åpner `<details>` og sender skjemaet | | | ikke kjørt |
+| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript»), åpne `<details>` og lag et nytt brev | `<details>` åpnes uten JavaScript, skjemaet sendes og steg 4 viser det nye brevet, bare uten «Jobber …» | | | ikke kjørt |
+| KI-feil | Lag brevet i testmodus først (oppsettet over). Stopp appen, sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env` og start appen på nytt. Gå til steg 4, rett litt i teksten, og trykk «Lag nytt brev» med «Uformell» | Steg 4 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen. Det gamle brevet står i feltet uten rettelsene (de går tapt, som teksten over knappen sier), `<details>` er åpent, og «Uformell» er valgt | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og åpne `<details>` | Ingen vannrett rulling. Forklaringene brytes pent, og knappen og overskriften er minst 44 px høye | | | ikke kjørt |
+
 ## Story 7.1: Kopiere teksten
 
 **Hva:** knappen «Kopier teksten» i steg 4 (`static/js/kopier.js`) i Chrome og Firefox (FR-22, UX-DR22, AD-17). Kopieringen er JavaScript og har ingen automatisk test. At steg 4 har `data-kopier`, statusområdet og `kopier.js`, testes i `analyse/tests/test_brev.py`.
