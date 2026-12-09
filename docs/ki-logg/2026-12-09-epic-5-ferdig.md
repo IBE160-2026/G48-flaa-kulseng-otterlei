@@ -30,6 +30,8 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - «sjekk om Ole har løst konflikten i #157»
 - «ja, skriv kommentaren i #154»
 - «sjekk om Haakon har løst konflikten i #160»
+- «sjekk om Ole har løst konflikten i #154»
+- «ja, svar Ole i #154»
 
 ## Hva KI gjorde
 
@@ -56,6 +58,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **#157:** Henrik valgte å vente med godkjenningen til Ole har løst konflikten med #154, slik han gjorde i #160, fordi konflikten er i koden og versjonen som går inn i `main`, blir en annen.
 - **#165:** Henrik valgte å flette uten å vente på at Haakon så commitene etter godkjenningen. De endret bare logger og en tabell, ikke kode.
 - **#160:** Henrik valgte at Claude skulle løse tabellkonflikten før godkjenningen, så han godkjente den versjonen som går inn i `main`, slik han sa i gjennomgangen.
+- **#172:** Ole svarte i #154 at han løser konfliktene selv, ba Henrik se over løsningen og ba ham vente med å flette #172 til kjeden er inne, fordi begge endrer `sprint-status.yaml`. Henrik sa ja i #154.
 - **Epic 5:** Satt til `done` fordi alle storyene 5.1–5.8 er flettet. Sjekken av gap-analysen i kjerneflyten når #154 er flettet (#167) er ikke gjort ennå. Det står i en kommentar i sprintstatusen, slik det gjøres for Epic 2. Kommentaren nevnte først også #112, men den ble fjernet da sjekkene i Firefox var gjort og #112 ble lukket.
 
 ## Resultat
@@ -67,4 +70,6 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
   - Par B for story 4.6 del 1 (Haakon), og deretter kan issue #164 lukkes.
   - NVDA for «Kopier teksten» (krever Windows), flyttet til #142, og sjekken av kjerneflyten etter #154 (#167).
   - Haakon fletter #160 (godkjent).
+  - Se over Oles løsning av konfliktene i #154 når den er pushet.
+  - Flette #172 først når #154, #157, #166 og #171 er flettet (Ole ba om det).
   - Godkjenning av #157 når Ole har løst konflikten med #154, og en ny gjennomgang av #160 (Haakon) når konflikten er løst.
