@@ -69,7 +69,7 @@ development_status:
   4-3-egen-cv-i-testmodus: review
   4-4-claude-klient-og-prompt-for-gap-analysen: done
   4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen: review
-  4-6-ki-forklaring-av-nøkkelordanalysen: in-progress  # Del 1 (KI-laget) bygges. Del 2 (appen) i egen spec (Ole 2026-12-09)
+  4-6-ki-forklaring-av-nøkkelordanalysen: in-progress  # Del 1 (KI-laget) ferdig, men den ekte kjøringen venter på gruppa. Del 2 (appen) i egen spec (Ole 2026-12-09)
   epic-4-retrospective: optional
 
   epic-5: in-progress
