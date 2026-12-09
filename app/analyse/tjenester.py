@@ -321,6 +321,7 @@ def steg3_kontekst(bruker) -> dict | None:
         "readme_tekst": meldinger.README_KI_MODUS_TEKST,
         "readme_url": meldinger.README_KI_MODUS_URL,
         "prov_eksempel_a": meldinger.PROV_EKSEMPEL_A,
+        "eksempel_erstatter": meldinger.EKSEMPEL_ERSTATTER,
         "aktivt_steg": 3,
         # max(): slettes analysen i en annen fane mellom spørringene, ville
         # siste_steg gitt 1 eller 2, og fremdriftslinjen kastet ValueError

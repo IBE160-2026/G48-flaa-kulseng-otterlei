@@ -48,6 +48,9 @@ README_KI_MODUS_URL = (
 )
 README_KI_MODUS_OVERSKRIFT = "### Testmodus og KI-modus"
 PROV_EKSEMPEL_A = "Prøv eksempel A"
+# Varselet over «Prøv eksempel A» i steg 3, fordi knappen erstatter CV-en og
+# sletter analysen (UX-DR11, gjennomgangen av PR #154).
+EKSEMPEL_ERSTATTER = "Dette erstatter CV-en din og analysen."
 TESTMODUS_EGNE_NOKKELORD = "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
 
 # CV-fila (FR-1, AD-13, UX-DR33). Feiltypene i dokumenter/pdf_innlesing.py

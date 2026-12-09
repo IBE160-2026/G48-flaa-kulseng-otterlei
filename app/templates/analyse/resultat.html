@@ -14,7 +14,8 @@
   - har_gap, krav og krav_dekket: gap-analysen (story 4.2). krav er sortert
     med de som matcher først, og krav_dekket er «N av M krav dekket».
   - ikke_i_testmodus, ikke_i_testmodus_tekst, readme_tekst, readme_url og
-    prov_eksempel_a: egen CV i testmodus (story 4.3, UX-DR32).
+    prov_eksempel_a og eksempel_erstatter: egen CV i testmodus (story 4.3,
+    UX-DR32).
   - aktivt_steg og siste_steg: fremdriftslinjen.
 
   Gap-analysen (story 4.2): KI-varselet øverst og kortet «Krav i annonsen»
@@ -28,7 +29,9 @@
   «Prøv eksempel A». Den sender et POST-skjema til analyse:eksempel, som
   erstatter CV-en med eksempel A og sender til steg 1. Knappen står bare i
   testmodus (testmodus fra context processoren), fordi eksempelknappene gir
-  404 i KI-modus.
+  404 i KI-modus. Over knappen står eksempel_erstatter («Dette erstatter
+  CV-en din og analysen.»), koblet med aria-describedby, som varselet i
+  steg 1 og 2 (UX-DR11).
 
   En analyse uten gap-analyse og med ki_status ok (rader fra før story 4.2)
   viser bare nøkkelordkortet.
@@ -101,8 +104,9 @@
 {% if ikke_i_testmodus and testmodus %}
 <form method="post" action="{% url 'analyse:eksempel' 'A' %}">
   {% csrf_token %}
+  <p id="eksempel-erstatter">{{ eksempel_erstatter }}</p>
   {% url 'analyse:annonse' as annonse_url %}
-  {% include "felles/knapperad.html" with hovedknapp=prov_eksempel_a tilbake_url=annonse_url %}
+  {% include "felles/knapperad.html" with hovedknapp=prov_eksempel_a tilbake_url=annonse_url beskrevet_av="eksempel-erstatter" %}
 </form>
 {% else %}
 <div class="knapperad">

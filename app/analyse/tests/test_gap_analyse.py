@@ -9,10 +9,12 @@ story 4.2 uten gap-analyse. KI-klienten byttes bare med `falsk_ki` (AD-17).
 """
 
 import re
+import sqlite3
 from html import unescape
 from pathlib import Path
 
 import pytest
+from django.db import connection
 from django.test import override_settings
 
 from analyse.models import Analyse, Brev, KIStatus
@@ -261,7 +263,12 @@ def test_egen_cv_i_testmodus_viser_forklaringen_og_prov_eksempel_a(innlogget, me
     assert "nokkelord-tittel" in html
     assert meldinger.KI_VARSEL not in html
     assert '<form method="post" action="/eksempel/A/">' in html
-    assert re.search(r'class="knapp knapp--hoved"[^>]*>Prøv eksempel A</button>', html)
+    # Varselet står over knappen og er koblet til den (UX-DR11, PR #154).
+    assert f'<p id="eksempel-erstatter">{meldinger.EKSEMPEL_ERSTATTER}</p>' in html
+    assert re.search(
+        r'class="knapp knapp--hoved" aria-describedby="eksempel-erstatter">Prøv eksempel A</button>',
+        html,
+    )
 
 
 @override_settings(TESTMODUS=True)
@@ -298,3 +305,33 @@ def test_tom_gap_analyse_gir_ikke_kravkortet(innlogget, med_cv, falsk_ki):
     html = innlogget.get(URL).content.decode()
     assert "Krav i annonsen" not in html
     assert "0 av 0" not in html
+
+
+# Kryptering (AD-9, FR-15, gjennomgangen av PR #154). transaction=True, som i
+# test_steg3.py, så kopieringen av databasen ikke venter på testtransaksjonen.
+
+
+@pytest.mark.django_db(transaction=True)
+def test_gap_analysen_finnes_ikke_i_klartekst(emma, med_cv, falsk_ki, tmp_path):
+    falsk_ki(
+        svar={
+            "gap_analyse": GapAnalyse(
+                krav=[Krav(krav="Hemmeligkrav", status="matcher", begrunnelse="«Hemmeligsitat»")]
+            )
+        }
+    )
+    kjor_analyse(emma, ANNONSE, "nb", [])
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT gap_analyse FROM analyse_analyse")
+        (kolonne,) = cursor.fetchone()
+    assert kolonne.startswith("gAAAAA")
+    connection.ensure_connection()
+    sti = tmp_path / "kopi.sqlite3"
+    kopi = sqlite3.connect(sti)
+    try:
+        connection.connection.backup(kopi)
+    finally:
+        kopi.close()
+    data = sti.read_bytes()
+    for klartekst in ("Hemmeligkrav", "Hemmeligsitat", "begrunnelse", '"matcher"'):
+        assert klartekst.encode("utf-8") not in data
