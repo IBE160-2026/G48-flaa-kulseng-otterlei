@@ -37,6 +37,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - «ja, skriv det i #166 når testene er grønne»
 - «sjekk om Ole har flettet #166 inn i #171», også som `/loop 15m`
 - «sjekk om Haakon har godkjent #154», «ja, sjekk Haakons tre punkter» og «ja, skriv det i #154»
+- «ja, skriv det i #171»
 
 ## Hva KI gjorde
 
@@ -55,6 +56,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **Konfliktløsningene i #154 og #157 (10. desember):** Claude så over Oles flettecommiter `00cea91` og `07ead1e` med `git show --remerge-diff`, som viser hva som ble valgt i hver konflikt. Begge var i orden. Ole hadde også endret to av Henriks testfiler i flettecommiten for #154, fordi «Analyser» nå kjører gap-analysen og holder låsen. Endringene var riktige. Én endring i 5.4: kortet «Hvordan vil du ha søknaden?» skjules når CV-en er et eksempel, men annonsen ikke er det. Claude fant også at det nå finnes to funksjoner for KI-feil (`ki_feilmelding` og `ki_feil_til_bruker_feil`), og at docstringen til den siste ikke stemmer lenger. Claude kommenterte i #154 og godkjente #157.
 - **#166 (10. desember):** Ole flettet den nye 6.2 inn i #166 (`5a32d30`) kl. 00:25, rett før den første sjekken i loopen. Claude så over løsningen. Konfliktene var bare i to dokumenter, og begge sider var beholdt. Claude stoppet loopen, ventet på grønne tester og skrev i #166 at Henriks godkjenning fortsatt gjelder.
 - **Haakons tre punkter i #154:** Haakon hadde ikke godkjent #154. Claude sjekket punktene fra gjennomgangen hans mot `00cea91`: varselet over «Prøv eksempel A» med `aria-describedby`, den egne teksten når annonsen ikke hører til eksempelet, og testen av at gap-analysen er kryptert. Alle tre var rettet og hadde tester. Claude skrev det i #154 til Haakon.
+- **#171 (10. desember):** Ole flettet den nye 4.6 del 1 inn i #171 (`0ab2e4f`). Claude så over løsningen med `git show --remerge-diff`. `_steg3_med_feil` legger nå feilen på `BrevSkjema`, så kortet for søknaden står med de samme valgene når både CV-forslagene og forklaringen feiler. Testene var grønne. Claude stoppet loopen og skrev i #171 at Henriks godkjenning fortsatt gjelder. Hele kjeden er nå uten konflikter.
 - Satte 5.4, 5.6, 5.8 og Epic 5 til `done` i sprintstatusen, og slettet den lokale branchen `feature/5-8-kjerneflyten`. Den hadde bare igjen en commit som flettet inn `main`, og den commiten var aldri pushet.
 
 ## Våre vurderinger og korrigeringer
@@ -79,6 +81,6 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
   - Par B for story 4.6 del 1 (Haakon), og deretter kan issue #164 lukkes.
   - NVDA for «Kopier teksten» (krever Windows), flyttet til #142, og sjekken av kjerneflyten etter #154 (#167).
   - Haakon fletter #160 (godkjent).
-  - Haakon godkjenner #154, og Ole fletter #166 inn i #171.
+  - Haakon godkjenner #154, og Ole fletter kjeden.
   - Rydde de to funksjonene for KI-feil når kjeden er flettet (issue #173).
   - Flette #172 først når #154, #157, #166 og #171 er flettet (Ole ba om det).
