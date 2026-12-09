@@ -61,11 +61,16 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Story 7.3: Laste ned som PDF](2026-12-08-story-7-3.md) | Henrik |
 | 2026-12-08 | [Story 5.7: Start ny søknad](2026-12-08-story-5-7.md) | Henrik |
 | 2026-12-08 | [UX-DR23: avsenderfeltene som er kuttet](2026-12-08-ux-dr23-avsender.md) | Henrik |
+| 2026-12-08 | [Manuelle sjekker for Epic 1](2026-12-08-manuelle-sjekker-epic-1.md) | Haakon |
 | 2026-12-08 | [Samlet retting av promptene for brev og CV-forslag (#89 og #94)](2026-12-08-prompter-brev-og-cv-forslag.md) | Ole |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par B](2026-12-08-gjennomgang-135-par-b.md) | Haakon |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par C](2026-12-08-gjennomgang-135-par-c.md) | Henrik |
 | 2026-12-08 | [Arbeidsfordeling: Ole tar story 3.1](2026-12-08-arbeidsfordeling-epic-3.md) | Haakon |
 | 2026-12-08 | [Gjennomgang av PR #135: sjekk for hånd av brev og CV-forslag for par A og D](2026-12-08-gjennomgang-135-par-a-og-d.md) | Ole |
+| 2026-12-08 | [Story 2.2: Laste opp CV og se teksten](2026-12-08-story-2-2.md) | Haakon |
+| 2026-12-08 | [Story 2.3: Rette CV-teksten og bruke en lagret CV](2026-12-08-story-2-3.md) | Haakon |
+| 2026-12-08 | [Story 2.4: Prøve med eksempel A, B eller C](2026-12-08-story-2-4.md) | Haakon |
+| 2026-12-08 | [Story 2.5: Slette dokumentene mine](2026-12-08-story-2-5.md) | Haakon |
 | 2026-12-08 – 2026-12-09 | [Manuelle sjekker for steg 4](2026-12-09-manuelle-sjekker-steg-4.md) | Henrik |
 
 ## Slik skriver du et innlegg

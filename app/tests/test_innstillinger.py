@@ -193,13 +193,13 @@ def test_appen_starter_uten_api_nokkel(monkeypatch):
 
 
 @override_settings(DEBUG=True)
-def test_forsiden_viser_startsiden(client):
-    # Fra story 0.3 viser / den enkle startsiden i stedet for Djangos
-    # velkomstside. Story 2.2 erstatter den (AD-22).
-    svar = client.get("/")
-    assert svar.status_code == 200
+def test_forsiden_sender_besokende_til_logg_inn(client):
+    # Fra story 2.2 sender / til steget brukeren står i, og besøkende til
+    # Logg inn (AD-22), i stedet for Djangos velkomstside.
+    svar = client.get("/", follow=True)
+    assert svar.redirect_chain == [("/logg-inn/?next=/", 302)]
     html = svar.content.decode("utf-8")
-    assert "<h1>Søknadshjelpen</h1>" in html
+    assert "<h1>Logg inn</h1>" in html
     assert "Installasjonen var vellykket" not in html
 
 

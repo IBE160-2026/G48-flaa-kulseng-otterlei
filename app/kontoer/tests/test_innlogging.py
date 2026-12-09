@@ -62,7 +62,8 @@ def test_adressene():
 
 def test_innstillingene_for_innlogging():
     assert resolve_url(settings.LOGIN_URL) == "/logg-inn/"
-    assert resolve_url(settings.LOGIN_REDIRECT_URL) == "/min-konto/"
+    # Fra story 2.2 går brukeren til `/`, som sender videre til steget sitt.
+    assert resolve_url(settings.LOGIN_REDIRECT_URL) == "/"
     assert resolve_url(settings.LOGOUT_REDIRECT_URL) == "/logg-inn/"
 
 
@@ -108,13 +109,15 @@ def test_ingen_melding_uten_okt(client, url):
 # Riktig innlogging
 
 
-def test_riktig_epost_og_passord_logger_inn_og_sender_til_min_konto(client, url, emma):
+def test_riktig_epost_og_passord_logger_inn_og_sender_til_steg_1(client, url, emma):
     respons = logg_inn(client, url)
     assert respons.status_code == 302
-    assert respons["Location"] == reverse("kontoer:min_konto")
+    assert respons["Location"] == "/"
     assert int(client.session["_auth_user_id"]) == emma.pk
 
-    html = client.get(respons["Location"]).content.decode()
+    respons = client.get(respons["Location"], follow=True)
+    assert respons.redirect_chain == [(reverse("dokumenter:cv"), 302)]
+    html = respons.content.decode()
     assert f'href="{reverse("kontoer:min_konto")}">Min konto</a>' in html
     assert ">Logg ut</button>" in html
 
@@ -150,7 +153,7 @@ def test_ekstern_next_ignoreres(client, emma):
 
     respons = logg_inn(client, url, next="https://annen.no/")
     assert respons.status_code == 302
-    assert respons["Location"] == reverse("kontoer:min_konto")
+    assert respons["Location"] == "/"
 
 
 # Feil
@@ -197,11 +200,11 @@ def test_deaktivert_konto_gir_samme_melding(client, url, emma):
 # Innlogget bruker på Logg inn
 
 
-def test_innlogget_bruker_sendes_til_min_konto(client, url, emma):
+def test_innlogget_bruker_sendes_til_start(client, url, emma):
     client.force_login(emma)
     respons = client.get(url)
     assert respons.status_code == 302
-    assert respons["Location"] == reverse("kontoer:min_konto")
+    assert respons["Location"] == "/"
 
 
 def test_innlogget_bruker_med_next_til_logg_inn_gir_ingen_lokke(client, url, emma):
@@ -209,7 +212,7 @@ def test_innlogget_bruker_med_next_til_logg_inn_gir_ingen_lokke(client, url, emm
     client.force_login(emma)
     respons = client.get(url + "?next=" + url)
     assert respons.status_code == 302
-    assert respons["Location"] == "/min-konto/"
+    assert respons["Location"] == "/"
 
 
 def test_logg_inn_godtar_ikke_put(client, url):

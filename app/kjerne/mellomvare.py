@@ -8,7 +8,7 @@ det svaret, så innloggingssiden ser den aldri. Meldingen lagres i kaka for
 meldinger, ikke i økten. Uten øktkake, og etter vanlig utlogging (som
 sletter kaka), kommer ingen melding. Mellomvaren står rett etter
 `MessageMiddleware`. Det første svaret med en død øktkake bruker opp
-signalet, så sender ikke det svaret til Logg inn (for eksempel startsiden),
+signalet, så sender ikke det svaret til Logg inn (for eksempel personvernsiden),
 kommer meldingen aldri. Og fordi økten lastes ved hver forespørsel med
 øktkake, får de svarene `Vary: Cookie`. Begge deler er godtatt.
 

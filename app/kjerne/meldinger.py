@@ -44,6 +44,20 @@ PDF_UTEN_TEKST = (
     "tekstprogram, eller en TXT-fil."
 )
 
+# Opplasting av CV-en (FR-1, FR-2, beslutning i spec-en for story 2.2)
+CV_FIL_MANGLER = "Velg en PDF- eller TXT-fil."
+CV_TEKST_TOM = "Vi fant ingen tekst i fila."
+# Grensen er CV_TEKST_MAKS i kjerne/grenser.py. En test sjekker at tallet stemmer.
+CV_TEKST_FOR_LANG = (
+    "CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen."
+)
+
+# Rettet CV-tekst og lagret CV i steg 1 (FR-2, UX-DR9, UX-DR11, beslutninger
+# i spec-en for story 2.3)
+CV_TEKST_TOM_RETTET = "Skriv inn CV-teksten, eller last opp en ny fil."
+CV_TEKST_LAGRET = "CV-teksten er lagret."
+ANALYSEN_ERSTATTES = "Dette erstatter analysen og utkastet du har nå."
+
 # Siden for dekrypteringsfeil (AD-9, beslutning i spec-en for story 0.4)
 DOKUMENTER_ULESELIGE_TITTEL = "Dokumentene dine kan ikke leses"
 DOKUMENTER_ULESELIGE_ARSAK = (
@@ -82,3 +96,11 @@ FORMAT_UKJENT = "Velg et format å laste ned."
 # FallbackStorage bruker økten når kaka blir for stor, og utloggingen tømmer
 # økten (AD-20).
 KONTO_SLETTET = "Kontoen din er slettet."
+
+# Slette dokumentene (FR-16, UX-DR28, UX-DR34, beslutninger i spec-en for
+# story 2.5). Bekreftelsen står på `/min-konto/slett-dokumenter/`, og
+# DOKUMENTER_SLETTET vises over opplastingen i steg 1 etterpå.
+DOKUMENTER_SLETT_BEKREFTELSE = (
+    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+)
+DOKUMENTER_SLETTET = "Dokumentene dine er slettet."

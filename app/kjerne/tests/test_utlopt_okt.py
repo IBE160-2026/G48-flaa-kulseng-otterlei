@@ -91,15 +91,17 @@ def test_etter_utlogging_ingen_melding(innlogget):
 
 
 def test_utlopt_okt_pa_apen_side_gir_ingen_melding(innlogget):
-    # Startsiden sender ikke til Logg inn, så meldingen hører ikke hjemme der.
+    # Personvernsiden er åpen og sender ikke til Logg inn, så meldingen hører
+    # ikke hjemme der.
     Session.objects.all().delete()
-    html = innlogget.get(reverse("kjerne:start")).content.decode()
+    html = innlogget.get(reverse("kontoer:personvern")).content.decode()
     assert meldinger.OKT_UTLOPT not in html
     assert meldinger.OKT_UTLOPT not in innlogget.get(reverse("kontoer:logg_inn")).content.decode()
 
 
 def test_dod_oktkake_ved_innlogging_gir_ingen_melding(client):
-    # Svaret på innloggingen sender til Min konto, ikke til Logg inn.
+    # Svaret på innloggingen sender til `/` og videre til steg 1, ikke til
+    # Logg inn (story 2.2).
     get_user_model().objects.create_user("emma@eksempel.no", password="hemmelig1")
     client.cookies[settings.SESSION_COOKIE_NAME] = "finnes-ikke"
     respons = client.post(
@@ -107,8 +109,16 @@ def test_dod_oktkake_ved_innlogging_gir_ingen_melding(client):
         {"username": "emma@eksempel.no", "password": "hemmelig1"},
         follow=True,
     )
-    assert respons.redirect_chain == [(reverse("kontoer:min_konto"), 302)]
+    assert respons.redirect_chain == [("/", 302), (reverse("dokumenter:cv"), 302)]
     assert meldinger.OKT_UTLOPT not in respons.content.decode()
+
+
+def test_utlopt_okt_pa_start_gir_melding(innlogget):
+    # `/` krever innlogging fra story 2.2, så en død økt sender til Logg inn.
+    Session.objects.all().delete()
+    respons = innlogget.get("/", follow=True)
+    assert respons.redirect_chain == [("/logg-inn/?next=/", 302)]
+    assert meldinger.OKT_UTLOPT in respons.content.decode()
 
 
 def test_okt_som_ikke_kan_dekodes_gir_melding(innlogget):

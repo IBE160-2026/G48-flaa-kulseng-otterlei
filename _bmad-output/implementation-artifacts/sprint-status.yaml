@@ -42,19 +42,19 @@ development_status:
   0-4-felles-kjerne-og-ki-grensesnitt: done
   epic-0-retrospective: optional
 
-  epic-1: in-progress
+  epic-1: done
   1-1-registrere-konto: done
   1-2-logge-inn-og-ut: done
   1-3-min-konto-med-personverninformasjon: done
-  1-4-slette-konto: review
+  1-4-slette-konto: done
   epic-1-retrospective: optional
 
   epic-2: in-progress
-  2-1-lese-cv-teksten-fra-pdf-og-txt: review
-  2-2-laste-opp-cv-og-se-teksten: backlog
-  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: backlog
-  2-4-prøve-med-eksempel-a-b-eller-c: backlog
-  2-5-slette-dokumentene-mine: backlog
+  2-1-lese-cv-teksten-fra-pdf-og-txt: done
+  2-2-laste-opp-cv-og-se-teksten: review
+  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: review
+  2-4-prøve-med-eksempel-a-b-eller-c: review
+  2-5-slette-dokumentene-mine: review
   epic-2-retrospective: optional
 
   epic-3: in-progress

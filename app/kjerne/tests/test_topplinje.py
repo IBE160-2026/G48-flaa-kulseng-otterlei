@@ -1,9 +1,10 @@
 """FR-13, UX-DR3, AD-10: topplinjen for besøkende og innloggede.
 
 Besøkende ser bare appnavnet. Innloggede ser lenken «Min konto» og knappen
-«Logg ut» i et lite `POST`-skjema med CSRF-nøkkel. Appnavnet er ikke en
-lenke før story 2.2. Brukeren lages med `get_user_model()`, så kjerne ikke
-importerer kontoer (AD-2).
+«Logg ut» i et lite `POST`-skjema med CSRF-nøkkel. Fra story 2.2 er
+appnavnet en lenke til `/` (UX-DR3). Topplinjen vises på personvernsiden,
+som er åpen for alle, og i steg 1 (`/cv/`). Brukeren lages med
+`get_user_model()`, så kjerne ikke importerer kontoer (AD-2).
 """
 
 import re
@@ -22,9 +23,12 @@ def topplinje(html: str) -> str:
     return header[header.index('<div class="topplinje">'):]
 
 
+APPNAVN = '<a class="topplinje-navn topplinje-lenke" href="/">Søknadshjelpen</a>'
+
+
 def test_besokende_ser_bare_appnavnet(client):
-    html = topplinje(client.get(reverse("kjerne:start")).content.decode())
-    assert '<span class="topplinje-navn">Søknadshjelpen</span>' in html
+    html = topplinje(client.get(reverse("kontoer:personvern")).content.decode())
+    assert APPNAVN in html
     assert "Min konto" not in html
     assert "Logg ut" not in html
     assert "<form" not in html
@@ -34,8 +38,8 @@ def test_innloggede_ser_min_konto_og_logg_ut(client):
     bruker = get_user_model().objects.create_user("emma@eksempel.no", password="hemmelig1")
     client.force_login(bruker)
 
-    html = topplinje(client.get(reverse("kjerne:start")).content.decode())
-    assert '<span class="topplinje-navn">Søknadshjelpen</span>' in html
+    html = topplinje(client.get(reverse("dokumenter:cv")).content.decode())
+    assert APPNAVN in html
     assert f'<a class="topplinje-lenke" href="{reverse("kontoer:min_konto")}">Min konto</a>' in html
 
     skjema = re.search(r"<form[^>]*>.*?</form>", html, flags=re.S).group(0)
@@ -43,10 +47,9 @@ def test_innloggede_ser_min_konto_og_logg_ut(client):
     assert f'action="{reverse("kontoer:logg_ut")}"' in skjema
     assert 'name="csrfmiddlewaretoken"' in skjema
     assert '<button type="submit" class="topplinje-lenke lenkeknapp">Logg ut</button>' in skjema
-    # Ingen hamburgermeny, og appnavnet er ikke en lenke ennå (story 2.2).
+    # Ingen hamburgermeny.
     assert "<details" not in html
     assert 'aria-expanded' not in html
-    assert not re.search(r"<a[^>]*>Søknadshjelpen</a>", html)
 
 
 def test_logg_ut_fra_topplinjen_logger_ut(client):
@@ -65,7 +68,7 @@ def test_logg_ut_virker_med_csrf_sjekk():
     bruker = get_user_model().objects.create_user("emma@eksempel.no", password="hemmelig1")
     client.force_login(bruker)
 
-    html = topplinje(client.get(reverse("kjerne:start")).content.decode())
+    html = topplinje(client.get(reverse("dokumenter:cv")).content.decode())
     nokkel = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', html).group(1)
 
     respons = client.post(reverse("kontoer:logg_ut"), {"csrfmiddlewaretoken": nokkel})
