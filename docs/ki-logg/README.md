@@ -74,6 +74,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-08 | [Fletting av Epic 2 etter story 5.3, og av #124 og #107](2026-12-08-fletting-epic-2.md) | Haakon |
 | 2026-12-09 | [Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)](2026-12-09-story-3-2.md) | Haakon |
 | 2026-12-09 | [Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)](2026-12-09-story-3-3.md) | Haakon |
+| 2026-12-09 | [Fletting av story 3.2 og 3.3](2026-12-09-fletting-epic-3.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
