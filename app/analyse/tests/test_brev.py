@@ -277,7 +277,6 @@ def test_to_brukere_ser_bare_sitt_eget_brev(client, emma):
     ],
 )
 def test_uten_brev_sendes_brukeren_til_siste_steg(client, emma, lag, sti):
-    # Stegene er ikke bygget ennå (Epic 2 og 3), så adressen gir 404 til da.
     lag(emma)
     respons = hent(client, emma)
     assert respons.status_code == 302

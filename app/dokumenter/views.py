@@ -19,10 +19,10 @@
   (config/settings.py). Den får `FIL_FOR_STOR` her, før skjemaet sjekkes, så
   brukeren ikke får «Velg en PDF- eller TXT-fil.» (issue #74).
 - `cv_tekst`: `POST /cv/tekst/` (story 2.3). Lagrer den rettede teksten med
-  `tjenester.lagre_cv_tekst` og sender til `/cv/` med «CV-teksten er
-  lagret.» (Post/Redirect/Get). Uten CV sendes brukeren til `/cv/`, og
-  ingenting lagres. Steg 2 finnes ikke før Epic 3, så til da blir
-  «Bruk denne og gå videre» stående i steg 1.
+  `tjenester.lagre_cv_tekst` og sender til steg 2 (`/analyse/`) med
+  «CV-teksten er lagret.» (Post/Redirect/Get, story 3.2, AD-22). Stien
+  kommer fra `kjerne.fremdrift.STEG`, så `dokumenter` ikke importerer
+  `analyse`. Uten CV sendes brukeren til `/cv/`, og ingenting lagres.
 - `slett_dokumenter`: bekreftelsessiden `/min-konto/slett-dokumenter/`
   (story 2.5, FR-16, UX-DR28). Adressen begynner med `/min-konto/`, men
   viewet ligger her, fordi bare `dokumenter` sletter `CV` (AD-2, AD-8).
@@ -33,6 +33,10 @@
   CV-en, så siden virker når dokumentene ikke kan dekrypteres (AD-9). En
   ny `POST` uten CV gir samme svar (#63 E12), og meldingen legges ikke inn
   på nytt når den alt ligger i kø. Kontoen beholdes.
+
+Fremdriftslinjen i steg 1 får `siste_steg` fra context processoren
+`analyse.context_processors.fremdrift` (story 3.2), fordi steget bare regnes
+ut i `analyse` (AD-2, AD-22).
 
 Feil vises med feilkontrakten: bare `BrukerFeil` fanges, og skjemaet vises
 på nytt med `add_error(None, …)` og status 200, med brukerens tekst i
@@ -57,6 +61,7 @@ from dokumenter.skjemaer import CVOpplastingSkjema, CVTekstSkjema
 from dokumenter.tjenester import har_analyse, hent_cv, lagre_cv, lagre_cv_tekst, slett_cv
 from kjerne import meldinger
 from kjerne.feil import BrukerFeil
+from kjerne.fremdrift import STEG
 
 
 def _for_stor(request: HttpRequest) -> bool:
@@ -80,10 +85,9 @@ def _vis_steg_1(request: HttpRequest, skjema, cv) -> HttpResponse:
             "tekst_tilstand": tekst_tilstand,
             "har_analyse": cv is not None and har_analyse(cv),
             "analysen_erstattes": meldinger.ANALYSEN_ERSTATTES,
-            # Steg 2 (`/analyse/`) finnes ikke før Epic 3. Til da er bare
-            # steg 1 en del av fremdriftslinjen brukeren kan nå.
+            # `siste_steg` kommer fra analyse.context_processors.fremdrift
+            # (AD-22), fordi dokumenter ikke importerer analyse (AD-2).
             "aktivt_steg": 1,
-            "siste_steg": 1,
         },
     )
 
@@ -135,7 +139,7 @@ def cv_tekst(request: HttpRequest) -> HttpResponse:
             skjema.add_error(None, feil.melding)
         else:
             messages.success(request, meldinger.CV_TEKST_LAGRET)
-            return redirect("dokumenter:cv")
+            return redirect(STEG[1].sti)
 
     return _vis_steg_1(request, skjema, cv)
 

@@ -168,7 +168,7 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 | KI-modus | Sett `TESTMODUS=false` og en oppdiktet API-nøkkel (for eksempel `sk-ant-oppdiktet`) i `app/.env`, start på nytt og åpne `/cv/?ny=1`. En oppdiktet nøkkel holder, fordi siden ikke kaller Claude | Ingen eksempelknapper og ikke noe testmodus-banner | | | ikke kjørt |
 | Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | | | ikke kjørt |
 | Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | | | ikke kjørt |
-| Varsel ved «Last opp ny» | Krever en CV med analyse, som ikke kan lages for hånd før Epic 3 | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | | | Venter på Epic 3 |
+| Varsel ved «Last opp ny» | Trykk A, «Bruk denne og gå videre» og «Analyser». Gå til steg 1 med fremdriftslinjen og trykk «Last opp ny» | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | | | ikke kjørt |
 | 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | | | ikke kjørt |
 
 ## Story 2.5: Slette dokumentene mine
@@ -188,7 +188,41 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 | Bare tastatur | Fra Min konto: gå med Tab til «Slett mine dokumenter» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på den røde knappen sletter dokumentene | | | ikke kjørt |
 | 320 px | Sett bredden til 320 px og se på Min konto og bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
 | Tilbakeknappen etter sletting | Slett dokumentene, og trykk tilbakeknappen i nettleseren én eller flere ganger, til bekreftelsessiden og steg 1 med CV-en | Nettleseren viser ikke sidene fra hurtigbufferen. Steg 1 viser ikke den slettede CV-teksten, og bekreftelsessiden lastes på nytt uten å slette noe før du trykker den røde knappen igjen | | | ikke kjørt |
-| Analyse, brev og CV-forbedring | Krever en analyse, som ikke kan lages for hånd før Epic 3 | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | | | Venter på Epic 3 |
+| Analyse, brev og CV-forbedring | Lag en analyse med «Analyser» i steg 2, og slett dokumentene fra Min konto | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | | | ikke kjørt |
+
+## Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)
+
+**Hva:** steg 2 på `/analyse/` i nettleseren: tegntelleren, radioknappene og skjemaet uten JavaScript (FR-3, FR-4, UX-DR12, UX-DR13, UX-DR36). Tegntelleren er JavaScript, og det finnes ingen testløper for JavaScript, så den sjekkes for hånd. De automatiske testene står i `analyse/tests/test_steg2.py`.
+
+**Oppsett:** start appen etter README (testmodus), logg inn, trykk eksempelknappen A i steg 1 og så «Bruk denne og gå videre». Et gyldig skjema blir stående i steg 2 til story 3.3 lagrer det.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Utfylt annonse | Kom til steg 2 fra eksempel A | Annonsen til A står i feltet, norsk er valgt, og påminnelsen sier «Testmodus: ingenting sendes …» | | | ikke kjørt |
+| Eksempel C | Kom til steg 2 fra eksempel C. Velg «Engelsk» for å få svarene på engelsk | Den engelske annonsen til C står i feltet, og norsk er valgt. Språket fylles ikke inn fra eksempelparet (beslutning etter gjennomgangen av PR #144). C har lagrede svar på begge språkene | | | ikke kjørt |
+| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren kutter ikke teksten over 15 000 tegn. Etter «Analyser» står «Annonsen kan ha maks 15 000 tegn.» ved feltet | | | ikke kjørt |
+| Uten JavaScript | Slå av JavaScript og last siden på nytt. Send en annonse på under 100 tegn | Ingen teller vises. Skjemaet sendes, og «Annonsen må ha minst 100 tegn.» står i oppsummeringen og ved feltet | | | ikke kjørt |
+| Radioknapper | Velg «Engelsk» ved å trykke på ordet, og bruk piltastene. Mål raden med inspektøren | Ordet velger knappen, piltastene bytter språk, og hver rad er minst 44 px høy | | | ikke kjørt |
+| KI-modus | Start appen med API-nøkkel i `.env` og åpne steg 2 | Påminnelsen om at CV-teksten og annonsen sendes til Claude fra Anthropic står rett over «Analyser», med lenken «Les mer om personvern» til Min konto | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus | Ingen vannrett rulling. Feltene, telleren og påminnelsen er lesbare | | | ikke kjørt |
+
+## Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)
+
+**Hva:** «Analyser» i steg 2 og steg 3 på `/resultat/` i nettleseren: nøkkelordkortet, måleren og brikkene (FR-19, FR-20, UX-DR17, UX-DR35, UX-DR36). De automatiske testene står i `analyse/tests/test_steg3.py`.
+
+**Oppsett:** start appen etter README (testmodus), logg inn, trykk eksempelknappen A, «Bruk denne og gå videre» og så «Analyser».
+
+**Lokal database fra før story 3.3:** Har du laget `Analyse` for hånd etter den gamle oppskriften for 5.3 og 7.1, får den en tom annonse og et tomt resultat etter `migrate`. Da sier steg 3 «Fant ingen kjente nøkkelord i annonsen», og steg 2 fylles ikke inn med annonsen til eksempelparet. Trykk «Start ny søknad» i steg 4 (eller «Analyser» på nytt) før sjekkene.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Eksempel A | Trykk «Analyser» med annonsen til A | Steg 3 viser «2 av 4 funnet», Git og Python under «Finnes i CV-en», førerkort klasse B og SQL under «Mangler i CV-en», og merket «Telt automatisk» | | | ikke kjørt |
+| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 3 | Steg 2 vises med annonsen. Nettleseren spør ikke om å sende skjemaet på nytt, og ingen ny analyse lages | | | ikke kjørt |
+| Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | | | ikke kjørt |
+| Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | | | ikke kjørt |
+| Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | | | ikke kjørt |
+| Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | | | ikke kjørt |
 
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
@@ -281,7 +315,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 **Hva:** lenken «Start ny søknad» nederst i steg 4 og bekreftelsessiden `/ny-soknad/` i nettleseren, også bare med tastatur og ved dobbeltklikk (FR-16, UX-DR25). At `GET` ikke sletter noe, at `POST` sletter `Analyse`, `Brev` og `CVForbedring` og beholder `CV`, at andre brukeres rader står igjen, og at lenken ligger utenfor eksportskjemaet, testes automatisk i `analyse/tests/test_ny_soknad.py` og `analyse/tests/test_brev.py`.
 
-**Oppsett:** som for story 7.1 under: lag et brev i `cd app && .venv/bin/python manage.py shell` med oppdiktede data, og åpne <http://localhost:8000/resultat/brev/>. Brevet slettes i sjekkene, så lag `Analyse` og `Brev` på nytt med den samme `CV`-en før hver sjekk som sletter. `/cv/` finnes ikke før story 2.2, så adressen etter slettingen gir 404 til da.
+**Oppsett:** som for story 7.1 under: lag et brev i `cd app && .venv/bin/python manage.py shell` med oppdiktede data, og åpne <http://localhost:8000/resultat/brev/>. Brevet slettes i sjekkene, så trykk «Analyser» i steg 2 og lag `Brev` på nytt før hver sjekk som sletter. `/cv/` finnes ikke før story 2.2, så adressen etter slettingen gir 404 til da.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
@@ -296,12 +330,12 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 **Hva:** knappen «Kopier teksten» i steg 4 (`static/js/kopier.js`) i Chrome og Firefox (FR-22, UX-DR22, AD-17). Kopieringen er JavaScript og har ingen automatisk test. At steg 4 har `data-kopier`, statusområdet og `kopier.js`, testes i `analyse/tests/test_brev.py`.
 
-**Oppsett:** start appen etter README, registrer `test@eksempel.no` og logg inn. Ingenting i appen lager et brev før story 5.4, så lag et i `cd app && .venv/bin/python manage.py shell` med oppdiktede data:
+**Oppsett:** start appen etter README (testmodus), registrer `test@eksempel.no` og logg inn. Trykk eksempelknappen A, «Bruk denne og gå videre» og «Analyser» (story 3.3). Ingenting i appen lager et brev før story 5.4, så lag det i `cd app && .venv/bin/python manage.py shell` med oppdiktede data:
 
 ```python
-from kontoer.models import Bruker; from dokumenter.models import CV; from analyse.models import Analyse, Brev
+from kontoer.models import Bruker; from analyse.models import Analyse, Brev
 b = Bruker.objects.get(email="test@eksempel.no")
-a = Analyse.objects.create(cv=CV.objects.create(bruker=b, filnavn="cv.txt", fil=b"x", tekst="x"))
+a = Analyse.objects.get(cv__bruker=b)
 Brev.objects.create(analyse=a, avsnitt=["Første avsnitt.", "Andre avsnitt."])
 ```
 
