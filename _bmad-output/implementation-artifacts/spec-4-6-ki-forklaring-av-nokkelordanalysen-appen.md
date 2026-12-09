@@ -85,7 +85,7 @@ context:
 - [x] `app/templates/analyse/resultat.html` + CSS -- `<details>`, merknaden, meldingen og knappen.
 - [x] `app/analyse/tests/test_forklaring.py` + `test_gap_analyse.py` -- hele matrisen, og de gamle testene oppdatert.
 - [x] `README.md` (mappeoversikten for `analyse/`, linje ~123), `docs/testplan.md`, `sprint-status.yaml` (4.6 `review`), `deferred-work.md` (punktet om appdelen får `status: Løst`) -- oppdater.
-- [ ] `docs/ki-logg/2026-12-09-story-4-6-del-2.md` + tabellen -- med tomt vurderingsfelt, som er Oles og som Ole skriver selv.
+- [x] `docs/ki-logg/2026-12-09-story-4-6-del-2.md` + tabellen -- med tomt vurderingsfelt, som er Oles og som Ole skriver selv.
 
 **Acceptance Criteria:**
 - Given hele testsuiten, when `pytest` kjøres fra `app/` uten nettverk, then alle tester passerer.
