@@ -318,6 +318,20 @@ def test_ki_feil_viser_steg_3_med_meldingen_og_beholder_forslagene(
     assert Brev.objects.get().avsnitt == ["Hei."]
 
 
+@override_settings(TESTMODUS=False)
+def test_ki_feil_beholder_kortet_lag_soknad_med_valgene(innlogget, analyse, falsk_ki):
+    # Feilen legges på BrevSkjema, så kortet «Hvordan vil du ha søknaden?»
+    # (story 5.4) står med valgene fra det siste brevet (fletting av 4.2).
+    Brev.objects.create(analyse=analyse, avsnitt=["Hei."], tone="uformell", svarform="kun_forslag")
+    falsk_ki(feil=KITidsavbrudd())
+    html = innlogget.post(URL).content.decode()
+    assert unescape(meldinger.KI_FEILET) in unescape(html)
+    assert 'action="/resultat/brev/"' in html
+    assert re.search(r'name="tone" value="uformell"[^>]*\bchecked\b', html)
+    assert re.search(r'name="svarform" value="kun_forslag"[^>]*\bchecked\b', html)
+    assert 'name="fra" value="steg3"' in html
+
+
 def test_tidsavbrudd_lagrer_ingenting(emma, analyse, falsk_ki):
     """Kriteriet flyttet fra story 6.1: `falsk_ki(feil=KITidsavbrudd())` lagrer ingenting (AD-17)."""
     falsk_ki(feil=KITidsavbrudd())

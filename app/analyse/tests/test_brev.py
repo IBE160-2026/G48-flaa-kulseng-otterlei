@@ -32,10 +32,12 @@ import re
 from pathlib import Path
 
 import pytest
+from django.test import override_settings
 from django.urls import reverse
 
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
+from ki import modeller as ki_modeller
 from kjerne import meldinger
 from kjerne.grenser import BREV_MAKS
 from kjerne.valg import Sprak, Svarform
@@ -296,11 +298,21 @@ def test_ikke_innlogget_sendes_til_logg_inn(client, utkast):
     assert respons["Location"] == f"{reverse('kontoer:logg_inn')}?next={URL}"
 
 
-def test_post_med_redigert_tekst_gir_405_og_endrer_ikke_brevet(client, emma, utkast):
+@override_settings(TESTMODUS=False)
+def test_redigert_tekst_som_sendes_med_nytt_brev_lagres_ikke(client, emma, utkast, falsk_ki):
+    # Den redigerte teksten lagres aldri (AD-10, AD-22). Kommer den med i en
+    # POST fra «Lag nytt brev» (story 5.6), lagres bare KI-svaret.
+    falsk_ki(svar={"brev": ki_modeller.Brev(svarform="fullt_utkast", avsnitt=["Nytt avsnitt."], punkter=[])})
     client.force_login(emma)
-    assert client.post(URL, {"brevtekst": "Endret tekst."}).status_code == 405
-    utkast.refresh_from_db()
-    assert "Endret tekst." not in " ".join(utkast.avsnitt)
+    respons = client.post(
+        URL,
+        {"tone": "formell", "svarform": "fullt_utkast", "fra": "steg4", "brevtekst": "Endret tekst."},
+    )
+    assert respons.status_code == 302
+    assert respons["Location"] == URL
+    brev = Brev.objects.get()
+    assert brev.avsnitt == ["Nytt avsnitt."]
+    assert "Endret tekst." not in " ".join(brev.avsnitt + brev.punkter)
     assert "Endret tekst." not in str(dict(client.session))
 
 
@@ -415,14 +427,61 @@ def test_andre_sider_laster_ikke_kopier_js(client, emma):
     assert "kopier.js" not in html
 
 
-def test_kopier_js_har_ingen_egen_tekst_og_ingen_cdn():
+def kopier_js_uten_kommentarer() -> str:
     skript = (Path(__file__).resolve().parents[2] / "static" / "js" / "kopier.js").read_text(
         encoding="utf-8"
     )
-    kode = re.sub(r"/\*.*?\*/|//[^\n]*", "", skript, flags=re.S)
+    return re.sub(r"/\*.*?\*/|//[^\n]*", "", skript, flags=re.S)
+
+
+def funksjon(kode: str, navn: str) -> str:
+    """Kroppen til en funksjon i kopier.js. Slutten finnes ut fra innrykket: den første
+    linjen som bare er fire mellomrom og }."""
+    treff = re.search(rf"function {navn}\(.*?\n    \}}\n", kode, flags=re.S)
+    assert treff, f"fant ikke function {navn} i kopier.js"
+    return treff.group(0)
+
+
+def test_kopier_js_har_ingen_egen_tekst_og_ingen_cdn():
+    kode = kopier_js_uten_kommentarer()
     for melding in (meldinger.KOPIER_KNAPP, meldinger.KOPIERT, "Ctrl+C"):
         assert melding not in kode
     assert "http" not in kode
+
+
+# Issue #142: VoiceOver leste ikke «Kopiert!» ved andre trykk, og leste brevet i stedet
+# for meldingen om Ctrl+C. Rettingen er JavaScript, så testene leser skriptet som tekst
+# og vakter mot at den fjernes. Skjermleseren prøves for hånd etter docs/testplan.md.
+
+
+def test_kopier_js_gjor_teksten_ulik_ved_hvert_trykk():
+    # Et hardt mellomrom på slutten annenhver gang, så teksten aldri er lik den forrige.
+    kode = kopier_js_uten_kommentarer()
+    skriv = funksjon(kode, "skriv")
+    assert "hardtMellomrom = !hardtMellomrom;" in skriv
+    assert 'hardtMellomrom ? tekst + "\\u00a0" : tekst' in skriv
+    assert "status.textContent = ny;" in skriv
+    # Flagget må leve mellom trykkene, så det står utenfor skriv.
+    assert "var hardtMellomrom = false;" in kode
+    assert "var hardtMellomrom = false;" not in skriv
+
+
+def test_kopier_js_setter_aria_live_for_hver_melding():
+    kode = kopier_js_uten_kommentarer()
+    skriv = funksjon(kode, "skriv")
+    # aria-live settes før teksten endres.
+    assert skriv.index('status.setAttribute("aria-live", aria);') < skriv.index(
+        'status.textContent = "";'
+    )
+    assert 'skriv(okTekst, "polite");' in funksjon(kode, "kopiert")
+    marker = funksjon(kode, "markerTeksten")
+    # Meldingen om Ctrl+C skrives med assertive, et sekund etter at fokus er flyttet
+    # til feltet. Med 50 ms leste VoiceOver bare brevet (prøvd 2026-12-09).
+    kall = 'skriv(markertTekst, "assertive", VENT_ETTER_FOKUS_MS);'
+    assert kall in marker
+    assert marker.index("felt.focus();") < marker.index(kall)
+    assert "var VENT_ETTER_FOKUS_MS = 1000;" in kode
+    assert "}, venteMs || 50);" in skriv
 
 
 # Story 7.2: laste ned som Markdown (FR-23, UX-DR29, AD-10, AD-20). Selve eksporten

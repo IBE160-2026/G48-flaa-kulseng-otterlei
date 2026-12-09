@@ -31,7 +31,7 @@ pytestmark = pytest.mark.django_db
 
 B_TXT = (Path(settings.EKSEMPLER_DIR) / "B" / "cv.txt").read_bytes()
 URL = "/min-konto/slett-dokumenter/"
-TEKST = "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+TEKST = "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. Kontoen din beholdes."
 LENKE = f'<a class="knapp knapp--sekundaer" href="{URL}">Slett mine dokumenter</a>'
 
 

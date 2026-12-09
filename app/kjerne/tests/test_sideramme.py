@@ -172,6 +172,7 @@ def test_alle_maldelene_finnes():
     assert filer == set(MALDELER)
 
 
+@override_settings(TESTMODUS=False)
 def test_knapperad_med_ki_knapp(foresporsel):
     html = vis("felles/knapperad.html", foresporsel, **MALDELER["knapperad"])
     assert '<a class="knapp knapp--sekundaer" href="/cv/">Tilbake</a>' in html
@@ -180,6 +181,7 @@ def test_knapperad_med_ki_knapp(foresporsel):
     assert '<p class="ventetid" id="ki-ventetid">Dette tar vanligvis 10–30 sekunder.</p>' in html
 
 
+@override_settings(TESTMODUS=False)
 def test_to_knapperader_med_ki_far_ulike_id(foresporsel):
     html = vis(
         "felles/knapperad.html", foresporsel, hovedknapp="Vis forslag til CV-en", ki=True,
@@ -188,6 +190,14 @@ def test_to_knapperader_med_ki_far_ulike_id(foresporsel):
     assert 'aria-describedby="ventetid-cv-forslag"' in html
     assert 'id="ventetid-cv-forslag"' in html
     assert "ki-ventetid" not in html
+
+
+@override_settings(TESTMODUS=True)
+def test_knapperad_med_ki_uten_ventetid_i_testmodus(foresporsel):
+    # De lagrede svarene kommer med en gang (gjennomgangen av PR #154).
+    html = vis("felles/knapperad.html", foresporsel, **MALDELER["knapperad"])
+    assert re.search(r'<button type="submit" class="knapp knapp--hoved" data-ki>', html)
+    assert "ventetid" not in html
 
 
 def test_knapperad_uten_ki_og_uten_tilbake(foresporsel):
