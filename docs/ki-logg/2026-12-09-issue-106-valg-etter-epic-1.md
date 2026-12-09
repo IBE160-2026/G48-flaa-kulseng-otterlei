@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-09 |
 | **Hvem** | Haakon |
 | **Verktøy** | Claude Code (Claude Opus 5.5), BMAD-skillen `bmad-build` med underagenter for implementering og gjennomgang |
-| **Commits / PR** | Commitene på branchen `fix/106-valg-etter-epic-1` |
+| **Commits / PR** | `95b4705` (koden), `9e16d0c` (planen og testplanen) og denne loggen på branchen `fix/106-valg-etter-epic-1`, [PR #160](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/160) |
 
 ## Mål
 
