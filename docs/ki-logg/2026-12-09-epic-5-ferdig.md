@@ -1,4 +1,4 @@
-# Epic 5 ferdig, sjekk av par C og gjennomgang av #139, #166, #171 og #157
+# Epic 5 ferdig, sjekk av par C, gjennomganger og sjekkene i Firefox
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@
 
 ## Mål
 
-Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dagen før fristen for nye funksjoner. Deretter: sjekke par C for hånd for story 4.6 del 1, se igjen på #139, flette story 5.8 (#168), sette Epic 5 til `done` i sprintstatusen og gå gjennom #166, #171 og #157, og løse konflikten i og flette Henriks egen #165.
+Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dagen før fristen for nye funksjoner. Deretter: sjekke par C for hånd for story 4.6 del 1, se igjen på #139, flette story 5.8 (#168), sette Epic 5 til `done` i sprintstatusen og gå gjennom #166, #171 og #157, og løse konflikten i og flette Henriks egen #165. Til slutt: kjøre sjekkene i Firefox for steg 4 (issue #112).
 
 ## Viktigste prompts
 
@@ -24,6 +24,8 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - «ja, ta #157»
 - «ja, løs konflikten i #165»
 - «ja, flett 165»
+- «ja, gå gjennom sjekkene for #112 med meg»
+- «1–6 ok», og etter at Claude spurte om sjekk 5: «5 ok nå»
 
 ## Hva KI gjorde
 
@@ -36,6 +38,7 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 - **#171:** Leste `tjenester.py`, `views.py`, `urls.py`, migreringen, malen, `meldinger.py`, `conftest.py` og spec-en, og sjekket at `TestmodusKlient` ikke bruker resultatet. Claude fant ingen feil i koden, men PR-en hadde fått en konflikt i `docs/ki-logg/README.md`. Den kom av raden for par C som Claude hadde lagt til på basebranchen tidligere samme kveld. Claude flettet basebranchen inn i Oles branch, beholdt begge radene (`a1bba0a`), ventet på grønne tester på Ubuntu og Windows og godkjente. Claude påpekte også at beskrivelsen av PR-en sier at sjekkene i nettleseren ikke er gjort, selv om issue #169 er lukket, og at `<details>` er lukket etter «Prøv forklaringen igjen».
 - **#157:** Leste `tjenester.py`, `views.py`, migreringen, malen, `meldinger.py`, testene og testplanen. Claude fant ingen funn som må rettes, men PR-en har konflikter i `tjenester.py`, `resultat.html` og `deferred-work.md` med den oppdaterte branchen for #154. Claude skrev en kommentar uten godkjenning.
 - **#165:** Konflikten var bare i tabellen i `docs/ki-logg/README.md`, der radene for 5.4, 5.6 og 5.8 hadde kommet inn i `main`. Claude flettet `main` inn, beholdt alle radene (`134aa9d`), ventet på grønne tester og la fram for Henrik hvem som hadde godkjent: Haakon kl. 17:32, og etter det tre commits (`451623a` og `b4b27d0` med klokkeslettene i sesjonsloggen, som Haakon ikke hadde svart på, og konfliktløsningen). Claude flettet så PR-en (`646a546`).
+- **#112:** Fant de sjekkene som gjensto (6 i Firefox og én med NVDA), startet appen i testmodus og ga Henrik oppsettet og de 6 sjekkene. Brevet ble laget i appen med story 5.4 i stedet for i `manage.py shell`. Da Henrik svarte «1–6 ok», sjekket Claude serverloggen. Den viste bare én nedlasting etter at brevet med kun forslag var laget, og den var på størrelse med en PDF, så Markdown-nedlastingen i sjekk 5 hadde ikke nådd appen. Henrik kjørte sjekk 5 på nytt, og da kom nedlastingen. Claude førte resultatene inn i testplanen. Detaljer Claude bare hadde foreslått (TextEdit, Forhåndsvisning, Cmd+R) ble fjernet igjen, fordi Henrik ikke hadde bekreftet dem. En erstatning traff også en Chrome-rad med samme tekst, og Claude satte den tilbake før commiten.
 - Satte 5.4, 5.6, 5.8 og Epic 5 til `done` i sprintstatusen, og slettet den lokale branchen `feature/5-8-kjerneflyten`. Den hadde bare igjen en commit som flettet inn `main`, og den commiten var aldri pushet.
 
 ## Våre vurderinger og korrigeringer
@@ -50,9 +53,10 @@ Finne ut hva som var neste for Henrik, og hva på GitHub som ventet på ham dage
 
 ## Resultat
 
+- Sjekkene i Firefox for steg 4 er ok (6 rader i `docs/testplan.md`).
 - Story 5.8 er i `main` (`d00630b`), og sprintstatusen sier `done` for 5.4, 5.6, 5.8 og Epic 5.
 - Par C for story 4.6 del 1 er sjekket (0 av 4 punkter er ikke ok), og #139, #166 og #171 er godkjent.
 - **Gjenstår:**
   - Par B for story 4.6 del 1 (Haakon), og deretter kan issue #164 lukkes.
-  - Den manuelle sjekken av steg 4 (#112) og sjekken av kjerneflyten etter #154 (#167).
+  - NVDA for «Kopier teksten» (#112, krever Windows) og sjekken av kjerneflyten etter #154 (#167).
   - Godkjenning av #157 når Ole har løst konflikten med #154, og en ny gjennomgang av #160 (Haakon) når konflikten er løst.
