@@ -1,0 +1,91 @@
+---
+title: 'Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus'
+type: 'feature'
+created: '2026-12-09'
+status: 'in-progress'
+route: 'dispatch'
+review_loop_iteration: 0
+baseline_commit: 'c433af80dd82af7a9ac52ac7eb53e332b5ea3533'
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** «Analyser» lager bare nøkkelordanalysen (story 3.3). Brukeren ser aldri hvilke krav i annonsen CV-en dekker, og brev (5.4) og CV-forslag (6.2) har ingen gap-analyse å bygge på.
+
+**Approach:** «Analyser» kaller `ki.hent_klient().gap_analyse()` i `ki_las`, utenfor transaksjonen, og lagrer svaret kryptert på `Analyse` med `ki_status` (migrering 0004). Steg 3 viser kravlista over nøkkelordkortet. Story 4.3 kommer i samme PR, slik epics.md krever: egen CV i testmodus gir `ki_status="ikke_i_testmodus"` og forklaringen med «Prøv eksempel A». Krav: FR-5, FR-10, FR-11, NFR-1 – NFR-6. UX: UX-DR15, UX-DR16, UX-DR29 – UX-DR32. Styres av AD-3, AD-5, AD-6, AD-8, AD-9, AD-10, AD-12, AD-15, AD-17, AD-20.
+
+## Boundaries & Constraints
+
+**Always:**
+- Rekkefølge i `kjor_analyse`: finn nøkkelordene, les CV-teksten (uten transaksjon), kjør `gap_analyse` i `ki_las(bruker.pk)`, og så én kort `transaction.atomic` som leser CV-en på nytt, kjører `match`, sletter gammel `Analyse` og lager ny (AD-8, AD-12).
+- `IkkeITestmodus` lagrer analysen med `gap_analyse=None` og `ki_status="ikke_i_testmodus"`. Andre `KIFeil` lagrer ingenting og gir `BrukerFeil` med teksten fra `kjerne/meldinger.py`. Viewet viser den med `skjema.add_error(None, ...)` (AD-20).
+- Gap-analysen lagres med `model_dump(mode="json")` og leses med `GapAnalyse.model_validate()` (AD-9).
+- KI-tekst vises med escaping, aldri `|safe`, i en blokk med `lang` etter `Analyse.sprak` (NFR-3, UX-DR15).
+
+**Never:**
+- Ingen `nokkelord_forklaring` eller `forklaring_feilet` (4.6), ingen «Lag søknad» (5.4), ingen CV-forslag (6.2).
+- Ingen endring i `ki/` (klientene, promptene, lagrede svar) eller i `nokkelord/`.
+- Views importerer ikke `ki` (AD-2).
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Gap-analyse | `falsk_ki` for A: Python, Git matcher; SQL, Førerkort klasse B mangler (i blandet rekkefølge) | 302 til `/resultat/`. «2 av 4 krav dekket», ✓ «Matcher» først, så ! «Mangler», med begrunnelsene, «Laget av KI», `lang`, KI-varselet øverst | N/A |
+| Eksempel A i testmodus | Ekte `TestmodusKlient`, CV og annonse fra A | `ki_status="ok"`, kravene fra `gap_analyse__nb.json` vises | N/A |
+| KI-feil | `KITidsavbrudd`, `KIUtilgjengelig`, `KIUgyldigSvar` | Steg 2 med status 200, annonsen i feltet, `KI_FEILET` i feiloppsummeringen | Gammel analyse beholdes uendret |
+| Forbruksgrense / nøkkel | `KIForbruksgrense` / `KIUgyldigNokkel` | `KI_FORBRUKSGRENSE` / `KI_UGYLDIG_NOKKEL` | Som over |
+| Lås opptatt | Låsen holdes allerede for brukeren | `KI_OPPTATT` i feiloppsummeringen, ingen KI-kall | Ingenting lagres |
+| Egen CV i testmodus (4.3) | `falsk_ki(feil=IkkeITestmodus())` | Nøkkelordene vises. I stedet for kravlista står `IKKE_I_TESTMODUS` med lenke til README, og hovedknappen er «Prøv eksempel A» (POST til `/eksempel/A/`, ender i steg 1 med A) | N/A |
+| CV endret under kallet | CV-teksten er en annen i transaksjonen enn den som ble sendt | Ingenting lagres, sender til siste steg | N/A |
+| Gammel rad | `Analyse` uten gap (`ki_status="ok"`, `gap_analyse=None`) | Steg 3 viser nøkkelordene uten kravkort | N/A |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `app/analyse/models.py` -- `Analyse.gap_analyse = KryptertJSONFelt(null=True, blank=True, default=None)` og `ki_status` (`CharField`, `KIStatus` med `ok` og `ikke_i_testmodus`, standard `ok`). Docstringen.
+- `app/analyse/migrations/0004_*.py` -- ny, på `0003_annonse_og_nokkelord`, med docstring.
+- `app/analyse/tjenester.py` -- `kjor_analyse` og `steg3_kontekst` (utvid `only()`). Bruker `ki.hent_klient()` gjennom modulen, `kjerne.las.ki_las`, `kjerne.feil.BrukerFeil`.
+- `app/analyse/views.py` -- `annonse`: fang `BrukerFeil`, `skjema.add_error(None, feil.melding)`.
+- `app/kjerne/meldinger.py` -- `README_KI_MODUS` (lenke til `#testmodus-og-ki-modus` på GitHub) og `KRAV_DEKKET`-formatet.
+- `app/templates/analyse/annonse.html` -- `ki=True` på knapperaden, fjern kommentaren om data-ki.
+- `app/templates/analyse/resultat.html` -- KI-varsel og kravkort der malkommentaren står, eller testmodus-forklaringen og «Prøv eksempel A».
+- `app/static/css/komponenter.css` -- kravrad etter DESIGN.md (22 px rundt ikon, fet krav, merke, begrunnelse i `small`/`text-muted`, tynne skillelinjer).
+- `app/analyse/tests/test_steg3.py` -- `test_egen_cv_i_testmodus_...` forventer nå ett `gap_analyse`-kall.
+
+## Tasks & Acceptance
+
+**Execution:**
+- [ ] `app/analyse/models.py` + migrering 0004 -- feltene -- AD-8.
+- [ ] `app/analyse/tjenester.py` -- ny flyt i `kjor_analyse`, `_ki_feilmelding(feil)`, `steg3_kontekst` med `krav` sortert matcher først (stabilt), `antall_dekket`, `ikke_i_testmodus`.
+- [ ] `app/analyse/views.py` + `annonse.html` -- KI-feil og «Jobber …».
+- [ ] `app/templates/analyse/resultat.html` + CSS -- kravkortet og 4.3-tilstanden.
+- [ ] `app/analyse/tests/test_gap_analyse.py` -- ny, hele matrisen, pluss at README har overskriften lenken peker på.
+- [ ] `README.md`, `docs/testplan.md`, `sprint-status.yaml` -- oppdater for 4.2 og 4.3.
+
+**Acceptance Criteria:**
+- Given hele testsuiten, when `pytest` kjøres fra `app/`, then alle tester passerer uten nettverk.
+
+## Implementation Notes
+
+## Spec Change Log
+
+## Review Triage Log
+
+## Design Notes
+
+CV-en leses to ganger: først for KI-kallet, så i transaksjonen. Er teksten endret i mellomtiden, ville gap-analysen gjelde en gammel tekst (AD-8, FR-8), så ingenting lagres og brukeren sendes til siste steg (der den nye CV-en allerede har slettet analysen). Dette er Claudes valg, fordi spec-en ellers ikke sier hva som skal skje.
+
+## Verification
+
+**Commands:**
+- `cd app && pytest -q` -- expected: alle grønne
+- `cd app && python manage.py makemigrations --check --dry-run` -- expected: ingen endringer
+
+**Manual checks:**
+- Eksempel A i nettleseren: «Jobber …» på «Analyser», kravlista i steg 3. Egen CV: forklaringen og «Prøv eksempel A».
