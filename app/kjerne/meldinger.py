@@ -151,6 +151,7 @@ KONTO_SLETTET = "Kontoen din er slettet."
 # story 2.5). Bekreftelsen står på `/min-konto/slett-dokumenter/`, og
 # DOKUMENTER_SLETTET vises over opplastingen i steg 1 etterpå.
 DOKUMENTER_SLETT_BEKREFTELSE = (
-    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+    "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. "
+    "Kontoen din beholdes."
 )
 DOKUMENTER_SLETTET = "Dokumentene dine er slettet."

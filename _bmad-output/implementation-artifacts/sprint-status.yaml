@@ -49,12 +49,12 @@ development_status:
   1-4-slette-konto: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done  # Manuelle sjekker gjenstår: #122 #127 #130 #133. Kjent feil: #131
   2-1-lese-cv-teksten-fra-pdf-og-txt: done
-  2-2-laste-opp-cv-og-se-teksten: review
-  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: review
-  2-4-prøve-med-eksempel-a-b-eller-c: review
-  2-5-slette-dokumentene-mine: review
+  2-2-laste-opp-cv-og-se-teksten: done
+  2-3-rette-cv-teksten-og-bruke-en-lagret-cv: done
+  2-4-prøve-med-eksempel-a-b-eller-c: done
+  2-5-slette-dokumentene-mine: done
   epic-2-retrospective: optional
 
   epic-3: done
