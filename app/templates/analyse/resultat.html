@@ -9,8 +9,9 @@
     måleren kommer fra resultat.andel.
   - ingen_nokkelord: meldingen når annonsen ikke ga noen nøkkelord, med
     lenke til steg 2 (kjerne/meldinger.py).
-  - skjema: BrevSkjema med svarform og tone (story 5.4). Heter skjema, så
-    feiloppsummeringen i base.html virker, også når kortet ikke vises.
+  - skjema: BrevSkjema med svarform og tone (story 5.4), og det skjulte
+    feltet fra=steg3 (story 5.6). Heter skjema, så feiloppsummeringen i
+    base.html virker, også når kortet ikke vises.
   - lag_soknad: sann når kortet «Hvordan vil du ha søknaden?» vises. Usann
     med egen CV i testmodus (FR-11).
   - aktivt_steg og siste_steg: fremdriftslinjen.
@@ -67,6 +68,7 @@
 {% if lag_soknad %}
 <form method="post" action="{% url 'analyse:brev' %}" novalidate>
   {% csrf_token %}
+  {% for felt in skjema.hidden_fields %}{{ felt }}{% endfor %}
   <section class="kort" aria-labelledby="lag-soknad-tittel">
     <h2 id="lag-soknad-tittel">Hvordan vil du ha søknaden?</h2>
     {% for felt in skjema.visible_fields %}

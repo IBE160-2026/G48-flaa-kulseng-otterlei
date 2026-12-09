@@ -44,6 +44,19 @@
   Markdown» i samme kort, og knappen som trykkes, sender format=pdf eller
   format=markdown.
 
+  Lag nytt brev (story 5.6, FR-4, UX-DR24, AD-8, AD-20): <details> «Vil du
+  ha et annet utkast?» mellom eksportskjemaet og «Start ny søknad», med et
+  eget POST-skjema til analyse:brev utenfor eksportskjemaet (ingen nestede
+  <form>), så den redigerte teksten ikke sendes med. Variabler:
+  - nytt_brev_skjema: BrevSkjema med svarform og tone fra det nåværende Brev
+    og det skjulte feltet fra=steg4. Etter en KI-feil fra steg 4 er det
+    skjemaet brukeren sendte, med valgene og feilene. Da er <details> åpent.
+  - nytt_brev_erstatter: teksten rett over knappen fra kjerne/meldinger.py.
+  Radioknappene står i fieldset med legend, som kortet i steg 3. «Lag nytt
+  brev» er en sekundærknapp, fordi «Kopier teksten» er hovedknappen i steg 4,
+  og har data-ki, så skjema.js viser «Jobber …». Knappen er beskrevet av
+  teksten over den og ventetiden. Virker uten JavaScript.
+
   Start ny søknad (story 5.7, FR-16, UX-DR25): en sekundærknapp nederst,
   etter eksportskjemaet og utenfor det, som går til bekreftelsen på
   analyse:ny_soknad. Det er en lenke, så den redigerte teksten sendes ikke med.
@@ -88,6 +101,31 @@
     </div>
   </section>
 </form>
+
+<details class="kort nytt-brev"{% if nytt_brev_skjema.errors %} open{% endif %}>
+  <summary>Vil du ha et annet utkast?</summary>
+  <form method="post" action="{% url 'analyse:brev' %}" novalidate>
+    {% csrf_token %}
+    {% for felt in nytt_brev_skjema.hidden_fields %}{{ felt }}{% endfor %}
+    {% for felt in nytt_brev_skjema.visible_fields %}
+    <fieldset class="valg" id="{{ felt.auto_id }}" tabindex="-1"{% if felt.errors %} aria-describedby="{{ felt.auto_id }}_error"{% endif %}>
+      <legend>{{ felt.label }}</legend>
+      {% for valg in felt %}
+      <div class="valg-rad">
+        {{ valg.tag }}
+        <label for="{{ valg.id_for_label }}">{{ valg.choice_label }}</label>
+      </div>
+      {% endfor %}
+      {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+    </fieldset>
+    {% endfor %}
+    <p class="hjelpetekst nytt-brev-advarsel" id="nytt-brev-erstatter">{{ nytt_brev_erstatter }}</p>
+    <div class="knapperad">
+      <button type="submit" class="knapp knapp--sekundaer" data-ki aria-describedby="nytt-brev-erstatter nytt-brev-ventetid">Lag nytt brev</button>
+    </div>
+    <p class="ventetid" id="nytt-brev-ventetid">Dette tar vanligvis 10–30 sekunder.</p>
+  </form>
+</details>
 
 <div class="knapperad">
   <a class="knapp knapp--sekundaer" href="{% url 'analyse:ny_soknad' %}">Start ny søknad</a>

@@ -18,11 +18,15 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   med «– » foran, etter `Brev.svarform` (AD-8). Eksporten i Epic 7 deler
   teksten tilbake på tomme linjer og linjeskift. Derfor blir tomme linjer inne
   i et avsnitt til ett linjeskift, og linjeskift inne i et punkt til mellomrom.
-- `steg4_kontekst(brev, *, tekst=None, skjema=None, nytt_brev=False)`:
-  konteksten til malen for steg 4 (`analyse/brev.html`). Både `analyse.views.brev`
-  og eksporten i `eksport.views` bruker den, så siden bygges ett sted (story
-  7.2). Uten `tekst` står teksten fra `brevtekst(brev)` i feltet. Ved feil
-  i eksporten gir viewet teksten brukeren sendte og skjemaet med feilene.
+- `steg4_kontekst(brev, *, tekst=None, skjema=None, nytt_brev=False,
+  nytt_brev_skjema=None)`: konteksten til malen for steg 4
+  (`analyse/brev.html`). Både `analyse.views.brev` og eksporten i
+  `eksport.views` bruker den, så siden bygges ett sted (story 7.2). Uten
+  `tekst` står teksten fra `brevtekst(brev)` i feltet. Ved feil i eksporten
+  gir viewet teksten brukeren sendte og skjemaet med feilene. `skjema` er
+  skjemaet feiloppsummeringen leser. `nytt_brev_skjema` er `BrevSkjema` i
+  `<details>` «Vil du ha et annet utkast?» (story 5.6, UX-DR24). Uten det
+  lages skjemaet med tone og svarform fra `brev` (AD-8) og `fra=steg4`.
 - `slett_analyse(bruker)`: sletter analysen til brukeren ved «Start ny søknad»
   (story 5.7, FR-16). `CASCADE` tar `Brev` og `CVForbedring`, og `CV`
   beholdes (AD-8). Uten analyse gjør den ingenting.
@@ -50,10 +54,11 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   (`analyse/resultat.html`), eller `None` uten `Analyse`. Resultatet leses
   med `Nokkelordresultat.model_validate()` (AD-9). Uten `skjema` lages
   `BrevSkjema` med valgene fra det siste `Brev`, eller formell og fullt
-  utkast første gang (FR-4, AD-8, story 5.4). `lag_soknad` sier om kortet
-  «Hvordan vil du ha søknaden?» vises. Det vises ikke med egen CV i testmodus
-  (FR-11). Skjemaet står i konteksten også da, så en feil fra en direkte
-  `POST` vises i feiloppsummeringen.
+  utkast første gang (FR-4, AD-8, story 5.4), og med `fra=steg3` (story
+  5.6). `lag_soknad` sier om kortet «Hvordan vil du ha søknaden?» vises.
+  Det vises ikke med egen CV i testmodus (FR-11). Skjemaet står i
+  konteksten også da, så en feil fra en direkte `POST` vises i
+  feiloppsummeringen.
 - `lag_brev(bruker, tone, svarform)`: «Lag søknad» (story 5.4, FR-6, FR-7,
   AD-3, AD-8, AD-12). Kaller `ki.hent_klient().brev(...)` inne i
   `ki_las(bruker.id)`, utenfor databasetransaksjonen, med `mangler` fra
@@ -83,7 +88,7 @@ from django.db import transaction
 
 import ki
 import nokkelord
-from analyse.forms import BrevSkjema
+from analyse.forms import FRA_STEG3, FRA_STEG4, BrevSkjema
 from analyse.models import Analyse, Brev
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
@@ -162,8 +167,13 @@ def steg4_kontekst(
     tekst: str | None = None,
     skjema=None,
     nytt_brev: bool = False,
+    nytt_brev_skjema: BrevSkjema | None = None,
 ) -> dict:
-    """Konteksten til `analyse/brev.html` for brevet (story 5.3, 5.5, 7.1 og 7.2)."""
+    """Konteksten til `analyse/brev.html` for brevet (story 5.3, 5.5, 5.6, 7.1 og 7.2)."""
+    if nytt_brev_skjema is None:
+        nytt_brev_skjema = BrevSkjema(
+            initial={"tone": brev.tone, "svarform": brev.svarform, "fra": FRA_STEG4}
+        )
     return {
         "brevtekst": brevtekst(brev) if tekst is None else tekst,
         "kun_forslag": brev.svarform == Svarform.KUN_FORSLAG,
@@ -176,6 +186,8 @@ def steg4_kontekst(
         },
         "skjema": skjema,
         "nytt_brev": nytt_brev,
+        "nytt_brev_skjema": nytt_brev_skjema,
+        "nytt_brev_erstatter": meldinger.NYTT_BREV_ERSTATTER,
         "aktivt_steg": 4,
         "siste_steg": 4,
     }
@@ -281,7 +293,7 @@ def steg3_kontekst(bruker, skjema: BrevSkjema | None = None) -> dict | None:
     if skjema is None:
         brev = Brev.objects.filter(analyse=analyse).only("tone", "svarform").first()
         startverdier = {"tone": brev.tone, "svarform": brev.svarform} if brev else {}
-        skjema = BrevSkjema(initial=startverdier)
+        skjema = BrevSkjema(initial={**startverdier, "fra": FRA_STEG3})
     # CV-teksten leses bare i testmodus, der den avgjør om kortet vises.
     if er_testmodus():
         cv = CV.objects.filter(bruker=bruker).only("tekst").first()
