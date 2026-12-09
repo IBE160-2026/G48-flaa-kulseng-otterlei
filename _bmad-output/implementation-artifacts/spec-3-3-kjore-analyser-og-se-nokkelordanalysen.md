@@ -2,7 +2,7 @@
 title: 'Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)'
 type: 'feature'
 created: '2026-12-09'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'd14764614907662857ddfd95f3835b41c296197e'
