@@ -113,6 +113,7 @@ def test_siden_har_never_cache(innlogget, med_cv):
 # Siden
 
 
+@override_settings(TESTMODUS=False)
 def test_steg_2_viser_skjemaet(innlogget, med_cv):
     respons = innlogget.get(URL)
     assert respons.status_code == 200

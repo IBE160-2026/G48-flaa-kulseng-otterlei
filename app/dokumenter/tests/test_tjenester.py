@@ -332,5 +332,6 @@ def test_slett_cv_virker_nar_cv_en_ikke_kan_dekrypteres(emma):
 def test_meldingene_for_sletting_har_ordlyden_fra_spec_en():
     assert meldinger.DOKUMENTER_SLETTET == "Dokumentene dine er slettet."
     assert meldinger.DOKUMENTER_SLETT_BEKREFTELSE == (
-        "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres."
+        "Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. "
+        "Kontoen din beholdes."
     )

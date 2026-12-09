@@ -14,7 +14,16 @@
   - har_gap, krav og krav_dekket: gap-analysen (story 4.2). krav er sortert
     med de som matcher først, og krav_dekket er «N av M krav dekket».
   - ikke_i_testmodus, ikke_i_testmodus_tekst, readme_tekst, readme_url og
-    prov_eksempel_a: egen CV i testmodus (story 4.3, UX-DR32).
+    prov_eksempel_a og eksempel_erstatter: egen CV i testmodus (story 4.3,
+    UX-DR32).
+  - skjema: BrevSkjema med svarform og tone (story 5.4), og det skjulte
+    feltet fra=steg3 (story 5.6). Heter skjema, så feiloppsummeringen i
+    base.html virker, også når kortet ikke vises.
+    Feiler «Vis forslag til CV-en» (story 6.2) eller «Prøv forklaringen
+    igjen» (story 4.6), legges feilen på det samme
+    skjemaet, så feiloppsummeringen leser den (AD-20).
+  - lag_soknad: sann når kortet «Hvordan vil du ha søknaden?» vises. Usann
+    med egen CV i testmodus (FR-11).
   - cv_forslag, har_cv_forslag, cv_forslag_tittel, cv_forslag_ingen,
     cv_forslag_knapp og cv_sitat_ikke_funnet: CV-forslagene (story 6.2).
     cv_forslag er None før første kall, ellers en liste med del_av_cv,
@@ -23,8 +32,6 @@
     forklaring_feilet, forklaring_feilet_tekst og forklaring_prov_igjen:
     KI-forklaringen av nøkkelordene (story 4.6). forklaring er en
     ki.modeller.Forklaring eller None.
-  - skjema: bare når «Vis forslag til CV-en» eller «Prøv forklaringen igjen»
-    feilet. Feiloppsummeringen i base.html leser det (AD-20).
   - aktivt_steg og siste_steg: fremdriftslinjen.
 
   Gap-analysen (story 4.2): KI-varselet øverst og kortet «Krav i annonsen»
@@ -38,7 +45,14 @@
   «Prøv eksempel A». Den sender et POST-skjema til analyse:eksempel, som
   erstatter CV-en med eksempel A og sender til steg 1. Knappen står bare i
   testmodus (testmodus fra context processoren), fordi eksempelknappene gir
-  404 i KI-modus.
+  404 i KI-modus. Over knappen står eksempel_erstatter («Dette erstatter
+  CV-en din og analysen.»), koblet med aria-describedby, som varselet i
+  steg 1 og 2 (UX-DR11).
+
+  Er CV-en fra et eksempel, men annonsen hører ikke til det (eksempel_par
+  er satt), står teksten om å lime inn annonsen til eksempelet i stedet,
+  uten README-lenken og uten «Prøv eksempel A», så CV-en ikke erstattes.
+  «Tilbake» går til steg 2 (gjennomgangen av PR #154).
 
   En analyse uten gap-analyse og med ki_status ok (rader fra før story 4.2)
   viser bare nøkkelordkortet.
@@ -73,7 +87,16 @@
   knappen (UX-DR32).
 
   «Tilbake» til steg 2 står nederst (EXPERIENCE.md, «Tilbake /
-  hovedknapp»). Hovedknappen «Lag søknad» kommer i story 5.4.
+  hovedknapp»).
+
+  «Lag søknad» (story 5.4, UX-DR19, UX-DR30): kortet nederst ligger i et
+  POST-skjema til analyse:brev. Svarform og tone er radioknapper i hver sin
+  fieldset med legend, som språket i steg 2. Fieldset-en har id-en til
+  feltet, så lenken i feiloppsummeringen går dit. Knapperaden har «Tilbake»
+  til steg 2 og hovedknappen «Lag søknad» med data-ki, så skjema.js viser
+  «Jobber …» og stopper et nytt trykk. Skjemaet virker uten JavaScript.
+  Uten kortet (egen CV i testmodus) står «Prøv eksempel A» (story 4.3) i
+  stedet, eller «Tilbake» alene.
   All tekst, også KI-teksten, går gjennom Djangos escaping, aldri |safe
   (NFR-3, AD-15).
 {% endcomment %}
@@ -105,7 +128,7 @@
   <div class="kort-topp">
     <h2 id="krav-tittel">Krav i annonsen</h2>
   </div>
-  <p>{{ ikke_i_testmodus_tekst }} <a href="{{ readme_url }}">{{ readme_tekst }}</a></p>
+  <p>{{ ikke_i_testmodus_tekst }}{% if not eksempel_par %} <a href="{{ readme_url }}">{{ readme_tekst }}</a>{% endif %}</p>
 </section>
 {% endif %}
 <section class="kort" aria-labelledby="nokkelord-tittel">
@@ -184,11 +207,34 @@
   <p class="ventetid" id="cv-ventetid">Dette tar vanligvis 10–30 sekunder.</p>
 </form>
 {% endif %}
-{% if ikke_i_testmodus and testmodus %}
+{% if lag_soknad %}
+<form method="post" action="{% url 'analyse:brev' %}" novalidate>
+  {% csrf_token %}
+  {% for felt in skjema.hidden_fields %}{{ felt }}{% endfor %}
+  <section class="kort" aria-labelledby="lag-soknad-tittel">
+    <h2 id="lag-soknad-tittel">Hvordan vil du ha søknaden?</h2>
+    {% for felt in skjema.visible_fields %}
+    <fieldset class="valg" id="{{ felt.auto_id }}" tabindex="-1"{% if felt.errors %} aria-describedby="{{ felt.auto_id }}_error"{% endif %}>
+      <legend>{{ felt.label }}</legend>
+      {% for valg in felt %}
+      <div class="valg-rad">
+        {{ valg.tag }}
+        <label for="{{ valg.id_for_label }}">{{ valg.choice_label }}</label>
+      </div>
+      {% endfor %}
+      {% if felt.errors %}<div id="{{ felt.auto_id }}_error">{% for feil in felt.errors %}<p class="feltfeil">{{ feil }}</p>{% endfor %}</div>{% endif %}
+    </fieldset>
+    {% endfor %}
+  </section>
+  {% url 'analyse:annonse' as annonse_url %}
+  {% include "felles/knapperad.html" with hovedknapp="Lag søknad" ki=True tilbake_url=annonse_url %}
+</form>
+{% elif ikke_i_testmodus and testmodus and not eksempel_par %}
 <form method="post" action="{% url 'analyse:eksempel' 'A' %}">
   {% csrf_token %}
+  <p id="eksempel-erstatter">{{ eksempel_erstatter }}</p>
   {% url 'analyse:annonse' as annonse_url %}
-  {% include "felles/knapperad.html" with hovedknapp=prov_eksempel_a tilbake_url=annonse_url %}
+  {% include "felles/knapperad.html" with hovedknapp=prov_eksempel_a tilbake_url=annonse_url beskrevet_av="eksempel-erstatter" %}
 </form>
 {% else %}
 <div class="knapperad">

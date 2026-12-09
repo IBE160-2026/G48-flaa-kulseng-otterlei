@@ -93,7 +93,8 @@ def test_analyser_lagrer_og_sender_til_steg_3(innlogget, med_cv):
     assert brikker(html, mangler=False) == ["Python"]
     assert brikker(html, mangler=True) == ["SQL"]
     assert "Finnes i CV-en" in html and "Mangler i CV-en" in html
-    # Ikke KI-varselet før gap-analysen kommer i story 4.2
+    # Egen CV i testmodus: TestmodusKlient gir IkkeITestmodus, så steg 3 har
+    # ingen gap-analyse og ikke KI-varselet (story 4.3)
     assert meldinger.KI_VARSEL not in html
     assert '<a class="knapp knapp--sekundaer" href="/analyse/">Tilbake</a>' in html
 

@@ -75,11 +75,13 @@ context:
 
 - Claude skrev koden selv i økten, uten underagent for implementeringen. Underagentene ble bare brukt i gjennomgangen.
 - `ki_feilmelding(feil)` ble offentlig (uten `_`), og meldingene ble fire konstanter: `README_KI_MODUS_TEKST`, `README_KI_MODUS_URL`, `README_KI_MODUS_OVERSKRIFT` og `PROV_EKSEMPEL_A`, pluss `KRAV_DEKKET`.
-- To tester fra story 3.3 ble endret: knappen «Analyser» har nå `data-ki` (`test_steg2.py`), og AD-10-sjekken i `test_steg3.py` tar bort README-lenken til GitHub før den ser etter tall i lenkene.
+- Tre tester fra story 3.3 ble endret: knappen «Analyser» har nå `data-ki` (`test_steg2.py`), egen CV i testmodus gjør nå ett KI-kall (`test_steg3.py`), og AD-10-sjekken i `test_steg3.py` tar bort README-lenken til GitHub før den ser etter tall i lenkene.
 - «Prøv eksempel A» vises bare i testmodus, fordi `/eksempel/A/` gir 404 i KI-modus.
 - Sjekket i nettleseren (Playwright, testmodus): eksempel A gir «2 av 4 krav dekket» med Python og Git først, og egen CV gir forklaringen, «Se README» og «Prøv eksempel A».
 
 ## Spec Change Log
+
+- 2026-12-09, Haakons gjennomgang av PR #154: (1) «Dette erstatter CV-en din og analysen.» over «Prøv eksempel A», koblet med `aria-describedby` (ny variabel `beskrevet_av` i `felles/knapperad.html`). (2) En eksempel-CV med en annonse som ikke hører til eksempelet, gir `IKKE_I_TESTMODUS_ANNEN_ANNONSE` uten README-lenke og uten «Prøv eksempel A». Ole godkjente teksten. (3) Test av at gap-analysen er kryptert. Mindre funn som ble rettet, med Oles ja: test av AD-12, `gap_analyse` i testen for steg 4, ventetiden vises ikke i testmodus, ny kommentar og nytt navn på to tester. Dobbelt trykk uten JavaScript er utsatt. `ki_feilmelding` blir i `analyse/tjenester.py`. KEEP: resten av flyten i `kjor_analyse` er uendret.
 
 ## Review Triage Log
 

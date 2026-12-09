@@ -313,9 +313,12 @@ def test_personvernsiden_forklarer_alle_punktene(client):
         re.sub(r"<[^>]+>", " ", client.get(reverse("kontoer:personvern")).content.decode()).split()
     )
     # Hva som lagres, og at det er kryptert
-    for ord_ in ("siste CV-en", "teksten fra CV-en", "stillingsannonsen", "resultatet", "kryptert"):
+    for ord_ in ("siste CV-en", "teksten fra CV-en", "stillingsannonsen", "de ønskede nøkkelordene", "resultatet", "kryptert"):
         assert ord_ in tekst
-    # Hvor lenge
+    # Hvor lenge, og hva som slettes av seg selv (PR #141)
+    assert "Appen tar bare vare på det siste" in tekst
+    assert "retter CV-teksten eller kjører en ny analyse, slettes det forrige resultatet" in tekst
+    assert "Med «Start ny søknad» slettes resultatet, men CV-en beholdes" in tekst
     assert "til du sletter det" in tekst
     # Hva som sendes til KI, og hva som aldri sendes
     assert "sender appen CV-teksten, stillingsannonsen og valgene dine" in tekst
@@ -325,8 +328,17 @@ def test_personvernsiden_forklarer_alle_punktene(client):
     assert "fjerne dem når du retter CV-teksten" in tekst
     # Hvem KI-tjenesten er
     assert "Claude fra Anthropic" in tekst
-    # Alt kan slettes når som helst
-    assert "slette dokumentene dine eller hele kontoen når som helst" in tekst
+    # Hva Anthropic gjør med det som er sendt (PR #141)
+    assert "bruker ikke det appen sender, til å trene KI-modeller" in tekst
+    assert "sletter det innen 30 dager" in tekst
+    assert "Det som allerede er sendt, slettes ikke" in tekst
+    # Dokumentene kan slettes når som helst, og kontoen beholdes da. Bare
+    # sletting av kontoen sletter alt (story 2.5 og 1.4, issue #103).
+    assert "slette dokumentene dine i Min konto når som helst" in tekst
+    assert "men kontoen beholdes" in tekst
+    assert "Sletter du hele kontoen, slettes alt appen har lagret om deg i databasen, også e-posten og passordet" in tekst
+    # Bekreftelsessiden for «Slett mine dokumenter» sier det samme (PR #141)
+    assert meldinger.DOKUMENTER_SLETT_BEKREFTELSE.endswith("Kontoen din beholdes.")
 
 
 def test_personvernsiden_godtar_ikke_post(client):
