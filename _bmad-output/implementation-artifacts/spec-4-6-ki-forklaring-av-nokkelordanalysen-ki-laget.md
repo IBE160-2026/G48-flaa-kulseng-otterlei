@@ -79,13 +79,15 @@ context:
 - [x] `app/ki/management/commands/lag_lagrede_svar.py` + `test_lag_lagrede_svar.py` -- operasjonen med falsk klient: 6 filer, `meta.resultat`, kall for D uten fil, feil midt i kjøringen.
 - [x] `README.md`, `docs/testplan.md`, `sprint-status.yaml` -- oppdater (4.6 `in-progress`, del 2 gjenstår).
 - [x] `docs/ki-logg/2026-12-09-story-4-6.md` + tabellen -- med tomt felt for gruppens vurderinger, som Ole skriver selv.
-- [ ] **Venter på Ole:** kjør `lag_lagrede_svar --operasjon nokkelord_forklaring` (7 kall), sjekk inn filene og rapporten, og legg til testen i `test_lagrede_svar.py` for de 6 filene (validerer, riktig prompt-hash, `TestmodusKlient` gir dem).
+- [x] **Venter på Ole:** kjør `lag_lagrede_svar --operasjon nokkelord_forklaring` (7 kall), sjekk inn filene og rapporten, og legg til testen i `test_lagrede_svar.py` for de 6 filene (validerer, riktig prompt-hash, `TestmodusKlient` gir dem).
 
 **Acceptance Criteria:**
 - Given hele testsuiten, when `pytest` kjøres fra `app/` uten nettverk, then alle tester passerer, også før den ekte kjøringen.
 - Given `ClaudeKlient` og `TestmodusKlient`, when `nokkelord_forklaring(cv_tekst, annonse, sprak, resultat)` kalles, then gir begge `Forklaring` (testmodus når filene finnes).
 
 ## Implementation Notes
+
+- 2026-12-09: Gruppa bestemte at 4.6 skal med, og Ole ba om den ekte kjøringen. 7 kall, 0,1016 USD, rapporten [`2026-12-09.md`](../../docs/evaluering/2026-12-09.md): 0 mulige påstander, 0 omformuleringer for nøkkelord som ikke mangler, 10 spørsmål. Ingen av svarene har omformuleringer, så den delen av prompten er ikke prøvd mot den ekte modellen. Testene av de 6 filene står i `test_lagrede_svar.py`.
 
 ## Spec Change Log
 
