@@ -24,11 +24,14 @@
  *   «Kopiert!» også ved andre trykk rett etter.
  * - Meldingen om Ctrl+C skrives et sekund etter at fokus er flyttet til
  *   feltet, med aria-live="assertive". Med 50 ms leste VoiceOver i Chrome bare
- *   brevet og aldri meldingen. Med et sekund leser VoiceOver meldingen når
- *   brevet er lest ferdig. VoiceOver avbryter ikke brevet, verken for
+ *   brevet og aldri meldingen. Med et sekund leste VoiceOver meldingen etter et
+ *   kort testbrev på to avsnitt. VoiceOver avbryter ikke brevet, verken for
  *   assertive eller for et eget område med role="alert" (prøvd 2026-12-09).
- *   assertive beholdes for skjermlesere som avbryter. «Kopiert!» skrives med
- *   aria-live="polite" som før. Malen har polite fra start.
+ *   Med et ekte brev på fem avsnitt leste VoiceOver bare første avsnitt og
+ *   aldri meldingen (prøvd 2026-12-10). Det er godtatt som et kjent avvik:
+ *   meldingen synes under knappen, og teksten er markert. assertive beholdes
+ *   for skjermlesere som avbryter. «Kopiert!» skrives med aria-live="polite"
+ *   som før. Malen har polite fra start.
  */
 (function () {
   "use strict";
