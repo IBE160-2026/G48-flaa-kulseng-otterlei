@@ -155,10 +155,15 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-6-ki-forklaring-av-nokkelordanalysen-ki-laget.md`
   summary: Appdelen av story 4.6 (migrering med forklaringsfeltet og `ki_status="forklaring_feilet"`, forklaringen som tredje steg i `kjor_analyse`, `<details>` i steg 3, «Prøv forklaringen igjen» på `/resultat/forklaring/` og merknaden om egne nøkkelord i testmodus) bygges i en egen spec etter KI-laget.
   evidence: Ole delte 4.6 i to 2026-12-09, fordi KI-laget (`ClaudeKlient`, prompten, lagrede svar og rapporten) og appen er to leveranser, og fristen for nye funksjoner er 10. desember. Appen kan ikke leveres før KI-laget. Gruppa avgjør om 4.6 kuttes (nødplanen, kutt 3).
+  status: Løst i spec-en for 4.6 del 2 (`spec-4-6-ki-forklaring-av-nokkelordanalysen-appen.md`). Migrering 0006 gir `Analyse.forklaring` og `forklaring_feilet`, `kjor_analyse` kjører forklaringen som tredje steg, og steg 3 har `<details>`, merknaden og «Prøv forklaringen igjen» på `/resultat/forklaring/` (`analyse/tests/test_forklaring.py`).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-6-ki-forklaring-av-nokkelordanalysen-ki-laget.md`
   summary: Ingen test sjekker at feilmeldingen i en hel kjøring av `lag_lagrede_svar` teller kallene fra de tidligere operasjonene når `brev`, `cv_forbedring` eller `nokkelord_forklaring` feiler.
   evidence: Testene for KI-feil kjører én operasjon om gangen, så `tidligere` er tom. Sender en operasjon bare sine egne kall til `_ki_feil`, består alle testene, men meldingen sier for lite om hva som er betalt (NFR-9). Én felles test med `brevklient` og en feil i siste operasjon dekker alle tre. Funnet i gjennomgangen av 4.6 del 1, utsatt av Ole 2026-12-09.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-6-ki-forklaring-av-nokkelordanalysen-appen.md`
+  summary: Merknaden «KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus.» avgjøres med `er_testmodus()` når steg 3 vises, ikke når analysen ble laget. Byttes appen fra testmodus til KI-modus, forsvinner merknaden fra en lagret forklaring, og byttes den andre veien, står den på en ekte KI-forklaring.
+  evidence: Funn i gjennomgangen av 4.6 del 2 (Blind Hunter og Edge Case Hunter). Skjer bare når modusen byttes mens en analyse med ønskede nøkkelord finnes. Samme type som punktene fra 4.2 og 6.2 om en analyse fra testmodus i KI-modus. En retting krever at modusen lagres på `Analyse` (nytt felt og migrering). Utsatt av Ole 2026-12-09.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
   summary: Uten JavaScript kan «Analyser» trykkes to ganger. Det første trykket lagrer analysen, mens det andre får «Du har allerede en forespørsel som jobber» (status 200), så brukeren tror at analysen feilet.

@@ -990,3 +990,59 @@ textarea.felt.brev {
     animation: none;
   }
 }
+
+/* KI-forklaringen av nøkkelordanalysen i steg 3 (FR-21, UX-DR17, story
+   4.6). <summary> er minst 44 px høy og får den felles fokusringen.
+   Omformuleringene har nøkkelordet i fet skrift, og merknaden om egne
+   nøkkelord er liten og dempet, som merknaden for CV-forslagene. */
+
+.forklaring {
+  margin-top: var(--avstand-4);
+  border-top: 1px solid var(--farge-kant);
+}
+
+.forklaring > summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.forklaring-innhold {
+  padding-bottom: var(--avstand-2);
+}
+
+.forklaring-tekst p {
+  margin: var(--avstand-2) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.forklaring-omformuleringer {
+  margin: var(--avstand-3) 0 0;
+  padding-left: var(--avstand-4);
+  overflow-wrap: anywhere;
+}
+
+.forklaring-omformuleringer li + li {
+  margin-top: var(--avstand-1);
+}
+
+.forklaring-merknad {
+  margin: var(--avstand-2) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+.forklaring-skjema {
+  margin-top: var(--avstand-4);
+}
+
+.forklaring-feilet {
+  margin: 0 0 var(--avstand-2);
+}
+
+.forklaring-skjema .ventetid {
+  text-align: left;
+}

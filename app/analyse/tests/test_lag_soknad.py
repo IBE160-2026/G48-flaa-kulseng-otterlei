@@ -83,9 +83,14 @@ def innlogget(client, emma):
 
 @pytest.fixture
 def analyse(emma, falsk_ki):
-    # «Analyser» kjører gap-analysen fra story 4.2. En tom gap-analyse gjør at
+    # «Analyser» kjører gap-analysen fra story 4.2 og forklaringen fra 4.6. En tom gap-analyse gjør at
     # `mangler` bare er nøkkelordene, som testene under forventer.
-    falsk_ki(svar={"gap_analyse": ki_modeller.GapAnalyse(krav=[])})
+    falsk_ki(
+        svar={
+            "gap_analyse": ki_modeller.GapAnalyse(krav=[]),
+            "nokkelord_forklaring": ki_modeller.Forklaring(forklaring="Forklaring.", omformuleringer=[]),
+        }
+    )
     CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst=CV_TEKST)
     return kjor_analyse(emma, ANNONSE, "nb", ["Jira"])
 

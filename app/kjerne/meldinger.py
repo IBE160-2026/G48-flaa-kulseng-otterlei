@@ -30,6 +30,9 @@ KI_UGYLDIG_NOKKEL = (
     "eller fjern den for å bruke testmodus."
 )
 FORKLARING_FEILET = "Forklaringen kunne ikke lages"
+# KI-forklaringen av nøkkelordanalysen i steg 3 (story 4.6, UX-DR17, UX-DR31)
+FORKLARING_TITTEL = "Hva betyr nøkkelordanalysen?"
+FORKLARING_PROV_IGJEN = "Prøv forklaringen igjen"
 
 # Låsen rundt KI-kallene (AD-12, UX-DR31)
 KI_OPPTATT = "Du har allerede en forespørsel som jobber. Vent til den er ferdig."

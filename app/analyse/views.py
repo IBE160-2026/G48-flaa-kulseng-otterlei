@@ -1,4 +1,4 @@
-"""Sidene i analyse (FR-6, FR-7, FR-13, FR-14, FR-16, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22, UX-DR35).
+"""Sidene i analyse (FR-6, FR-7, FR-13, FR-14, FR-16, FR-21, NFR-4, AD-2, AD-8, AD-10, AD-15, AD-22, UX-DR35).
 
 - `start`: `/` (story 2.2). Besøkende sendes til Logg inn med `next`
   (`login_required`). Innloggede sendes til steget sitt: steg 1 (`/cv/`) når
@@ -43,6 +43,17 @@
   `/resultat/#cv-forslag-tittel`, så siden hopper til kortet med forslagene,
   og `static/js/skjema.js` gir ikke fokus til h1 (Ole 2026-12-09). Metoden
   sjekkes før innloggingen.
+- `forklaring`: `POST /resultat/forklaring/` (story 4.6, FR-21, UX-DR31,
+  UX-DR35). «Prøv forklaringen igjen» kjører bare KI-forklaringen av
+  nøkkelordene på nytt med `tjenester.lag_forklaring` og sender til steg 3
+  (Post/Redirect/Get). Viewet er bygd som `cv_forbedring`: uten `Analyse`,
+  uten en forklaring som feilet, eller når analysen ble byttet ut mens
+  kallet gikk, sendes brukeren til det siste steget som kan nås. Feiler kallet, vises steg 3 på nytt med status
+  200 og meldingen i feiloppsummeringen, og meldingen «Forklaringen kunne
+  ikke lages» og knappen står fortsatt der (AD-20). `GET` sender til
+  `/resultat/`. Etter et vellykket kall går omdirigeringen til
+  `/resultat/#nokkelord-tittel`, der forklaringen står. Metoden sjekkes før
+  innloggingen.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -170,20 +181,44 @@ def cv_forbedring(request: HttpRequest) -> HttpResponse:
     try:
         forbedring = tjenester.lag_cv_forbedring(request.user)
     except BrukerFeil as feil:
-        kontekst = tjenester.steg3_kontekst(request.user)
-        if kontekst is None:
-            return redirect(tjenester.sti_til_siste_steg(request.user))
-        # Feilen legges på BrevSkjema, som feiloppsummeringen leser, så kortet
-        # «Hvordan vil du ha søknaden?» står med de samme valgene (story 5.4).
-        # Bundet og validert, så add_error kan brukes.
-        valg = kontekst["skjema"]
-        skjema = BrevSkjema(data={navn: valg[navn].value() for navn in ("svarform", "tone", "fra")})
-        skjema.is_valid()
-        skjema.add_error(None, feil.melding)
-        return render(request, "analyse/resultat.html", {**kontekst, "skjema": skjema})
+        return _steg3_med_feil(request, feil.melding)
     if forbedring is None:
         return redirect(tjenester.sti_til_siste_steg(request.user))
     return redirect(f"{STEG[2].sti}#{CV_FORSLAG_ANKER}")
+
+
+def _steg3_med_feil(request: HttpRequest, melding: str) -> HttpResponse:
+    """Steg 3 med status 200 og `melding` i feiloppsummeringen (AD-20)."""
+    kontekst = tjenester.steg3_kontekst(request.user)
+    if kontekst is None:
+        return redirect(tjenester.sti_til_siste_steg(request.user))
+    # Feilen legges på BrevSkjema, som feiloppsummeringen leser, så kortet
+    # «Hvordan vil du ha søknaden?» står med de samme valgene (story 5.4).
+    # Bundet og validert, så add_error kan brukes.
+    valg = kontekst["skjema"]
+    skjema = BrevSkjema(data={navn: valg[navn].value() for navn in ("svarform", "tone", "fra")})
+    skjema.is_valid()
+    skjema.add_error(None, melding)
+    return render(request, "analyse/resultat.html", {**kontekst, "skjema": skjema})
+
+
+# id-en på overskriften i nøkkelordkortet, der forklaringen står.
+NOKKELORD_ANKER = "nokkelord-tittel"
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def forklaring(request: HttpRequest) -> HttpResponse:
+    if request.method != "POST":
+        return redirect(STEG[2].sti)
+    try:
+        analyse = tjenester.lag_forklaring(request.user)
+    except BrukerFeil as feil:
+        return _steg3_med_feil(request, feil.melding)
+    if analyse is None:
+        return redirect(tjenester.sti_til_siste_steg(request.user))
+    return redirect(f"{STEG[2].sti}#{NOKKELORD_ANKER}")
 
 
 @never_cache

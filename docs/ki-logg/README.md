@@ -80,6 +80,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus](2026-12-09-story-4-2.md) | Ole |
 | 2026-12-09 | [Story 6.2: Vise CV-forslagene i steg 3](2026-12-09-story-6-2.md) | Ole |
 | 2026-12-09 | [Story 4.6 del 1: KI-forklaringen av nøkkelordanalysen (KI-laget)](2026-12-09-story-4-6.md) | Ole |
+| 2026-12-09 | [Story 4.6 del 2: KI-forklaringen av nøkkelordanalysen i steg 3](2026-12-09-story-4-6-del-2.md) | Ole |
 | 2026-12-09 | [Sjekk for hånd av KI-forklaringen for par C (story 4.6 del 1)](2026-12-09-sjekk-4-6-par-c.md) | Henrik |
 | 2026-12-10 | [Sjekk for hånd av KI-forklaringen for par B (story 4.6 del 1)](2026-12-10-sjekk-4-6-par-b.md) | Haakon |
 | 2026-12-09 | [Issue #142: skjermleseren i «Kopier teksten»](2026-12-09-issue-142-kopier-skjermleser.md) | Henrik |
