@@ -17,6 +17,7 @@ Appen er en Django-app i mappa `app/` som kjøres lokalt med SQLite. Den bruker 
 - Python 3.12 eller nyere ([python.org](https://www.python.org/downloads/)). Sjekk med `python3 --version` (macOS/Linux) eller `py --version` (Windows).
 - Git, for å klone repoet.
 - Ingen API-nøkkel, database eller andre tjenester trengs. Uten nøkkel starter appen i testmodus.
+- For KI-modus trengs bare én nøkkel: `ANTHROPIC_API_KEY` fra [Claude Console](https://console.anthropic.com/), på en konto med kreditt. `DJANGO_SECRET_KEY` og `KRYPTERINGSNOKKEL` lages av `lag_env.py`, og modellen står i `KI_MODELL` i `app/.env` og kan byttes. Se [Testmodus og KI-modus](#testmodus-og-ki-modus).
 
 ### Installere og starte
 
