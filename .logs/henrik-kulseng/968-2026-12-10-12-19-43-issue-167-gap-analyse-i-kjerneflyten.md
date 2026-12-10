@@ -19,3 +19,20 @@ Henrik ba om å starte på issue #167: det story 5.8 utsatte til gap-analysen (4
 
 ### Åpne punkter
 - Issue #167: SM-1 i KI-modus med API-nøkkelen og raden «Flyten i nettleseren etter README» i testplanen. Issuen holdes åpen til de er kjørt.
+
+## 2026-12-10 kl. 12:32 — Henrik Kulseng
+
+### Oppgave
+Henrik ba om en prøvekjøring etter README på en ren klone, og om å gå gjennom «Prøv kjerneflyten» i nettleseren (raden i testplanen i #167).
+
+### Plan
+- Klone repoet fra GitHub til en ny mappe i scratchpad, bytte til branchen for #179, og følge bare «Installere og starte».
+- Henrik går gjennom flyten i nettleseren, og Claude sjekker serverloggen og databasen i klonen.
+
+### Resultat
+- Alle kommandoene i README virket i den rene klonen (`df9c279`, macOS, Python 3.12.5): `venv`, `pip install`, `lag_env.py` (tom nøkkel, testmodus), `migrate` og `runserver`. `/` sendte videre til Logg inn.
+- Etter den første gjennomgangen sa Henrik at alt stemte. Serverloggen og databasen i klonen var likevel tomme, så Claude førte ikke inn noe og spurte hvor flyten var kjørt. Henrik startet så serveren selv i et eget terminalvindu og gikk gjennom flyten på nytt. Etterpå hadde databasen 1 bruker, 1 analyse (`ok`, med gap-analyse og forklaring) og 1 brev.
+- `1a8f166`: Raden «Flyten i nettleseren etter README» i `docs/testplan.md` er ført inn som ok, og KI-logginnlegget for #167 er oppdatert.
+
+### Åpne punkter
+- Issue #167: SM-1 i KI-modus med API-nøkkelen. Den finnes fra før.
