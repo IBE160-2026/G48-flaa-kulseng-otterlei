@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | Branchen `docs/121-ux-dr36-autocomplete` |
+| **Commits / PR** | `1f3e1b5` (dokumentene) og `74294aa` (denne loggen), på branchen `docs/121-ux-dr36-autocomplete`, [PR #180](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/180) |
 
 ## Mål
 
