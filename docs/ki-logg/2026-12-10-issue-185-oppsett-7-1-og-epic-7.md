@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `6b70d22` (testplanen), `8c767c5` og `d20e3f4` (sprintstatusen), på branchen `docs/185-oppsett-7-1-og-epic-7`, [PR #187](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/187) |
+| **Commits / PR** | `6b70d22` (testplanen), `8c767c5`, `d20e3f4` og `83aface` (sprintstatusen), på branchen `docs/185-oppsett-7-1-og-epic-7`, [PR #187](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/187) |
 
 ## Mål
 
@@ -17,6 +17,7 @@
 1. «hva er neste nå?»
 2. «ja, ta #185 og sprintstatusen i én PR»
 3. «ja, rett epic-5-kommentaren i #187»
+4. «ja, lag et issue for raden»
 
 ## Hva KI gjorde
 
@@ -25,7 +26,7 @@
 - La til en merknad om at sjekkene med dato 8. og 9. desember er kjørt med det korte brevet fra skallet, så resultatene i tabellen fortsatt kan forstås.
 - Skrev om «Oppsett» for 7.2, så det viser til brevet for eksempel A i stedet for å lage et brev i skallet. «Oppsett» for 7.3 viser til 7.2 og er uendret.
 - Satte `epic-7` til `done` i `sprint-status.yaml`, med en kommentar om at 7.4 er kuttet og at NVDA-sjekken i #142 gjenstår.
-- Rettet kommentaren for `epic-5`, som sa at gap-analysen i kjerneflyten venter på #154 (#167). #167 ble lukket 2026-12-10 etter #179 og #181. Kommentaren sier nå at raden «KI-modus» under 5.4 i testplanen ikke er kjørt. Det finnes ikke noe åpent issue for den raden.
+- Rettet kommentaren for `epic-5`, som sa at gap-analysen i kjerneflyten venter på #154 (#167). #167 ble lukket 2026-12-10 etter #179 og #181. Kommentaren sier nå at raden «KI-modus» under 5.4 i testplanen ikke er kjørt. Det fantes ikke noe åpent issue for den raden, så Claude laget #189 etter Henriks ja, og kommentaren viser til det.
 
 ## Våre vurderinger og korrigeringer
 
