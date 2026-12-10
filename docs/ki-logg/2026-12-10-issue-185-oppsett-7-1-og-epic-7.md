@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `6b70d22` (testplanen) og `8c767c5` (sprintstatusen), på branchen `docs/185-oppsett-7-1-og-epic-7` |
+| **Commits / PR** | `6b70d22` (testplanen) og `8c767c5` (sprintstatusen), på branchen `docs/185-oppsett-7-1-og-epic-7`, [PR #187](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/187) |
 
 ## Mål
 
