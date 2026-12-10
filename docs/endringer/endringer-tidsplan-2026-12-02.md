@@ -71,3 +71,5 @@ Teksten over er beholdt med gjennomstreking, så det synes hva som ble avtalt 2.
 - [Arkitekturen](../../_bmad-output/planning-artifacts/architecture/architecture-G48-flaa-kulseng-otterlei-2026-11-03/ARCHITECTURE-SPINE.md): AD-5, AD-10, AD-13, `AVSENDER_MAKS` i AD-15 og loggingen i konvensjonene
 - [PRD-addendum](../../_bmad-output/planning-artifacts/prd/addendum.md): PDF-biblioteket og avsenderen i «Til UX»
 - [docs/arbeidsfordeling.md](../arbeidsfordeling.md): eierne av epicene og ukeplanen
+
+**Lagt til 2026-12-10 (issue #121):** UX-DR36 i epics.md og «Skjema» under Accessibility Floor i EXPERIENCE.md sa fortsatt at feltene for navn og telefon skal ha `autocomplete`. De feltene var avsenderfeltene som falt bort med kuttet, så nå nevnes bare e-post og passord.

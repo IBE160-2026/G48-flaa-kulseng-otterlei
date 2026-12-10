@@ -201,7 +201,7 @@ _Laget med `bmad-create-epics-and-stories` 2026-11-19. Claude Code hentet ut kra
 
 **Tilgjengelighet**
 
-- **UX-DR36 Tilgjengelighetsgulv:** Synlig `<label>` på alle felt, radioknapper i `fieldset`, `autocomplete` på navn, e-post, telefon og passord, påkrevde felt merket i tekst. KI-blokker får `lang` etter valgt språk. `<summary>` med innebygd markør. Farge er aldri eneste kjennetegn. Alle trykkflater minst 44 × 44 px. `forced-colors: active` gir kanter på streker, måler og ikoner, og fokus med `outline`. Appen virker i hovedsak uten JavaScript.
+- **UX-DR36 Tilgjengelighetsgulv:** Synlig `<label>` på alle felt, radioknapper i `fieldset`, `autocomplete` på ~~navn, e-post, telefon og passord~~ e-post og passord, påkrevde felt merket i tekst. KI-blokker får `lang` etter valgt språk. `<summary>` med innebygd markør. Farge er aldri eneste kjennetegn. Alle trykkflater minst 44 × 44 px. `forced-colors: active` gir kanter på streker, måler og ikoner, og fokus med `outline`. Appen virker i hovedsak uten JavaScript. **Endret 2026-12-10 (issue #121):** Feltene for navn og telefon var avsenderfeltene i PDF-en, som ble kuttet med story 7.4 (nødplanen, kutt 1, 2026-12-02). Bare e-post og passord er igjen. Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md).
 
 **Kutt i grensesnittet (hvis tiden blir knapp, i denne rekkefølgen):** animasjonen av ✓-merket, mørk modus, «Prøv forklaringen igjen», redigering av brevet, «Lag nytt brev» i steg 4, annonsetelleren. Listen er et forslag som gruppa skal bekrefte (EXPERIENCE.md).
 
