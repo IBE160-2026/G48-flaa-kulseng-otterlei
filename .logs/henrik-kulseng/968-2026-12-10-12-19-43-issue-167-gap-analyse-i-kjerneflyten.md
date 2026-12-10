@@ -36,3 +36,19 @@ Henrik ba om en prøvekjøring etter README på en ren klone, og om å gå gjenn
 
 ### Åpne punkter
 - Issue #167: SM-1 i KI-modus med API-nøkkelen. Den finnes fra før.
+
+## 2026-12-10 kl. 12:42 — Henrik Kulseng
+
+### Oppgave
+Henrik skulle kjøre SM-1 i KI-modus, men har ingen API-nøkkel. API-kontoen er Oles (`docs/ki-logg/2026-11-20-api-konto.md`). Henrik ba om en kommentar til Ole i #167.
+
+### Plan
+- Avbryte endringen i `.env` i klonen. Linja hadde eksempelteksten `sk-ant-...`, ikke en ekte nøkkel.
+- Spørre Ole i #167 om han kjører SM-1 selv eller sender Henrik invitasjonen til Claude Console på nytt.
+
+### Resultat
+- Kommentaren er skrevet i #167: https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/issues/167#issuecomment-7584795750
+- SM-1 i KI-modus står fortsatt som «ikke kjørt» i testplanen.
+
+### Åpne punkter
+- Issue #167: SM-1 i KI-modus venter på Ole. Den finnes fra før.
