@@ -416,7 +416,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 ## Story 5.4: Be om søknad i steg 3
 
-**Hva:** kortet «Hvordan vil du ha søknaden?» nederst i steg 3 og «Lag søknad» i nettleseren: venting, uten JavaScript, bare tastatur, 320 px og KI-modus (FR-4, FR-6, FR-7, NFR-6, UX-DR19, UX-DR30, UX-DR35). Forhåndsvalgene, lagringen, feilmeldingene, egen CV i testmodus og låsen testes automatisk i `analyse/tests/test_lag_soknad.py`. Steg 3 har ingen gap-analyse før story 4.2, og med egen CV i testmodus står «Tilbake» alene til story 4.3 legger til «Prøv eksempel A».
+**Hva:** kortet «Hvordan vil du ha søknaden?» nederst i steg 3 og «Lag søknad» i nettleseren: venting, uten JavaScript, bare tastatur, 320 px og KI-modus (FR-4, FR-6, FR-7, NFR-6, UX-DR19, UX-DR30, UX-DR35). Forhåndsvalgene, lagringen, feilmeldingene, egen CV i testmodus og låsen testes automatisk i `analyse/tests/test_lag_soknad.py`. ~~Steg 3 har ingen gap-analyse før story 4.2, og med egen CV i testmodus står «Tilbake» alene til story 4.3 legger til «Prøv eksempel A».~~ Story 4.2 og 4.3 er flettet (#154), så steg 3 har gap-analysen, og med egen CV i testmodus står meldingen fra FR-11 og «Prøv eksempel A» i stedet for kortet (rettet 2026-12-10).
 
 **Oppsett:** start appen etter README (testmodus), logg inn, trykk eksempelknappen A, «Bruk denne og gå videre» og så «Analyser».
 
@@ -430,7 +430,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Bare tastatur | Gå med Tab til radioknappene, velg med piltastene, og trykk Enter på «Lag søknad» | Fokusringen synes. Piltastene bytter valg i hver gruppe, og Enter sender skjemaet | | | ikke kjørt |
 | Skjermleser | Gå gjennom kortet med NVDA eller Skjermleser i Windows | Gruppene leses som «Svarform» og «Tone» med valgene. «Dette tar vanligvis 10–30 sekunder» leses ved knappen | | | ikke kjørt |
 | 320 px | Sett bredden til 320 px og se på kortet | Forklaringene til svarformene brytes uten vannrett rulling, og knappene er minst 44 px høye | | | ikke kjørt |
-| Egen CV i testmodus | Last opp en egen oppdiktet CV, trykk «Analyser» | Steg 3 har ikke kortet, bare «Tilbake» | | | ikke kjørt |
+| Egen CV i testmodus | Last opp en egen oppdiktet CV, trykk «Analyser» | Steg 3 har ikke kortet. Under «Krav i annonsen» står «Testmodus: KI-svar finnes bare for eksempelparene. …» med lenke til README, og knappene er «Prøv eksempel A» og «Tilbake» (story 4.3) | | | ikke kjørt |
 | KI-modus | Legg `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og lag søknad for eksempel A. Koster litt på API-kontoen | «Jobber …» i 10–30 sekunder, og så steg 4 med brevet. Brevet påstår ikke SQL eller førerkort | | | ikke kjørt |
 | KI-feil | Sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og trykk «Lag søknad» med et brev fra før | Steg 3 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen, og valgene står. Steg 4 viser fortsatt det gamle brevet | | | ikke kjørt |
 
