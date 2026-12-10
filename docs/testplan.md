@@ -455,16 +455,9 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 **Hva:** knappen «Kopier teksten» i steg 4 (`static/js/kopier.js`) i Chrome og Firefox (FR-22, UX-DR22, AD-17). Kopieringen er JavaScript og har ingen automatisk test. At steg 4 har `data-kopier`, statusområdet og `kopier.js`, testes i `analyse/tests/test_brev.py`.
 
-**Oppsett:** start appen etter README (testmodus), registrer `test@eksempel.no` og logg inn. Trykk eksempelknappen A, «Bruk denne og gå videre» og «Analyser» (story 3.3). Ingenting i appen lager et brev før story 5.4, så lag det i `cd app && .venv/bin/python manage.py shell` med oppdiktede data:
+**Oppsett:** start appen etter README (testmodus), registrer `test@eksempel.no` og logg inn. Trykk eksempelknappen A, «Bruk denne og gå videre» og «Analyser», og trykk så «Lag søknad» med «Fullt utkast» og «Formell» (story 5.4). Steg 4 (<http://localhost:8000/resultat/brev/>) viser brevet for eksempel A: fem avsnitt, med «Med vennlig hilsen» og navnet til slutt. For å prøve kun forslag åpner du «Vil du ha et annet utkast?» i steg 4, velger «Kun forslag» og trykker «Lag nytt brev» (story 5.6). Velg «Fullt utkast» på samme måte for å få brevet tilbake. Nettleseren gir tilgang til utklippstavlen på `localhost`, `127.0.0.1` og `https`.
 
-```python
-from kontoer.models import Bruker; from analyse.models import Analyse, Brev
-b = Bruker.objects.get(email="test@eksempel.no")
-a = Analyse.objects.get(cv__bruker=b)
-Brev.objects.create(analyse=a, avsnitt=["Første avsnitt.", "Andre avsnitt."])
-```
-
-For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det på nytt med `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Første punkt.", "Andre punkt."])`. Åpne <http://localhost:8000/resultat/brev/>. Nettleseren gir tilgang til utklippstavlen på `localhost`, `127.0.0.1` og `https`.
+**Rettet 2026-12-10 (issue #185):** Før story 5.4 kunne ingenting i appen lage et brev, så oppsettet laget brevet i `manage.py shell` med to korte avsnitt. Sjekkene under med dato 2026-12-08 og 2026-12-09 er kjørt med et slikt brev. Prøven med VoiceOver 2026-12-10 viste at et ekte brev på fem avsnitt kan gi et annet resultat, så nå lages brevet i appen.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
@@ -480,7 +473,7 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 
 **Hva:** knappen «Last ned Markdown» i kortet «Last ned» i steg 4 i Chrome og Firefox (FR-23, SM-7). At filen har riktig innhold, filnavn, `Content-Type` og æ, ø og å, og at feil gir steg 4 på nytt, testes automatisk i `eksport/tests/`. Her sjekkes at nettleseren laster ned filen, og at den ser riktig ut i et annet program.
 
-**Oppsett:** som for story 7.1 over. Lag et brev med æ, ø og å, for eksempel `Brev.objects.create(analyse=a, avsnitt=["Hei, jeg søker stillingen.", "Hilsen Ærlig Øystein Ås"])`, og for kun forslag `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Nevn Python-prosjektet.", "Spør om opplæring i SQL?"])`. Åpne <http://localhost:8000/resultat/brev/>.
+**Oppsett:** som for story 7.1 over. Brevet for eksempel A har æ, ø og å (for eksempel «Ålesund» og «Høgskolen i Fjordvik»), både som fullt utkast og som kun forslag. Før 2026-12-10 ble brevet laget i `manage.py shell` med teksten «Hilsen Ærlig Øystein Ås» (issue #185).
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
