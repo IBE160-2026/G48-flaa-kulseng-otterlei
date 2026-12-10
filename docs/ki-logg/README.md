@@ -92,6 +92,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Story 5.6: Lage nytt brev med annen tone eller svarform](2026-12-09-story-5-6.md) | Henrik |
 | 2026-12-09 | [Story 5.8: Kjerneflyten fra start til slutt i testmodus](2026-12-09-story-5-8.md) | Henrik |
 | 2026-12-09 | [Epic 5 ferdig, sjekk av par C, gjennomganger og sjekkene i Firefox](2026-12-09-epic-5-ferdig.md) | Henrik |
+| 2026-12-10 | [Issue #121: `autocomplete` i UX-DR36 og EXPERIENCE.md etter kuttet av 7.4](2026-12-10-issue-121-ux-dr36-autocomplete.md) | Henrik |
 
 ## Slik skriver du et innlegg
 

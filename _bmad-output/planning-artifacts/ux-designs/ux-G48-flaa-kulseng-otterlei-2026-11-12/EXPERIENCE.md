@@ -138,7 +138,7 @@ Her står hvordan komponentene oppfører seg. Utseendet står i `DESIGN.md` unde
 Målet er WCAG 2.1 AA der det er rimelig (NFR-7). Kontrasten står i `DESIGN.md`, og detaljene står i [tilgjengelighetsreviewen](review-tilgjengelighet.md).
 
 - **Sidestruktur:** hver side har en unik `<title>`, en «Hopp til innhold»-lenke og landemerkene `header`, `nav` og `main`. Hver side har én `h1`, og det er stegtittelen.
-- **Skjema:** alle felt har en synlig `<label>`. Radioknapper står i `fieldset` med `legend`. Feltene for navn, e-post, telefon og passord har `autocomplete`. Påkrevde felt er merket i teksten, ikke bare med `*`.
+- **Skjema:** alle felt har en synlig `<label>`. Radioknapper står i `fieldset` med `legend`. ~~Feltene for navn, e-post, telefon og passord har `autocomplete`.~~ Feltene for e-post og passord har `autocomplete` (`email`, `new-password` og `current-password`). **Endret 2026-12-10 (issue #121):** Navn og telefon var avsenderfeltene i steg 4, som ble kuttet med story 7.4 (nødplanen, kutt 1, 2026-12-02). Se [endringer-tidsplan-2026-12-02.md](../../../../docs/endringer/endringer-tidsplan-2026-12-02.md). Påkrevde felt er merket i teksten, ikke bare med `*`.
 - **Feil:** feilmeldinger står under feltet og er koblet til det med `aria-describedby` og `aria-invalid="true"`. Feiloppsummeringen øverst får fokus. Uten feil går fokus til `h1` når et nytt steg er lastet.
 - **Statusmeldinger** («Jobber …», «Kopiert!») skrives inn i et `aria-live="polite"`-område som finnes i HTML-en fra start.
 - **Fremdriftslinjen** er en `<nav aria-label="Fremdrift">` med `<ol>`. Hvert steg har et navn som en skjermleser kan lese opp, sammen med status (fullført, aktivt eller ikke tilgjengelig ennå). Strekene er pynt med `aria-hidden`.
