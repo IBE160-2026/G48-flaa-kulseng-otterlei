@@ -14,6 +14,9 @@ Testene leser filene `lag_lagrede_svar` har laget og sjekket inn:
 - Alle 6 CV-forslagene finnes, validerer mot `CVForbedringer`, har `mangler` i
   `meta`, siterer CV-teksten ordrett og gis av `TestmodusKlient` for alle par
   og språk (story 6.1).
+- Alle 6 forklaringene av nøkkelordanalysen finnes, validerer mot
+  `Forklaring`, har resultatet fra fasiten i `meta`, nevner nøkkelord som
+  mangler bare i spørsmål og gis av `TestmodusKlient` (story 4.6).
 - `TestmodusKlient` gir det lagrede svaret for par A, med «SQL» og
   «Førerkort klasse B» som manglende (FR-10). Eksempelknappen og steg 3 finnes
   ikke ennå (story 2.4 og 4.2), så testen går rett på klienten. Referanse-
@@ -28,11 +31,12 @@ import pytest
 from django.conf import settings
 
 from ki import eksempelpar
-from ki.evaluering import finn_krav, sammenlign_gap
-from ki.modeller import Brev, CVForbedringer, GapAnalyse, Innstillinger
+from ki.evaluering import finn_krav, sammenlign_gap, setninger_om_krav
+from ki.modeller import Brev, CVForbedringer, Forklaring, GapAnalyse, Innstillinger
 from ki.prompt import prompt_hash
 from ki.testmodus_klient import TestmodusKlient
 from kjerne.tekst import normaliser
+from nokkelord.modeller import Nokkelordresultat
 
 GAP_FILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
 
@@ -248,3 +252,57 @@ def test_cv_forslagene_har_ikke_formuleringene_fra_sjekken_for_hand(par, sprak):
     forbedringer = CVForbedringer.model_validate(les(fil)["svar"])
     funnet = formuleringer_i(" ".join(f.forslag for f in forbedringer.forslag), NYE_FAKTA + CVFUNN)
     assert funnet == [], f"{par}/{fil.name} har {funnet} fra sjekken for hånd (issue #94)."
+
+
+FORKLARINGSFILER = [(par, sprak) for par in eksempelpar.PAR_I_TESTMODUS for sprak in ("nb", "en")]
+
+
+def test_det_finnes_6_forklaringer_av_nokkelordanalysen():
+    filer = sorted(Path(settings.EKSEMPLER_DIR).glob("*/svar/nokkelord_forklaring__*.json"))
+    assert len(filer) == len(FORKLARINGSFILER) == 6
+
+
+@pytest.mark.parametrize(("par", "sprak"), FORKLARINGSFILER)
+def test_forklaringen_finnes_validerer_og_har_resultatet_fra_fasiten(par, sprak):
+    fil = eksempelpar.svarfil(par, "nokkelord_forklaring", sprak=sprak)
+    assert fil.exists(), (
+        f"{fil} mangler. Kjør python manage.py lag_lagrede_svar --operasjon nokkelord_forklaring."
+    )
+    innhold = les(fil)
+    forklaring = Forklaring.model_validate(innhold["svar"])
+    assert forklaring.forklaring.strip()
+    assert innhold["meta"]["prompt_hash"] == prompt_hash("nokkelord_forklaring")
+    fasit = eksempelpar.hent_eksempelpar(par).fasit
+    resultat = Nokkelordresultat.model_validate(innhold["meta"]["resultat"])
+    assert (resultat.funnet, resultat.mangler) == (fasit.nokkelord.funnet, fasit.nokkelord.mangler)
+    mangler = {m.casefold() for m in resultat.mangler}
+    assert all(o.nokkelord.strip().casefold() in mangler for o in forklaring.omformuleringer)
+
+
+@pytest.mark.parametrize(("par", "sprak"), FORKLARINGSFILER)
+def test_forklaringen_nevner_nokkelord_som_mangler_bare_i_sporsmal(par, sprak):
+    """Rapporten fra 2026-12-09 hadde 0 mulige påstander. En ny kjøring må holde det (FR-21)."""
+    fil = eksempelpar.svarfil(par, "nokkelord_forklaring", sprak=sprak)
+    forklaring = Forklaring.model_validate(les(fil)["svar"])
+    tekster = [forklaring.forklaring, *(o.forslag for o in forklaring.omformuleringer)]
+    krav = eksempelpar.hent_eksempelpar(par).fasit.krav_mangler
+    pastander = [s.tekst for s in setninger_om_krav(tekster, krav) if s.mulig_pastand]
+    assert pastander == [], f"{par}/{fil.name}: {pastander}"
+
+
+@pytest.mark.parametrize(("par", "sprak"), FORKLARINGSFILER)
+def test_testmodus_gir_den_lagrede_forklaringen(monkeypatch, par, sprak):
+    def referansetekst(p):
+        return eksempelpar.kildetekst(p)[0], eksempelpar.hent_eksempelpar(p).annonse
+
+    monkeypatch.setattr(eksempelpar, "_referansetekst", referansetekst)
+    cv_tekst, annonse = referansetekst(par)
+    nokkelord = eksempelpar.hent_eksempelpar(par).fasit.nokkelord
+    resultat = Nokkelordresultat(
+        funnet=nokkelord.funnet, mangler=nokkelord.mangler, andel=nokkelord.andel
+    )
+
+    forklaring = TestmodusKlient().nokkelord_forklaring(cv_tekst, annonse, sprak, resultat)
+
+    fil = eksempelpar.svarfil(par, "nokkelord_forklaring", sprak=sprak)
+    assert forklaring == Forklaring.model_validate(les(fil)["svar"])

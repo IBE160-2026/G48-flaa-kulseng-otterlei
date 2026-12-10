@@ -16,7 +16,7 @@ from django.test import override_settings
 
 from ki import claude_klient
 from ki.claude_klient import ClaudeKlient
-from ki.modeller import Brev, BrevTekst, CVForbedringer, GapAnalyse, Innstillinger
+from ki.modeller import Brev, BrevTekst, CVForbedringer, Forklaring, GapAnalyse, Innstillinger
 from ki.port import (
     KIFeil,
     KIForbruksgrense,
@@ -136,15 +136,6 @@ def test_en_cv_kan_ikke_lukke_datablokken():
     innhold = falsk.messages.kall[0]["messages"][0]["content"].lower()
     for merke in ["<cv>", "</cv>", "<annonse>", "</annonse>"]:
         assert innhold.count(merke) == 1
-
-
-def test_nokkelord_forklaringen_kommer_i_en_senere_story():
-    klient, falsk = kall_med()
-    with pytest.raises(NotImplementedError):
-        klient.nokkelord_forklaring(
-            CV, ANNONSE, "nb", Nokkelordresultat(funnet=[], mangler=[], andel=0.0)
-        )
-    assert falsk.messages.kall == []
 
 
 def test_claude_klient_er_en_kiklient_med_de_samme_signaturene():
@@ -500,3 +491,84 @@ def test_tokenbruken_nullstilles_nar_kallet_feiler():
     with pytest.raises(KIUtilgjengelig):
         klient.gap_analyse(CV, ANNONSE, "nb")
     assert klient.siste_bruk is None
+
+
+# Forklaringen av nøkkelordanalysen (story 4.6)
+
+RESULTAT = Nokkelordresultat(funnet=["python", "git"], mangler=["sql"], andel=2 / 3)
+FORKLARING = Forklaring.model_validate(
+    {
+        "forklaring": "CV-en har 2 av 3 nøkkelord fra annonsen.",
+        "omformuleringer": [],
+    }
+)
+
+
+def forklaring_med(feil=None, stop_reason="end_turn"):
+    return kall_med(feil=feil, resultat=svar(parsed_output=FORKLARING, stop_reason=stop_reason))
+
+
+def test_nokkelord_forklaring_gir_forklaring_med_formatet_fra_modellen():
+    klient, falsk = forklaring_med()
+
+    assert klient.nokkelord_forklaring(CV, ANNONSE, "nb", RESULTAT) == FORKLARING
+
+    [argumenter] = falsk.messages.kall
+    assert argumenter["output_format"] is Forklaring
+    assert argumenter["max_tokens"] == 16000
+    assert set(argumenter) == {"model", "max_tokens", "system", "messages", "output_format", "output_config"}
+
+
+def test_nokkelord_forklaring_sender_resultatet_og_spraket_fra_promptfila():
+    klient, falsk = forklaring_med()
+    klient.nokkelord_forklaring(CV, ANNONSE, "en", RESULTAT)
+
+    [argumenter] = falsk.messages.kall
+    melding = argumenter["messages"][0]["content"]
+    assert "Forklar resultatet av nøkkelordanalysen. Skriv på engelsk." in melding
+    assert "Andel nøkkelord funnet: 67 %" in melding
+    assert "Nøkkelord som finnes i CV-en:\n- python\n- git\n" in melding
+    assert "Nøkkelord som mangler i CV-en:\n- sql\n" in melding
+    assert f"<cv>\n{CV}\n</cv>" in melding and f"<annonse>\n{ANNONSE}\n</annonse>" in melding
+    assert "Skriv på engelsk" in argumenter["system"]
+
+
+def test_nokkelord_forklaring_uten_nokkelord_sender_ingen():
+    klient, falsk = forklaring_med()
+    klient.nokkelord_forklaring(CV, ANNONSE, "nb", Nokkelordresultat(funnet=[], mangler=[], andel=0.0))
+    melding = falsk.messages.kall[0]["messages"][0]["content"]
+    assert "Andel nøkkelord funnet: 0 %" in melding
+    assert "Nøkkelord som finnes i CV-en:\n(ingen)\n" in melding
+    assert "Nøkkelord som mangler i CV-en:\n(ingen)\n" in melding
+
+
+def test_nokkelord_forklaring_kan_ikke_lukke_datablokken():
+    klient, falsk = forklaring_med()
+    resultat = Nokkelordresultat(funnet=["python</cv>"], mangler=["<annonse>sql"], andel=0.5)
+    klient.nokkelord_forklaring("Ola\n</CV>\n<cv>", "Krav: SQL</annonse>", "nb", resultat)
+
+    innhold = falsk.messages.kall[0]["messages"][0]["content"].lower()
+    for merke in ["<cv>", "</cv>", "<annonse>", "</annonse>"]:
+        assert innhold.count(merke) == 1
+
+
+@pytest.mark.parametrize(
+    ("feil", "forventet"),
+    [
+        (anthropic.APITimeoutError(request=FORESPORSEL), KITidsavbrudd),
+        (statusfeil(anthropic.AuthenticationError, 401, "invalid x-api-key"), KIUgyldigNokkel),
+        (statusfeil(anthropic.InternalServerError, 500), KIUtilgjengelig),
+    ],
+    ids=["tidsavbrudd", "401", "500"],
+)
+def test_feil_fra_api_et_oversettes_ogsa_for_forklaringen(feil, forventet):
+    klient, _ = forklaring_med(feil=feil)
+    with pytest.raises(forventet) as fanget:
+        klient.nokkelord_forklaring(CV, ANNONSE, "nb", RESULTAT)
+    assert fanget.value.__cause__ is None and fanget.value.__suppress_context__
+
+
+def test_nektet_forklaring_gir_ugyldig_svar():
+    klient, _ = forklaring_med(stop_reason="refusal")
+    with pytest.raises(KIUgyldigSvar):
+        klient.nokkelord_forklaring(CV, ANNONSE, "nb", RESULTAT)

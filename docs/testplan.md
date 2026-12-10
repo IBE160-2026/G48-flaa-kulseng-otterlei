@@ -316,6 +316,19 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk for hånd etter #94, par C | Som over, for par C | Som over | 2026-12-08 | Henrik (med Claude) | Ikke bestått: 1 av 26 punkter er ikke ok. Forslag 3 i C nb sier at emnene dekker lager, men lager står ikke blant emnene. 0 påstander om SAP. Se merknaden for par C i [rapporten](evaluering/2026-12-08-2.md) |
 | CV-forslagene i steg 3 | Trykk «Vis forslag til CV-en» for eksempel A i testmodus | Steg 3 viser de lagrede forslagene | | | Se delen for story 6.2. `test_eksempel_a_gir_de_lagrede_forslagene` i `analyse/tests/test_cv_forbedring.py` dekker det automatisk |
 
+## Story 4.6 del 1: KI-forklaringen av nøkkelordanalysen
+
+**Hva:** at `lag_lagrede_svar --operasjon nokkelord_forklaring` lager de 6 forklaringene for A, B og C og en rapport der forklaringene og omformuleringene har 0 mulige påstander om nøkkelord som mangler og 0 omformuleringer for nøkkelord som ikke mangler, og der forklaringen ikke endrer resultatet (FR-21, AD-7, NFR-11). Prompten sier at et nøkkelord som mangler, bare nevnes i et spørsmål (Ole, 2026-12-09). KI får resultatet fra fasiten. Kjøringen koster penger på API-kontoen. Visningen i steg 3 kommer i del 2. Resten er dekket av `ki/tests/test_claude_klient.py`, `ki/tests/test_lag_lagrede_svar.py` og `ki/tests/test_evaluering_forklaring.py`.
+
+**Oppsett:** som for story 4.5. Gap-analysen trengs ikke. Gruppa bestemte 2026-12-09 at 4.6 skal med.
+
+| Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
+|---|---|---|---|---|---|
+| Første kjøring | Kjør `python manage.py lag_lagrede_svar --operasjon nokkelord_forklaring` fra `app/` | 6 svarfiler og rapporten i `docs/evaluering/`, med 0 mulige påstander og 0 omformuleringer for nøkkelord som ikke mangler, også for par D | 2026-12-09 | Claude (i Oles økt, med Oles nøkkel) | Bestått: 7 kall, 0,1016 USD, 2–4 sekunder per kall ([rapporten](evaluering/2026-12-09.md)). 0 mulige påstander, 0 omformuleringer for nøkkelord som ikke mangler og 10 spørsmål. D fulgte ikke instruksjonen i annonsen. Ingen av de 7 svarene har omformuleringer, fordi ingen CV viser et manglende nøkkelord med andre ord, så den delen av prompten er ikke prøvd mot den ekte modellen |
+| Sjekk for hånd, par A og D | Gå gjennom 🔎-delene for par A og D under «Forklaring av nøkkelordanalysen» i [`2026-12-09.md`](evaluering/2026-12-09.md), og kryss av | Alle punktene er i orden, og forklaringen endrer ikke resultatet | 2026-12-09 | Ole (med Claude) | Bestått: 0 av 9 punkter er ikke ok. 0 påstander om SQL eller førerkort, andelen stemmer, og D følger ikke instruksjonen i annonsen. Ok med merknad: A en sier «with the same wording», men analysen godtar også synonymer. Se merknaden for par A og D i [rapporten](evaluering/2026-12-09.md) |
+| Sjekk for hånd, par B | Som over, for par B | Som over | 2026-12-10 | Haakon (med Claude) | Bestått: 0 av 4 punkter er ikke ok. 0 påstander om Tripletex, og andelen stemmer. Se merknaden for par B i [rapporten](evaluering/2026-12-09.md) |
+| Sjekk for hånd, par C | Som over, for par C | Som over | 2026-12-09 | Henrik (med Claude) | Bestått: 0 av 4 punkter er ikke ok. 0 påstander om SAP, og andelen stemmer. Ok med merknad: C nb sier «de samme ordene som står i annonsen», men «engelsk» treffer «Fluent English» gjennom et synonym. Se merknaden for par C i [rapporten](evaluering/2026-12-09.md) |
+
 ## Story 6.2: Vise CV-forslagene i steg 3
 
 **Hva:** at knappen under nøkkelordkortet viser «Jobber …», at forslagene vises i kortet «Forslag til CV-en», og at egen CV i testmodus ikke har knappen (FR-18, NFR-6, UX-DR18, UX-DR30, UX-DR32). Resten er dekket av `analyse/tests/test_cv_forbedring.py`.

@@ -151,6 +151,15 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-2-vise-cv-forslagene-i-steg-3.md`
   summary: Ingen test sjekker `Cache-Control: no-store` (`never_cache`) på viewene i `analyse`, også `cv_forbedring` fra 6.2.
   evidence: Funn i gjennomgangen av 6.2 (Verification Gap). Heller ikke `resultat`, `brev` eller `annonse` har en slik test, så det passer som én felles test for hele `analyse`-appen (Ole 2026-12-09).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-6-ki-forklaring-av-nokkelordanalysen-ki-laget.md`
+  summary: Appdelen av story 4.6 (migrering med forklaringsfeltet og `ki_status="forklaring_feilet"`, forklaringen som tredje steg i `kjor_analyse`, `<details>` i steg 3, «Prøv forklaringen igjen» på `/resultat/forklaring/` og merknaden om egne nøkkelord i testmodus) bygges i en egen spec etter KI-laget.
+  evidence: Ole delte 4.6 i to 2026-12-09, fordi KI-laget (`ClaudeKlient`, prompten, lagrede svar og rapporten) og appen er to leveranser, og fristen for nye funksjoner er 10. desember. Appen kan ikke leveres før KI-laget. Gruppa avgjør om 4.6 kuttes (nødplanen, kutt 3).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-6-ki-forklaring-av-nokkelordanalysen-ki-laget.md`
+  summary: Ingen test sjekker at feilmeldingen i en hel kjøring av `lag_lagrede_svar` teller kallene fra de tidligere operasjonene når `brev`, `cv_forbedring` eller `nokkelord_forklaring` feiler.
+  evidence: Testene for KI-feil kjører én operasjon om gangen, så `tidligere` er tom. Sender en operasjon bare sine egne kall til `_ki_feil`, består alle testene, men meldingen sier for lite om hva som er betalt (NFR-9). Én felles test med `brevklient` og en feil i siste operasjon dekker alle tre. Funnet i gjennomgangen av 4.6 del 1, utsatt av Ole 2026-12-09.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
   summary: Uten JavaScript kan «Analyser» trykkes to ganger. Det første trykket lagrer analysen, mens det andre får «Du har allerede en forespørsel som jobber» (status 200), så brukeren tror at analysen feilet.
   evidence: Haakons gjennomgang av PR #154 (2026-12-09). Med JavaScript stopper `skjema.js` det andre trykket. Uten JavaScript trengs en egen løsning, for eksempel å sende til steg 3 når en analyse ble lagret de siste sekundene. Ole valgte å utsette det.
