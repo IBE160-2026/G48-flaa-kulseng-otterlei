@@ -422,14 +422,14 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Hele flyten med eksempel A | Steg 3 med eksempel A: la «Fullt utkast» og «Formell» stå, og trykk «Lag søknad» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Utkastet er klart» med brevet. ✓-merket skaleres inn én gang | | | ikke kjørt |
-| Forhåndsvalg | Gå til steg 3 med fremdriftslinjen, velg «Kun forslag» og «Uformell», og lag søknaden. Gå tilbake til steg 3 igjen | Steg 4 viser «Forslagene er klare». I steg 3 er «Kun forslag» og «Uformell» valgt | | | ikke kjørt |
-| Dobbeltklikk | Dobbeltklikk raskt på «Lag søknad» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | | | ikke kjørt |
-| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 4 | Steg 3 vises. Nettleseren spør ikke om å sende skjemaet på nytt, og det lages ikke noe nytt brev | | | ikke kjørt |
-| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript») og trykk «Lag søknad» | Skjemaet sendes og steg 4 vises, bare uten «Jobber …» | | | ikke kjørt |
-| Bare tastatur | Gå med Tab til radioknappene, velg med piltastene, og trykk Enter på «Lag søknad» | Fokusringen synes. Piltastene bytter valg i hver gruppe, og Enter sender skjemaet | | | ikke kjørt |
-| Skjermleser | Gå gjennom kortet med NVDA eller Skjermleser i Windows | Gruppene leses som «Svarform» og «Tone» med valgene. «Dette tar vanligvis 10–30 sekunder» leses ved knappen | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px og se på kortet | Forklaringene til svarformene brytes uten vannrett rulling, og knappene er minst 44 px høye | | | ikke kjørt |
+| Hele flyten med eksempel A | Steg 3 med eksempel A: la «Fullt utkast» og «Formell» stå, og trykk «Lag søknad» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Utkastet er klart» med brevet. ✓-merket skaleres inn én gang | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Forhåndsvalg | Gå til steg 3 med fremdriftslinjen, velg «Kun forslag» og «Uformell», og lag søknaden. Gå tilbake til steg 3 igjen | Steg 4 viser «Forslagene er klare». I steg 3 er «Kun forslag» og «Uformell» valgt | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Dobbeltklikk | Dobbeltklikk raskt på «Lag søknad» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | 2026-12-10 | Henrik (Chrome, macOS) | ok. Serverloggen hadde én `POST /resultat/brev/` |
+| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 4 | Steg 3 vises. Nettleseren spør ikke om å sende skjemaet på nytt, og det lages ikke noe nytt brev | 2026-12-10 | Henrik (Chrome, macOS) | ok, ingen nytt brev i databasen |
+| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript») og trykk «Lag søknad» | Skjemaet sendes og steg 4 vises, bare uten «Jobber …» | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Bare tastatur | Gå med Tab til radioknappene, velg med piltastene, og trykk Enter på «Lag søknad» | Fokusringen synes. Piltastene bytter valg i hver gruppe, og Enter sender skjemaet | 2026-12-10 | Henrik (Chrome, macOS) | ok. Tab nådde radioknappene uten at Tastaturnavigering var slått på i macOS |
+| Skjermleser | Gå gjennom kortet med NVDA eller Skjermleser i Windows | Gruppene leses som «Svarform» og «Tone» med valgene. «Dette tar vanligvis 10–30 sekunder» leses ved knappen | 2026-12-10 | Henrik (VoiceOver, Chrome, macOS) | ok med VoiceOver. NVDA og Skjermleser i Windows er ikke prøvd |
+| 320 px | Sett bredden til 320 px og se på kortet | Forklaringene til svarformene brytes uten vannrett rulling, og knappene er minst 44 px høye | 2026-12-10 | Henrik (Chrome, macOS) | ok |
 | Egen CV i testmodus | Last opp en egen oppdiktet CV, trykk «Analyser» | Steg 3 har ikke kortet. Under «Krav i annonsen» står «Testmodus: KI-svar finnes bare for eksempelparene. …» med lenke til README, og knappene er «Prøv eksempel A» og «Tilbake» (story 4.3) | | | ikke kjørt |
 | KI-modus | Legg `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og lag søknad for eksempel A. Koster litt på API-kontoen | «Jobber …» i 10–30 sekunder, og så steg 4 med brevet. Brevet påstår ikke SQL eller førerkort | | | ikke kjørt |
 | KI-feil | Sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og trykk «Lag søknad» med et brev fra før | Steg 3 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen, og valgene står. Steg 4 viser fortsatt det gamle brevet | | | ikke kjørt |
