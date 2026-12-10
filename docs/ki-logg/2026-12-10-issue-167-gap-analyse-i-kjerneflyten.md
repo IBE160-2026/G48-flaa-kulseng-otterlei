@@ -39,4 +39,5 @@ Gjøre ferdig det story 5.8 måtte utsette til gap-analysen (story 4.2, #154) va
 
 - Begge flyttestene sjekker gap-analysen i steg 3.
 - `pytest` fra `app/`: 1468 bestått og 2 xfail.
-- **Gjenstår (issue #167):** SM-1 i KI-modus, som Henrik kjører med API-nøkkelen. Raden «Flyten i nettleseren etter README» i testplanen er heller ikke kjørt.
+- **Prøvekjøring på en ren klone (2026-12-10):** Claude klonet repoet fra GitHub til en ny mappe og fulgte bare «Installere og starte» i README (macOS, Python 3.12.5), og alle kommandoene virket. Henriks første gjennomgang i nettleseren nådde ikke serveren i klonen: loggen og databasen var tomme, så Claude førte ikke inn noe. Henrik startet serveren selv i et eget terminalvindu og gikk gjennom «Prøv kjerneflyten», og alt stemte med README. Databasen i klonen bekreftet flyten. Raden «Flyten i nettleseren etter README» er ført inn som ok.
+- **Gjenstår (issue #167):** SM-1 i KI-modus, som Henrik kjører med API-nøkkelen.
