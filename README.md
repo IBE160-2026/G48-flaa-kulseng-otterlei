@@ -73,13 +73,13 @@ Slik går du gjennom hele flyten med eksempel A i testmodus, uten API-nøkkel (S
 1. Start appen etter [Installere og starte](#installere-og-starte) og åpne <http://localhost:8000>. Trykk «Har du ikke en konto? Registrer deg», og lag en konto med en oppdiktet e-post og et passord på minst 8 tegn. Kryss av for «Jeg har lest hvordan appen behandler CV-en min», ellers blir ikke kontoen laget.
 2. I steg 1 trykker du **A** under «… eller prøv med et eksempel:». Teksten fra CV-en til eksempel A vises. Trykk «Bruk denne og gå videre».
 3. I steg 2 står annonsen til eksempel A allerede i feltet. La «Norsk» stå, og trykk «Analyser».
-4. Steg 3 viser nøkkelordene: **Git** og **Python** under «Finnes i CV-en», og **SQL** og **førerkort klasse B** under «Mangler i CV-en».
+4. Steg 3 viser KI-varselet og kortet «Krav i annonsen» med «2 av 4 krav dekket». **Python** og **Git** står først med «Matcher», og **SQL** og **Førerkort klasse B** under med «Mangler», hver med en kort begrunnelse. Under står nøkkelordene: **Git** og **Python** under «Finnes i CV-en», og **SQL** og **førerkort klasse B** under «Mangler i CV-en». «Hva betyr nøkkelordanalysen?» under nøkkelordene åpner en kort forklaring laget av KI. Knappen «Vis forslag til CV-en» viser forslag til hvordan CV-en kan tilpasses annonsen.
 5. Nederst i steg 3, under «Hvordan vil du ha søknaden?», lar du «Fullt utkast» og «Formell» stå, og trykker «Lag søknad».
 6. Steg 4 viser «Utkastet er klart», KI-varselet og søknadsbrevet i tekstfeltet. Brevet begynner med «Hei,» og «Jeg søker på sommerjobben som junior utvikler hos Kystdata AS i Ålesund», og slutter med «Med vennlig hilsen» og «Emma Haugen». Det påstår ikke at søkeren kan SQL eller har førerkort.
 
-Du kan også laste opp `app/testdata/eksempler/A/cv.pdf` selv i steg 1 og lime inn `app/testdata/eksempler/A/annonse.txt` i steg 2. Resultatet blir det samme. Med en annen CV finnes det ingen lagrede svar, og steg 3 har bare «Tilbake», uten kortet «Lag søknad» (til story 4.3). Med CV-en til A og en annen annonse vises kortet, men «Lag søknad» gir meldingen om at KI-svar bare finnes for eksempelparene (FR-11). Gap-analysen i steg 3 kommer med story 4.2.
+Du kan også laste opp `app/testdata/eksempler/A/cv.pdf` selv i steg 1 og lime inn `app/testdata/eksempler/A/annonse.txt` i steg 2. Resultatet blir det samme. Med en annen CV finnes det ingen lagrede svar. Da står meldingen om at KI-svar bare finnes for eksempelparene (FR-11) i steg 3 der gap-analysen skulle stått, med en lenke til denne README-en, og knappen «Prøv eksempel A» i stedet for kortet «Lag søknad». Med CV-en til A og en annen annonse ber steg 3 deg lime inn annonsen til eksempel A i steg 2, og kortet «Lag søknad» vises ikke.
 
-Den samme flyten kjøres automatisk i `app/analyse/tests/test_kjerneflyt.py`, både med opplasting og med eksempelknappen.
+Den samme flyten kjøres automatisk i `app/analyse/tests/test_kjerneflyt.py`, både med opplasting og med eksempelknappen, og testen sjekker nøkkelordene, gap-analysen og brevet, men ikke forklaringen eller CV-forslagene.
 
 ### Lage de lagrede svarene
 

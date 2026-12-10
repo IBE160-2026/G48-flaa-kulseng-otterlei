@@ -17,8 +17,10 @@ eksempelparet med `ki.eksempelpar` (AD-17). `ki.ClaudeKlient` er byttet med
 en vakt som får testen til å feile hvis den brukes, i tillegg til
 `pytest-socket`.
 
-Steg 3 har ingen gap-analyse før story 4.2 (#154) er flettet. Da skal testene
-også sjekke den (deferred-work, beslutning i spec-en for 5.8).
+Steg 3 sjekkes også for gap-analysen (story 4.2, FR-5, issue #167): KI-varselet,
+kortet «Krav i annonsen» med «2 av 4 krav dekket», og kravene i rekkefølgen
+og med begrunnelsen fra `A/svar/gap_analyse__nb.json`. Kravene som matcher og
+mangler, er de samme som i fasiten.
 """
 
 import json
@@ -111,6 +113,28 @@ def skjult(html: str, navn: str) -> str:
     return treff.group(1)
 
 
+def kravrader(html: str) -> list[tuple[str, str]]:
+    """(krav, status) for hver rad i kravlista, i rekkefølgen på siden.
+
+    Kopiert fra `test_gap_analyse.py`, fordi testfilene ikke importerer fra
+    hverandre.
+    """
+    rader = re.findall(
+        r'<li class="kravrad kravrad--(\w+)">.*?<p class="kravrad-krav">(.*?) <span',
+        html,
+        flags=re.S,
+    )
+    return [(unescape(krav), status) for status, krav in rader]
+
+
+def begrunnelser(html: str) -> list[str]:
+    """Begrunnelsen under hver rad i kravlista, i rekkefølgen på siden."""
+    return [
+        unescape(tekst)
+        for tekst in re.findall(r'<p class="kravrad-begrunnelse">(.*?)</p>', html, flags=re.S)
+    ]
+
+
 def uten_fr11(html: str, steg: str) -> None:
     """Steget har ikke FR-11-meldingen. Ellers traff ikke hashen eksempelpar A (AD-6)."""
     assert meldinger.IKKE_I_TESTMODUS not in unescape(html), (
@@ -189,12 +213,47 @@ def analyser(client, annonse: str) -> None:
     assert respons["Location"] == "/resultat/"
 
 
+def sjekk_gap_analyse(html: str) -> None:
+    """Kortet «Krav i annonsen» mot den lagrede svarfila og fasiten (FR-5, issue #167)."""
+    # «N av M krav dekket» står bare i kortet med gap-analysen, ikke i kortet
+    # med FR-11-meldingen, som har samme overskrift.
+    assert '<p class="krav-dekket">' in html, (
+        "Steg 3 har ikke kortet «Krav i annonsen» med gap-analysen fra den lagrede "
+        f"svarfila for eksempelpar {PAR} (story 4.2)."
+    )
+    tekst = unescape(html)
+    assert meldinger.KI_VARSEL in tekst and tekst.index(meldinger.KI_VARSEL) < tekst.index(
+        'id="krav-tittel"'
+    ), "Steg 3 har ikke KI-varselet over gap-analysen"
+
+    fil = svarfil(PAR, "gap_analyse", sprak="nb")
+    krav = json.loads(fil.read_text(encoding="utf-8"))["svar"]["krav"]
+    # Stabil sortering med de som matcher først, som på siden (UX-DR16).
+    krav = sorted(krav, key=lambda k: k["status"] != "matcher")
+    dekket = sum(1 for k in krav if k["status"] == "matcher")
+    forventet = meldinger.KRAV_DEKKET.format(dekket=dekket, totalt=len(krav))
+    assert f'<p class="krav-dekket">{forventet}</p>' in html  # 2 av 4 krav dekket
+    # Python og Git (Matcher), så SQL og Førerkort klasse B (Mangler)
+    rader = kravrader(html)
+    assert rader == [(k["krav"], k["status"]) for k in krav]
+    assert begrunnelser(html) == [k["begrunnelse"] for k in krav]
+
+    fasit = hent_eksempelpar(PAR).fasit
+    assert sorted(k for k, status in rader if status == "matcher") == sorted(
+        k.krav for k in fasit.krav_matcher
+    )
+    assert sorted(k for k, status in rader if status == "mangler") == sorted(
+        k.krav for k in fasit.krav_mangler
+    )
+
+
 def sjekk_steg_3_og_lag_soknad(client) -> None:
-    """Steg 3 mot fasiten, og «Lag søknad» med valgene i kortet."""
+    """Steg 3 mot svarfila og fasiten, og «Lag søknad» med valgene i kortet."""
     fasit = hent_eksempelpar(PAR).fasit.nokkelord
     html = client.get("/resultat/").content.decode()
     uten_fr11(html, "Steg 3")
     assert "<h1>Slik matcher CV-en annonsen</h1>" in html
+    sjekk_gap_analyse(html)
     assert "Finnes i CV-en" in html and "Mangler i CV-en" in html
     # Sorterte lister, så en brikke som står to ganger, gir feil.
     assert sorted(brikker(html, mangler=False)) == sorted(fasit.funnet)  # Git og Python
