@@ -129,6 +129,16 @@ PERSONVERN_MANGLER = "Du må krysse av for at du har lest om personvern."
 INNLOGGING_FEILET = "Feil e-post eller passord."
 OKT_UTLOPT = "Du ble logget ut. Logg inn igjen. Det du limte inn, ble ikke lagret."
 
+# Siden for CSRF-feil (E6 i story 1.2, issue #106). Djangos engelske 403-side
+# vises ellers når skjemaet har en utdatert CSRF-nøkkel, for eksempel etter
+# innlogging i en annen fane.
+CSRF_FEIL_TITTEL = "Siden var for gammel"
+CSRF_FEIL_ARSAK = (
+    "Skjemaet ble ikke sendt. Det skjer for eksempel når du har logget inn i en "
+    "annen fane."
+)
+CSRF_FEIL_RAD = "Det du skrev inn, ble ikke lagret. Gå tilbake og prøv igjen."
+
 # Kopiere brevet i steg 4 (FR-22, UX-DR22, story 7.1). Malen gir dem til
 # static/js/kopier.js som data-attributter, så skriptet ikke har egen tekst.
 KOPIER_KNAPP = "Kopier teksten"

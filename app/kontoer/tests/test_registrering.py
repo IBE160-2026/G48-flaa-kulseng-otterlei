@@ -94,8 +94,12 @@ def test_skjemaet_har_feltene_og_knappen(client, url):
 
     assert re.search(r'<button type="submit" class="knapp knapp--hoved">Registrer</button>', html)
     assert "<title>Registrer deg – Søknadshjelpen</title>" in html
-    # Lenken til Logg inn (story 1.2), og ikke to passordfelt.
-    assert f'<a href="{reverse("kontoer:logg_inn")}">Har du allerede en konto? Logg inn</a>' in html
+    # Lenken til Logg inn (story 1.2), der bare «Logg inn» er lenke (issue
+    # #106), og ikke to passordfelt.
+    assert (
+        f'<p>Har du allerede en konto? <a href="{reverse("kontoer:logg_inn")}">Logg inn</a></p>'
+        in html
+    )
     assert html.count('type="password"') == 1
 
 
@@ -352,7 +356,7 @@ def test_besokende_finner_registreringen_fra_start(client):
     respons = client.get("/", follow=True)
     assert respons.redirect_chain == [("/logg-inn/?next=/", 302)]
     html = respons.content.decode()
-    assert f'href="{reverse("kontoer:registrer")}">Har du ikke en konto? Registrer deg</a>' in html
+    assert f'Har du ikke en konto? <a href="{reverse("kontoer:registrer")}">Registrer deg</a>' in html
 
 
 @pytest.mark.parametrize("passord", [" " * grenser.PASSORD_MIN, " abc ", "	" * 10])
