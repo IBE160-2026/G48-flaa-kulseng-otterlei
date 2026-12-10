@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-09-2026 18:51
+last_updated: 12-10-2026 09:30
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -63,13 +63,13 @@ development_status:
   3-3-kjøre-analyser-og-se-nøkkelordanalysen-steg-3: done
   epic-3-retrospective: optional
 
-  epic-4: in-progress
+  epic-4: done
   4-1-testmodus-klient-med-lagrede-svar: done
-  4-2-gap-analyse-i-steg-3-med-lagrede-svar: review
-  4-3-egen-cv-i-testmodus: review
+  4-2-gap-analyse-i-steg-3-med-lagrede-svar: done
+  4-3-egen-cv-i-testmodus: done
   4-4-claude-klient-og-prompt-for-gap-analysen: done
-  4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen: review
-  4-6-ki-forklaring-av-nøkkelordanalysen: review  # Del 1 (KI-laget) ferdig med lagrede svar. Del 2 (appen, steg 3 og «Prøv forklaringen igjen») bygget i egen spec. Gruppa bestemte at 4.6 skal med (Ole 2026-12-09)
+  4-5-lagrede-svar-og-evalueringsrapport-for-gap-analysen: done
+  4-6-ki-forklaring-av-nøkkelordanalysen: done  # Del 1 (KI-laget) ferdig med lagrede svar. Del 2 (appen, steg 3 og «Prøv forklaringen igjen») bygget i egen spec. Gruppa bestemte at 4.6 skal med (Ole 2026-12-09)
   epic-4-retrospective: optional
 
   epic-5: in-progress
@@ -83,9 +83,9 @@ development_status:
   5-8-kjerneflyten-fra-start-til-slutt-i-testmodus: review
   epic-5-retrospective: optional
 
-  epic-6: in-progress
+  epic-6: done
   6-1-ki-operasjonen-for-cv-forbedringsforslag-med-lagrede-svar: done
-  6-2-vise-cv-forslagene-i-steg-3: review
+  6-2-vise-cv-forslagene-i-steg-3: done
   epic-6-retrospective: optional
 
   epic-7: in-progress

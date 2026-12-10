@@ -83,6 +83,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Story 4.6 del 2: KI-forklaringen av nøkkelordanalysen i steg 3](2026-12-09-story-4-6-del-2.md) | Ole |
 | 2026-12-09 | [Sjekk for hånd av KI-forklaringen for par C (story 4.6 del 1)](2026-12-09-sjekk-4-6-par-c.md) | Henrik |
 | 2026-12-10 | [Sjekk for hånd av KI-forklaringen for par B (story 4.6 del 1)](2026-12-10-sjekk-4-6-par-b.md) | Haakon |
+| 2026-12-10 | [Sprintstatus: Epic 4 og Epic 6 er ferdige](2026-12-10-sprintstatus-epic-4-og-6.md) | Ole |
 | 2026-12-09 | [Issue #142: skjermleseren i «Kopier teksten»](2026-12-09-issue-142-kopier-skjermleser.md) | Henrik |
 | 2026-12-08 – 2026-12-09 | [Manuelle sjekker for steg 4](2026-12-09-manuelle-sjekker-steg-4.md) | Henrik |
 | 2026-12-09 | [Issue #106: valgene gruppa tok etter gjennomgangene av Epic 1](2026-12-09-issue-106-valg-etter-epic-1.md) | Haakon |
