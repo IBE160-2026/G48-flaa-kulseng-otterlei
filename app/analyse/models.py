@@ -30,12 +30,27 @@ Story 3.3 (migrering 0003) la til på `Analyse`:
   `nokkelord.match` (kryptert JSON). Leses med `model_validate()` i
   `analyse.tjenester` (AD-9). Standardverdien er et tomt resultat, så rader
   fra før og tester som lager `Analyse(cv=cv)`, kan leses.
+
+Story 4.2 (migrering 0004) la til på `Analyse`:
+
+- `gap_analyse`: `ki.modeller.GapAnalyse.model_dump(mode="json")` fra
+  `gap_analyse` i KI-laget (kryptert JSON, AD-9). `None` når KI ikke ga noe
+  svar (egen CV i testmodus) og i rader fra før.
+- `ki_status`: `ok` (standard) eller `ikke_i_testmodus` (story 4.3, AD-8).
+  Story 4.6 legger til `forklaring_feilet`.
 """
 
 from django.db import models
 
 from kjerne.felt import KryptertJSONFelt, KryptertTekstFelt
 from kjerne.valg import Sprak, Svarform, Tone
+
+
+class KIStatus(models.TextChoices):
+    """Hvordan KI-delen av analysen gikk (AD-8, story 4.2 og 4.3)."""
+
+    OK = "ok", "OK"
+    IKKE_I_TESTMODUS = "ikke_i_testmodus", "Ikke i testmodus"
 
 
 def tomt_nokkelordresultat() -> dict:
@@ -51,6 +66,8 @@ class Analyse(models.Model):
     annonse = KryptertTekstFelt(default="")
     onskede_nokkelord = KryptertJSONFelt(default=list)
     nokkelordresultat = KryptertJSONFelt(default=tomt_nokkelordresultat)
+    gap_analyse = KryptertJSONFelt(null=True, blank=True, default=None)
+    ki_status = models.CharField(max_length=20, choices=KIStatus.choices, default=KIStatus.OK)
 
     class Meta:
         verbose_name = "analyse"

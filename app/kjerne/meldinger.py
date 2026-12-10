@@ -39,6 +39,27 @@ IKKE_I_TESTMODUS = (
     "Testmodus: KI-svar finnes bare for eksempelparene. Legg inn en API-nøkkel "
     "for å analysere din egen CV."
 )
+# Eksempel-CV med en annonse som ikke hører til eksempelet (gjennomgangen av
+# PR #154). {par} er eksempelet CV-en kommer fra. Ole godkjente teksten
+# 2026-12-09.
+IKKE_I_TESTMODUS_ANNEN_ANNONSE = (
+    "Testmodus: KI-svar finnes bare når CV-en og annonsen kommer fra samme "
+    "eksempel. Gå til steg 2 og lim inn annonsen til eksempel {par}, eller legg "
+    "inn en API-nøkkel for å bruke en annen annonse."
+)
+
+# Lenken etter IKKE_I_TESTMODUS i steg 3 (story 4.3, UX-DR32). Appen kan ikke
+# vise README.md selv, så lenken går til avsnittet om KI-modus på GitHub. En
+# test sjekker at README har overskriften ankeret peker på.
+README_KI_MODUS_TEKST = "Se README"
+README_KI_MODUS_URL = (
+    "https://github.com/ibe160-2026/g48-flaa-kulseng-otterlei#testmodus-og-ki-modus"
+)
+README_KI_MODUS_OVERSKRIFT = "### Testmodus og KI-modus"
+PROV_EKSEMPEL_A = "Prøv eksempel A"
+# Varselet over «Prøv eksempel A» i steg 3, fordi knappen erstatter CV-en og
+# sletter analysen (UX-DR11, gjennomgangen av PR #154).
+EKSEMPEL_ERSTATTER = "Dette erstatter CV-en din og analysen."
 TESTMODUS_EGNE_NOKKELORD = "KI-forklaringen gjelder ikke dine egne nøkkelord i testmodus."
 
 # CV-fila (FR-1, AD-13, UX-DR33). Feiltypene i dokumenter/pdf_innlesing.py
@@ -87,6 +108,8 @@ PERSONVERN_PAMINNELSE = (
 PERSONVERN_LES_MER = "Les mer om personvern"
 TESTMODUS_PAMINNELSE = "Testmodus: ingenting sendes til KI-tjenesten. Appen bruker lagrede svar."
 
+# Overskriften på gap-analysen i steg 3 (FR-5, UX-DR16, story 4.2)
+KRAV_DEKKET = "{dekket} av {totalt} krav dekket"
 # Kortet «Hvordan vil du ha søknaden?» i steg 3 (FR-4, UX-DR19, story 5.4).
 # Forklaringene til svarformene står ordrett fra EXPERIENCE.md. Tone bruker
 # etikettene i kjerne.valg.Tone. Feiltekstene for ugyldige valg er valgt i

@@ -8,11 +8,16 @@
     «Tilbake»). Steg 1 bruker «Last opp ny».
   - ki: sann når knappen starter et KI-kall. Da får den data-ki, som
     static/js/skjema.js bruker for «Jobber …», og ventetiden står under.
+    I testmodus (testmodus fra context processoren) står ikke ventetiden,
+    fordi de lagrede svarene kommer med en gang (gjennomgangen av PR #154).
   - ventetid_id: id på ventetiden (valgfri, standard «ki-ventetid»). Må være
     ulik når to knapperader med KI står på samme side (steg 3).
+  - beskrevet_av: id på en tekst som beskriver hovedknappen, for eksempel et
+    varsel om at noe erstattes (valgfri). Gir aria-describedby når knappen
+    ikke starter et KI-kall.
 {% endcomment %}
 <div class="knapperad">
   {% if tilbake_url %}<a class="knapp knapp--sekundaer" href="{{ tilbake_url }}">{{ sekundaer_tekst|default:"Tilbake" }}</a>{% endif %}
-  <button type="submit" class="knapp knapp--hoved"{% if ki %} data-ki aria-describedby="{{ ventetid_id|default:'ki-ventetid' }}"{% endif %}>{{ hovedknapp }}</button>
+  <button type="submit" class="knapp knapp--hoved"{% if ki %} data-ki{% if not testmodus %} aria-describedby="{{ ventetid_id|default:'ki-ventetid' }}"{% endif %}{% elif beskrevet_av %} aria-describedby="{{ beskrevet_av }}"{% endif %}>{{ hovedknapp }}</button>
 </div>
-{% if ki %}<p class="ventetid" id="{{ ventetid_id|default:'ki-ventetid' }}">Dette tar vanligvis 10–30 sekunder.</p>{% endif %}
+{% if ki and not testmodus %}<p class="ventetid" id="{{ ventetid_id|default:'ki-ventetid' }}">Dette tar vanligvis 10–30 sekunder.</p>{% endif %}

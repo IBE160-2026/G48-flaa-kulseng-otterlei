@@ -3,7 +3,7 @@
 Hele matrisen i spec-en for story 3.3: «Analyser» med Post/Redirect/Get, ny
 analyse som sletter den gamle med brevet, ugyldig skjema som beholder
 analysen, annonse uten nøkkelord, ønskede nøkkelord, eksempel A mot
-fasiten, egen CV i testmodus uten KI-kall, `/resultat/` uten analyse,
+fasiten, egen CV i testmodus (fra story 4.2 med `IkkeITestmodus`), `/resultat/` uten analyse,
 utfylling av steg 2, to brukere, rettet CV-tekst, ny innlogging og andre
 metoder. I tillegg: krypterte felt (ingen klartekst i SQLite-fila),
 resultatet leses tilbake som `Nokkelordresultat`, escaping, måleren og
@@ -24,6 +24,7 @@ from analyse.models import Analyse, Brev, CVForbedring
 from analyse.tjenester import bruk_eksempelpar, kjor_analyse
 from dokumenter.models import CV
 from ki.eksempelpar import hent_eksempelpar
+from ki.port import IkkeITestmodus
 from kjerne import meldinger
 from kontoer.models import Bruker
 from nokkelord.modeller import Nokkelordresultat
@@ -92,7 +93,8 @@ def test_analyser_lagrer_og_sender_til_steg_3(innlogget, med_cv):
     assert brikker(html, mangler=False) == ["Python"]
     assert brikker(html, mangler=True) == ["SQL"]
     assert "Finnes i CV-en" in html and "Mangler i CV-en" in html
-    # Ikke KI-varselet før gap-analysen kommer i story 4.2
+    # Egen CV i testmodus: TestmodusKlient gir IkkeITestmodus, så steg 3 har
+    # ingen gap-analyse og ikke KI-varselet (story 4.3)
     assert meldinger.KI_VARSEL not in html
     assert '<a class="knapp knapp--sekundaer" href="/analyse/">Tilbake</a>' in html
 
@@ -201,11 +203,13 @@ def test_eksempel_a_stemmer_med_fasiten(innlogget, emma):
 
 
 @override_settings(TESTMODUS=True)
-def test_egen_cv_i_testmodus_gir_nokkelordene_uten_ki_kall(innlogget, med_cv, falsk_ki):
-    klient = falsk_ki()
+def test_egen_cv_i_testmodus_gir_nokkelordene(innlogget, med_cv, falsk_ki):
+    # Fra story 4.2 kalles gap_analyse, og testmodus gir IkkeITestmodus for en
+    # egen CV. Nøkkelordene vises likevel (story 4.3). Mer i test_gap_analyse.py.
+    klient = falsk_ki(feil=IkkeITestmodus())
     assert analyser(innlogget)["Location"] == URL
     assert innlogget.get(URL).status_code == 200
-    assert klient.kall == []
+    assert [operasjon for operasjon, _ in klient.kall] == ["gap_analyse"]
 
 
 # Steget og tilgangen (FR-14, AD-10, AD-22)
@@ -260,7 +264,9 @@ def test_to_brukere_ser_bare_sin_egen_analyse(client, emma, med_cv):
         html = client.get(URL).content.decode()
         assert eget in html
         assert annet not in html
-        # Ingen lenke på siden har en ID (AD-10)
+        # Ingen lenke på siden har en ID (AD-10). Bare README-lenken til GitHub
+        # i testmodus (story 4.3) er unntatt, fordi den er en ekstern adresse.
+        html = html.replace(meldinger.README_KI_MODUS_URL, "")
         assert not re.search(r'href="[^"]*\d', html)
 
 
@@ -287,7 +293,7 @@ def test_steg_4_leser_ikke_annonsen_og_resultatet(innlogget, med_cv):
     with connection.cursor() as cursor:
         cursor.execute(
             "UPDATE analyse_analyse SET annonse = 'ugyldig', onskede_nokkelord = 'ugyldig', "
-            "nokkelordresultat = 'ugyldig'"
+            "nokkelordresultat = 'ugyldig', gap_analyse = 'ugyldig'"
         )
     respons = innlogget.get("/resultat/brev/")
     assert respons.status_code == 200

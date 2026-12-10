@@ -82,7 +82,10 @@ def innlogget(client, emma):
 
 
 @pytest.fixture
-def analyse(emma):
+def analyse(emma, falsk_ki):
+    # «Analyser» kjører gap-analysen fra story 4.2. En tom gap-analyse gjør at
+    # `mangler` bare er nøkkelordene, som testene under forventer.
+    falsk_ki(svar={"gap_analyse": ki_modeller.GapAnalyse(krav=[])})
     CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst=CV_TEKST)
     return kjor_analyse(emma, ANNONSE, "nb", ["Jira"])
 
@@ -189,15 +192,34 @@ def test_lag_soknad_lagrer_brevet_og_sender_til_steg_4(innlogget, analyse, falsk
 
 
 def test_mangler_er_noekkelordene_som_mangler(innlogget, analyse, falsk_ki):
-    # Uten gap-analysen (story 4.2) er `mangler` bare nøkkelordene som mangler,
+    # Med en tom gap-analyse er `mangler` bare nøkkelordene som mangler,
     # sortert med casefold (beslutning i spec-en for story 5.4).
     klient = falsk_ki(svar={"brev": UTKAST})
     lag_soknad(innlogget)
     assert klient.kall[0][1]["mangler"] == ["Jira", "SQL"]
 
 
-def test_gap_analysen_er_tom_til_story_4_2(analyse):
+def test_gap_analysen_er_tom_uten_lagret_gap_analyse(analyse):
+    # Egen CV i testmodus lagrer analysen uten gap-analyse (story 4.3).
+    analyse.gap_analyse = None
+    analyse.save(update_fields=["gap_analyse"])
     assert tjenester._gap_analyse(analyse) == ki_modeller.GapAnalyse(krav=[])
+
+
+def test_mangler_tar_med_kravene_som_mangler_i_gap_analysen(innlogget, analyse, falsk_ki):
+    # Story 4.2 er koblet til: kravene med status «mangler» kommer med, ikke
+    # de som matcher, og duplikater med nøkkelordene fjernes.
+    analyse.gap_analyse = ki_modeller.GapAnalyse(
+        krav=[
+            ki_modeller.Krav(krav="Førerkort klasse B", status="mangler", begrunnelse="Står ikke i CV-en."),
+            ki_modeller.Krav(krav="sql", status="mangler", begrunnelse="Står ikke i CV-en."),
+            ki_modeller.Krav(krav="Python", status="matcher", begrunnelse="«Python og Git»"),
+        ]
+    ).model_dump(mode="json")
+    analyse.save(update_fields=["gap_analyse"])
+    klient = falsk_ki(svar={"brev": UTKAST})
+    lag_soknad(innlogget)
+    assert klient.kall[0][1]["mangler"] == ["Førerkort klasse B", "Jira", "sql"]
 
 
 def test_nytt_brev_erstatter_det_gamle(innlogget, gammelt_brev, falsk_ki):
@@ -306,11 +328,12 @@ def test_egen_cv_i_testmodus_direkte_post_gir_meldingen(innlogget, analyse, fals
 
 @override_settings(TESTMODUS=True)
 def test_eksempel_a_med_annen_annonse_gir_meldingen_fra_testmodus(innlogget, emma):
-    # CV-en er A, så kortet vises. Annonsen er ikke parets, så TestmodusKlient
-    # kaster IkkeITestmodus, som oversettes til FR-11-meldingen.
+    # CV-en er A, men annonsen er ikke parets. Da har analysen ingen lagrede
+    # svar (story 4.2), så kortet vises ikke. En direkte POST gir likevel
+    # FR-11-meldingen, fordi TestmodusKlient kaster IkkeITestmodus.
     bruk_eksempelpar(emma, "A")
     kjor_analyse(emma, ANNONSE, "nb", [])
-    assert kortet(innlogget.get(STEG3).content.decode()) is not None
+    assert kortet(innlogget.get(STEG3).content.decode()) is None
     respons = lag_soknad(innlogget)
     assert respons.status_code == 200
     assert f"<li>{meldinger.IKKE_I_TESTMODUS}</li>" in feiloppsummering(respons.content.decode())
@@ -386,7 +409,11 @@ def test_analysen_erstattet_mens_ki_jobbet_lagrer_ingenting(innlogget, emma, ana
     brev = klient.brev
 
     def ny_analyse_underveis(*args, **kwargs):
-        kjor_analyse(emma, ANNONSE, "nb", [])
+        # Fra story 4.2 holder «Analyser» også ki_las, så en ny analyse kan
+        # ikke kjøres her. Erstatningen gjøres derfor rett i databasen.
+        cv = CV.objects.get(bruker=emma)
+        Analyse.objects.filter(cv=cv).delete()
+        Analyse.objects.create(cv=cv, annonse=ANNONSE, sprak="nb")
         return brev(*args, **kwargs)
 
     monkeypatch.setattr(klient, "brev", ny_analyse_underveis)

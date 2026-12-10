@@ -62,7 +62,9 @@ def innlogget(client, emma):
 
 
 @pytest.fixture
-def analyse(emma):
+def analyse(emma, falsk_ki):
+    # «Analyser» kjører gap-analysen fra story 4.2 (tom her).
+    falsk_ki(svar={"gap_analyse": ki_modeller.GapAnalyse(krav=[])})
     CV.objects.create(bruker=emma, filnavn="cv.txt", fil=b"CV", tekst=CV_TEKST)
     return kjor_analyse(emma, ANNONSE, "nb", [])
 

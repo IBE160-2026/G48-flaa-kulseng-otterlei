@@ -131,6 +131,15 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3-kjore-analyser-og-se-nokkelordanalysen.md`
   summary: Varselet «Dette erstatter analysen og utkastet du har nå.» i steg 2 er ikke koblet til «Analyser» med `aria-describedby`. `felles/knapperad.html` setter bare `aria-describedby` for KI-ventetiden, så partialen trenger en ny variabel.
   evidence: Henriks gjennomgang av PR #147 (2026-12-09). Varselet står rett over knappen og leses i rekkefølge, så det er en forbedring og ikke en feil.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
+  summary: Når CV-en byttes eller rettes i en annen fane mens gap-analysen kjører, lagres ingenting, og brukeren sendes til siste steg uten en melding om hvorfor.
+  evidence: Funn fra Blind Hunter og Edge Case Hunter i gjennomgangen av story 4.2. Skjer bare med to faner. En melding trenger en ny tekst i EXPERIENCE.md og `kjerne/meldinger.py`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
+  summary: En analyse med `ki_status="ikke_i_testmodus"` fra testmodus viser fortsatt testmodus-teksten etter at appen er byttet til KI-modus, uten «Prøv eksempel A» og uten oppfordring om å analysere på nytt.
+  evidence: Funn fra Blind Hunter og Edge Case Hunter i gjennomgangen av story 4.2. Skjer bare når nøkkelen legges inn mens en slik analyse finnes. «Analyser» på nytt i steg 2 retter det.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-gap-analyse-i-steg-3-med-lagrede-svar.md`
+  summary: Uten JavaScript kan «Analyser» trykkes to ganger. Det første trykket lagrer analysen, mens det andre får «Du har allerede en forespørsel som jobber» (status 200), så brukeren tror at analysen feilet.
+  evidence: Haakons gjennomgang av PR #154 (2026-12-09). Med JavaScript stopper `skjema.js` det andre trykket. Uten JavaScript trengs en egen løsning, for eksempel å sende til steg 3 når en analyse ble lagret de siste sekundene. Ole valgte å utsette det.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Det er ikke bekreftet at VoiceOver bruker `aria-live="assertive"` når attributtet endres på et område som allerede finnes (medium, ikke bekreftet).

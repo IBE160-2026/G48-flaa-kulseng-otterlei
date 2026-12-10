@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% comment %}
-  Steg 3: Analyse (FR-19, FR-20, NFR-3, UX-DR5, UX-DR7, UX-DR17, UX-DR36,
-  AD-7, AD-22, story 3.3).
+  Steg 3: Analyse (FR-5, FR-11, FR-19, FR-20, NFR-3, NFR-4, UX-DR5, UX-DR7,
+  UX-DR15, UX-DR16, UX-DR17, UX-DR32, UX-DR36, AD-7, AD-15, AD-22, story
+  3.3, 4.2 og 4.3).
 
   Variabler fra analyse.tjenester.steg3_kontekst:
   - resultat: Nokkelordresultat med funnet, mangler og andel (AD-7).
@@ -9,12 +10,41 @@
     måleren kommer fra resultat.andel.
   - ingen_nokkelord: meldingen når annonsen ikke ga noen nøkkelord, med
     lenke til steg 2 (kjerne/meldinger.py).
+  - sprak: språket i analysen, som gir lang på kravlista (UX-DR15).
+  - har_gap, krav og krav_dekket: gap-analysen (story 4.2). krav er sortert
+    med de som matcher først, og krav_dekket er «N av M krav dekket».
+  - ikke_i_testmodus, ikke_i_testmodus_tekst, readme_tekst, readme_url og
+    prov_eksempel_a og eksempel_erstatter: egen CV i testmodus (story 4.3,
+    UX-DR32).
   - skjema: BrevSkjema med svarform og tone (story 5.4), og det skjulte
     feltet fra=steg3 (story 5.6). Heter skjema, så feiloppsummeringen i
     base.html virker, også når kortet ikke vises.
   - lag_soknad: sann når kortet «Hvordan vil du ha søknaden?» vises. Usann
     med egen CV i testmodus (FR-11).
   - aktivt_steg og siste_steg: fremdriftslinjen.
+
+  Gap-analysen (story 4.2): KI-varselet øverst og kortet «Krav i annonsen»
+  med «Laget av KI» over nøkkelordkortet. Hver rad har ✓ «Matcher» eller
+  ! «Mangler» med begrunnelsen under (DESIGN.md «Kravrad»). Symbolet er
+  skjult for skjermlesere, fordi merket sier det samme. Lista har lang etter
+  språket i analysen.
+
+  Egen CV i testmodus (story 4.3): der gap-analysen skulle stått, står
+  meldingen fra FR-11 med lenke til README på GitHub, og hovedknappen er
+  «Prøv eksempel A». Den sender et POST-skjema til analyse:eksempel, som
+  erstatter CV-en med eksempel A og sender til steg 1. Knappen står bare i
+  testmodus (testmodus fra context processoren), fordi eksempelknappene gir
+  404 i KI-modus. Over knappen står eksempel_erstatter («Dette erstatter
+  CV-en din og analysen.»), koblet med aria-describedby, som varselet i
+  steg 1 og 2 (UX-DR11).
+
+  Er CV-en fra et eksempel, men annonsen hører ikke til det (eksempel_par
+  er satt), står teksten om å lime inn annonsen til eksempelet i stedet,
+  uten README-lenken og uten «Prøv eksempel A», så CV-en ikke erstattes.
+  «Tilbake» går til steg 2 (gjennomgangen av PR #154).
+
+  En analyse uten gap-analyse og med ki_status ok (rader fra før story 4.2)
+  viser bare nøkkelordkortet.
 
   Nøkkelordkortet har merket «Telt automatisk» (felles/ki_merke.html), en
   måler på 8 px med andelen i aksentfargen og teksten over, og brikker i
@@ -30,17 +60,42 @@
   feltet, så lenken i feiloppsummeringen går dit. Knapperaden har «Tilbake»
   til steg 2 og hovedknappen «Lag søknad» med data-ki, så skjema.js viser
   «Jobber …» og stopper et nytt trykk. Skjemaet virker uten JavaScript.
-  Uten kortet (egen CV i testmodus) står «Tilbake» alene. «Prøv eksempel A»
-  kommer der i story 4.3.
-  Nøkkelordene går gjennom Djangos escaping, aldri |safe (NFR-3).
-
-  Steg 3 har ikke KI-varselet ennå, fordi siden ikke har KI-tekst før
-  gap-analysen kommer i story 4.2.
+  Uten kortet (egen CV i testmodus) står «Prøv eksempel A» (story 4.3) i
+  stedet, eller «Tilbake» alene.
+  All tekst, også KI-teksten, går gjennom Djangos escaping, aldri |safe
+  (NFR-3, AD-15).
 {% endcomment %}
 {% block tittel %}Steg 3 av 4: Analyse – Søknadshjelpen{% endblock %}
 {% block innhold %}
 <h1>Slik matcher CV-en annonsen</h1>
-{# Her kommer KI-varselet og gap-analysen i story 4.2, over nøkkelordkortet. #}
+{% if har_gap %}
+{% include "felles/ki_varsel.html" %}
+<section class="kort" aria-labelledby="krav-tittel">
+  <div class="kort-topp">
+    <h2 id="krav-tittel">Krav i annonsen</h2>
+    {% include "felles/ki_merke.html" %}
+  </div>
+  <p class="krav-dekket">{{ krav_dekket }}</p>
+  <ul class="kravliste" lang="{{ sprak }}">
+    {% for k in krav %}
+    <li class="kravrad kravrad--{{ k.status }}">
+      <span class="kravrad-ikon" aria-hidden="true">{% if k.status == "matcher" %}✓{% else %}!{% endif %}</span>
+      <div>
+        <p class="kravrad-krav">{{ k.krav }} <span class="kravrad-merke" lang="nb">{% if k.status == "matcher" %}Matcher{% else %}Mangler{% endif %}</span></p>
+        <p class="kravrad-begrunnelse">{{ k.begrunnelse }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% elif ikke_i_testmodus %}
+<section class="kort" aria-labelledby="krav-tittel">
+  <div class="kort-topp">
+    <h2 id="krav-tittel">Krav i annonsen</h2>
+  </div>
+  <p>{{ ikke_i_testmodus_tekst }}{% if not eksempel_par %} <a href="{{ readme_url }}">{{ readme_tekst }}</a>{% endif %}</p>
+</section>
+{% endif %}
 <section class="kort" aria-labelledby="nokkelord-tittel">
   <div class="kort-topp">
     <h2 id="nokkelord-tittel">Nøkkelord</h2>
@@ -86,6 +141,13 @@
   </section>
   {% url 'analyse:annonse' as annonse_url %}
   {% include "felles/knapperad.html" with hovedknapp="Lag søknad" ki=True tilbake_url=annonse_url %}
+</form>
+{% elif ikke_i_testmodus and testmodus and not eksempel_par %}
+<form method="post" action="{% url 'analyse:eksempel' 'A' %}">
+  {% csrf_token %}
+  <p id="eksempel-erstatter">{{ eksempel_erstatter }}</p>
+  {% url 'analyse:annonse' as annonse_url %}
+  {% include "felles/knapperad.html" with hovedknapp=prov_eksempel_a tilbake_url=annonse_url beskrevet_av="eksempel-erstatter" %}
 </form>
 {% else %}
 <div class="knapperad">

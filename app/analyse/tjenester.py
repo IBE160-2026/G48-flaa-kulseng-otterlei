@@ -43,20 +43,29 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
   (`analyse/annonse.html`). `steg` er `siste_steg(bruker)`, som viewet
   allerede har regnet ut. Varselet står når en `Analyse` finnes, altså når
   `steg` er 3 eller mer (UX-DR11). Personvernpåminnelsen (UX-DR14, AD-5).
-- `kjor_analyse(bruker, annonse, sprak, onskede)`: «Analyser» (story 3.3,
-  FR-19, FR-20, AD-7, AD-8). Finner nøkkelordene i annonsen med
-  `nokkelord.finn_nokkelord` og sjekker dem mot den lagrede CV-teksten med
-  `nokkelord.match`. Den gamle `Analyse` slettes (og med den `Brev` og
-  `CVForbedring` gjennom `CASCADE`), og den nye lagres i samme korte
-  `transaction.atomic` som CV-teksten leses i (AD-12). Resultatet lagres med
-  `model_dump(mode="json")` (AD-9). Ingen KI-kall før Epic 4.
+- `kjor_analyse(bruker, annonse, sprak, onskede)`: «Analyser» (story 3.3 og
+  4.2, FR-5, FR-19, FR-20, AD-7, AD-8, AD-12). Finner nøkkelordene i
+  annonsen, leser CV-teksten og kjører `ki.hent_klient().gap_analyse` inne i
+  `ki_las`, utenfor transaksjonen. Deretter leses CV-en på nytt i én kort
+  `transaction.atomic`, der `nokkelord.match` kjøres, den gamle `Analyse`
+  slettes (og med den `Brev` og `CVForbedring` gjennom `CASCADE`), og den nye
+  lagres med gap-analysen (`model_dump(mode="json")`, AD-9). `IkkeITestmodus`
+  lagrer analysen uten gap-analyse og med `ki_status="ikke_i_testmodus"`
+  (story 4.3). Andre `KIFeil` lagrer ingenting og blir `BrukerFeil` med
+  teksten fra `kjerne/meldinger.py` (AD-20). En opptatt lås gir også
+  `BrukerFeil`.
 - `steg3_kontekst(bruker, skjema=None)`: konteksten til malen for steg 3
   (`analyse/resultat.html`), eller `None` uten `Analyse`. Resultatet leses
-  med `Nokkelordresultat.model_validate()` (AD-9). Uten `skjema` lages
+  med `Nokkelordresultat.model_validate()` og gap-analysen med
+  `GapAnalyse.model_validate()` (AD-9). Kravene som matcher, står først
+  (UX-DR16). Med `ki_status="ikke_i_testmodus"` og en CV som er et
+  eksempelpar, var det annonsen som ikke passet, og teksten ber brukeren lime
+  inn annonsen til eksempelet (`eksempel_par`, gjennomgangen av PR #154). Uten `skjema` lages
   `BrevSkjema` med valgene fra det siste `Brev`, eller formell og fullt
   utkast første gang (FR-4, AD-8, story 5.4), og med `fra=steg3` (story
   5.6). `lag_soknad` sier om kortet «Hvordan vil du ha søknaden?» vises.
-  Det vises ikke med egen CV i testmodus (FR-11). Skjemaet står i
+  Det vises ikke med egen CV i testmodus, eller når CV-en og annonsen
+  ikke er samme eksempelpar (FR-11). Skjemaet står i
   konteksten også da, så en feil fra en direkte `POST` vises i
   feiloppsummeringen.
 - `lag_brev(bruker, tone, svarform)`: «Lag søknad» (story 5.4, FR-6, FR-7,
@@ -69,10 +78,10 @@ brukeren fra forespørselen, aldri med en ID fra adressen (AD-10).
 - `ki_feil_til_bruker_feil(feil)`: det eneste stedet `KIFeil` oversettes til
   `BrukerFeil` med teksten fra `kjerne/meldinger.py` (AD-20). Story 4.2 og
   6.2 skal bruke den samme.
-- `_gap_analyse(analyse)`: gap-analysen `lag_brev` bygger `mangler` på. Til
-  story 4.2 er bygget, finnes ingen gap-analyse, så den gir
-  `GapAnalyse(krav=[])`, og `mangler` blir bare nøkkelordene som mangler
-  (beslutning i spec-en for story 5.4). Story 4.2 bytter den ut.
+- `_gap_analyse(analyse)`: den lagrede gap-analysen (story 4.2), som
+  `lag_brev` bygger `mangler` på. Uten gap-analyse (egen CV i testmodus)
+  gir den `GapAnalyse(krav=[])`, og `mangler` blir bare nøkkelordene som
+  mangler.
 - `bruk_eksempelpar(bruker, par)`: lagrer CV-fila til paret som brukerens
   CV med `dokumenter.tjenester.lagre_cv` (story 2.4, FR-10). Teksten blir
   da `les_cv()` på parets CV-fil, som er referanseteksten (AD-6). En CV
@@ -89,12 +98,13 @@ from django.db import transaction
 import ki
 import nokkelord
 from analyse.forms import FRA_STEG3, FRA_STEG4, BrevSkjema
-from analyse.models import Analyse, Brev
+from analyse.models import Analyse, Brev, KIStatus
 from dokumenter.models import CV
 from dokumenter.tjenester import lagre_cv
 from ki import modeller as ki_modeller
 from ki.eksempelpar import PAR_I_TESTMODUS, finn_eksempelpar, hent_eksempelpar
 from ki.mangler import samle_mangler
+from ki.modeller import GapAnalyse
 from ki.port import IkkeITestmodus, KIFeil, KIForbruksgrense, KIUgyldigNokkel
 from kjerne import meldinger
 from kjerne.feil import BrukerFeil
@@ -141,7 +151,12 @@ def hent_brev(bruker) -> Brev | None:
     # eksporten, så de leses og dekrypteres ikke (gjennomgangen av PR #147).
     brev = (
         Brev.objects.select_related("analyse")
-        .defer("analyse__annonse", "analyse__onskede_nokkelord", "analyse__nokkelordresultat")
+        .defer(
+            "analyse__annonse",
+            "analyse__onskede_nokkelord",
+            "analyse__nokkelordresultat",
+            "analyse__gap_analyse",
+        )
         .filter(analyse__cv__bruker=bruker)
         .first()
     )
@@ -251,31 +266,64 @@ def steg2_kontekst(skjema, steg: int) -> dict:
     }
 
 
+def ki_feilmelding(feil: KIFeil) -> str:
+    """Teksten brukeren ser når et KI-kall feiler (AD-20, UX-DR31)."""
+    if isinstance(feil, KIForbruksgrense):
+        return meldinger.KI_FORBRUKSGRENSE
+    if isinstance(feil, KIUgyldigNokkel):
+        return meldinger.KI_UGYLDIG_NOKKEL
+    return meldinger.KI_FEILET
+
+
 def kjor_analyse(bruker, annonse: str, sprak: str, onskede: list[str]) -> Analyse | None:
-    """Kjører nøkkelordanalysen og lagrer den som den nye analysen (FR-19, FR-20, AD-7, AD-8).
+    """Kjører nøkkelordanalysen og gap-analysen og lagrer dem som den nye analysen (FR-5, AD-8, AD-12).
 
     `annonse`, `sprak` og `onskede` kommer fra `AnnonseSkjema` i steg 2.
-    Nøkkelordene i annonsen finnes før transaksjonen, fordi det kan ta opptil
-    et sekund for en lang annonse og ikke trenger CV-en. CV-teksten leses i
-    samme transaksjon som analysen lagres, så en ny CV eller rettet tekst i
-    en annen fane ikke kan komme imellom (SQLite med IMMEDIATE, som
-    `lagre_cv_tekst`). Inne i transaksjonen er bare `match`, slettingen og
-    lagringen, så den er kort (AD-12). Uten CV (for
-    eksempel slettet i en annen fane) lagres ingenting, og svaret er `None`.
+    Nøkkelordene i annonsen finnes først, og CV-teksten leses uten
+    transaksjon. KI-kallet kan ta opptil 60 sekunder, så det kjøres i
+    `ki_las` utenfor transaksjonen (AD-12). Så leses CV-en på nytt i en kort
+    `transaction.atomic` (SQLite med IMMEDIATE, som `lagre_cv_tekst`), der
+    bare `match`, slettingen og lagringen skjer.
+
+    - Uten CV, før eller etter KI-kallet (for eksempel slettet i en annen
+      fane), lagres ingenting, og svaret er `None`.
+    - Er CV-en byttet eller teksten endret mens KI-kallet gikk, ville
+      gap-analysen gjelde en gammel tekst (AD-8). Da lagres ingenting, og
+      svaret er `None`.
+    - `IkkeITestmodus` (egen CV i testmodus, story 4.3) lagrer analysen uten
+      gap-analyse og med `ki_status="ikke_i_testmodus"`.
+    - Andre `KIFeil` og en opptatt lås gir `BrukerFeil`. Ingenting lagres, og
+      en analyse fra før beholdes (NFR-5).
     """
     funnet_i_annonsen = nokkelord.finn_nokkelord(annonse, onskede)
+    cv = CV.objects.only("pk", "tekst").filter(bruker=bruker).first()
+    if cv is None:
+        return None
+
+    gap = None
+    ki_status = KIStatus.OK
+    with ki_las(bruker.pk):
+        try:
+            gap = ki.hent_klient().gap_analyse(cv.tekst, annonse, sprak)
+        except IkkeITestmodus:
+            ki_status = KIStatus.IKKE_I_TESTMODUS
+        except KIFeil as feil:
+            raise BrukerFeil(ki_feilmelding(feil)) from None
+
     with transaction.atomic():
-        cv = CV.objects.only("tekst").filter(bruker=bruker).first()
-        if cv is None:
+        naa = CV.objects.only("pk", "tekst").filter(bruker=bruker).first()
+        if naa is None or naa.pk != cv.pk or naa.tekst != cv.tekst:
             return None
-        resultat = nokkelord.match(cv.tekst, funnet_i_annonsen)
-        Analyse.objects.filter(cv=cv).only("pk").delete()
+        resultat = nokkelord.match(naa.tekst, funnet_i_annonsen)
+        Analyse.objects.filter(cv=naa).only("pk").delete()
         return Analyse.objects.create(
-            cv=cv,
+            cv=naa,
             sprak=sprak,
             annonse=annonse,
             onskede_nokkelord=list(onskede),
             nokkelordresultat=resultat.model_dump(mode="json"),
+            gap_analyse=gap.model_dump(mode="json") if gap is not None else None,
+            ki_status=ki_status,
         )
 
 
@@ -285,26 +333,63 @@ def _kan_lage_brev(cv_tekst: str) -> bool:
 
 
 def steg3_kontekst(bruker, skjema: BrevSkjema | None = None) -> dict | None:
-    """Konteksten til `analyse/resultat.html`, eller `None` uten `Analyse` (story 3.3 og 5.4, UX-DR17, UX-DR19)."""
-    analyse = Analyse.objects.filter(cv__bruker=bruker).only("nokkelordresultat").first()
+    """Konteksten til `analyse/resultat.html`, eller `None` uten `Analyse` (story 3.3, 4.2 og 5.4, UX-DR16, UX-DR17, UX-DR19)."""
+    analyse = (
+        Analyse.objects.filter(cv__bruker=bruker)
+        .only("sprak", "nokkelordresultat", "gap_analyse", "ki_status")
+        .first()
+    )
     if analyse is None:
         return None
     resultat = Nokkelordresultat.model_validate(analyse.nokkelordresultat)
+    krav = []
+    if analyse.gap_analyse is not None:
+        gap = GapAnalyse.model_validate(analyse.gap_analyse)
+        # Stabil sortering: matcher først, ellers rekkefølgen fra KI (UX-DR16).
+        krav = sorted(gap.krav, key=lambda k: k.status != "matcher")
+    antall_dekket = sum(1 for k in krav if k.status == "matcher")
+    ikke_i_testmodus = analyse.ki_status == KIStatus.IKKE_I_TESTMODUS
     if skjema is None:
         brev = Brev.objects.filter(analyse=analyse).only("tone", "svarform").first()
         startverdier = {"tone": brev.tone, "svarform": brev.svarform} if brev else {}
         skjema = BrevSkjema(initial={**startverdier, "fra": FRA_STEG3})
-    # CV-teksten leses bare i testmodus, der den avgjør om kortet vises.
-    if er_testmodus():
+    # CV-teksten leses bare i testmodus, der den avgjør om kortet vises, og
+    # når analysen ikke fant lagrede svar.
+    cv = None
+    if er_testmodus() or ikke_i_testmodus:
         cv = CV.objects.filter(bruker=bruker).only("tekst").first()
-        lag_soknad = cv is not None and _kan_lage_brev(cv.tekst)
+    if er_testmodus():
+        # Uten lagrede svar for CV-en og annonsen sammen gir «Lag søknad» bare
+        # FR-11-meldingen, så kortet vises ikke (sammenfletting av 4.2 og 5.4).
+        lag_soknad = cv is not None and _kan_lage_brev(cv.tekst) and not ikke_i_testmodus
     else:
         lag_soknad = True
+    # Er CV-en fra et eksempel, var det annonsen som ikke passet. Da skal
+    # brukeren lime inn annonsen til eksempelet, ikke bytte CV (PR #154).
+    eksempel_par = None
+    if ikke_i_testmodus and cv is not None:
+        eksempel_par = finn_eksempelpar(cv.tekst)
     return {
         "resultat": resultat,
         "antall_funnet": len(resultat.funnet),
         "antall_totalt": len(resultat.funnet) + len(resultat.mangler),
         "ingen_nokkelord": meldinger.INGEN_NOKKELORD,
+        "sprak": analyse.sprak,
+        # En tom gap-analyse gir ikke kortet, så siden aldri viser «0 av 0».
+        "har_gap": bool(krav),
+        "krav": krav,
+        "krav_dekket": meldinger.KRAV_DEKKET.format(dekket=antall_dekket, totalt=len(krav)),
+        "ikke_i_testmodus": ikke_i_testmodus,
+        "eksempel_par": eksempel_par,
+        "ikke_i_testmodus_tekst": (
+            meldinger.IKKE_I_TESTMODUS_ANNEN_ANNONSE.format(par=eksempel_par)
+            if eksempel_par
+            else meldinger.IKKE_I_TESTMODUS
+        ),
+        "readme_tekst": meldinger.README_KI_MODUS_TEKST,
+        "readme_url": meldinger.README_KI_MODUS_URL,
+        "prov_eksempel_a": meldinger.PROV_EKSEMPEL_A,
+        "eksempel_erstatter": meldinger.EKSEMPEL_ERSTATTER,
         "skjema": skjema,
         "lag_soknad": lag_soknad,
         "aktivt_steg": 3,
@@ -331,12 +416,14 @@ def ki_feil_til_bruker_feil(feil: KIFeil) -> BrukerFeil:
 
 
 def _gap_analyse(analyse: Analyse) -> ki_modeller.GapAnalyse:
-    """Gap-analysen til analysen. Tom til story 4.2 lagrer den (spec-en for story 5.4).
+    """Den lagrede gap-analysen til analysen (story 4.2), som `lag_brev` bygger `mangler` på.
 
-    Story 4.2 bytter ut denne funksjonen, så `lag_brev` også sender kravene
-    som mangler.
+    Uten gap-analyse (egen CV i testmodus, story 4.3) gir den en tom
+    `GapAnalyse`, så `mangler` bare blir nøkkelordene som mangler.
     """
-    return ki_modeller.GapAnalyse(krav=[])
+    if analyse.gap_analyse is None:
+        return ki_modeller.GapAnalyse(krav=[])
+    return GapAnalyse.model_validate(analyse.gap_analyse)
 
 
 def lag_brev(bruker, tone: str, svarform: str) -> Brev | None:
@@ -361,7 +448,15 @@ def lag_brev(bruker, tone: str, svarform: str) -> Brev | None:
     """
     analyse = (
         Analyse.objects.select_related("cv")
-        .only("sprak", "annonse", "onskede_nokkelord", "nokkelordresultat", "cv", "cv__tekst")
+        .only(
+            "sprak",
+            "annonse",
+            "onskede_nokkelord",
+            "nokkelordresultat",
+            "gap_analyse",
+            "cv",
+            "cv__tekst",
+        )
         .filter(cv__bruker=bruker)
         .first()
     )
