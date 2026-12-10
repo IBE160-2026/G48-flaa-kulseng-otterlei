@@ -94,6 +94,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Epic 5 ferdig, sjekk av par C, gjennomganger og sjekkene i Firefox](2026-12-09-epic-5-ferdig.md) | Henrik |
 | 2026-12-10 | [Issue #121: `autocomplete` i UX-DR36 og EXPERIENCE.md etter kuttet av 7.4](2026-12-10-issue-121-ux-dr36-autocomplete.md) | Henrik |
 | 2026-12-10 | [Issue #167: Gap-analysen i kjerneflyten](2026-12-10-issue-167-gap-analyse-i-kjerneflyten.md) | Henrik |
+| 2026-12-10 | [Manuelle sjekker for story 5.4 og 5.6](2026-12-10-manuelle-sjekker-5-4-og-5-6.md) | Henrik |
 | 2026-12-10 | [Gjennomgang av #181 og #182, og skjermleseren i «Kopier teksten» (issue #142)](2026-12-10-gjennomgang-181-182-og-issue-142.md) | Henrik |
 
 ## Slik skriver du et innlegg
