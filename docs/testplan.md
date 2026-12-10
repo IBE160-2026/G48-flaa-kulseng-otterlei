@@ -442,14 +442,14 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Åpne og lukke | Trykk «Vil du ha et annet utkast?» under kortet «Last ned», og trykk igjen | `<details>` åpnes med Svarform, Tone, teksten «Det nye utkastet erstatter dette, og endringene dine i tekstfeltet går tapt.» og «Lag nytt brev», og lukkes igjen. Valgene er de fra brevet («Fullt utkast» og «Formell») | | | ikke kjørt |
-| Nytt brev med eksempel A | Åpne `<details>`, velg «Kun forslag» og trykk «Lag nytt brev» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Forslagene er klare» med punktene. ✓-merket skaleres inn én gang. I `<details>` er «Kun forslag» valgt | | | ikke kjørt |
-| Endringer går tapt | Rett en setning i tekstfeltet, og lag et nytt brev | Det nye brevet står i feltet, og endringen er borte, som teksten over knappen sier | | | ikke kjørt |
-| Dobbeltklikk | Dobbeltklikk raskt på «Lag nytt brev» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | | | ikke kjørt |
-| Bare tastatur | Tab til «Vil du ha et annet utkast?» og trykk Enter. Tab videre til radioknappene, velg med piltastene, og trykk Enter på «Lag nytt brev» | Fokusringen synes på overskriften, radioknappene og knappen. Enter åpner `<details>` og sender skjemaet | | | ikke kjørt |
-| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript»), åpne `<details>` og lag et nytt brev | `<details>` åpnes uten JavaScript, skjemaet sendes og steg 4 viser det nye brevet, bare uten «Jobber …» | | | ikke kjørt |
+| Åpne og lukke | Trykk «Vil du ha et annet utkast?» under kortet «Last ned», og trykk igjen | `<details>` åpnes med Svarform, Tone, teksten «Det nye utkastet erstatter dette, og endringene dine i tekstfeltet går tapt.» og «Lag nytt brev», og lukkes igjen. Valgene er de fra brevet («Fullt utkast» og «Formell») | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Nytt brev med eksempel A | Åpne `<details>`, velg «Kun forslag» og trykk «Lag nytt brev» | Knappen viser «Jobber …» med indikator, og steg 4 viser «Forslagene er klare» med punktene. ✓-merket skaleres inn én gang. I `<details>` er «Kun forslag» valgt | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Endringer går tapt | Rett en setning i tekstfeltet, og lag et nytt brev | Det nye brevet står i feltet, og endringen er borte, som teksten over knappen sier | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Dobbeltklikk | Dobbeltklikk raskt på «Lag nytt brev» | Skjemaet sendes én gang, og ingen melding om at en forespørsel allerede jobber | 2026-12-10 | Henrik (Chrome, macOS) | ok. Serverloggen hadde én `POST /resultat/brev/`, og databasen fikk ett nytt brev |
+| Bare tastatur | Tab til «Vil du ha et annet utkast?» og trykk Enter. Tab videre til radioknappene, velg med piltastene, og trykk Enter på «Lag nytt brev» | Fokusringen synes på overskriften, radioknappene og knappen. Enter åpner `<details>` og sender skjemaet | 2026-12-10 | Henrik (Chrome, macOS) | ok |
+| Uten JavaScript | Slå av JavaScript (DevTools, «Disable JavaScript»), åpne `<details>` og lag et nytt brev | `<details>` åpnes uten JavaScript, skjemaet sendes og steg 4 viser det nye brevet, bare uten «Jobber …» | 2026-12-10 | Henrik (Chrome, macOS) | ok |
 | KI-feil | Lag brevet i testmodus først (oppsettet over). Stopp appen, sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env` og start appen på nytt. Gå til steg 4, rett litt i teksten, og trykk «Lag nytt brev» med «Uformell» | Steg 4 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen. Det gamle brevet står i feltet uten rettelsene (de går tapt, som teksten over knappen sier), `<details>` er åpent, og «Uformell» er valgt | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px og åpne `<details>` | Ingen vannrett rulling. Forklaringene brytes pent, og knappen og overskriften er minst 44 px høye | | | ikke kjørt |
+| 320 px | Sett bredden til 320 px og åpne `<details>` | Ingen vannrett rulling. Forklaringene brytes pent, og knappen og overskriften er minst 44 px høye | 2026-12-10 | Henrik (Chrome, macOS) | ok |
 
 ## Story 7.1: Kopiere teksten
 
