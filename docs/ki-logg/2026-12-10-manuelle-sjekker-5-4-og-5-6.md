@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | Branchen `test/manuelle-sjekker-5-4-og-5-6` |
+| **Commits / PR** | `fbac6b2`, `1e4b86d`, `6f47cc9`, `fb0ebbc` og `08248f0` (testplanen) og `27d98e3` (denne loggen), på branchen `test/manuelle-sjekker-5-4-og-5-6`, [PR #183](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/183) |
 
 ## Mål
 
