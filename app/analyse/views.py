@@ -28,6 +28,21 @@
   steget som kan nås (AD-22). Fra story 4.2 står KI-varselet og gap-analysen
   over nøkkelordkortet. Godtar bare `GET` og `HEAD`. «Prøv eksempel A» (story
   4.3) sender til `eksempel`, og «Lag søknad» sender skjemaet til `brev`.
+- `cv_forbedring`: `POST /resultat/cv-forbedring/` (story 6.2, FR-18,
+  UX-DR18, UX-DR35). Lager CV-forslagene med `tjenester.lag_cv_forbedring`
+  og sender til steg 3 (Post/Redirect/Get), så tilbakeknappen ikke gir et
+  nytt KI-kall. Uten `Analyse`, eller når analysen ble byttet ut mens
+  KI-kallet gikk, sendes brukeren til det siste steget som kan nås (AD-22).
+  Feiler KI-kallet, vises steg 3 på nytt med status 200 og meldingen fra
+  `BrukerFeil` i feiloppsummeringen. Feilen legges på et bundet
+  `BrevSkjema` med valgene fra kortet «Hvordan vil du ha søknaden?» (story
+  5.4) med `skjema.add_error(None, ...)`, som feiloppsummeringen i `base.html` leser
+  (AD-20). Etter en feil står brukeren på denne adressen, så et `GET` (for
+  eksempel Enter i adressefeltet) sender til `/resultat/` i stedet for å gi
+  405 (gjennomgangen av 6.2). Etter et vellykket kall går omdirigeringen til
+  `/resultat/#cv-forslag-tittel`, så siden hopper til kortet med forslagene,
+  og `static/js/skjema.js` gir ikke fokus til h1 (Ole 2026-12-09). Metoden
+  sjekkes før innloggingen.
 - `brev`: steg 4 (`/resultat/brev/`, story 5.3). Viser brevet til
   `request.user` med fremdriftslinjen på steg 4, KI-varselet, ✓-merket og
   brevkortet. Fullt utkast vises som avsnitt og kun forslag som punktliste,
@@ -140,6 +155,35 @@ def resultat(request: HttpRequest) -> HttpResponse:
     if kontekst is None:
         return redirect(tjenester.sti_til_siste_steg(request.user))
     return render(request, "analyse/resultat.html", kontekst)
+
+
+# id-en på overskriften i kortet «Forslag til CV-en» i analyse/resultat.html.
+CV_FORSLAG_ANKER = "cv-forslag-tittel"
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def cv_forbedring(request: HttpRequest) -> HttpResponse:
+    if request.method != "POST":
+        return redirect(STEG[2].sti)
+    try:
+        forbedring = tjenester.lag_cv_forbedring(request.user)
+    except BrukerFeil as feil:
+        kontekst = tjenester.steg3_kontekst(request.user)
+        if kontekst is None:
+            return redirect(tjenester.sti_til_siste_steg(request.user))
+        # Feilen legges på BrevSkjema, som feiloppsummeringen leser, så kortet
+        # «Hvordan vil du ha søknaden?» står med de samme valgene (story 5.4).
+        # Bundet og validert, så add_error kan brukes.
+        valg = kontekst["skjema"]
+        skjema = BrevSkjema(data={navn: valg[navn].value() for navn in ("svarform", "tone", "fra")})
+        skjema.is_valid()
+        skjema.add_error(None, feil.melding)
+        return render(request, "analyse/resultat.html", {**kontekst, "skjema": skjema})
+    if forbedring is None:
+        return redirect(tjenester.sti_til_siste_steg(request.user))
+    return redirect(f"{STEG[2].sti}#{CV_FORSLAG_ANKER}")
 
 
 @never_cache

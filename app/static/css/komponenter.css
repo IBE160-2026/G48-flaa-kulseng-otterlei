@@ -556,6 +556,54 @@ a.fremdrift-celle {
   overflow-wrap: anywhere;
 }
 
+/* CV-forslagene i steg 3 (FR-18, UX-DR18, story 6.2). Radene deler
+   skillelinjene med kravlista. Utdraget fra CV-en står fet, forslaget som
+   vanlig tekst, og merknaden når utdraget ikke finnes i CV-en, er liten og
+   dempet, som begrunnelsen i kravlista. */
+
+.cv-forslag {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-forslag-rad {
+  padding: var(--avstand-3) 0;
+  border-top: 1px solid var(--farge-kant);
+}
+
+.cv-forslag-rad:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.cv-forslag-utdrag {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cv-forslag-tekst {
+  margin: var(--avstand-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-forslag-merknad {
+  margin: var(--avstand-1) 0 0;
+  color: var(--farge-tekst-dempet);
+  font-size: var(--skrift-liten-storrelse);
+  line-height: var(--skrift-liten-linjehoyde);
+}
+
+/* Knappen står under nøkkelordkortet, til venstre, med ventetiden under. */
+.cv-forslag-skjema {
+  margin-top: var(--avstand-4);
+}
+
+.cv-forslag-skjema .ventetid {
+  text-align: left;
+}
+
 /* Skjemafelt */
 
 label,

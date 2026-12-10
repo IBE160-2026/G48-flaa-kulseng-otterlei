@@ -49,5 +49,6 @@ Brukeren trykker en knapp i steg 3 og får forslag til hvordan CV-en kan tilpass
 ## Cross-Story Dependencies
 
 - 6.1 bygger på Epic 4 (`TestmodusKlient`, `ClaudeKlient` med feiloversetting, `ki/eksempelpar.py`, `lag_lagrede_svar`, evalueringsrapporten og hash-testen) og på Epic 5: `samle_mangler()` fra 5.1 og påstandsregelen fra 5.2. Storyene 4.4, 4.5, 5.1 og 5.2 må være flettet først.
+- Migreringen for `CVForbedring`, tjenesten `lag_cv_forbedring` og testen med `falsk_ki(feil=KITidsavbrudd())` er flyttet fra 6.1 til 6.2 (Ole 2026-12-07), fordi `CV` og `Analyse` ikke hadde feltene før 2.1, 3.3 og 4.2.
 - 6.2 forutsetter 6.1 og steg 3 med gap-analysen (4.2), «Prøv eksempel A» for egen CV (4.3) og kortet «Lag søknad» (5.4), som forslagene skal stå over.
 - Kjerneflyten (P1–P5) skal være ferdig og stabil før Epic 6 startes.

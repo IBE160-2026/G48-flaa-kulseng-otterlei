@@ -38,6 +38,14 @@ Story 4.2 (migrering 0004) la til på `Analyse`:
   svar (egen CV i testmodus) og i rader fra før.
 - `ki_status`: `ok` (standard) eller `ikke_i_testmodus` (story 4.3, AD-8).
   Story 4.6 legger til `forklaring_feilet`.
+
+Story 6.2 (migrering 0005) la til på `CVForbedring`:
+
+- `forslag`: lista med CV-forslag, hvert som
+  `ki.modeller.CVForslag.model_dump(mode="json")` med `del_av_cv` og
+  `forslag` (kryptert JSON, AD-9). Leses med `CVForslag.model_validate()` i
+  `analyse.tjenester`. Bare `lag_cv_forbedring` skriver feltet, og et nytt
+  kall overskriver bare denne raden (AD-8).
 """
 
 from django.db import models
@@ -100,6 +108,7 @@ class CVForbedring(models.Model):
     analyse = models.OneToOneField(
         Analyse, on_delete=models.CASCADE, related_name="cv_forbedring"
     )
+    forslag = KryptertJSONFelt(default=list)
 
     class Meta:
         verbose_name = "CV-forbedring"
