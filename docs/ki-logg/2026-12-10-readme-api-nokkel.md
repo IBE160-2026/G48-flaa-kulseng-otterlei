@@ -22,7 +22,9 @@ Claude foreslo én linje om nøkkelen under «Forutsetninger», og Ole svarte «
 
 ## Våre vurderinger og korrigeringer
 
-<!-- Fylles ut av gruppa. -->
+Ole:
+
+Jeg synes det var fornuftig å oppdatere README-en slik at det kommer tydelig frem hvilke API-nøkler som kreves for å kjøre appen lokalt. Dette er spesielt viktig fordi Bård skal teste applikasjonen og trenger å vite hvordan den skal konfigureres. Jeg synes også det er positivt at ingen API-nøkler ligger i repositoriet, siden dette er viktig for sikkerheten. God dokumentasjon gjør det enklere for andre å teste prosjektet uten å måtte bruke tid på å finne ut av oppsettet selv.
 
 ## Resultat
 
