@@ -20,6 +20,7 @@ Claude spurte om det skulle lages en liten PR som setter 4.2, 4.3, 4.6 og 6.2 ti
 - Satte 4.2, 4.3, 4.6 og 6.2 til `done`. Alle er flettet: 4.2 og 4.3 i #154, 6.2 i #157 og 4.6 i #166 og #171.
 - Satte også 4.5 til `done`. Den ble flettet i #84, men sto fortsatt som `review`.
 - Satte Epic 4 og Epic 6 til `done`, fordi alle storyene i dem nå er ferdige. Retrospektivene står fortsatt som `optional`.
+- Etter Henriks godkjenning fikk Epic 4 og Epic 6 en kommentar om sjekkene som gjenstår, som Epic 2 og 5 har: #164 og #170 for Epic 4, #158, #159 og #97 for Epic 6. `main` ble flettet inn, og konflikten på `last_updated` ble løst med den nyeste tiden.
 
 ## Våre vurderinger og korrigeringer
 
