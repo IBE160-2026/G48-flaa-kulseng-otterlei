@@ -96,7 +96,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-10 | [Issue #121: `autocomplete` i UX-DR36 og EXPERIENCE.md etter kuttet av 7.4](2026-12-10-issue-121-ux-dr36-autocomplete.md) | Henrik |
 | 2026-12-10 | [Issue #167: Gap-analysen i kjerneflyten](2026-12-10-issue-167-gap-analyse-i-kjerneflyten.md) | Henrik |
 | 2026-12-10 | [Manuelle sjekker for story 5.4 og 5.6](2026-12-10-manuelle-sjekker-5-4-og-5-6.md) | Henrik |
-| 2026-12-10 | [Story 5.4 i KI-modus med klikk i nettleseren (issue #189)](2026-12-10-ki-modus-5-4.md) | Ole |
+| 2026-12-10 | [Manuelle sjekker: story 5.4 i KI-modus, mørk modus og personvernteksten (#189, #158, #155)](2026-12-10-ki-modus-5-4.md) | Ole |
 
 ## Slik skriver du et innlegg
 
