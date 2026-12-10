@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5), BMAD-skillen `bmad-build` med underagenter |
-| **Commits / PR** | Branchen `test/167-gap-analyse-i-kjerneflyten` |
+| **Commits / PR** | `32667f9` (testene og README) og `53b3ea4` (spec-en, testplanen og denne loggen), på branchen `test/167-gap-analyse-i-kjerneflyten`, [PR #179](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/179) |
 
 ## Mål
 
