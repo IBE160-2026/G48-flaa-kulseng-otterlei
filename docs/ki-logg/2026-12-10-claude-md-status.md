@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `63372a3` (CLAUDE.md), på branchen `docs/claude-md-status` |
+| **Commits / PR** | `63372a3` (CLAUDE.md), på branchen `docs/claude-md-status`, [PR #190](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/190) |
 
 ## Mål
 
