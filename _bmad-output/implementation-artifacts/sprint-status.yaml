@@ -63,7 +63,7 @@ development_status:
   3-3-kjøre-analyser-og-se-nøkkelordanalysen-steg-3: done
   epic-3-retrospective: optional
 
-  epic-4: done
+  epic-4: done  # Sjekk gjenstår: #164. Utsatt: #170
   4-1-testmodus-klient-med-lagrede-svar: done
   4-2-gap-analyse-i-steg-3-med-lagrede-svar: done
   4-3-egen-cv-i-testmodus: done
@@ -72,18 +72,18 @@ development_status:
   4-6-ki-forklaring-av-nøkkelordanalysen: done  # Del 1 (KI-laget) ferdig med lagrede svar. Del 2 (appen, steg 3 og «Prøv forklaringen igjen») bygget i egen spec. Gruppa bestemte at 4.6 skal med (Ole 2026-12-09)
   epic-4-retrospective: optional
 
-  epic-5: in-progress
+  epic-5: done  # Gap-analysen i kjerneflyten venter på #154: #167
   5-1-brev-og-brevforslag-i-ki-laget: done
   5-2-lagrede-brev-og-evaluering-av-brevene: done
   5-3-vise-søknaden-i-steg-4: done
-  5-4-be-om-søknad-i-steg-3: review
+  5-4-be-om-søknad-i-steg-3: done
   5-5-rette-brevet-i-steg-4: done
-  5-6-lage-nytt-brev-med-annen-tone-eller-svarform: review
+  5-6-lage-nytt-brev-med-annen-tone-eller-svarform: done
   5-7-start-ny-søknad: done
-  5-8-kjerneflyten-fra-start-til-slutt-i-testmodus: review
+  5-8-kjerneflyten-fra-start-til-slutt-i-testmodus: done
   epic-5-retrospective: optional
 
-  epic-6: done
+  epic-6: done  # Manuelle sjekker gjenstår: #158. Utsatt: #159 #97
   6-1-ki-operasjonen-for-cv-forbedringsforslag-med-lagrede-svar: done
   6-2-vise-cv-forslagene-i-steg-3: done
   epic-6-retrospective: optional
