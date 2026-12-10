@@ -74,6 +74,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 |---|---|---|---|---|---|
 | Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette dokumenter og konto» (het «Slette alt» før PR #141). Knappene for sletting står under teksten | | | ikke kjørt (kjørt 2026-12-08 av Haakon med den gamle teksten, ok) |
 | Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | | | ikke kjørt |
+| Personverntekst etter Epic 4 og 6 (issue #155) | Les `/personvern/` og sjekk at det som står om hva som lagres, sendes til KI og slettes, stemmer med appen etter gap-analysen, KI-forklaringen og CV-forslagene | Teksten stemmer med appen | 2026-12-10 | Ole (med Claude) | Bestått etter retting: Claude sjekket påstandene mot koden og fant at de ønskede nøkkelordene sendes til Claude i KI-modus (i KI-forklaringen), men ikke var nevnt. Ole valgte å legge dem til i «Hva som sendes til KI-tjenesten». Ole leste alle fem delene: «ja jeg fikk lest dem, ser greit ut» |
 
 ## Story 1.4: Slette konto
 
