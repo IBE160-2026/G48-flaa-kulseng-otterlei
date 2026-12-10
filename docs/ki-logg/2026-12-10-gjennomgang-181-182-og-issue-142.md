@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Henrik |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `42c3d52` og `b5ec26d` på branchen `test/142-skjermleser-kopier` |
+| **Commits / PR** | `42c3d52` og `b5ec26d`, [PR #184](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/184) |
 
 ## Mål
 
