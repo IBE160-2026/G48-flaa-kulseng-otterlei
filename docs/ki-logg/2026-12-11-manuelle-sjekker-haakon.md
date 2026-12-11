@@ -33,6 +33,7 @@ Ole sa at Haakon hadde manuelle sjekker igjen for sine egne stories. Målet var 
 - **h3:** Haakon ville ha en issue for at h3 er like stor som h2 (issue #196). Claude foreslo å rette stilen i en egen PR. Det er ikke avgjort ennå.
 - **«Last opp ny» (2.3):** Haakon svarte først «klarer ikkje åpne eksempelet». Claude spurte hva som ikke virket, og Haakon svarte at sjekken virket, men at han var usikker på hva Claude mente. Raden ble ført inn som ok.
 - **Sjekk 20 i runde 3:** Haakon svarte «20, 21:ja». Claude førte inn begge som ok og spurte, og Haakon bekreftet at 20 var ok.
+- **Overlapp med Oles PR #195:** Etter at PR-en var laget, fant Claude at Ole hadde kjørt fem av de samme radene i Safari i PR #195: de fire i Epic 1 og «Fokus til feiloppsummeringen» under 0.3. Ole fant også at «Forventet» for 0.3 var feil. Feilen for filtype gir ingen lenke i «Noe må rettes», fordi den ikke hører til et felt. Claude hadde ikke sjekket «Forventet» og ba Haakon se etter lenken, og Haakon svarte ja. Den delen av svaret stemmer ikke med appen. Haakon valgte Claudes forslag: #195 flettes først, så beholdes Oles resultater i Safari for de fem radene, og Haakons resultater i Chrome legges til. For 0.3 føres Haakon bare for fokuset til «Noe må rettes».
 - **Skjermleseren (3.3):** Haakon svarte «okey alt ser bra ut», og etterpå at han hadde brukt Skjermleser i Windows.
 
 ## Resultat
