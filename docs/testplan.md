@@ -64,7 +64,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Uten økt | Åpne `/min-konto/` i et privat vindu | Du kommer til Logg inn uten melding | 2026-12-08 | Haakon | ok |
 | Topplinjen, 320 px og 44 px | Logg inn, sett bredden til 320 px og mål «Min konto» og «Logg ut» med inspektøren | Begge står til høyre (eller på egen linje) uten hamburgermeny og uten vannrett rulling. Hver er minst 44 px høy. «Logg ut» ser ut som en lenke | 2026-12-08 | Haakon | ok |
 | Mørk modus | Slå på mørk modus og se på Logg inn, topplinjen og meldingen om utløpt økt | Teksten og lenkene er lesbare | 2026-12-08 | Haakon | ok |
-| Logg inn i to faner (issue #106) | Logg ut, og åpne Logg inn i to faner. Logg inn i den ene. Gå til den andre fanen, fyll inn e-post og passord, og trykk «Logg inn» | Siden «Siden var for gammel» med forklaringen og lenken «Tilbake til Søknadshjelpen», ikke Djangos engelske side. Topplinjen viser «Min konto» og «Logg ut». Lenken går til steget ditt, og «Logg ut» på siden logger ut | | | ikke kjørt |
+| Logg inn i to faner (issue #106) | Logg ut, og åpne Logg inn i to faner. Logg inn i den ene. Gå til den andre fanen, fyll inn e-post og passord, og trykk «Logg inn» | Siden «Siden var for gammel» med forklaringen og lenken «Tilbake til Søknadshjelpen», ikke Djangos engelske side. Topplinjen viser «Min konto» og «Logg ut». Lenken går til steget ditt, og «Logg ut» på siden logger ut | 2026-12-11 | Ole (Safari 17.6, macOS 14.6.1) | bestått. Den norske siden med forklaringen, og «Min konto» og «Logg ut» i topplinjen. Lenken gikk til steg 1, og «Logg ut» logget ut |
 
 ## Story 1.3: Min konto med personverninformasjon
 
