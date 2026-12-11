@@ -30,7 +30,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Venteknappen | Trykk en knapp med `data-ki` (for eksempel «Analyser») | Knappen viser «Jobber …» med en indikator, beholder fargene og har `aria-disabled="true"` | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
 | `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
-| Fokus til feiloppsummeringen | Logg inn, åpne `/cv/` og last opp en `.docx` (endre «Filtype» i filvelgeren til alle filer) | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | ikke kjørt (kan kjøres på `/cv/` fra story 2.2) |
+| Fokus til feiloppsummeringen | Logg inn, åpne `/cv/` og last opp en `.docx` (endre «Filtype» i filvelgeren til alle filer) | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, kjørt på `/cv/` sammen med «Feil filtype» under story 2.2 |
 
 ## Story 1.1: Registrere konto
 
@@ -45,7 +45,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Feil vises og får fokus | Registrer med et passord på 7 tegn og uten avkrysning (fyll inn e-posten, så nettleseren ikke stopper skjemaet) | Tittelen starter med «Feil: ». «Noe må rettes» får fokus og viser begge feilene. Lenkene i boksen flytter fokus til feltet. Feilen står også under feltet, og passordfeltet er tomt | 2026-12-08 | Haakon | ok |
 | Dobbel e-post | Registrer samme e-post på nytt med store bokstaver i et privat vindu (så du ikke er logget inn) | «Denne e-posten er allerede registrert.» ved feltet og i boksen | 2026-12-08 | Haakon | ok |
 | Avkrysningen | Mål avkrysningen og etiketten med inspektøren, og trykk på etiketten | Boksen og etiketten er til sammen minst 44 px høye, og et trykk på etiketten krysser av | 2026-12-08 | Haakon | ok |
-| Personvernsiden | Trykk «Les hvordan appen behandler CV-en din» uten å være logget inn | Siden åpnes og forklarer hva som lagres, hvor lenge, hva som sendes til KI, navn og kontaktinformasjon i CV-teksten, at KI-tjenesten er Claude fra Anthropic, hva Anthropic gjør med det som sendes (ikke trening, slettes innen 30 dager), hva som slettes av seg selv (ny CV, rettet CV-tekst, ny analyse og «Start ny søknad»), og at dokumentene kan slettes mens kontoen beholdes, eller hele kontoen kan slettes | | | ikke kjørt (kjørt 2026-12-08 av Haakon med den gamle teksten, ok) |
+| Personvernsiden | Trykk «Les hvordan appen behandler CV-en din» uten å være logget inn | Siden åpnes og forklarer hva som lagres, hvor lenge, hva som sendes til KI, navn og kontaktinformasjon i CV-teksten, at KI-tjenesten er Claude fra Anthropic, hva Anthropic gjør med det som sendes (ikke trening, slettes innen 30 dager), hva som slettes av seg selv (ny CV, rettet CV-tekst, ny analyse og «Start ny søknad»), og at dokumentene kan slettes mens kontoen beholdes, eller hele kontoen kan slettes | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med den nye teksten |
 | 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Feltene, avkrysningen og feilene er lesbare | 2026-12-08 | Haakon | ok |
 
 ## Story 1.2: Logge inn og ut
@@ -64,7 +64,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Uten økt | Åpne `/min-konto/` i et privat vindu | Du kommer til Logg inn uten melding | 2026-12-08 | Haakon | ok |
 | Topplinjen, 320 px og 44 px | Logg inn, sett bredden til 320 px og mål «Min konto» og «Logg ut» med inspektøren | Begge står til høyre (eller på egen linje) uten hamburgermeny og uten vannrett rulling. Hver er minst 44 px høy. «Logg ut» ser ut som en lenke | 2026-12-08 | Haakon | ok |
 | Mørk modus | Slå på mørk modus og se på Logg inn, topplinjen og meldingen om utløpt økt | Teksten og lenkene er lesbare | 2026-12-08 | Haakon | ok |
-| Logg inn i to faner (issue #106) | Logg ut, og åpne Logg inn i to faner. Logg inn i den ene. Gå til den andre fanen, fyll inn e-post og passord, og trykk «Logg inn» | Siden «Siden var for gammel» med forklaringen og lenken «Tilbake til Søknadshjelpen», ikke Djangos engelske side. Topplinjen viser «Min konto» og «Logg ut». Lenken går til steget ditt, og «Logg ut» på siden logger ut | | | ikke kjørt |
+| Logg inn i to faner (issue #106) | Logg ut, og åpne Logg inn i to faner. Logg inn i den ene. Gå til den andre fanen, fyll inn e-post og passord, og trykk «Logg inn» | Siden «Siden var for gammel» med forklaringen og lenken «Tilbake til Søknadshjelpen», ikke Djangos engelske side. Topplinjen viser «Min konto» og «Logg ut». Lenken går til steget ditt, og «Logg ut» på siden logger ut | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 1.3: Min konto med personverninformasjon
 
@@ -72,8 +72,8 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette dokumenter og konto» (het «Slette alt» før PR #141). Knappene for sletting står under teksten | | | ikke kjørt (kjørt 2026-12-08 av Haakon med den gamle teksten, ok) |
-| Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | | | ikke kjørt |
+| Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette dokumenter og konto» (het «Slette alt» før PR #141). Knappene for sletting står under teksten | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med den nye teksten |
+| Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | 2026-12-11 | Haakon (Chrome, Windows 11) og Claude | ok for nivåene: Claude listet overskriftene i HTML-en fra appen (h2 «Personvern», fem h3 under, og h2 for de to slettingene). Haakon så at h3 er like stor som h2 på skjermen, fordi h3 ikke har egen stil. Issue #196 |
 | Personverntekst etter Epic 4 og 6 (issue #155) | Les `/personvern/` og sjekk at det som står om hva som lagres, sendes til KI og slettes, stemmer med appen etter gap-analysen, KI-forklaringen og CV-forslagene | Teksten stemmer med appen | 2026-12-10 | Ole (med Claude) | Bestått etter retting: Claude sjekket påstandene mot koden og fant at de ønskede nøkkelordene sendes til Claude i KI-modus (i KI-forklaringen), men ikke var nevnt. Ole valgte å legge dem til i «Hva som sendes til KI-tjenesten». Ole leste alle fem delene: «ja jeg fikk lest dem, ser greit ut» |
 
 ## Story 1.4: Slette konto
@@ -119,21 +119,21 @@ Claude skrev ut teksten og foreslo hvilken linje hvert punkt står på. Haakon k
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| `/` uten innlogging | Åpne <http://localhost:8000> i et privat vindu | Du kommer til Logg inn, som lenker til registreringen | | | ikke kjørt |
-| Registrering havner i steg 1 | Registrer en ny konto | Du kommer til «Hvilken CV vil du bruke?» på `/cv/`. Fremdriftslinjen viser steg 1 som aktivt og resten som låst | | | ikke kjørt |
-| Innlogging havner i steg 1 | Logg ut og logg inn igjen | Du kommer til `/cv/` | | | ikke kjørt |
-| Last opp A | Velg `A/cv.pdf` og trykk «Last opp» | Siden lastes på nytt med «Vil du bruke cv.pdf?». Under «Sjekk at teksten ble riktig» står CV-teksten til Emma Haugen i et tekstfelt du kan skrive i | | | ikke kjørt |
-| Last opp B | Velg `B/cv.txt` og trykk «Last opp» | Teksten til Sofie Lunde erstatter den forrige, med æ, ø og å riktig | | | ikke kjørt |
-| Last opp C | Velg `C/cv.pdf` og trykk «Last opp» | Teksten vises, og venstre kolonne står samlet før høyre | | | ikke kjørt |
-| Oppdater etter opplasting | Trykk F5 etter en opplasting | Nettleseren spør ikke om å sende skjemaet på nytt (Post/Redirect/Get) | | | ikke kjørt |
-| Feil filtype | Velg en `.docx` eller et bilde (endre «Filtype» i filvelgeren til alle filer) | «Noe må rettes» får fokus og viser «Bare PDF og TXT kan lastes opp.». Tittelen starter med «Feil: » | | | ikke kjørt |
-| Fil over 5 MB | Lag en TXT eller PDF over 5 MB (for eksempel en lang tekstfil) og last den opp | «Noe må rettes» med «Filen er større enn 5 MB.». Ikke en feilside med 400, og forbindelsen brytes ikke | | | ikke kjørt |
-| TXT lagret som UTF-16 | Lagre en tekstfil i Notisblokk med koding «UTF-16 LE» (eldre versjoner: «Unicode») og last den opp | «Bare PDF og TXT kan lastes opp.» | | | ikke kjørt |
-| PDF uten tekst | Last opp en skannet PDF, eller en PDF med bare et bilde | «Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et tekstprogram, eller en TXT-fil.» | | | ikke kjørt |
-| Ingen fil | Trykk «Last opp» uten å velge fil | Nettleseren stopper skjemaet, fordi feltet har `required`. Meldingen «Velg en PDF- eller TXT-fil.» fra tjeneren testes automatisk (`test_ingen_fil_gir_feil_som_lenker_til_feltet`) | | | ikke kjørt |
-| Bare tastatur | Last `/cv/` uten CV (eller `/cv/?ny=1`) og bruk Tab, mellomrom og Enter | Rekkefølgen er filfeltet og «Last opp» (med CV: «Tilbake» før «Last opp»). Mellomrom åpner filvelgeren. Fokusringen synes på alt | | | ikke kjørt |
-| Appnavnet | Trykk «Søknadshjelpen» i topplinjen | Du kommer til `/cv/` | | | ikke kjørt |
-| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Filfeltet, knappen og tekstfeltet er lesbare | | | ikke kjørt |
+| `/` uten innlogging | Åpne <http://localhost:8000> i et privat vindu | Du kommer til Logg inn, som lenker til registreringen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Registrering havner i steg 1 | Registrer en ny konto | Du kommer til «Hvilken CV vil du bruke?» på `/cv/`. Fremdriftslinjen viser steg 1 som aktivt og resten som låst | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Innlogging havner i steg 1 | Logg ut og logg inn igjen | Du kommer til `/cv/` | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Last opp A | Velg `A/cv.pdf` og trykk «Last opp» | Siden lastes på nytt med «Vil du bruke cv.pdf?». Under «Sjekk at teksten ble riktig» står CV-teksten til Emma Haugen i et tekstfelt du kan skrive i | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Last opp B | Velg `B/cv.txt` og trykk «Last opp» | Teksten til Sofie Lunde erstatter den forrige, med æ, ø og å riktig | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Last opp C | Velg `C/cv.pdf` og trykk «Last opp» | Teksten vises, og venstre kolonne står samlet før høyre | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Oppdater etter opplasting | Trykk F5 etter en opplasting | Nettleseren spør ikke om å sende skjemaet på nytt (Post/Redirect/Get) | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Feil filtype | Velg en `.docx` eller et bilde (endre «Filtype» i filvelgeren til alle filer) | «Noe må rettes» får fokus og viser «Bare PDF og TXT kan lastes opp.». Tittelen starter med «Feil: » | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en oppdiktet `.docx` |
+| Fil over 5 MB | Lag en TXT eller PDF over 5 MB (for eksempel en lang tekstfil) og last den opp | «Noe må rettes» med «Filen er større enn 5 MB.». Ikke en feilside med 400, og forbindelsen brytes ikke | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en TXT på 6,6 MB |
+| TXT lagret som UTF-16 | Lagre en tekstfil i Notisblokk med koding «UTF-16 LE» (eldre versjoner: «Unicode») og last den opp | «Bare PDF og TXT kan lastes opp.» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, fil laget av Claude med koding UTF-16 LE |
+| PDF uten tekst | Last opp en skannet PDF, eller en PDF med bare et bilde | «Vi fant ingen tekst i PDF-en. Er den skannet? Prøv en PDF laget fra et tekstprogram, eller en TXT-fil.» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en PDF med én tom side laget av Claude |
+| Ingen fil | Trykk «Last opp» uten å velge fil | Nettleseren stopper skjemaet, fordi feltet har `required`. Meldingen «Velg en PDF- eller TXT-fil.» fra tjeneren testes automatisk (`test_ingen_fil_gir_feil_som_lenker_til_feltet`) | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Bare tastatur | Last `/cv/` uten CV (eller `/cv/?ny=1`) og bruk Tab, mellomrom og Enter | Rekkefølgen er filfeltet og «Last opp» (med CV: «Tilbake» før «Last opp»). Mellomrom åpner filvelgeren. Fokusringen synes på alt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, på `/cv/?ny=1` med lagret CV |
+| Appnavnet | Trykk «Søknadshjelpen» i topplinjen | Du kommer til `/cv/` | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px og mørk modus | Sett bredden til 320 px, og slå på mørk modus | Ingen vannrett rulling. Filfeltet, knappen og tekstfeltet er lesbare | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet for opplastingen når du har en CV. Sjekkene over som laster opp en ny fil, starter da med «Last opp ny».
 
@@ -145,15 +145,15 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Lagret CV | Åpne `/cv/` etter opplastingen | «Vil du bruke cv.txt?» med teksten under «Sjekk at teksten ble riktig», hovedknappen «Bruk denne og gå videre» og «Last opp ny». Ikke filfeltet | | | ikke kjørt |
-| Rette teksten | Endre et ord i tekstfeltet og trykk «Bruk denne og gå videre» | Siden lastes på nytt med «CV-teksten er lagret.» og den rettede teksten. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
-| Logge inn på nytt | Logg ut og logg inn igjen | «Vil du bruke cv.txt?» med den rettede teksten | | | ikke kjørt |
-| Tom tekst | Slett all teksten og trykk «Bruk denne og gå videre» | Nettleseren stopper skjemaet, fordi feltet har `required`. Med bare mellomrom: «Noe må rettes» med «Skriv inn CV-teksten, eller last opp en ny fil.», og den lagrede teksten er uendret | | | ikke kjørt |
-| For lang tekst | Lim inn over 30 000 tegn og trykk «Bruk denne og gå videre» | «Noe må rettes» med «CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen.». Teksten du limte inn, står fortsatt i feltet | | | ikke kjørt |
-| Last opp ny | Trykk «Last opp ny» | «Hvilken CV vil du bruke?» med filfeltet og «Tilbake». «Tilbake» viser den lagrede CV-en igjen, uendret | | | ikke kjørt |
-| Ny fil | Trykk «Last opp ny», velg `A/cv.pdf` og trykk «Last opp» | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
-| Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | | | ikke kjørt |
-| Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | | | ikke kjørt |
+| Lagret CV | Åpne `/cv/` etter opplastingen | «Vil du bruke cv.txt?» med teksten under «Sjekk at teksten ble riktig», hovedknappen «Bruk denne og gå videre» og «Last opp ny». Ikke filfeltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Rette teksten | Endre et ord i tekstfeltet og trykk «Bruk denne og gå videre» | Siden lastes på nytt med «CV-teksten er lagret.» og den rettede teksten. F5 sender ikke skjemaet på nytt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Logge inn på nytt | Logg ut og logg inn igjen | «Vil du bruke cv.txt?» med den rettede teksten | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tom tekst | Slett all teksten og trykk «Bruk denne og gå videre» | Nettleseren stopper skjemaet, fordi feltet har `required`. Med bare mellomrom: «Noe må rettes» med «Skriv inn CV-teksten, eller last opp en ny fil.», og den lagrede teksten er uendret | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| For lang tekst | Lim inn over 30 000 tegn og trykk «Bruk denne og gå videre» | «Noe må rettes» med «CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen.». Teksten du limte inn, står fortsatt i feltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med 31 000 tegn limt inn |
+| Last opp ny | Trykk «Last opp ny» | «Hvilken CV vil du bruke?» med filfeltet og «Tilbake». «Tilbake» viser den lagrede CV-en igjen, uendret | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Ny fil | Trykk «Last opp ny», velg `A/cv.pdf` og trykk «Last opp» | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en oppdiktet `.docx` |
+| Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 2.4: Prøve med eksempel A, B eller C
 
@@ -163,16 +163,16 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Knappene | Åpne `/cv/` uten CV | Under «Last opp» står «… eller prøv med et eksempel:» med knappene A, B og C | | | ikke kjørt |
-| Velg C | Trykk C | «Vil du bruke cv.pdf?» med teksten til Jonas Eide. Venstre kolonne (FERDIGHETER, SPRÅK, INTERESSER) står samlet før PROFIL. Ingen egen melding. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
-| Velg A | Trykk «Last opp ny», så A | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
-| Velg B | Trykk «Last opp ny», så B | «Vil du bruke cv.txt?» med teksten til Sofie Lunde, med æ, ø og å riktig | | | ikke kjørt |
-| Lagret CV | Åpne `/cv/` med en CV | Ingen eksempelknapper, bare «Vil du bruke …?» | | | ikke kjørt |
-| KI-modus | Sett `TESTMODUS=false` og en oppdiktet API-nøkkel (for eksempel `sk-ant-oppdiktet`) i `app/.env`, start på nytt og åpne `/cv/?ny=1`. En oppdiktet nøkkel holder, fordi siden ikke kaller Claude | Ingen eksempelknapper og ikke noe testmodus-banner | | | ikke kjørt |
-| Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | | | ikke kjørt |
-| Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | | | ikke kjørt |
-| Varsel ved «Last opp ny» | Trykk A, «Bruk denne og gå videre» og «Analyser». Gå til steg 1 med fremdriftslinjen og trykk «Last opp ny» | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | | | ikke kjørt |
+| Knappene | Åpne `/cv/` uten CV | Under «Last opp» står «… eller prøv med et eksempel:» med knappene A, B og C | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Velg C | Trykk C | «Vil du bruke cv.pdf?» med teksten til Jonas Eide. Venstre kolonne (FERDIGHETER, SPRÅK, INTERESSER) står samlet før PROFIL. Ingen egen melding. F5 sender ikke skjemaet på nytt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Velg A | Trykk «Last opp ny», så A | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Velg B | Trykk «Last opp ny», så B | «Vil du bruke cv.txt?» med teksten til Sofie Lunde, med æ, ø og å riktig | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Lagret CV | Åpne `/cv/` med en CV | Ingen eksempelknapper, bare «Vil du bruke …?» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| KI-modus | Sett `TESTMODUS=false` og en oppdiktet API-nøkkel (for eksempel `sk-ant-oppdiktet`) i `app/.env`, start på nytt og åpne `/cv/?ny=1`. En oppdiktet nøkkel holder, fordi siden ikke kaller Claude | Ingen eksempelknapper og ikke noe testmodus-banner | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med den oppdiktede nøkkelen `sk-ant-oppdiktet` |
+| Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Varsel ved «Last opp ny» | Trykk A, «Bruk denne og gå videre» og «Analyser». Gå til steg 1 med fremdriftslinjen og trykk «Last opp ny» | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 2.5: Slette dokumentene mine
 
@@ -182,16 +182,16 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Min konto | Åpne Min konto | Seksjonen «Slett mine dokumenter» med en grå knapp står over «Slett konto» | | | ikke kjørt |
-| Hele flyten | Trykk «Slett mine dokumenter» i Min konto, og så den røde knappen «Slett mine dokumenter» | Bekreftelsessiden har overskriften «Slett mine dokumenter» og teksten «Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. Kontoen din beholdes.». Etterpå kommer du til steg 1 med «Dokumentene dine er slettet.» over «Hvilken CV vil du bruke?». Du er fortsatt innlogget, og Min konto viser e-posten din | | | ikke kjørt |
-| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto. CV-en finnes fortsatt i steg 1 | | | ikke kjørt |
-| Uten CV | Slett dokumentene, og åpne `/min-konto/slett-dokumenter/` igjen og trykk den røde knappen | Samme melding i steg 1, ingen feilside | | | ikke kjørt |
-| Dokumenter som ikke kan leses | Ta en kopi av `app/.env`. Stopp serveren, bytt `KRYPTERINGSNOKKEL` i `app/.env` med en ny nøkkel fra `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`, og start på nytt. Åpne `/cv/`, trykk «Slett mine dokumenter» og så den røde knappen. Legg tilbake kopien av `.env` og start på nytt før du laster opp noe, så det ikke blir liggende nye dokumenter som ikke kan leses med den riktige nøkkelen. Har du lastet opp med den nye nøkkelen, sletter du dokumentene igjen etter at kopien er lagt tilbake | `/cv/` sender deg til «Dokumentene dine kan ikke leses» med knappen «Slett mine dokumenter». Etter slettingen er du i steg 1 med «Dokumentene dine er slettet.» | | | ikke kjørt |
-| Besøkende | Logg ut og åpne `/dokumenter-kan-ikke-leses/` | Ingen knapp for å slette | | | ikke kjørt |
-| Bare tastatur | Fra Min konto: gå med Tab til «Slett mine dokumenter» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på den røde knappen sletter dokumentene | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px og se på Min konto og bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
-| Tilbakeknappen etter sletting | Slett dokumentene, og trykk tilbakeknappen i nettleseren én eller flere ganger, til bekreftelsessiden og steg 1 med CV-en | Nettleseren viser ikke sidene fra hurtigbufferen. Steg 1 viser ikke den slettede CV-teksten, og bekreftelsessiden lastes på nytt uten å slette noe før du trykker den røde knappen igjen | | | ikke kjørt |
-| Analyse, brev og CV-forbedring | Lag en analyse med «Analyser» i steg 2, og slett dokumentene fra Min konto | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | | | ikke kjørt |
+| Min konto | Åpne Min konto | Seksjonen «Slett mine dokumenter» med en grå knapp står over «Slett konto» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Hele flyten | Trykk «Slett mine dokumenter» i Min konto, og så den røde knappen «Slett mine dokumenter» | Bekreftelsessiden har overskriften «Slett mine dokumenter» og teksten «Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. Kontoen din beholdes.». Etterpå kommer du til steg 1 med «Dokumentene dine er slettet.» over «Hvilken CV vil du bruke?». Du er fortsatt innlogget, og Min konto viser e-posten din | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto. CV-en finnes fortsatt i steg 1 | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Uten CV | Slett dokumentene, og åpne `/min-konto/slett-dokumenter/` igjen og trykk den røde knappen | Samme melding i steg 1, ingen feilside | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Dokumenter som ikke kan leses | Ta en kopi av `app/.env`. Stopp serveren, bytt `KRYPTERINGSNOKKEL` i `app/.env` med en ny nøkkel fra `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`, og start på nytt. Åpne `/cv/`, trykk «Slett mine dokumenter» og så den røde knappen. Legg tilbake kopien av `.env` og start på nytt før du laster opp noe, så det ikke blir liggende nye dokumenter som ikke kan leses med den riktige nøkkelen. Har du lastet opp med den nye nøkkelen, sletter du dokumentene igjen etter at kopien er lagt tilbake | `/cv/` sender deg til «Dokumentene dine kan ikke leses» med knappen «Slett mine dokumenter». Etter slettingen er du i steg 1 med «Dokumentene dine er slettet.» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok. Claude byttet `KRYPTERINGSNOKKEL` og satte den riktige tilbake etterpå. `/cv/` sendte til «Dokumentene dine kan ikke leses», og etter slettingen var kontoen uten CV |
+| Besøkende | Logg ut og åpne `/dokumenter-kan-ikke-leses/` | Ingen knapp for å slette | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Bare tastatur | Fra Min konto: gå med Tab til «Slett mine dokumenter» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på den røde knappen sletter dokumentene | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px | Sett bredden til 320 px og se på Min konto og bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tilbakeknappen etter sletting | Slett dokumentene, og trykk tilbakeknappen i nettleseren én eller flere ganger, til bekreftelsessiden og steg 1 med CV-en | Nettleseren viser ikke sidene fra hurtigbufferen. Steg 1 viser ikke den slettede CV-teksten, og bekreftelsessiden lastes på nytt uten å slette noe før du trykker den røde knappen igjen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Analyse, brev og CV-forbedring | Lag en analyse med «Analyser» i steg 2, og slett dokumentene fra Min konto | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | 2026-12-11 | Haakon (Chrome, Windows 11) | ok. Analyse og brev for eksempel A ble laget og slettet fra Min konto. Claude sjekket databasen etterpå: kontoen finnes, med 0 CV-er, 0 analyser og 0 brev |
 
 ## Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)
 
@@ -201,13 +201,13 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Utfylt annonse | Kom til steg 2 fra eksempel A | Annonsen til A står i feltet, norsk er valgt, og påminnelsen sier «Testmodus: ingenting sendes …» | | | ikke kjørt |
-| Eksempel C | Kom til steg 2 fra eksempel C. Velg «Engelsk» for å få svarene på engelsk | Den engelske annonsen til C står i feltet, og norsk er valgt. Språket fylles ikke inn fra eksempelparet (beslutning etter gjennomgangen av PR #144). C har lagrede svar på begge språkene | | | ikke kjørt |
-| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren kutter ikke teksten over 15 000 tegn. Etter «Analyser» står «Annonsen kan ha maks 15 000 tegn.» ved feltet | | | ikke kjørt |
-| Uten JavaScript | Slå av JavaScript og last siden på nytt. Send en annonse på under 100 tegn | Ingen teller vises. Skjemaet sendes, og «Annonsen må ha minst 100 tegn.» står i oppsummeringen og ved feltet | | | ikke kjørt |
-| Radioknapper | Velg «Engelsk» ved å trykke på ordet, og bruk piltastene. Mål raden med inspektøren | Ordet velger knappen, piltastene bytter språk, og hver rad er minst 44 px høy | | | ikke kjørt |
-| KI-modus | Start appen med API-nøkkel i `.env` og åpne steg 2 | Påminnelsen om at CV-teksten og annonsen sendes til Claude fra Anthropic står rett over «Analyser», med lenken «Les mer om personvern» til Min konto | | | ikke kjørt |
-| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus | Ingen vannrett rulling. Feltene, telleren og påminnelsen er lesbare | | | ikke kjørt |
+| Utfylt annonse | Kom til steg 2 fra eksempel A | Annonsen til A står i feltet, norsk er valgt, og påminnelsen sier «Testmodus: ingenting sendes …» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Eksempel C | Kom til steg 2 fra eksempel C. Velg «Engelsk» for å få svarene på engelsk | Den engelske annonsen til C står i feltet, og norsk er valgt. Språket fylles ikke inn fra eksempelparet (beslutning etter gjennomgangen av PR #144). C har lagrede svar på begge språkene | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren kutter ikke teksten over 15 000 tegn. Etter «Analyser» står «Annonsen kan ha maks 15 000 tegn.» ved feltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med 31 000 tegn limt inn |
+| Uten JavaScript | Slå av JavaScript og last siden på nytt. Send en annonse på under 100 tegn | Ingen teller vises. Skjemaet sendes, og «Annonsen må ha minst 100 tegn.» står i oppsummeringen og ved feltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Radioknapper | Velg «Engelsk» ved å trykke på ordet, og bruk piltastene. Mål raden med inspektøren | Ordet velger knappen, piltastene bytter språk, og hver rad er minst 44 px høy | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| KI-modus | Start appen med API-nøkkel i `.env` og åpne steg 2 | Påminnelsen om at CV-teksten og annonsen sendes til Claude fra Anthropic står rett over «Analyser», med lenken «Les mer om personvern» til Min konto | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en oppdiktet API-nøkkel (siden kaller ikke Claude) |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus | Ingen vannrett rulling. Feltene, telleren og påminnelsen er lesbare | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)
 
@@ -219,13 +219,13 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Eksempel A | Trykk «Analyser» med annonsen til A | Steg 3 viser «2 av 4 funnet», Git og Python under «Finnes i CV-en», førerkort klasse B og SQL under «Mangler i CV-en», og merket «Telt automatisk» | | | ikke kjørt |
-| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 3 | Steg 2 vises med annonsen. Nettleseren spør ikke om å sende skjemaet på nytt, og ingen ny analyse lages | | | ikke kjørt |
-| Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | | | ikke kjørt |
-| Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | | | ikke kjørt |
-| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | | | ikke kjørt |
-| Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | | | ikke kjørt |
-| Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | | | ikke kjørt |
+| Eksempel A | Trykk «Analyser» med annonsen til A | Steg 3 viser «2 av 4 funnet», Git og Python under «Finnes i CV-en», førerkort klasse B og SQL under «Mangler i CV-en», og merket «Telt automatisk» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 3 | Steg 2 vises med annonsen. Nettleseren spør ikke om å sende skjemaet på nytt, og ingen ny analyse lages | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med et ønsket nøkkelord på 60 tegn |
+| Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med Skjermleser i Windows |
+| Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en annonse på 119 tegn uten kjente ord |
 
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
