@@ -177,7 +177,7 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Det er ikke bekreftet at 50 ms er nok til at meldingen om Ctrl+C avbryter opplesningen av feltet etter `felt.focus()` (medium, ikke bekreftet).
   evidence: Funn B2 i gjennomgangen av issue #142. Prøven med VoiceOver i Chrome med nektet utklippstavle avgjør det.
-  status: Bekreftet 2026-12-09. Med 50 ms ble meldingen ikke lest. Løst med et sekunds pause (`VENT_ETTER_FOKUS_MS`).
+  status: Bekreftet 2026-12-09. Med 50 ms ble meldingen ikke lest. Et sekunds pause (`VENT_ETTER_FOKUS_MS`) virket med et kort testbrev på to avsnitt. Med et ekte brev på fem avsnitt leste VoiceOver i Chrome bare første avsnitt og aldri meldingen (prøvd på `main` 2026-12-10). Henrik godtok det som et kjent avvik samme dag, se raden «Skjermleser» under story 7.1 i `docs/testplan.md`.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-142-kopier-skjermleser.md`
   summary: Det er ikke bekreftet at VoiceOver skiller «Kopiert!» fra «Kopiert!» med ` ` på slutten (medium, ikke bekreftet).
