@@ -26,7 +26,7 @@ Kjøre de fem radene i `docs/testplan.md` som sto som «ikke kjørt» uten eier 
 
 ## Våre vurderinger og korrigeringer
 
-_Fylles inn av Ole._
+Jeg synes det var nyttig å gå gjennom de fem radene som ingen i gruppa hadde ansvar for, og teste dem i Safari sammen med Claude Code. Alle fem testene besto, og det ble ikke oppdaget noen feil i selve applikasjonen. Vi fant imidlertid et avvik i testplanen for 0.3, der forventningen om at «Noe må rettes» skulle lenke direkte til feltet, ikke stemte med hvordan funksjonen faktisk skulle fungere. Dette viser at det ikke alltid er koden som inneholder feil, men at også testplaner og dokumentasjon må kontrolleres. Jeg synes det var nyttig at Claude Code forklarte konkret hva jeg skulle gjøre under testingen, fordi det gjorde det enklere å gjennomføre kontrollene systematisk. Vi fikk også kontrollert overskriftene i Min konto med VoiceOver.
 
 ## Resultat
 
