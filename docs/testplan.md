@@ -224,7 +224,7 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 | Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 | Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 | 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med et ønsket nøkkelord på 60 tegn |
-| Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | 2026-12-11 | Haakon (Chrome, Windows 11) | ok (hvilken skjermleser er ikke notert) |
+| Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med Skjermleser i Windows |
 | Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en annonse på 119 tegn uten kjente ord |
 
 ## Story 4.4: Claude-klient og prompt for gap-analysen

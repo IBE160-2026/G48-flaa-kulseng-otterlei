@@ -33,7 +33,7 @@ Ole sa at Haakon hadde manuelle sjekker igjen for sine egne stories. Målet var 
 - **h3:** Haakon ville ha en issue for at h3 er like stor som h2 (issue #196). Retting av stilen tas eventuelt i en egen PR.
 - **«Last opp ny» (2.3):** Haakon svarte først «klarer ikkje åpne eksempelet». Claude spurte hva som ikke virket, og Haakon svarte at sjekken virket, men at han var usikker på hva Claude mente. Raden ble ført inn som ok.
 - **Sjekk 20 i runde 3:** Haakon svarte «20, 21:ja». Claude førte inn begge som ok og spurte, og Haakon bekreftet at 20 var ok.
-- **Skjermleseren (3.3):** Haakon svarte «okey alt ser bra ut». Hvilken skjermleser han brukte, er ikke notert.
+- **Skjermleseren (3.3):** Haakon svarte «okey alt ser bra ut», og etterpå at han hadde brukt Skjermleser i Windows.
 
 ## Resultat
 

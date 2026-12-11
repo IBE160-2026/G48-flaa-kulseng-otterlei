@@ -17,7 +17,7 @@ Ole sa at Haakon hadde manuelle sjekker igjen for sine egne stories. Haakon vill
 - Claude laget oppdiktede testfiler i scratchpad (en TXT på 6,6 MB, en i UTF-16, en PDF uten tekst, en falsk `.docx` og 31 000 tegn). De ligger ikke i repoet.
 - `.env` ble byttet to ganger: KI-modus med `sk-ant-oppdiktet`, og en ny `KRYPTERINGSNOKKEL`. Den opprinnelige fila ble lagt tilbake, og CV-en som var igjen, kan leses. Databasen og serverloggen ble sjekket for slettingene i 2.5.
 - PR #197: https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/197. Den lukker de sju issuene når den flettes.
-- Det er ikke notert hvilken skjermleser som ble brukt for 3.3.
+- Skjermleseren for 3.3 var Skjermleser i Windows.
 
 ### Åpne punkter
 - Issue #196: h3 har ingen egen stil og blir like stor som h2.
