@@ -98,6 +98,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-10 | [Manuelle sjekker for story 5.4 og 5.6](2026-12-10-manuelle-sjekker-5-4-og-5-6.md) | Henrik |
 | 2026-12-10 | [Issue #185: oppsettet for story 7.1–7.3, og Epic 7 ferdig i sprintstatusen](2026-12-10-issue-185-oppsett-7-1-og-epic-7.md) | Henrik |
 | 2026-12-10 | [README: hvilken nøkkel KI-modus trenger](2026-12-10-readme-api-nokkel.md) | Ole |
+| 2026-12-10 | [Manuelle sjekker: story 5.4 i KI-modus, mørk modus og personvernteksten (#189, #158, #155)](2026-12-10-ki-modus-5-4.md) | Ole |
 
 ## Slik skriver du et innlegg
 
