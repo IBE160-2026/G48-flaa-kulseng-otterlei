@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-11 |
 | **Hvem** | Ole |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | `008f5fa`, `babefd2` og `f368892` (testplanen) og commiten med denne loggen, på branchen `test/manuelle-sjekker-epic1` |
+| **Commits / PR** | `008f5fa`, `babefd2` og `f368892` (testplanen) og `a3cf357` (denne loggen), på branchen `test/manuelle-sjekker-epic1`, [PR #195](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/195) |
 
 ## Mål
 
