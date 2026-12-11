@@ -182,16 +182,16 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Min konto | Åpne Min konto | Seksjonen «Slett mine dokumenter» med en grå knapp står over «Slett konto» | | | ikke kjørt |
-| Hele flyten | Trykk «Slett mine dokumenter» i Min konto, og så den røde knappen «Slett mine dokumenter» | Bekreftelsessiden har overskriften «Slett mine dokumenter» og teksten «Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. Kontoen din beholdes.». Etterpå kommer du til steg 1 med «Dokumentene dine er slettet.» over «Hvilken CV vil du bruke?». Du er fortsatt innlogget, og Min konto viser e-posten din | | | ikke kjørt |
-| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto. CV-en finnes fortsatt i steg 1 | | | ikke kjørt |
-| Uten CV | Slett dokumentene, og åpne `/min-konto/slett-dokumenter/` igjen og trykk den røde knappen | Samme melding i steg 1, ingen feilside | | | ikke kjørt |
+| Min konto | Åpne Min konto | Seksjonen «Slett mine dokumenter» med en grå knapp står over «Slett konto» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Hele flyten | Trykk «Slett mine dokumenter» i Min konto, og så den røde knappen «Slett mine dokumenter» | Bekreftelsessiden har overskriften «Slett mine dokumenter» og teksten «Er du sikker? CV-en, annonsen og resultatet slettes, og det kan ikke angres. Kontoen din beholdes.». Etterpå kommer du til steg 1 med «Dokumentene dine er slettet.» over «Hvilken CV vil du bruke?». Du er fortsatt innlogget, og Min konto viser e-posten din | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Avbryt | Åpne bekreftelsessiden og trykk «Avbryt» | Du kommer tilbake til Min konto. CV-en finnes fortsatt i steg 1 | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Uten CV | Slett dokumentene, og åpne `/min-konto/slett-dokumenter/` igjen og trykk den røde knappen | Samme melding i steg 1, ingen feilside | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 | Dokumenter som ikke kan leses | Ta en kopi av `app/.env`. Stopp serveren, bytt `KRYPTERINGSNOKKEL` i `app/.env` med en ny nøkkel fra `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`, og start på nytt. Åpne `/cv/`, trykk «Slett mine dokumenter» og så den røde knappen. Legg tilbake kopien av `.env` og start på nytt før du laster opp noe, så det ikke blir liggende nye dokumenter som ikke kan leses med den riktige nøkkelen. Har du lastet opp med den nye nøkkelen, sletter du dokumentene igjen etter at kopien er lagt tilbake | `/cv/` sender deg til «Dokumentene dine kan ikke leses» med knappen «Slett mine dokumenter». Etter slettingen er du i steg 1 med «Dokumentene dine er slettet.» | | | ikke kjørt |
-| Besøkende | Logg ut og åpne `/dokumenter-kan-ikke-leses/` | Ingen knapp for å slette | | | ikke kjørt |
-| Bare tastatur | Fra Min konto: gå med Tab til «Slett mine dokumenter» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på den røde knappen sletter dokumentene | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px og se på Min konto og bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | | | ikke kjørt |
-| Tilbakeknappen etter sletting | Slett dokumentene, og trykk tilbakeknappen i nettleseren én eller flere ganger, til bekreftelsessiden og steg 1 med CV-en | Nettleseren viser ikke sidene fra hurtigbufferen. Steg 1 viser ikke den slettede CV-teksten, og bekreftelsessiden lastes på nytt uten å slette noe før du trykker den røde knappen igjen | | | ikke kjørt |
-| Analyse, brev og CV-forbedring | Lag en analyse med «Analyser» i steg 2, og slett dokumentene fra Min konto | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | | | ikke kjørt |
+| Besøkende | Logg ut og åpne `/dokumenter-kan-ikke-leses/` | Ingen knapp for å slette | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Bare tastatur | Fra Min konto: gå med Tab til «Slett mine dokumenter» og trykk Enter. På bekreftelsessiden: Tab til «Avbryt» og så til den røde knappen | Fokusringen synes på lenken og begge knappene. Enter på den røde knappen sletter dokumentene | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px | Sett bredden til 320 px og se på Min konto og bekreftelsessiden | Ingen vannrett rulling. Knappene er minst 44 px høye og brytes pent | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tilbakeknappen etter sletting | Slett dokumentene, og trykk tilbakeknappen i nettleseren én eller flere ganger, til bekreftelsessiden og steg 1 med CV-en | Nettleseren viser ikke sidene fra hurtigbufferen. Steg 1 viser ikke den slettede CV-teksten, og bekreftelsessiden lastes på nytt uten å slette noe før du trykker den røde knappen igjen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Analyse, brev og CV-forbedring | Lag en analyse med «Analyser» i steg 2, og slett dokumentene fra Min konto | Alt slettes, og kontoen finnes. Dekket av de automatiske testene i `analyse/tests/test_slett_dokumenter.py` | 2026-12-11 | Haakon (Chrome, Windows 11) | ok. Analyse og brev for eksempel A ble laget og slettet fra Min konto. Claude sjekket databasen etterpå: kontoen finnes, med 0 CV-er, 0 analyser og 0 brev |
 
 ## Story 3.2: Lime inn annonsen og velge språk og nøkkelord (steg 2)
 
@@ -201,13 +201,13 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Utfylt annonse | Kom til steg 2 fra eksempel A | Annonsen til A står i feltet, norsk er valgt, og påminnelsen sier «Testmodus: ingenting sendes …» | | | ikke kjørt |
-| Eksempel C | Kom til steg 2 fra eksempel C. Velg «Engelsk» for å få svarene på engelsk | Den engelske annonsen til C står i feltet, og norsk er valgt. Språket fylles ikke inn fra eksempelparet (beslutning etter gjennomgangen av PR #144). C har lagrede svar på begge språkene | | | ikke kjørt |
-| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren kutter ikke teksten over 15 000 tegn. Etter «Analyser» står «Annonsen kan ha maks 15 000 tegn.» ved feltet | | | ikke kjørt |
-| Uten JavaScript | Slå av JavaScript og last siden på nytt. Send en annonse på under 100 tegn | Ingen teller vises. Skjemaet sendes, og «Annonsen må ha minst 100 tegn.» står i oppsummeringen og ved feltet | | | ikke kjørt |
-| Radioknapper | Velg «Engelsk» ved å trykke på ordet, og bruk piltastene. Mål raden med inspektøren | Ordet velger knappen, piltastene bytter språk, og hver rad er minst 44 px høy | | | ikke kjørt |
+| Utfylt annonse | Kom til steg 2 fra eksempel A | Annonsen til A står i feltet, norsk er valgt, og påminnelsen sier «Testmodus: ingenting sendes …» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Eksempel C | Kom til steg 2 fra eksempel C. Velg «Engelsk» for å få svarene på engelsk | Den engelske annonsen til C står i feltet, og norsk er valgt. Språket fylles ikke inn fra eksempelparet (beslutning etter gjennomgangen av PR #144). C har lagrede svar på begge språkene | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tegnteller | Skriv og slett tekst i annonsefeltet. Lim inn en lang tekst | Under feltet står for eksempel «1 234 / 15 000 tegn», og tallet følger teksten. Nettleseren kutter ikke teksten over 15 000 tegn. Etter «Analyser» står «Annonsen kan ha maks 15 000 tegn.» ved feltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med 31 000 tegn limt inn |
+| Uten JavaScript | Slå av JavaScript og last siden på nytt. Send en annonse på under 100 tegn | Ingen teller vises. Skjemaet sendes, og «Annonsen må ha minst 100 tegn.» står i oppsummeringen og ved feltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Radioknapper | Velg «Engelsk» ved å trykke på ordet, og bruk piltastene. Mål raden med inspektøren | Ordet velger knappen, piltastene bytter språk, og hver rad er minst 44 px høy | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 | KI-modus | Start appen med API-nøkkel i `.env` og åpne steg 2 | Påminnelsen om at CV-teksten og annonsen sendes til Claude fra Anthropic står rett over «Analyser», med lenken «Les mer om personvern» til Min konto | | | ikke kjørt |
-| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus | Ingen vannrett rulling. Feltene, telleren og påminnelsen er lesbare | | | ikke kjørt |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus | Ingen vannrett rulling. Feltene, telleren og påminnelsen er lesbare | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 3.3: Kjøre «Analyser» og se nøkkelordanalysen (steg 3)
 
@@ -219,13 +219,13 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Eksempel A | Trykk «Analyser» med annonsen til A | Steg 3 viser «2 av 4 funnet», Git og Python under «Finnes i CV-en», førerkort klasse B og SQL under «Mangler i CV-en», og merket «Telt automatisk» | | | ikke kjørt |
-| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 3 | Steg 2 vises med annonsen. Nettleseren spør ikke om å sende skjemaet på nytt, og ingen ny analyse lages | | | ikke kjørt |
-| Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | | | ikke kjørt |
-| Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | | | ikke kjørt |
-| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | | | ikke kjørt |
+| Eksempel A | Trykk «Analyser» med annonsen til A | Steg 3 viser «2 av 4 funnet», Git og Python under «Finnes i CV-en», førerkort klasse B og SQL under «Mangler i CV-en», og merket «Telt automatisk» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tilbakeknappen | Trykk tilbakeknappen i nettleseren fra steg 3 | Steg 2 vises med annonsen. Nettleseren spør ikke om å sende skjemaet på nytt, og ingen ny analyse lages | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Uten farge | Se på brikkene i gråtoner (Rendering, «Emulate vision deficiencies», Achromatopsia) | Nøkkelordene som mangler, har stiplet kant og står under egen overskrift | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tvungne farger | Rendering, `forced-colors: active` | Måleren har kant, og den fylte delen synes. Brikkene har kant | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px og mørk modus | Sett bredden til 320 px og slå på mørk modus. Prøv også et ønsket nøkkelord på 60 tegn uten mellomrom | Brikkene brytes over flere linjer uten vannrett rulling, og teksten er lesbar | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med et ønsket nøkkelord på 60 tegn |
 | Skjermleser | Gå gjennom steg 3 med NVDA eller Skjermleser i Windows | Overskriftene «Finnes i CV-en» og «Mangler i CV-en» leses opp med nøkkelordene. «N av M funnet» leses én gang, og måleren leses ikke | | | ikke kjørt |
-| Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | | | ikke kjørt |
+| Ingen nøkkelord | Lim inn en annonse uten kjente ord (for eksempel bare om å være blid og pålitelig) og trykk «Analyser» | «Fant ingen kjente nøkkelord i annonsen …» med lenken «Gå til steg 2», og ingen måler | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en annonse på 119 tegn uten kjente ord |
 
 ## Story 4.4: Claude-klient og prompt for gap-analysen
 
