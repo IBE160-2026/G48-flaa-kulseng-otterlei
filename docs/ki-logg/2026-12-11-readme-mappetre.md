@@ -22,7 +22,7 @@ Ole ba Claude rydde i de åpne issuene før innleveringen. Claude foreslo å ret
 
 ## Våre vurderinger og korrigeringer
 
-Ole godkjente rettelsen. <!-- Ole: skriv gjerne en kort vurdering med egne ord her. -->
+Jeg synes det var bra at vi oppdaget og rettet feilen i README-en da vi ryddet opp i issuene. Fire av mappene var oppført to ganger, noe som kunne skape forvirring for Bård når han skulle sette seg inn i prosjektstrukturen og teste applikasjonen. README-en er viktig fordi den gir sensor en oversikt over prosjektet og gjør det enklere å forstå hvordan det er organisert. Dette viser at også små feil i dokumentasjonen bør rettes, siden de kan påvirke hvor enkelt det er for andre å forstå og vurdere prosjektet.
 
 ## Resultat
 
