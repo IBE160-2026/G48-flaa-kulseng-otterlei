@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-10 |
 | **Hvem** | Ole |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | Branchen `docs/readme-api-nokkel` |
+| **Commits / PR** | PR #182 |
 
 ## Mål
 
