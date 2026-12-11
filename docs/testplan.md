@@ -145,15 +145,15 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Lagret CV | Åpne `/cv/` etter opplastingen | «Vil du bruke cv.txt?» med teksten under «Sjekk at teksten ble riktig», hovedknappen «Bruk denne og gå videre» og «Last opp ny». Ikke filfeltet | | | ikke kjørt |
-| Rette teksten | Endre et ord i tekstfeltet og trykk «Bruk denne og gå videre» | Siden lastes på nytt med «CV-teksten er lagret.» og den rettede teksten. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
-| Logge inn på nytt | Logg ut og logg inn igjen | «Vil du bruke cv.txt?» med den rettede teksten | | | ikke kjørt |
-| Tom tekst | Slett all teksten og trykk «Bruk denne og gå videre» | Nettleseren stopper skjemaet, fordi feltet har `required`. Med bare mellomrom: «Noe må rettes» med «Skriv inn CV-teksten, eller last opp en ny fil.», og den lagrede teksten er uendret | | | ikke kjørt |
-| For lang tekst | Lim inn over 30 000 tegn og trykk «Bruk denne og gå videre» | «Noe må rettes» med «CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen.». Teksten du limte inn, står fortsatt i feltet | | | ikke kjørt |
-| Last opp ny | Trykk «Last opp ny» | «Hvilken CV vil du bruke?» med filfeltet og «Tilbake». «Tilbake» viser den lagrede CV-en igjen, uendret | | | ikke kjørt |
-| Ny fil | Trykk «Last opp ny», velg `A/cv.pdf` og trykk «Last opp» | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
-| Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | | | ikke kjørt |
-| Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | | | ikke kjørt |
+| Lagret CV | Åpne `/cv/` etter opplastingen | «Vil du bruke cv.txt?» med teksten under «Sjekk at teksten ble riktig», hovedknappen «Bruk denne og gå videre» og «Last opp ny». Ikke filfeltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Rette teksten | Endre et ord i tekstfeltet og trykk «Bruk denne og gå videre» | Siden lastes på nytt med «CV-teksten er lagret.» og den rettede teksten. F5 sender ikke skjemaet på nytt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Logge inn på nytt | Logg ut og logg inn igjen | «Vil du bruke cv.txt?» med den rettede teksten | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Tom tekst | Slett all teksten og trykk «Bruk denne og gå videre» | Nettleseren stopper skjemaet, fordi feltet har `required`. Med bare mellomrom: «Noe må rettes» med «Skriv inn CV-teksten, eller last opp en ny fil.», og den lagrede teksten er uendret | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| For lang tekst | Lim inn over 30 000 tegn og trykk «Bruk denne og gå videre» | «Noe må rettes» med «CV-teksten er lengre enn 30 000 tegn. Fjern noe av teksten og prøv igjen.». Teksten du limte inn, står fortsatt i feltet | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med 31 000 tegn limt inn |
+| Last opp ny | Trykk «Last opp ny» | «Hvilken CV vil du bruke?» med filfeltet og «Tilbake». «Tilbake» viser den lagrede CV-en igjen, uendret | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Ny fil | Trykk «Last opp ny», velg `A/cv.pdf` og trykk «Last opp» | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Feil ved ny fil | Trykk «Last opp ny» og last opp en `.docx` | «Bare PDF og TXT kan lastes opp.» i opplastingen, med «Tilbake». Den lagrede CV-en finnes fortsatt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok, med en oppdiktet `.docx` |
+| Bare tastatur | Last `/cv/` med en lagret CV og bruk Tab | Rekkefølgen er tekstfeltet, «Last opp ny» og «Bruk denne og gå videre». Fokusringen synes på alt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 2.4: Prøve med eksempel A, B eller C
 
@@ -163,16 +163,16 @@ Fra story 2.3 viser `/cv/` den lagrede CV-en med «Vil du bruke …?» i stedet 
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Knappene | Åpne `/cv/` uten CV | Under «Last opp» står «… eller prøv med et eksempel:» med knappene A, B og C | | | ikke kjørt |
-| Velg C | Trykk C | «Vil du bruke cv.pdf?» med teksten til Jonas Eide. Venstre kolonne (FERDIGHETER, SPRÅK, INTERESSER) står samlet før PROFIL. Ingen egen melding. F5 sender ikke skjemaet på nytt | | | ikke kjørt |
-| Velg A | Trykk «Last opp ny», så A | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | | | ikke kjørt |
-| Velg B | Trykk «Last opp ny», så B | «Vil du bruke cv.txt?» med teksten til Sofie Lunde, med æ, ø og å riktig | | | ikke kjørt |
-| Lagret CV | Åpne `/cv/` med en CV | Ingen eksempelknapper, bare «Vil du bruke …?» | | | ikke kjørt |
+| Knappene | Åpne `/cv/` uten CV | Under «Last opp» står «… eller prøv med et eksempel:» med knappene A, B og C | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Velg C | Trykk C | «Vil du bruke cv.pdf?» med teksten til Jonas Eide. Venstre kolonne (FERDIGHETER, SPRÅK, INTERESSER) står samlet før PROFIL. Ingen egen melding. F5 sender ikke skjemaet på nytt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Velg A | Trykk «Last opp ny», så A | «Vil du bruke cv.pdf?» med teksten til Emma Haugen | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Velg B | Trykk «Last opp ny», så B | «Vil du bruke cv.txt?» med teksten til Sofie Lunde, med æ, ø og å riktig | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Lagret CV | Åpne `/cv/` med en CV | Ingen eksempelknapper, bare «Vil du bruke …?» | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 | KI-modus | Sett `TESTMODUS=false` og en oppdiktet API-nøkkel (for eksempel `sk-ant-oppdiktet`) i `app/.env`, start på nytt og åpne `/cv/?ny=1`. En oppdiktet nøkkel holder, fordi siden ikke kaller Claude | Ingen eksempelknapper og ikke noe testmodus-banner | | | ikke kjørt |
-| Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | | | ikke kjørt |
-| Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | | | ikke kjørt |
-| Varsel ved «Last opp ny» | Trykk A, «Bruk denne og gå videre» og «Analyser». Gå til steg 1 med fremdriftslinjen og trykk «Last opp ny» | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | | | ikke kjørt |
-| 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | | | ikke kjørt |
+| Bare tastatur | Åpne `/cv/` uten CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Last opp», A, B og C. Skjermleseren leser knappene som «Prøv med eksempel A» osv. Fokusringen synes på alt | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Bare tastatur med CV | Åpne `/cv/?ny=1` med en lagret CV i testmodus og bruk Tab | Rekkefølgen er filfeltet, «Tilbake», «Last opp», A, B og C | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| Varsel ved «Last opp ny» | Trykk A, «Bruk denne og gå videre» og «Analyser». Gå til steg 1 med fremdriftslinjen og trykk «Last opp ny» | «Dette erstatter analysen og utkastet du har nå.» står under innledningen, over opplastingen og eksempelknappene. Dekket av den automatiske testen `test_varselet_star_over_opplastingen_og_knappene_med_analyse` i `analyse/tests/test_eksempel.py` | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
+| 320 px | Sett bredden til 320 px | Teksten og knappene brytes uten vannrett rulling | 2026-12-11 | Haakon (Chrome, Windows 11) | ok |
 
 ## Story 2.5: Slette dokumentene mine
 
