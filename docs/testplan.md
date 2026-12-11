@@ -73,7 +73,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette dokumenter og konto» (het «Slette alt» før PR #141). Knappene for sletting står under teksten | 2026-12-11 | Ole (Safari 17.6, macOS 14.6.1) | bestått. E-posten står øverst, og den nye teksten og de fem overskriftene står under. Knappene står under teksten (kjørt 2026-12-08 av Haakon med den gamle teksten, ok) |
-| Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | | | ikke kjørt |
+| Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | 2026-12-11 | Ole (VoiceOver i Safari 17.6, macOS 14.6.1) | bestått. Rotoren (VO+U, «Overskrifter») leste «Min konto» som nivå 1, «Personvern» som nivå 2, de fem overskriftene fra personverntekst som nivå 3, og «Slett mine dokumenter» og «Slett konto» som nivå 2 |
 
 ## Story 1.4: Slette konto
 
