@@ -85,6 +85,7 @@ Synlig tekst, knapp og oppførsel uten skjermleser er som før.
 ## Spec Change Log
 
 - **2026-12-09, prøven med VoiceOver:** Henrik prøvde rettingen i Chrome. «Kopiert!» ved to trykk virket. Meldingen om Ctrl+C ble ikke lest med 50 ms (B2 bekreftet). Claude prøvde så et sekunds pause, der meldingen kom etter brevet (B1/E3 bekreftet: `assertive` avbryter ikke). Deretter prøvde Claude et eget område med `role="alert"`, som heller ikke avbrøt. Henrik endret beslutningen i den låste delen til å godta at meldingen kommer etter brevet. Endringen: `VENT_ETTER_FOKUS_MS = 1000` i `kopier.js` og testen av pausen. Forsøket med `role="alert"` er fjernet. KEEP: det vekslende `\u00a0`, at flagget byttes når teksten skrives, og at `aria-live` settes før området tømmes.
+- **2026-12-10, ny prøve på `main`:** Henrik prøvde med VoiceOver i Chrome på `main` med et brev laget i appen (5 avsnitt). Prøven 2026-12-09 brukte et kort testbrev laget i Django-skallet. «Kopiert!» ved to trykk virket. Ved nektet tilgang leste VoiceOver bare første avsnitt og aldri meldingen om Cmd+C, selv om den sto under knappen. Henrik godtok det som et kjent avvik. Raden i matrisen over («i VoiceOver etter brevet») gjelder derfor bare korte brev. Koden er ikke endret, bare kommentaren i `kopier.js`.
 
 ## Review Triage Log
 
