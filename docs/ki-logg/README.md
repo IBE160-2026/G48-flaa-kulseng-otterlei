@@ -84,6 +84,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-09 | [Sjekk for hånd av KI-forklaringen for par C (story 4.6 del 1)](2026-12-09-sjekk-4-6-par-c.md) | Henrik |
 | 2026-12-10 | [Sjekk for hånd av KI-forklaringen for par B (story 4.6 del 1)](2026-12-10-sjekk-4-6-par-b.md) | Haakon |
 | 2026-12-10 | [Sprintstatus: Epic 4 og Epic 6 er ferdige](2026-12-10-sprintstatus-epic-4-og-6.md) | Ole |
+| 2026-12-10 | [SM-1 i KI-modus (issue #167)](2026-12-10-sm1-ki-modus.md) | Ole |
 | 2026-12-09 | [Issue #142: skjermleseren i «Kopier teksten»](2026-12-09-issue-142-kopier-skjermleser.md) | Henrik |
 | 2026-12-08 – 2026-12-09 | [Manuelle sjekker for steg 4](2026-12-09-manuelle-sjekker-steg-4.md) | Henrik |
 | 2026-12-09 | [Issue #106: valgene gruppa tok etter gjennomgangene av Epic 1](2026-12-09-issue-106-valg-etter-epic-1.md) | Haakon |
@@ -95,6 +96,11 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-10 | [Issue #121: `autocomplete` i UX-DR36 og EXPERIENCE.md etter kuttet av 7.4](2026-12-10-issue-121-ux-dr36-autocomplete.md) | Henrik |
 | 2026-12-10 | [Issue #167: Gap-analysen i kjerneflyten](2026-12-10-issue-167-gap-analyse-i-kjerneflyten.md) | Henrik |
 | 2026-12-10 | [Manuelle sjekker for story 5.4 og 5.6](2026-12-10-manuelle-sjekker-5-4-og-5-6.md) | Henrik |
+| 2026-12-10 | [Issue #185: oppsettet for story 7.1–7.3, og Epic 7 ferdig i sprintstatusen](2026-12-10-issue-185-oppsett-7-1-og-epic-7.md) | Henrik |
+| 2026-12-10 | [README: hvilken nøkkel KI-modus trenger](2026-12-10-readme-api-nokkel.md) | Ole |
+| 2026-12-10 | [Manuelle sjekker: story 5.4 i KI-modus, mørk modus og personvernteksten (#189, #158, #155)](2026-12-10-ki-modus-5-4.md) | Ole |
+| 2026-12-10 | [Issue #188: oppsettet for story 5.7 i testplanen](2026-12-10-issue-188-oppsett-5-7.md) | Henrik |
+| 2026-12-10 | [CLAUDE.md: status og mappestruktur etter byggingen](2026-12-10-claude-md-status.md) | Henrik |
 | 2026-12-10 | [Gjennomgang av #181 og #182, og skjermleseren i «Kopier teksten» (issue #142)](2026-12-10-gjennomgang-181-182-og-issue-142.md) | Henrik |
 
 ## Slik skriver du et innlegg

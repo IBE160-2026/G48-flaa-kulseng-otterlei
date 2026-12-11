@@ -325,7 +325,7 @@ def test_personvernsiden_forklarer_alle_punktene(client):
     assert "Med «Start ny søknad» slettes resultatet, men CV-en beholdes" in tekst
     assert "til du sletter det" in tekst
     # Hva som sendes til KI, og hva som aldri sendes
-    assert "sender appen CV-teksten, stillingsannonsen og valgene dine" in tekst
+    assert "sender appen CV-teksten, stillingsannonsen, de ønskede nøkkelordene og valgene dine" in tekst
     assert "E-posten og passordet til kontoen sendes aldri" in tekst
     # Navn og kontaktinformasjon som kan fjernes når CV-teksten rettes
     assert "navnet ditt og kontaktinformasjon" in tekst

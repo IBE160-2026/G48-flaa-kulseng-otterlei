@@ -12,7 +12,9 @@
   Anthropic gjør med det som sendes, og de ønskede nøkkelordene. Haakon
   godkjente ordlyden. Teksten beskriver den ferdige appen, så gap-analysen
   (Epic 4) og forslagene til CV-en (Epic 6) er med. Sjekk teksten igjen når
-  de er flettet (issue #155).
+  de er flettet (issue #155). Ole sjekket teksten 2026-12-10 (#155), og «de
+  ønskede nøkkelordene» kom med under det som sendes til KI, fordi de er
+  en del av nøkkelordresultatet i KI-forklaringen.
 {% endcomment %}
 {% with niva=overskriftsniva|default:"h2" %}
 <{{ niva }}>Hva appen lagrer</{{ niva }}>
@@ -23,7 +25,7 @@
 <p>Appen tar bare vare på det siste. Laster du opp en ny CV, retter CV-teksten eller kjører en ny analyse, slettes det forrige resultatet. Med «Start ny søknad» slettes resultatet, men CV-en beholdes. Alt annet lagres til du sletter det selv.</p>
 
 <{{ niva }}>Hva som sendes til KI-tjenesten</{{ niva }}>
-<p>Når du ber om en analyse, et søknadsbrev eller forslag til CV-en, sender appen CV-teksten, stillingsannonsen og valgene dine, for eksempel språk og tone, til KI-tjenesten. E-posten og passordet til kontoen sendes aldri.</p>
+<p>Når du ber om en analyse, et søknadsbrev eller forslag til CV-en, sender appen CV-teksten, stillingsannonsen, de ønskede nøkkelordene og valgene dine, for eksempel språk og tone, til KI-tjenesten. E-posten og passordet til kontoen sendes aldri.</p>
 <p>KI-tjenesten er Claude fra Anthropic. I testmodus sendes ingenting til KI-tjenesten, og appen bruker lagrede svar.</p>
 <p>Anthropic bruker ikke det appen sender, til å trene KI-modeller. Anthropic sletter det innen 30 dager, med unntak av det de må ta vare på for å håndheve bruksvilkårene sine. Det som allerede er sendt, slettes ikke når du sletter dokumentene eller kontoen i appen.</p>
 
