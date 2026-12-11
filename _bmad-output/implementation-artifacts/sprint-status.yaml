@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 15:42
-last_updated: 12-10-2026 09:30
+last_updated: 12-10-2026 19:59
 project: G48-flaa-kulseng-otterlei
 project_key: NOKEY
 tracking_system: file-system
@@ -72,7 +72,7 @@ development_status:
   4-6-ki-forklaring-av-nøkkelordanalysen: done  # Del 1 (KI-laget) ferdig med lagrede svar. Del 2 (appen, steg 3 og «Prøv forklaringen igjen») bygget i egen spec. Gruppa bestemte at 4.6 skal med (Ole 2026-12-09)
   epic-4-retrospective: optional
 
-  epic-5: done  # Gap-analysen i kjerneflyten venter på #154: #167
+  epic-5: done  # #167 er løst (#179 og #181). Sjekk gjenstår: #189 (raden «KI-modus» under 5.4)
   5-1-brev-og-brevforslag-i-ki-laget: done
   5-2-lagrede-brev-og-evaluering-av-brevene: done
   5-3-vise-søknaden-i-steg-4: done
@@ -88,7 +88,7 @@ development_status:
   6-2-vise-cv-forslagene-i-steg-3: done
   epic-6-retrospective: optional
 
-  epic-7: in-progress
+  epic-7: done  # 7.1–7.3 er ferdige, og 7.4 er kuttet (nødplanen, kutt 1). Sjekk gjenstår: #142 (NVDA)
   7-1-kopiere-teksten: done
   7-2-laste-ned-som-markdown: done
   7-3-laste-ned-som-pdf: done

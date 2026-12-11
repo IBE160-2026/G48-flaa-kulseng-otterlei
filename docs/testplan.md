@@ -74,6 +74,7 @@ Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke 
 |---|---|---|---|---|---|
 | Min konto | Logg inn og trykk «Min konto» i topplinjen | E-posten din står øverst, og under står den samme teksten som på `/personvern/`, med overskriftene «Hva appen lagrer», «Hvor lenge det lagres», «Hva som sendes til KI-tjenesten», «Navn og kontaktinformasjon i CV-en» og «Slette dokumenter og konto» (het «Slette alt» før PR #141). Knappene for sletting står under teksten | | | ikke kjørt (kjørt 2026-12-08 av Haakon med den gamle teksten, ok) |
 | Overskriftene i Min konto (issue #106) | Logg inn, åpne Min konto og list overskriftene med en skjermleser (NVDA eller VoiceOver) eller i tilgjengelighetstreet i utviklerverktøyene | «Personvern» er h2, og de fem overskriftene fra personverntekst står som h3 under den. Deretter kommer «Slett mine dokumenter» og «Slett konto» som h2 | | | ikke kjørt |
+| Personverntekst etter Epic 4 og 6 (issue #155) | Les `/personvern/` og sjekk at det som står om hva som lagres, sendes til KI og slettes, stemmer med appen etter gap-analysen, KI-forklaringen og CV-forslagene | Teksten stemmer med appen | 2026-12-10 | Ole (med Claude) | Bestått etter retting: Claude sjekket påstandene mot koden og fant at de ønskede nøkkelordene sendes til Claude i KI-modus (i KI-forklaringen), men ikke var nevnt. Ole valgte å legge dem til i «Hva som sendes til KI-tjenesten». Ole leste alle fem delene: «ja jeg fikk lest dem, ser greit ut» |
 
 ## Story 1.4: Slette konto
 
@@ -359,7 +360,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Skjermleser | Gå gjennom forslagene med VoiceOver | Kortet har overskriften «Forslag til CV-en», og hvert forslag leses som et punkt i en liste | 2026-12-09 | Ole (med Claude) | Bestått. Oles svar: «Det hørtes bra ut» |
 | Tastatur | Bruk bare Tab og Enter fra toppen av steg 3 | Knappen kan nås og trykkes, og fokusringen synes | 2026-12-09 | Ole (med Claude) | Bestått. Oles svar: «Det gikk bra» |
 | Mobil | Gjør vinduet 360 px bredt | Kortet og knappen får plass uten vannrett rulling, og lange utdrag brytes | 2026-12-09 | Ole (med Claude) | Bestått i Chromes enhetsmodus. Oles svar: «Alt dette så greit ut» |
-| Mørk modus | Slå på mørk modus i operativsystemet | Kortet, merknaden og knappen er lesbare med god kontrast | 2026-12-09 | Ole (med Claude) | Delvis bestått: kortet, utdragene og forslagene, knappen, merket og KI-varselet er lesbare. Fargen på merknaden er ikke sjekket, fordi ingen forslag med eksempel A fikk merknaden, heller ikke i KI-runden |
+| Mørk modus | Slå på mørk modus i operativsystemet | Kortet, merknaden og knappen er lesbare med god kontrast | 2026-12-09 | Ole (med Claude) | Delvis bestått: kortet, utdragene og forslagene, knappen, merket og KI-varselet er lesbare. Fargen på merknaden er ikke sjekket, fordi ingen forslag med eksempel A fikk merknaden, heller ikke i KI-runden. **Merknaden sjekket 2026-12-10 av Ole (med Claude): bestått.** Claude endret utdraget i ett lagret forslag i en lokal testdatabase til en setning som ikke står i CV-en, så merknaden vises. Ole så merknaden i lys modus og så i mørk modus i Chrome. Oles svar: «fortsatt lett å lese». Fargen (`--farge-tekst-dempet-dark` #98A6AA mot kortflaten #1B2224) har kontrast 6,4:1, regnet ut av Claude |
 | KI-runde | KI-modus (nøkkelen i `app/.env`, `TESTMODUS=false`). Med CV-en og analysen fra eksempel A, trykk «Lag nye forslag» i steg 3 (ett kall til Claude API) | «Jobber …» mens Claude svarer, 3–6 nye forslag, krav som mangler bare som spørsmål, og ingen nye fakta om søkeren | 2026-12-09 | Ole (med Claude) | Bestått: hjulet snurret mens Claude svarte, og det kom 6 forslag. Alle utdragene står ordrett i CV-en, så ingen fikk merknaden. SQL og førerkort klasse B står bare som spørsmål. Forslag 4 (kontoutskrifter fra CSV) bruker «sammenstiller data» fra annonsen: ok med merknad (Ole), som punkt 41 og 47 i #96. Ordet beskriver budsjettverktøyet riktig, og det er det kjente mønsteret fra #94 |
 
 ## Story 5.3: Vise søknaden i steg 4
@@ -431,7 +432,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Skjermleser | Gå gjennom kortet med NVDA eller Skjermleser i Windows | Gruppene leses som «Svarform» og «Tone» med valgene. «Dette tar vanligvis 10–30 sekunder» leses ved knappen | 2026-12-10 | Henrik (VoiceOver, Chrome, macOS) | ok med VoiceOver. NVDA og Skjermleser i Windows er ikke prøvd |
 | 320 px | Sett bredden til 320 px og se på kortet | Forklaringene til svarformene brytes uten vannrett rulling, og knappene er minst 44 px høye | 2026-12-10 | Henrik (Chrome, macOS) | ok |
 | Egen CV i testmodus | Last opp en egen oppdiktet CV, lim inn en annonse i steg 2 (feltet fylles bare ut for eksempelparene), og trykk «Analyser» | Steg 3 har ikke kortet. Under «Krav i annonsen» står «Testmodus: KI-svar finnes bare for eksempelparene. …» med lenke til README, og knappene er «Prøv eksempel A» og «Tilbake» (story 4.3) | 2026-12-10 | Henrik (Chrome, macOS) | ok. Analysen fikk `ki_status` `ikke_i_testmodus`, uten gap-analyse og uten brev |
-| KI-modus | Legg `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og lag søknad for eksempel A. Koster litt på API-kontoen | «Jobber …» i 10–30 sekunder, og så steg 4 med brevet. Brevet påstår ikke SQL eller førerkort | | | ikke kjørt |
+| KI-modus | Legg `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og lag søknad for eksempel A. Koster litt på API-kontoen | «Jobber …» i 10–30 sekunder, og så steg 4 med brevet. Brevet påstår ikke SQL eller førerkort | 2026-12-10 | Ole (med Claude) | Bestått med merknad (issue #189). Kjørt med klikk i nettleseren (Chrome), ikke med testklienten: `A/cv.pdf` lastet opp, `A/annonse.txt` limt inn, «Analyser» og «Lag søknad» med valgene som de sto. «Jobber …» sto i omtrent 10 sekunder, og så kom steg 4 med brevet. Brevet sier at SQL ikke står i CV-en, men at søkeren er motivert for å lære det, og nevner ikke førerkort. Merknad: brevet sier at Python er «språket jeg har jobbet mest med», som CV-en ikke sier. Det er det kjente avviket fra #89 (se [kjente avvik](refleksjon/notat-kjente-avvik.md)) |
 | KI-feil | Sett en ugyldig `ANTHROPIC_API_KEY` i `app/.env`, start appen på nytt og trykk «Lag søknad» med et brev fra før | Steg 3 vises på nytt med «Noe må rettes» og meldingen om API-nøkkelen, og valgene står. Steg 4 viser fortsatt det gamle brevet | 2026-12-10 | Henrik (Chrome, macOS) | ok med en falsk nøkkel (`sk-ant-ugyldig-test`). Brevet i databasen var uendret etterpå |
 
 ## Story 5.6: Lage nytt brev med annen tone eller svarform
@@ -455,16 +456,9 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 
 **Hva:** knappen «Kopier teksten» i steg 4 (`static/js/kopier.js`) i Chrome og Firefox (FR-22, UX-DR22, AD-17). Kopieringen er JavaScript og har ingen automatisk test. At steg 4 har `data-kopier`, statusområdet og `kopier.js`, testes i `analyse/tests/test_brev.py`.
 
-**Oppsett:** start appen etter README (testmodus), registrer `test@eksempel.no` og logg inn. Trykk eksempelknappen A, «Bruk denne og gå videre» og «Analyser» (story 3.3). Ingenting i appen lager et brev før story 5.4, så lag det i `cd app && .venv/bin/python manage.py shell` med oppdiktede data:
+**Oppsett:** start appen etter README (testmodus), registrer `test@eksempel.no` og logg inn. Trykk eksempelknappen A, «Bruk denne og gå videre» og «Analyser», og trykk så «Lag søknad» med «Fullt utkast» og «Formell» (story 5.4). Steg 4 (<http://localhost:8000/resultat/brev/>) viser brevet for eksempel A: fem avsnitt, med «Med vennlig hilsen» og navnet til slutt. For å prøve kun forslag åpner du «Vil du ha et annet utkast?» i steg 4, velger «Kun forslag» og trykker «Lag nytt brev» (story 5.6). Velg «Fullt utkast» på samme måte for å få brevet tilbake. Nettleseren gir tilgang til utklippstavlen på `localhost`, `127.0.0.1` og `https`.
 
-```python
-from kontoer.models import Bruker; from analyse.models import Analyse, Brev
-b = Bruker.objects.get(email="test@eksempel.no")
-a = Analyse.objects.get(cv__bruker=b)
-Brev.objects.create(analyse=a, avsnitt=["Første avsnitt.", "Andre avsnitt."])
-```
-
-For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det på nytt med `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Første punkt.", "Andre punkt."])`. Åpne <http://localhost:8000/resultat/brev/>. Nettleseren gir tilgang til utklippstavlen på `localhost`, `127.0.0.1` og `https`.
+**Rettet 2026-12-10 (issue #185):** Før story 5.4 kunne ingenting i appen lage et brev, så oppsettet laget brevet i `manage.py shell` med to korte avsnitt. Sjekkene under med dato 2026-12-08 og 2026-12-09 er kjørt med et slikt brev. Prøven med VoiceOver 2026-12-10 viste at et ekte brev på fem avsnitt kan gi et annet resultat, så nå lages brevet i appen.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
@@ -480,7 +474,7 @@ For å prøve kun forslag sletter du brevet med `a.brev.delete()` og lager det p
 
 **Hva:** knappen «Last ned Markdown» i kortet «Last ned» i steg 4 i Chrome og Firefox (FR-23, SM-7). At filen har riktig innhold, filnavn, `Content-Type` og æ, ø og å, og at feil gir steg 4 på nytt, testes automatisk i `eksport/tests/`. Her sjekkes at nettleseren laster ned filen, og at den ser riktig ut i et annet program.
 
-**Oppsett:** som for story 7.1 over. Lag et brev med æ, ø og å, for eksempel `Brev.objects.create(analyse=a, avsnitt=["Hei, jeg søker stillingen.", "Hilsen Ærlig Øystein Ås"])`, og for kun forslag `Brev.objects.create(analyse=a, svarform="kun_forslag", punkter=["Nevn Python-prosjektet.", "Spør om opplæring i SQL?"])`. Åpne <http://localhost:8000/resultat/brev/>.
+**Oppsett:** som for story 7.1 over. Brevet for eksempel A har æ, ø og å (for eksempel «Ålesund» og «Høgskolen i Fjordvik»), både som fullt utkast og som kun forslag. Før 2026-12-10 ble brevet laget i `manage.py shell` med teksten «Hilsen Ærlig Øystein Ås» (issue #185).
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
