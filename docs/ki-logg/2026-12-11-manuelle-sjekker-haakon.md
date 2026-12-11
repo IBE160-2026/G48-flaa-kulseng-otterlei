@@ -5,7 +5,7 @@
 | **Dato** | 2026-12-11 |
 | **Hvem** | Haakon |
 | **Verktøy** | Claude Code (Claude Opus 5.5) |
-| **Commits / PR** | Commitene på branchen `docs/manuelle-sjekker-haakon` |
+| **Commits / PR** | `587ebe0`, `ac2b1b0`, `9434bcf`, `5dda5bc` og `bc5c131` (testplanen og denne loggen), på branchen `docs/manuelle-sjekker-haakon`, [PR #197](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/197) |
 
 ## Mål
 
@@ -30,7 +30,7 @@ Ole sa at Haakon hadde manuelle sjekker igjen for sine egne stories. Målet var 
 ## Våre vurderinger og korrigeringer
 
 - **Sjekkene:** Haakon kjørte sjekkene selv i Chrome og vurderte resultatet. Claude førte inn det Haakon svarte.
-- **h3:** Haakon ville ha en issue for at h3 er like stor som h2 (issue #196). Retting av stilen tas eventuelt i en egen PR.
+- **h3:** Haakon ville ha en issue for at h3 er like stor som h2 (issue #196). Claude foreslo å rette stilen i en egen PR. Det er ikke avgjort ennå.
 - **«Last opp ny» (2.3):** Haakon svarte først «klarer ikkje åpne eksempelet». Claude spurte hva som ikke virket, og Haakon svarte at sjekken virket, men at han var usikker på hva Claude mente. Raden ble ført inn som ok.
 - **Sjekk 20 i runde 3:** Haakon svarte «20, 21:ja». Claude førte inn begge som ok og spurte, og Haakon bekreftet at 20 var ok.
 - **Skjermleseren (3.3):** Haakon svarte «okey alt ser bra ut», og etterpå at han hadde brukt Skjermleser i Windows.
