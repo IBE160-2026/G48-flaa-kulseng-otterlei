@@ -200,3 +200,4 @@ Funn fra bmad-build som hører til en senere story.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-8-kjerneflyten-fra-start-til-slutt-i-testmodus.md`
   summary: Raden «Tilbakeknappen» under story 5.7 i `docs/testplan.md` sier fortsatt «(`/analyse/`, 404 til Epic 3)», men steg 2 finnes nå.
   evidence: Funn B10/E6 i gjennomgangen av story 5.8. Raden fantes før 5.8 (`820c599`) og hører til 5.7.
+  status: Løst 2026-12-10 (issue #188). «Forventet» i raden sier nå steg 2 på `/analyse/`, og «Oppsett» for 5.7 lager brevet i appen.
