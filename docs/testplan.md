@@ -23,13 +23,13 @@ Hver story som trenger manuelle sjekker, får sin egen seksjon. En rad står som
 
 Resultatene kommer fra Haakons gjennomgang av PR #62. Firefox og Safari er ikke sjekket.
 
-**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden hadde verken skjema eller KI-knapp. Fra story 2.2 er `/cv/` (steg 1) den første stegsiden med skjema, så fokus til feiloppsummeringen kan sjekkes der. Sjekkene av KI-knappen venter på steg 2 (Epic 3–4). Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
+**Venter på første side med KI-knapp eller skjema (Epic 2–4).** Startsiden hadde verken skjema eller KI-knapp. Fra story 2.2 er `/cv/` (steg 1) den første stegsiden med skjema, så fokus til feiloppsummeringen kan sjekkes der. Sjekkene av KI-knappen ventet på steg 2 (Epic 3–4), og er kjørt 2026-12-12 på «Analyser» i steg 2. Det finnes ingen testløper for JavaScript, så de sjekkes for hånd.
 
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
-| Venteknappen | Trykk en knapp med `data-ki` (for eksempel «Analyser») | Knappen viser «Jobber …» med en indikator, beholder fargene og har `aria-disabled="true"` | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
-| Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
-| `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | | | Venter på første side med KI-knapp/skjema (Epic 2–4) |
+| Venteknappen | Trykk en knapp med `data-ki` (for eksempel «Analyser») | Knappen viser «Jobber …» med en indikator, beholder fargene og har `aria-disabled="true"` | 2026-12-12 | Henrik (Chrome 158, macOS 27.2.1) | bestått på «Analyser» i steg 2, i testmodus med nettverket bremset til 3G. Knappen viste «Jobber …» med hjulet. Konsollen viste før og etter trykket: `aria-disabled` gikk fra ingen verdi til `true`, indikatoren kom, og bakgrunnen `rgb(92, 194, 187)` og tekstfargen `rgb(14, 20, 21)` var de samme (mørk modus) |
+| Dobbeltklikk stoppes | Dobbeltklikk knappen og se i fanen Nettverk | Bare én `POST` sendes | 2026-12-12 | Henrik (Chrome 158, macOS 27.2.1) | bestått på «Analyser» i steg 2, i testmodus med nettverket bremset til 3G. Fanen Nettverk (filter `method:POST`) viste én `POST` til `analyse/` (302), og serverloggen hadde også bare én |
+| `aria-live` | Trykk knappen med skjermleser på (VoiceOver eller NVDA) | Skjermleseren leser «Jobber … Dette tar vanligvis 10–30 sekunder.» | 2026-12-12 | Henrik (VoiceOver i Chrome 158, macOS 27.2.1) | bestått på «Analyser» i steg 2, i testmodus. Nettverket ble bremset med en egen profil på 10 sekunders forsinkelse, så siden ikke byttet før meldingen var lest. VoiceOver leste «Jobber … Dette tar vanligvis 10–30 sekunder.» |
 | Fokus til feiloppsummeringen | Logg inn, åpne `/cv/` og last opp en `.docx` (endre «Filtype» i filvelgeren til alle filer) | Boksen «Noe må rettes» får fokus, og lenkene går til feltene | | | ikke kjørt (kan kjøres på `/cv/` fra story 2.2) |
 
 ## Story 1.1: Registrere konto
