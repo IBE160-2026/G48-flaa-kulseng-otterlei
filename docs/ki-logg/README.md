@@ -103,6 +103,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-10 | [CLAUDE.md: status og mappestruktur etter byggingen](2026-12-10-claude-md-status.md) | Henrik |
 | 2026-12-10 | [Gjennomgang av #181 og #182, og skjermleseren i «Kopier teksten» (issue #142)](2026-12-10-gjennomgang-181-182-og-issue-142.md) | Henrik |
 | 2026-12-11 | [README: doble linjer i mappetreet (#191)](2026-12-11-readme-mappetre.md) | Ole |
+| 2026-12-11 | [Manuelle sjekker for story 0.3, 1.1, 1.2 og 1.3 (issue #161)](2026-12-11-manuelle-sjekker-epic-1.md) | Ole |
 | 2026-12-12 | [Manuelle sjekker for KI-knappen i story 0.3](2026-12-12-manuelle-sjekker-0-3.md) | Henrik |
 
 ## Slik skriver du et innlegg
