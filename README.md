@@ -142,11 +142,6 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── tests/                     Tester for oppsett, innstillinger, migreringer, designtokens og arkitekturregler
 │   ├── eksport/                   Nedlastingen av brevet fra steg 4 på /resultat/brev/eksport/: oppdelingen i avsnitt og punkter (tekst.py), Markdown (markdown.py), PDF med fpdf2 (pdf.py, AD-13), skjemaet og viewet (AD-2)
 │   │   └── fonter/                Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
-│   ├── ki/                        KI-grensesnittet: KIKlient og KI-feilene (port.py), svartypene (modeller.py) og hent_klient() (AD-3)
-│   │   └── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
-│   ├── nokkelord/                 Nøkkelordanalysen, ren Python uten Django: typene (modeller.py) og ordliste.json med ferdigheter, verktøy, sertifikater, språk og grader (AD-7)
-│   └── testdata/                  Eksempelpar A–D med fasit (PRD §10) og skriptet som lager CV-PDF-ene
-│   ├── eksport/fonter/            Fonten DejaVu Sans for PDF med æ, ø og å (AD-13)
 │   ├── ki/                        KI-laget: KIKlient og KI-feilene (port.py), svartypene (modeller.py), hent_klient(), testmodus- og Claude-klienten, eksempelparene med fasit (eksempelpar.py) og evalueringen (evaluering.py) (AD-3 – AD-6)
 │   │   ├── prompter/              Utkast til promptene KI-laget sender til Claude, én fil per operasjon (AD-5)
 │   │   └── management/commands/   lag_lagrede_svar: lager de lagrede svarene og evalueringsrapporten (AD-6)

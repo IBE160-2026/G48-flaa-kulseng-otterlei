@@ -102,6 +102,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-10 | [Issue #188: oppsettet for story 5.7 i testplanen](2026-12-10-issue-188-oppsett-5-7.md) | Henrik |
 | 2026-12-10 | [CLAUDE.md: status og mappestruktur etter byggingen](2026-12-10-claude-md-status.md) | Henrik |
 | 2026-12-10 | [Gjennomgang av #181 og #182, og skjermleseren i «Kopier teksten» (issue #142)](2026-12-10-gjennomgang-181-182-og-issue-142.md) | Henrik |
+| 2026-12-11 | [README: doble linjer i mappetreet (#191)](2026-12-11-readme-mappetre.md) | Ole |
 
 ## Slik skriver du et innlegg
 
