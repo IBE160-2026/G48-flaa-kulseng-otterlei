@@ -37,6 +37,7 @@ Haakon ba Claude se over kommentarene fra Henrik og Ole på PR-ene hans.
 - #197: `main` er flettet inn (`27bf986`). I de fem felles radene i `docs/testplan.md` står Oles «Forventet» og resultater i Safari, og Haakons i Chrome er lagt til, merket «Ole:» og «Haakon:». For 0.3 gjelder Haakons resultat bare fokuset. Begge radene i `docs/ki-logg/README.md` er beholdt.
 - Kommentaren for `epic-2` i `sprint-status.yaml` viser nå bare til #131 (`853dd23`).
 - KI-logginnlegget har fått et punkt om gjennomgangen (`4a3ccbf`).
+- Haakon var enig i de fem radene og kjørte 0.3 på nytt i Chrome: boksen fikk fokus med synlig fokusring, og Tab gikk videre til filvelgeren. Ført inn som bestått.
 - Pushet, og Henrik og Ole er bedt om å se over i en kommentar på #197. PR-en kan flettes; testene kjørte da kommentaren ble skrevet.
 
 ### Åpne punkter
