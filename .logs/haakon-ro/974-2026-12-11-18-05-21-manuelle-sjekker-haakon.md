@@ -21,3 +21,23 @@ Ole sa at Haakon hadde manuelle sjekker igjen for sine egne stories. Haakon vill
 
 ### Åpne punkter
 - Issue #196: h3 har ingen egen stil og blir like stor som h2.
+
+## 2026-12-13 kl. 11:07 — HaakonRO
+
+### Oppgave
+Haakon ba Claude se over kommentarene fra Henrik og Ole på PR-ene hans.
+
+### Plan
+- Hente omtaler og kommentarer på de åpne PR-ene #197 og #186.
+- #186: godkjent av Henrik, ingen konflikter og grønne tester, så den kunne flettes etter avtalen.
+- #197: flette `main` inn etter at #195 var flettet, og løse konfliktene slik Henrik og Ole ba om. Rette småtingen i sprintstatusen.
+
+### Resultat
+- #186 er flettet inn i `main` (`ddb44ba`), og branchen er slettet.
+- #197: `main` er flettet inn (`27bf986`). I de fem felles radene i `docs/testplan.md` står Oles «Forventet» og resultater i Safari, og Haakons i Chrome er lagt til, merket «Ole:» og «Haakon:». For 0.3 gjelder Haakons resultat bare fokuset. Begge radene i `docs/ki-logg/README.md` er beholdt.
+- Kommentaren for `epic-2` i `sprint-status.yaml` viser nå bare til #131 (`853dd23`).
+- KI-logginnlegget har fått et punkt om gjennomgangen (`4a3ccbf`).
+- Pushet, og Henrik og Ole er bedt om å se over i en kommentar på #197. PR-en kan flettes; testene kjørte da kommentaren ble skrevet.
+
+### Åpne punkter
+- Ingen nye. Issue #196 (h3) er fortsatt åpen.
