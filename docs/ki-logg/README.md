@@ -105,6 +105,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-11 | [README: doble linjer i mappetreet (#191)](2026-12-11-readme-mappetre.md) | Ole |
 | 2026-12-11 | [Manuelle sjekker for story 0.3, 1.1, 1.2 og 1.3 (issue #161)](2026-12-11-manuelle-sjekker-epic-1.md) | Ole |
 | 2026-12-11 | [Manuelle sjekker for Epic 1, 2 og 3 (Haakons stories)](2026-12-11-manuelle-sjekker-haakon.md) | Haakon |
+| 2026-12-12 | [Manuelle sjekker for KI-knappen i story 0.3](2026-12-12-manuelle-sjekker-0-3.md) | Henrik |
 
 ## Slik skriver du et innlegg
 
