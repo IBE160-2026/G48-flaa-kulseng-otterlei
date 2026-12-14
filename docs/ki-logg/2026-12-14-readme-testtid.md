@@ -28,7 +28,7 @@ Sjekken ble ikke gjort ved å klikke i nettleseren, og ikke på macOS eller Linu
 
 ## Våre vurderinger og korrigeringer
 
-<!-- Haakon fyller inn: hva gruppa mener om sjekken og endringen i README. -->
+Fristen er 15. desember, og jeg ville være sikker på at det vi lover i briefen og README, stemmer med appen før sensor ser den. Sjekken var nyttig, fordi den bekreftet at alt stemmer. Jeg godtok forslaget om setningen om testtiden, fordi sensor ellers kan tro at `pytest` har hengt seg når testene tar 10–15 minutter.
 
 ## Resultat
 
