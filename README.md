@@ -105,7 +105,7 @@ Med miljøet aktivert, fra `app/`:
 pytest
 ```
 
-Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testinnstillinger (`config/settings_test.py`), og `pytest-socket` får en test til å feile hvis den prøver å bruke nettverket.
+Det er rundt 1 500 tester, og de tar 10–15 minutter. Prikkene i terminalen viser at testene kjører, og til slutt står det hvor mange som ble bestått. Testene trenger verken `.env`, nettverk eller API-nøkkel. De bruker egne testinnstillinger (`config/settings_test.py`), og `pytest-socket` får en test til å feile hvis den prøver å bruke nettverket.
 
 Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull request og ved hver push til `main`. Sjekken «Tester» følger stegene i [Installere og starte](#installere-og-starte) med Python 3.12, både på Ubuntu og Windows: `pip install -r requirements.txt`, `python lag_env.py`, `python manage.py migrate`, `python manage.py check` og `pytest`, alt fra `app/`. Pakkene installeres rett i Python-en på GitHubs maskin, uten virtuelt miljø, fordi hver kjøring får en ny, tom maskin. Sjekken bruker ingen hemmeligheter eller API-nøkkel, så appen kjører i testmodus. En rød sjekk betyr at noe i jobben feilet: en test, installasjonen eller oppsettet. Klikk på «Details» ved sjekken i pull requesten for å se hvilket steg det gjelder. Oppsettet ligger i [`.github/workflows/tester.yml`](.github/workflows/tester.yml).
 
