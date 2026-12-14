@@ -63,7 +63,7 @@ development_status:
   3-3-kjøre-analyser-og-se-nøkkelordanalysen-steg-3: done
   epic-3-retrospective: optional
 
-  epic-4: done  # Sjekk gjenstår: #164. Utsatt: #170
+  epic-4: done  # Utsatt: #170
   4-1-testmodus-klient-med-lagrede-svar: done
   4-2-gap-analyse-i-steg-3-med-lagrede-svar: done
   4-3-egen-cv-i-testmodus: done
