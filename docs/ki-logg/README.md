@@ -107,6 +107,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-11 | [Manuelle sjekker for Epic 1, 2 og 3 (Haakons stories)](2026-12-11-manuelle-sjekker-haakon.md) | Haakon |
 | 2026-12-12 | [Manuelle sjekker for KI-knappen i story 0.3](2026-12-12-manuelle-sjekker-0-3.md) | Henrik |
 | 2026-12-14 | [Skjermbilder av appen til refleksjonsrapporten](2026-12-14-skjermbilder-refleksjon.md) | Ole |
+| 2026-12-14 | [Sjekk av appen mot briefen og README, og hvor lenge testene tar](2026-12-14-readme-testtid.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
