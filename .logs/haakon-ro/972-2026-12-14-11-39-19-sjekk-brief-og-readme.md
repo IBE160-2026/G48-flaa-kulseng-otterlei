@@ -19,4 +19,4 @@ Haakon ba Claude sjekke at den ferdige appen gjør det product brief og README l
 - Ikke sjekket: klikk i nettleseren, macOS/Linux og KI-modus.
 
 ### Åpne punkter
-- Ingen nye issues. «Våre vurderinger og korrigeringer» i KI-logginnlegget fylles inn av Haakon i PR #202.
+- Ingen. Haakon ga vurderingen sin i to svar (fristen er nær, sjekken var nyttig og setningen godtas), og Claude skrev den inn i KI-logginnlegget.
