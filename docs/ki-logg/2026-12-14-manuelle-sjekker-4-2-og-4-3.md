@@ -25,7 +25,7 @@ Ole skrev: «Jeg har gjort de fem sjekkene for hånd som gjenstår og alle besto
 
 Vurdering av #205: Jeg kjørte sjekkene selv i nettleseren, i testmodus, med appen lokalt. Safari 17.6, macOs 14.6.1 (23G93).
 Jeg gjennomførte også 5 sjekker for #76, pluss «Kravlista», «Egen CV i testmodus» og «Gap-analyse for par A i steg 3». Alle besto.
-KI førte bare resultatene inn i testplanen etter det du sa. KI kjørte ingen sjekker for meg.
+KI førte bare resultatene inn i testplanen etter det jeg sa. KI kjørte ingen sjekker for meg.
 To av radene var kjørt av Claude før. Nå er de også sjekket av et menneske.
 PR-en lukker #76.
 
