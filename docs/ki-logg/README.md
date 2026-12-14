@@ -110,6 +110,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-14 | [Sjekk av appen mot briefen og README, og hvor lenge testene tar](2026-12-14-readme-testtid.md) | Haakon |
 | 2026-12-14 | [Refleksjonsrapporten i repoet](2026-12-14-refleksjonsrapport.md) | Ole |
 | 2026-12-14 | [To skjermbilder til fra steg 3](2026-12-14-skjermbilder-steg3.md) | Ole |
+| 2026-12-14 | [Manuelle sjekker for story 4.2 og 4.3](2026-12-14-manuelle-sjekker-4-2-og-4-3.md) | Ole |
 
 ## Slik skriver du et innlegg
 
