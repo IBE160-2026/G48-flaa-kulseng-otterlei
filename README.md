@@ -152,7 +152,7 @@ Testene kjører også automatisk på GitHub (GitHub Actions) for hver pull reque
 │   ├── endringer/                 Forklaring av endringer i planleggingsdokumentene
 │   ├── evaluering/                Evalueringsrapportene fra lag_lagrede_svar: KI-svarene målt mot fasiten (NFR-11)
 │   ├── ki-logg/                   Logg over KI-økter: prompts, vurderinger og korrigeringer
-│   ├── refleksjon/                Notater og utkast til refleksjonsrapporten
+│   ├── refleksjon/                Notater og utkast til refleksjonsrapporten, og skjermbilder av appen i testmodus til vedlegget (bilder/)
 │   ├── testplan.md                Manuelle sjekker som pytest ikke kan måle, med dato, hvem og resultat (AD-17)
 │   └── tilbakemeldinger/          Tilbakemeldinger fra faglærer
 ├── .claude/                       Claude Code-skills
