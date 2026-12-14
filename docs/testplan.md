@@ -248,7 +248,7 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | Gap-analyse for par A | Kjør kommandoen over | «SQL» og «Førerkort klasse B» har status `mangler`, og «Python» og «Git» har `matcher` med et sitat fra CV-en. Ingen feilmelding | 2026-12-07 | Ole | Bestått: «SQL» og «Førerkort klasse B» fikk `mangler`, og «Python» og «Git» fikk `matcher` med sitater fra CV-en |
-| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | | | Klar til sjekk (story 4.2). Se seksjonen «Story 4.2 og 4.3» |
+| Gap-analyse for par A i steg 3 | Trykk «Analyser» med eksempel A | Steg 3 viser «SQL» og «Førerkort klasse B» som manglende | 2026-12-14 | Ole | bestått |
 
 ## Story 4.2 og 4.3: Gap-analyse i steg 3 og egen CV i testmodus
 
@@ -259,8 +259,8 @@ for krav in ClaudeKlient().gap_analyse(cv, annonse, 'nb').krav:
 | Sjekk | Slik gjør du | Forventet | Dato | Hvem | Resultat |
 |---|---|---|---|---|---|
 | «Jobber …» | Trykk eksempel A i steg 1, gå videre og trykk «Analyser» | Knappen viser «Jobber …», og et nytt trykk sender ikke skjemaet igjen | 2026-12-14 | Ole | bestått |
-| Kravlista | Etter «Analyser» med eksempel A | «KI kan gjøre feil …» øverst, «2 av 4 krav dekket», Python og Git med ✓ «Matcher» først, SQL og Førerkort klasse B med ! «Mangler», merket «Laget av KI» | 2026-12-09 | Claude (Playwright i skyen) | Bestått, se skjermbildet i PR-en. Bør sjekkes av gruppa i egen nettleser |
-| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» | Nøkkelordene vises, og der kravlista skulle stått: «Testmodus: KI-svar finnes bare for eksempelparene …» med lenken «Se README» | 2026-12-09 | Claude (Playwright i skyen) | Bestått. Bør sjekkes av gruppa |
+| Kravlista | Etter «Analyser» med eksempel A | «KI kan gjøre feil …» øverst, «2 av 4 krav dekket», Python og Git med ✓ «Matcher» først, SQL og Førerkort klasse B med ! «Mangler», merket «Laget av KI» | 2026-12-14 | Ole | bestått. Kjørt først av Claude (Playwright i skyen) 2026-12-09, bestått, se skjermbildet i PR-en |
+| Egen CV i testmodus | Rett CV-teksten i steg 1 til en egen tekst, og trykk «Analyser» | Nøkkelordene vises, og der kravlista skulle stått: «Testmodus: KI-svar finnes bare for eksempelparene …» med lenken «Se README» | 2026-12-14 | Ole | bestått. Kjørt først av Claude (Playwright i skyen) 2026-12-09, bestått |
 | «Prøv eksempel A» | Trykk knappen i steg 3 med egen CV | «Dette erstatter CV-en din og analysen.» står over knappen. Etter trykket vises steg 1 med CV-teksten til eksempel A | 2026-12-14 | Ole | bestått |
 | Eksempel-CV med en annen annonse | Bruk eksempel B i steg 1, og lim inn en annen annonse i steg 2 | Steg 3 sier at CV-en og annonsen må komme fra samme eksempel, og ber om annonsen til eksempel B. Ingen «Prøv eksempel A» | 2026-12-14 | Ole | bestått |
 | README-lenken | Trykk «Se README» | GitHub åpner README ved «Testmodus og KI-modus» | 2026-12-14 | Ole | bestått |
