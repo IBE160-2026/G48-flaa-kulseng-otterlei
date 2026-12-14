@@ -23,7 +23,10 @@ Ole skrev: «okei, jeg gir deg rapporten uten ID-ene våre. Teksten er helt ferd
 
 ## Våre vurderinger og korrigeringer
 
-<!-- Fylles ut av gruppa. -->
+KI la inn refleksjonsrapporten i den mappen den tilhører. Jeg valgte å maskere student-ID og e-mail fordi repoet er offentlig for alle. 
+Rapporten ble gått gjennom for å bekrefte at det er den samme teksten uten endringer.
+Vi legger rapporten i repoet fordi den da lagres sammen med koden i taggen til Bård 15. desember. 
+WISEflow-versjonen har rettelser som repo-versjonen ikke har fordi WiseFlow versjonen er den viktigste og feilene var såpass små at vi tåler å ignore de for rapporten i repoet.
 
 ## Resultat
 
