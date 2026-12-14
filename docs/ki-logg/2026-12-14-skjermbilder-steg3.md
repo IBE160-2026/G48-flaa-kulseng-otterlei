@@ -22,7 +22,11 @@ Ole skrev: «okei, her er skjermbildene som manglet som også kan legges inn i m
 
 ## Våre vurderinger og korrigeringer
 
-<!-- Fylles ut av gruppa. -->
+Vurdering av #204: Jeg tok skjermbilder av alle deler av applikasjonen selv. KI la dem i docs/refleksjon/bilder/, nummererte dem 14–15 og laget PR-en.
+Dette dekker steg 3, som manglet i bildeserien.
+KI la også inn vurderingen min av 201 ordrett, uten endringer.
+Jeg sjekket også testmodus, oppdiktet CV og e-post, og at det var ingen API-nøkkel synlig.
+Rapporten lenker til mappa, så den trengte ingen endring.
 
 ## Resultat
 
