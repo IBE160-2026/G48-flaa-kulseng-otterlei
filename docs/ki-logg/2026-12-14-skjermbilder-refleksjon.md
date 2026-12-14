@@ -23,7 +23,9 @@ Ole tok 13 skjermbilder av appen i testmodus og skrev: «ok her er skjermbildene
 
 ## Våre vurderinger og korrigeringer
 
-<!-- Fylles ut av gruppa. -->
+KI la inn de 13 skjermbildene jeg tok inn i docs/refleksjon/bilder/, ga dem navn i rekkefølge (01–13) og laget PR-en. KI tok ikke bildene, det gjorde jeg. Jeg valgte disse bildene fordi de viser hele flyten i testmodus, fra innlogging og registrering via CV, annonse og analyse til søknadsbrev, nedlasting og Min konto med personvern og sletting.
+Jeg sjekket at appen kjørte i testmodus (ingen API-nøkkel), at eksempel-CV-en er oppdiktet, og at kontoen bruker en oppdiktet e-post.
+Bildene er i repoet fordi de da vises i rapporten via GitHub-lenker og lagres i taggen 15. desember.
 
 ## Resultat
 
