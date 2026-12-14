@@ -17,6 +17,8 @@ Haakon ba Claude sjekke at den ferdige appen gjør det product brief og README l
 - Fant ingen avvik. Tre merknader: ingen av eksempelparene gir omformuleringer (allerede beskrevet i KI-loggen for 4.6 og i testplanen), hilsenen er lik for begge tonene fordi prompten bestemmer den, og README sa ikke hvor lenge testene tar.
 - Branch `docs/readme-testtid`: f4cd35d (setningen i «Kjøre testene») og aee16a6 (KI-logg `docs/ki-logg/2026-12-14-readme-testtid.md` og linjen i tabellen). PR #202: https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/pull/202
 - Ikke sjekket: klikk i nettleseren, macOS/Linux og KI-modus.
+- Haakon ga vurderingen til KI-logginnlegget i to svar, og Claude skrev den inn (d2e7d39).
+- Gjennomgang av Oles PR #201 (13 skjermbilder til refleksjonsrapporten): alle bildene sett, bare oppdiktede data og ingen nettleserfaner eller oppgavelinje. Haakon godkjente PR-en uten kommentar. Den legger til en linje nederst i KI-loggtabellen, akkurat som #202, så den som flettes sist, får en enkel konflikt.
 
 ### Åpne punkter
 - Ingen. Haakon ga vurderingen sin i to svar (fristen er nær, sjekken var nyttig og setningen godtas), og Claude skrev den inn i KI-logginnlegget.
