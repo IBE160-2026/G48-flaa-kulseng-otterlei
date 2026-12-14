@@ -19,6 +19,7 @@ Haakon ba Claude sjekke at den ferdige appen gjør det product brief og README l
 - Ikke sjekket: klikk i nettleseren, macOS/Linux og KI-modus.
 - Haakon ga vurderingen til KI-logginnlegget i to svar, og Claude skrev den inn (d2e7d39).
 - Gjennomgang av Oles PR #201 (13 skjermbilder til refleksjonsrapporten): alle bildene sett, bare oppdiktede data og ingen nettleserfaner eller oppgavelinje. Haakon godkjente PR-en uten kommentar. Den legger til en linje nederst i KI-loggtabellen, akkurat som #202, så den som flettes sist, får en enkel konflikt.
+- Ole godkjente #202. #201 ble flettet først, så Claude flettet `main` inn i `docs/readme-testtid` og beholdt begge radene i KI-loggtabellen, med Oles rad først (684200b). #202 kan flettes igjen, og testene kjører på nytt.
 
 ### Åpne punkter
 - Ingen. Haakon ga vurderingen sin i to svar (fristen er nær, sjekken var nyttig og setningen godtas), og Claude skrev den inn i KI-logginnlegget.
