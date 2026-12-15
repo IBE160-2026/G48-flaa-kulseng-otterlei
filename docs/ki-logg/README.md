@@ -112,6 +112,7 @@ Her dokumenterer vi hvordan vi bruker KI (Claude Code og BMAD) i prosjektet. Hve
 | 2026-12-14 | [To skjermbilder til fra steg 3](2026-12-14-skjermbilder-steg3.md) | Ole |
 | 2026-12-14 | [Manuelle sjekker for story 4.2 og 4.3](2026-12-14-manuelle-sjekker-4-2-og-4-3.md) | Ole |
 | 2026-12-14 | [Sjekk av oppstarten fra README på en ren maskin](2026-12-14-readme-oppstartssjekk.md) | Ole |
+| 2026-12-14 | [Prøvekjøring etter README på Windows](2026-12-14-readme-windows.md) | Haakon |
 
 ## Slik skriver du et innlegg
 
