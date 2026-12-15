@@ -14,7 +14,7 @@ Appen er en Django-app i mappa `app/` som kjøres lokalt med SQLite. Den bruker 
 
 ### Forutsetninger
 
-- Python 3.12 eller nyere ([python.org](https://www.python.org/downloads/)). Sjekk med `python3 --version` (macOS/Linux) eller `py --version` (Windows).
+- Python 3.12 eller nyere ([python.org](https://www.python.org/downloads/)). Sjekk med `python3 --version` (macOS/Linux) eller `py --version` (Windows). Viser den 3.11 eller eldre, for eksempel 3.9 som følger med Xcode på macOS, stopper `pip install` med «No matching distribution found for Django==6.1.3». Installer da Python fra python.org, og lag miljøet med versjonsnummeret, for eksempel `python3.13 -m venv .venv`.
 - Git, for å klone repoet.
 - Ingen API-nøkkel, database eller andre tjenester trengs. Uten nøkkel starter appen i testmodus.
 - For KI-modus trengs bare én nøkkel: `ANTHROPIC_API_KEY` fra [Claude Console](https://console.anthropic.com/), på en konto med kreditt. `DJANGO_SECRET_KEY` og `KRYPTERINGSNOKKEL` lages av `lag_env.py`, og modellen står i `KI_MODELL` i `app/.env` og kan byttes. Se [Testmodus og KI-modus](#testmodus-og-ki-modus).
@@ -55,7 +55,7 @@ Stopper PowerShell aktiveringen, kjører du først `Set-ExecutionPolicy -Scope C
 
 Hva stegene gjør:
 
-- `python -m venv .venv` lager et virtuelt miljø, en egen mappe med Python-pakkene til appen, så de ikke blandes med resten av maskinen.
+- `python3 -m venv .venv` (`py -3 -m venv .venv` på Windows) lager et virtuelt miljø, en egen mappe med Python-pakkene til appen, så de ikke blandes med resten av maskinen.
 - `pip install -r requirements.txt` installerer pakkene med de låste versjonene.
 - `python lag_env.py` lager `app/.env` fra `app/.env.example`, med en ny hemmelig nøkkel for Django og en ny krypteringsnøkkel for dokumentene. Fila sjekkes aldri inn i git.
 - `python manage.py migrate` lager databasen `app/db.sqlite3`.
@@ -63,7 +63,7 @@ Hva stegene gjør:
 ### Testmodus og KI-modus
 
 - **Testmodus** (standard): `ANTHROPIC_API_KEY` i `app/.env` er tom. Appen sender ingenting til Claude og bruker lagrede svar til eksempelparene A, B og C. Steg 1 har knappene A, B og C, som fyller inn CV-en fra eksempelparet.
-- **KI-modus:** Lim inn en egen nøkkel fra [Claude Console](https://console.anthropic.com/) etter `ANTHROPIC_API_KEY=` i `app/.env`, og start serveren på nytt. Kallene koster penger på kontoen nøkkelen hører til.
+- **KI-modus:** Lim inn en egen nøkkel fra [Claude Console](https://console.anthropic.com/) etter `ANTHROPIC_API_KEY=` i `app/.env`, og start serveren på nytt. Fila begynner med punktum og er skjult i Finder og Utforsker, så åpne den i en teksteditor, for eksempel med `open -e .env` (macOS) eller `notepad .env` (Windows) fra `app/`. Kallene koster penger på kontoen nøkkelen hører til.
 - `TESTMODUS=true` i `app/.env` tvinger testmodus selv om en nøkkel er lagt inn.
 
 ### Prøv kjerneflyten
@@ -210,7 +210,7 @@ CV-PDF-ene lages fra `cv_kilde.txt` med `python testdata/lag_cv_pdf.py <par>`, k
 
 Endringer gjøres på egne branches og flettes inn i `main` via pull requests. Hver pull request har en sjekkliste (KI-logg, README, tester) som den som ser over, krysser av. Hver pull request får også en automatisk sjekk som kjører testene (se [Kjøre testene](#kjøre-testene)): grønn betyr at ingen tester feilet på verken Ubuntu eller Windows. Gruppa har som regel at en pull request med rød sjekk ikke flettes før feilen er rettet. GitHub stopper ikke flettingen selv. Hver KI-økt som fører til endringer i repoet, dokumenteres i [KI-loggen](docs/ki-logg/README.md).
 
-Åpne punkter og ting som gjenstår føres som [GitHub Issues med etiketten `agent`](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/issues?q=is%3Aissue+label%3Aagent), så alle i gruppa ser dem på ett sted.
+Åpne punkter og ting som gjenstår føres som [GitHub Issues med etiketten `agent`](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/issues?q=is%3Aissue+label%3Aagent), så alle i gruppa ser dem på ett sted. Issuene som fortsatt er åpne, er ikke glemt: de er merket enten [«kjent begrensning»](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/issues?q=is%3Aissue+is%3Aopen+label%3A%22kjent+begrensning%22), som er svakheter vi kjenner til og har valgt å la stå, eller [«senere arbeid»](https://github.com/IBE160-2026/G48-flaa-kulseng-otterlei/issues?q=is%3Aissue+is%3Aopen+label%3A%22senere+arbeid%22), som er forbedringer vi ville gjort med mer tid.
 
 Alle i gruppa bruker hver sin Claude Code. [`CLAUDE.md`](CLAUDE.md) inneholder de felles reglene som alle Claude-økter leser automatisk, slik at arbeidsflyten blir lik uansett hvem som jobber. Kjør `git pull` på `main` for å få siste versjon.
 
